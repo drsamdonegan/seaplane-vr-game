@@ -123,6 +123,20 @@ def place(p,out):
 
 
 def top_points(mesh):
+    if '/JettyShape_V2Trial/' in mesh.get_path_name():
+        # Rickety boards have real tilted top faces; sample their actual surface,
+        # retaining the existing 0.25 cm native contact tolerance.
+        data=U.ProceduralMeshLibrary.get_section_from_static_mesh(mesh,0,0)
+        points=[]
+        for i in range(0,len(data[1]),3):
+            ids=data[1][i:i+3];abc=[data[0][j] for j in ids]
+            if min(data[2][j].z for j in ids)<.95:continue
+            z=sum(v.z for v in abc)/3
+            if (mesh.get_name().endswith('FloatingJetty') and not 40<z<51) or (mesh.get_name().endswith('ShoreLink') and not -4<z<4):continue
+            points.append(U.Vector(*[sum(getattr(v,k) for v in abc)/3 for k in ('x','y','z')]))
+        points.sort(key=lambda v:(v.y,v.x))
+        if len(points)<32:raise RuntimeError('Rickety board top-face controls absent')
+        return [points[i*(len(points)-1)//31] for i in range(32)]
     data=U.ProceduralMeshLibrary.get_section_from_static_mesh(mesh,0,0);vs,indices=data[0],data[1];points=[]
     for i in range(0,len(indices),3):
         abc=[vs[indices[i+j]] for j in range(3)]

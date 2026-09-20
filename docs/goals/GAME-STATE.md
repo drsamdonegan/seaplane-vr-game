@@ -5,12 +5,12 @@
 airborne rival that patrols both islands and attacks on sight. The combat task passed
 3 combat / 17 Journey tests, editor build, package integrity and startup checks;
 controls/limits: [COMBAT](../COMBAT.md), evidence gates/combat/verification.json.
-Its original aerial-combat-1 archive remains intact. The current AAA52 archive below
+Its original aerial-combat-1 archive remains intact. The current AAA54 archive below
 includes the same combat source/assets. Combat code is still unrelated uncommitted work,
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA52 softer leaf surfaces delivered; NI-AAA active.**
+Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA54 shorter rickety jetty delivered; NI-AAA active.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -28,13 +28,38 @@ passes or establish final visual quality. Use relevant checks for regressions/de
 formed rock arch as the navigable sea entrance. Six exact later images archived at
 docs/reference/new-island-compact-arch-2026-09-13/. This supersedes the wide open horseshoe
 and takes priority over canopy placement. Land offshore, taxi beneath the arch to the jetty.
-Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
+Keep actual aircraft scale; jetty length is superseded by NI-D10 below. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
 **Latest user direction / NI-D09, 2026-09-18:** “The cliffs look great, please move onto
 making the trees, the beach and the water look beautiful too.” Preserve accepted cliffs.
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
+
+**Delivered AAA54 / NI-D10 — half-length rickety jetty; retained AAA53 surface work included.**
+User requested much more haphazard/broken wooden boards and about half the length.
+Nominal overall37m→18.5m; deck26→13m/link11→5.5m.82jagged split/uneven boards,
+12full-size barrels,8fenders; same fixed world shore hinge. Anchor island-local[0,225,0].
+[Review/evidence](../audits/new-island/2026-09-20-rickety-jetty/README.md).
+Read jetty-shape-v002/AUTHORING.md. Source1/native1,30,736triangles/UVs exact;
+source6cdd6166cd707cb97e63b621221bd9574bbafdbfdab4eb1d8602fd7ef897f8e8.
+Native4844/fresh13644 verified and closed.64static contacts and13.0056s/64sample actual
+PIE floating motion passed;4.99794cm bob range, shore endpoints synchronized.
+264protected/31external exact; only jetty transforms/2mesh references changed fromAAA53.
+AAA53 wood/barrel materials retained, including scanned roughness and corrected normal basis.
+Map9e17b375e9a8bb47fac76df86b4db3fc4cbafb8c570a6a5d74cab9d15c27b583.
+BuiltData148e438f... unchanged. Home/cliffs/trees/beach/water/combat preserved; noC++/BPchange.
+Both launchers select **D:/SeaplaneVR-Builds/new-island-rickety-jetty-2/archive/Windows**.
+Package SHAfc6357eadb67baf8082f660ac3de1e8b1cf886fd4ef69d0099a2d95a6b40a998; source/cook/archive/startup verified.
+Packaged600frame mono views: jetty_overview 5.0903 ms; jetty_deck 4.7422 ms; jetty_shore 9.5161 ms.
+554raw records /29actually viewed images retained, including AAA53 rejected material attempts.
+No played character walk, seaplane berth, headset or final user/AAA approval. NI-AAA ACTIVE.
+Scoped proof: gates/mcp/aaa54-jetty-shape-checkpoint/checkpoint-head-verified.json.
+
+**Next:** Retain the user's shorter/rickety jetty. Progress small-camp cloth and ground contact
+from fresh native camp views; inspect existing geometry/materials first and version bounded changes.
+Then continue coherent water/vegetation/shore review and final played/user review. Preserve the
+accepted cliffs, compact arch, current source/native jetty motion and unrelated combat work.
 
 **Delivered AAA52 / CanopySurface01 saved, reopened and packaged.**
 Retained close-foliage PROGRESS; NI-AAA ACTIVE, unfinished.
@@ -99,7 +124,7 @@ preserved. No final AAA, played arrival, firing or headset-performance acceptanc
 All owners/listeners released. 211 raw records / 18 viewed images retained.
 Scoped commit proof: gates/mcp/aaa50-beach-edge-checkpoint/checkpoint-head-verified.json.
 
-**Next:** Progress the supporting jetty/camp finish from this delivered scene. Fresh float-height,
+**Historical next after AAA52 (superseded by NI-D10 above):** Progress the supporting jetty/camp finish from this delivered scene. Fresh float-height,
 deck and camp views should identify the largest remaining close-detail gap in wood,
 barrel paint, rope and ground contact. Read jetty-finish-v001/AUTHORING.md first: curved
 barrel/rope normals are already corrected, so do not repeat that change. Inspect current

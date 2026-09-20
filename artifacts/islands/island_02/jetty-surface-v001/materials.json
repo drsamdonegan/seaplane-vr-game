@@ -1,0 +1,2371 @@
+{
+  "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood": {
+    "signature": "6f456f87cab03d8fe00036b5cdee8c6e44e77b6bf1e3fb195c8af88fa5a4cdf7",
+    "graph": {
+      "material": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood",
+      "settings": {
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+        "two_sided": false,
+        "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+        "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+        "refraction_method": "<RefractionMode.RM_NONE: 3>",
+        "tangent_space_normal": false,
+        "disable_depth_test": false,
+        "output_translucent_velocity": false,
+        "use_material_attributes": false
+      },
+      "outputs": {
+        "MP_BASE_COLOR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionCustom_2",
+          "output": ""
+        },
+        "MP_NORMAL": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionNormalize_0",
+          "output": ""
+        },
+        "MP_OPACITY": {
+          "node": null,
+          "output": ""
+        },
+        "MP_ROUGHNESS": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionConstant_0",
+          "output": ""
+        },
+        "MP_SPECULAR": {
+          "node": null,
+          "output": ""
+        },
+        "MP_WORLD_POSITION_OFFSET": {
+          "node": null,
+          "output": ""
+        },
+        "MP_EMISSIVE_COLOR": {
+          "node": null,
+          "output": ""
+        },
+        "MP_REFRACTION": {
+          "node": null,
+          "output": ""
+        }
+      },
+      "nodes": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionConstant_0",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.8600000143051147
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionCustom_0",
+          "class": "MaterialExpressionCustom",
+          "properties": {
+            "description": "Custom",
+            "code": "float3 N = normalize(LocalNormal);\nfloat3 A = abs(N);\nfloat3 U, V;\nif (A.z >= A.x && A.z >= A.y) {\n    float S = N.z < 0.0 ? -1.0 : 1.0;\n    if (DeckGrainAlongX > 0.5) { U = float3(0,-S,0); V = float3(1,0,0); }\n    else { U = float3(S,0,0); V = float3(0,1,0); }\n} else if (A.x >= A.y) {\n    U = float3(0,N.x < 0.0 ? -1.0 : 1.0,0); V = float3(0,0,1);\n} else {\n    U = float3(N.y < 0.0 ? 1.0 : -1.0,0,0); V = float3(0,0,1);\n}\nreturn float2(dot(LocalPositionCm,U),dot(LocalPositionCm,V))/150.0;\n"
+          },
+          "input_pin_names": [
+            "LocalPositionCm",
+            "LocalNormal",
+            "DeckGrainAlongX"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTransformPosition_0",
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTransform_0",
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionScalarParameter_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTransformPosition_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            },
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTransform_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            },
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionScalarParameter_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionCustom_1",
+          "class": "MaterialExpressionCustom",
+          "properties": {
+            "description": "Custom",
+            "code": "float3 N = normalize(LocalNormal);\nfloat3 A = abs(N);\nfloat3 U, V;\nif (A.z >= A.x && A.z >= A.y) {\n    float S = N.z < 0.0 ? -1.0 : 1.0;\n    if (DeckGrainAlongX > 0.5) { U = float3(0,-S,0); V = float3(1,0,0); }\n    else { U = float3(S,0,0); V = float3(0,1,0); }\n} else if (A.x >= A.y) {\n    U = float3(0,N.x < 0.0 ? -1.0 : 1.0,0); V = float3(0,0,1);\n} else {\n    U = float3(N.y < 0.0 ? 1.0 : -1.0,0,0); V = float3(0,0,1);\n}\n// The native Normal sampler already decoded BC5/DX; do not decode or flip again.\n// Project the chosen U onto the actual face (including the sloped beach ramp).\nfloat3 T = normalize(U - N * dot(U,N));\nfloat3 B = normalize(cross(N,T));\nreturn normalize(T * DecodedNormal.x + B * DecodedNormal.y + N * DecodedNormal.z);\n"
+          },
+          "input_pin_names": [
+            "DecodedNormal",
+            "LocalNormal",
+            "DeckGrainAlongX"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTextureSample_1",
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTransform_0",
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionScalarParameter_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTextureSample_1",
+              "output": "RGB",
+              "status": "NATIVE_HELPER_RETURN"
+            },
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTransform_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            },
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionScalarParameter_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionCustom_2",
+          "class": "MaterialExpressionCustom",
+          "properties": {
+            "description": "Custom",
+            "code": "struct Noise {float h(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};Noise v;float plank=v.h(float3(floor((P.y+1300)/22.3),1,4));float salt=v.n(P/35);float edge=pow(abs(frac((P.y+1300)/22.3)*2-1),8);return Base*float3(.85,.68,.48)*(.77+.36*plank)+edge*float3(.026,.024,.019)+salt*.012;"
+          },
+          "input_pin_names": [
+            "Base",
+            "P"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTextureSample_0",
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTransformPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTextureSample_0",
+              "output": "RGB",
+              "status": "NATIVE_HELPER_RETURN"
+            },
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTransformPosition_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionNormalize_0",
+          "class": "MaterialExpressionNormalize",
+          "properties": {},
+          "input_pin_names": [
+            "VectorInput"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTransform_1"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTransform_1",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionScalarParameter_0",
+          "class": "MaterialExpressionScalarParameter",
+          "properties": {
+            "parameter_name": "DeckGrainAlongX",
+            "default_value": 1.0,
+            "use_custom_primitive_data": false
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTextureSample_0",
+          "class": "MaterialExpressionTextureSample",
+          "properties": {
+            "texture": "/Game/SeaplaneVR/Materials/DockWood_V1/T_DockWood_BaseColor.T_DockWood_BaseColor",
+            "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+            "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+          },
+          "input_pin_names": [
+            "UVs",
+            "Tex",
+            "Apply View MipBias"
+          ],
+          "output_names": [
+            "RGB",
+            "R",
+            "G",
+            "B",
+            "A",
+            "RGBA"
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionCustom_0",
+            null,
+            null
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionCustom_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            },
+            {
+              "node": null,
+              "output": null,
+              "status": "UNCONNECTED"
+            },
+            {
+              "node": null,
+              "output": null,
+              "status": "UNCONNECTED"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTextureSample_1",
+          "class": "MaterialExpressionTextureSample",
+          "properties": {
+            "texture": "/Game/SeaplaneVR/Materials/DockWood_V1/T_DockWood_Normal.T_DockWood_Normal",
+            "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+            "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+          },
+          "input_pin_names": [
+            "UVs",
+            "Tex",
+            "Apply View MipBias"
+          ],
+          "output_names": [
+            "RGB",
+            "R",
+            "G",
+            "B",
+            "A",
+            "RGBA"
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionCustom_0",
+            null,
+            null
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionCustom_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            },
+            {
+              "node": null,
+              "output": null,
+              "status": "UNCONNECTED"
+            },
+            {
+              "node": null,
+              "output": null,
+              "status": "UNCONNECTED"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTextureSample_2",
+          "class": "MaterialExpressionTextureSample",
+          "properties": {
+            "texture": "/Game/SeaplaneVR/Materials/DockWood_V1/T_DockWood_ARM.T_DockWood_ARM",
+            "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_MASKS: 4>",
+            "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+          },
+          "input_pin_names": [
+            "UVs",
+            "Tex",
+            "Apply View MipBias"
+          ],
+          "output_names": [
+            "RGB",
+            "R",
+            "G",
+            "B",
+            "A",
+            "RGBA"
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionCustom_0",
+            null,
+            null
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionCustom_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            },
+            {
+              "node": null,
+              "output": null,
+              "status": "UNCONNECTED"
+            },
+            {
+              "node": null,
+              "output": null,
+              "status": "UNCONNECTED"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTransformPosition_0",
+          "class": "MaterialExpressionTransformPosition",
+          "properties": {},
+          "input_pin_names": [
+            "None"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionWorldPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionWorldPosition_0",
+              "output": "XYZ",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTransform_0",
+          "class": "MaterialExpressionTransform",
+          "properties": {},
+          "input_pin_names": [
+            "None"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionVertexNormalWS_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionVertexNormalWS_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionTransform_1",
+          "class": "MaterialExpressionTransform",
+          "properties": {},
+          "input_pin_names": [
+            "None"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionCustom_1"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionCustom_1",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionVertexNormalWS_0",
+          "class": "MaterialExpressionVertexNormalWS",
+          "properties": {},
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood:MaterialExpressionWorldPosition_0",
+          "class": "MaterialExpressionWorldPosition",
+          "properties": {
+            "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_CAMERA_RELATIVE_NO_OFFSETS: 3>"
+          },
+          "input_pin_names": [],
+          "output_names": [
+            "XYZ",
+            "XY",
+            "Z"
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        }
+      ],
+      "exact_all_graph_semantics_verified": false
+    },
+    "textures": {
+      "MaterialExpressionTextureSample_0": {
+        "path": "/Game/SeaplaneVR/Materials/DockWood_V1/T_DockWood_BaseColor.T_DockWood_BaseColor",
+        "source": [
+          "C:/Users/User/Desktop/seaplane-vr-game/artifacts/materials/polyhaven-wood-planks-grey-4k-v1/wood_planks_grey_diff_4k.png"
+        ],
+        "size": [
+          4096,
+          4096
+        ],
+        "srgb": true,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      },
+      "MaterialExpressionTextureSample_1": {
+        "path": "/Game/SeaplaneVR/Materials/DockWood_V1/T_DockWood_Normal.T_DockWood_Normal",
+        "source": [
+          "C:/Users/User/Desktop/seaplane-vr-game/artifacts/materials/polyhaven-wood-planks-grey-4k-v1/wood_planks_grey_nor_dx_4k.png"
+        ],
+        "size": [
+          4096,
+          4096
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+      },
+      "MaterialExpressionTextureSample_2": {
+        "path": "/Game/SeaplaneVR/Materials/DockWood_V1/T_DockWood_ARM.T_DockWood_ARM",
+        "source": [
+          "C:/Users/User/Desktop/seaplane-vr-game/artifacts/materials/polyhaven-wood-planks-grey-4k-v1/wood_planks_grey_arm_4k.png"
+        ],
+        "size": [
+          4096,
+          4096
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_MASKS: 2>"
+      }
+    }
+  },
+  "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pale_barrel.M_CoveArrival_pale_barrel": {
+    "signature": "f6640dc050369d00c440f94bbab21c89f0a5d591241b42bf376ad48ea401ac2f",
+    "graph": {
+      "material": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pale_barrel.M_CoveArrival_pale_barrel",
+      "settings": {
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+        "two_sided": false,
+        "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+        "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+        "refraction_method": "<RefractionMode.RM_NONE: 3>",
+        "tangent_space_normal": true,
+        "disable_depth_test": false,
+        "output_translucent_velocity": false,
+        "use_material_attributes": false
+      },
+      "outputs": {
+        "MP_BASE_COLOR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pale_barrel.M_CoveArrival_pale_barrel:MaterialExpressionCustom_0",
+          "output": ""
+        },
+        "MP_NORMAL": {
+          "node": null,
+          "output": ""
+        },
+        "MP_OPACITY": {
+          "node": null,
+          "output": ""
+        },
+        "MP_ROUGHNESS": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pale_barrel.M_CoveArrival_pale_barrel:MaterialExpressionConstant_0",
+          "output": ""
+        },
+        "MP_SPECULAR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pale_barrel.M_CoveArrival_pale_barrel:MaterialExpressionConstant_2",
+          "output": ""
+        },
+        "MP_WORLD_POSITION_OFFSET": {
+          "node": null,
+          "output": ""
+        },
+        "MP_EMISSIVE_COLOR": {
+          "node": null,
+          "output": ""
+        },
+        "MP_REFRACTION": {
+          "node": null,
+          "output": ""
+        }
+      },
+      "nodes": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pale_barrel.M_CoveArrival_pale_barrel:MaterialExpressionConstant_0",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.7900000214576721
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pale_barrel.M_CoveArrival_pale_barrel:MaterialExpressionConstant_1",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.0
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pale_barrel.M_CoveArrival_pale_barrel:MaterialExpressionConstant_2",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.3499999940395355
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pale_barrel.M_CoveArrival_pale_barrel:MaterialExpressionCustom_0",
+          "class": "MaterialExpressionCustom",
+          "properties": {
+            "description": "Custom",
+            "code": "struct Noise {float h(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};Noise v;float broad=v.n(P/12);float fine=v.n(P/1.8);float chips=smoothstep(.70,.83,broad*.82+fine*.30);float dirt=v.n(P*float3(.10,.10,.022));return lerp(float3(0.35,0.33,0.235)*(.78+.4*broad),float3(.12,.043,.017)*(.65+.5*fine),chips)*(1-.20*dirt);"
+          },
+          "input_pin_names": [
+            "P"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pale_barrel.M_CoveArrival_pale_barrel:MaterialExpressionTransformPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pale_barrel.M_CoveArrival_pale_barrel:MaterialExpressionTransformPosition_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pale_barrel.M_CoveArrival_pale_barrel:MaterialExpressionTransformPosition_0",
+          "class": "MaterialExpressionTransformPosition",
+          "properties": {},
+          "input_pin_names": [
+            "None"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pale_barrel.M_CoveArrival_pale_barrel:MaterialExpressionWorldPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pale_barrel.M_CoveArrival_pale_barrel:MaterialExpressionWorldPosition_0",
+              "output": "XYZ",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pale_barrel.M_CoveArrival_pale_barrel:MaterialExpressionWorldPosition_0",
+          "class": "MaterialExpressionWorldPosition",
+          "properties": {
+            "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_CAMERA_RELATIVE_NO_OFFSETS: 3>"
+          },
+          "input_pin_names": [],
+          "output_names": [
+            "XYZ",
+            "XY",
+            "Z"
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        }
+      ],
+      "exact_all_graph_semantics_verified": false
+    },
+    "textures": {}
+  },
+  "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rust.M_CoveArrival_rust": {
+    "signature": "77841e9b623d9b46d158b9ce1d8feab0df0e066d1ce33b1768e16f6696519c49",
+    "graph": {
+      "material": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rust.M_CoveArrival_rust",
+      "settings": {
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+        "two_sided": false,
+        "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+        "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+        "refraction_method": "<RefractionMode.RM_NONE: 3>",
+        "tangent_space_normal": true,
+        "disable_depth_test": false,
+        "output_translucent_velocity": false,
+        "use_material_attributes": false
+      },
+      "outputs": {
+        "MP_BASE_COLOR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rust.M_CoveArrival_rust:MaterialExpressionCustom_0",
+          "output": ""
+        },
+        "MP_NORMAL": {
+          "node": null,
+          "output": ""
+        },
+        "MP_OPACITY": {
+          "node": null,
+          "output": ""
+        },
+        "MP_ROUGHNESS": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rust.M_CoveArrival_rust:MaterialExpressionConstant_0",
+          "output": ""
+        },
+        "MP_SPECULAR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rust.M_CoveArrival_rust:MaterialExpressionConstant_2",
+          "output": ""
+        },
+        "MP_WORLD_POSITION_OFFSET": {
+          "node": null,
+          "output": ""
+        },
+        "MP_EMISSIVE_COLOR": {
+          "node": null,
+          "output": ""
+        },
+        "MP_REFRACTION": {
+          "node": null,
+          "output": ""
+        }
+      },
+      "nodes": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rust.M_CoveArrival_rust:MaterialExpressionConstant_0",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.7900000214576721
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rust.M_CoveArrival_rust:MaterialExpressionConstant_1",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.11999999731779099
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rust.M_CoveArrival_rust:MaterialExpressionConstant_2",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.3499999940395355
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rust.M_CoveArrival_rust:MaterialExpressionCustom_0",
+          "class": "MaterialExpressionCustom",
+          "properties": {
+            "description": "Custom",
+            "code": "struct Noise {float h(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};Noise v;return float3(0.17,0.068,0.025)*(.55+.7*v.n(P/2.5)+.2*v.n(P/.23));"
+          },
+          "input_pin_names": [
+            "P"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rust.M_CoveArrival_rust:MaterialExpressionTransformPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rust.M_CoveArrival_rust:MaterialExpressionTransformPosition_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rust.M_CoveArrival_rust:MaterialExpressionTransformPosition_0",
+          "class": "MaterialExpressionTransformPosition",
+          "properties": {},
+          "input_pin_names": [
+            "None"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rust.M_CoveArrival_rust:MaterialExpressionWorldPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rust.M_CoveArrival_rust:MaterialExpressionWorldPosition_0",
+              "output": "XYZ",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rust.M_CoveArrival_rust:MaterialExpressionWorldPosition_0",
+          "class": "MaterialExpressionWorldPosition",
+          "properties": {
+            "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_CAMERA_RELATIVE_NO_OFFSETS: 3>"
+          },
+          "input_pin_names": [],
+          "output_names": [
+            "XYZ",
+            "XY",
+            "Z"
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        }
+      ],
+      "exact_all_graph_semantics_verified": false
+    },
+    "textures": {}
+  },
+  "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rope.M_CoveArrival_rope": {
+    "signature": "c7405589616d7eb40bd477999f080867e52cf08b5a878be6b4dc63bc7c85ae34",
+    "graph": {
+      "material": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rope.M_CoveArrival_rope",
+      "settings": {
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+        "two_sided": false,
+        "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+        "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+        "refraction_method": "<RefractionMode.RM_NONE: 3>",
+        "tangent_space_normal": true,
+        "disable_depth_test": false,
+        "output_translucent_velocity": false,
+        "use_material_attributes": false
+      },
+      "outputs": {
+        "MP_BASE_COLOR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rope.M_CoveArrival_rope:MaterialExpressionCustom_0",
+          "output": ""
+        },
+        "MP_NORMAL": {
+          "node": null,
+          "output": ""
+        },
+        "MP_OPACITY": {
+          "node": null,
+          "output": ""
+        },
+        "MP_ROUGHNESS": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rope.M_CoveArrival_rope:MaterialExpressionConstant_0",
+          "output": ""
+        },
+        "MP_SPECULAR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rope.M_CoveArrival_rope:MaterialExpressionConstant_2",
+          "output": ""
+        },
+        "MP_WORLD_POSITION_OFFSET": {
+          "node": null,
+          "output": ""
+        },
+        "MP_EMISSIVE_COLOR": {
+          "node": null,
+          "output": ""
+        },
+        "MP_REFRACTION": {
+          "node": null,
+          "output": ""
+        }
+      },
+      "nodes": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rope.M_CoveArrival_rope:MaterialExpressionConstant_0",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.9100000262260437
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rope.M_CoveArrival_rope:MaterialExpressionConstant_1",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.0
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rope.M_CoveArrival_rope:MaterialExpressionConstant_2",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.3499999940395355
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rope.M_CoveArrival_rope:MaterialExpressionCustom_0",
+          "class": "MaterialExpressionCustom",
+          "properties": {
+            "description": "Custom",
+            "code": "struct Noise {float h(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};Noise v;float aa=1-smoothstep(.03,.2,max(length(ddx(P)),length(ddy(P))));return float3(0.32,0.26,0.16)*(.75+.30*v.n(P/5)+.06*aa*sin((P.x+P.y+P.z)*25));"
+          },
+          "input_pin_names": [
+            "P"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rope.M_CoveArrival_rope:MaterialExpressionTransformPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rope.M_CoveArrival_rope:MaterialExpressionTransformPosition_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rope.M_CoveArrival_rope:MaterialExpressionTransformPosition_0",
+          "class": "MaterialExpressionTransformPosition",
+          "properties": {},
+          "input_pin_names": [
+            "None"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rope.M_CoveArrival_rope:MaterialExpressionWorldPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rope.M_CoveArrival_rope:MaterialExpressionWorldPosition_0",
+              "output": "XYZ",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rope.M_CoveArrival_rope:MaterialExpressionWorldPosition_0",
+          "class": "MaterialExpressionWorldPosition",
+          "properties": {
+            "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_CAMERA_RELATIVE_NO_OFFSETS: 3>"
+          },
+          "input_pin_names": [],
+          "output_names": [
+            "XYZ",
+            "XY",
+            "Z"
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        }
+      ],
+      "exact_all_graph_semantics_verified": false
+    },
+    "textures": {}
+  },
+  "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_blue_barrel.M_CoveArrival_blue_barrel": {
+    "signature": "a293cb2e5dd38b90f0947c93b639012180bc74a707b9548480a558031b2bced0",
+    "graph": {
+      "material": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_blue_barrel.M_CoveArrival_blue_barrel",
+      "settings": {
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+        "two_sided": false,
+        "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+        "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+        "refraction_method": "<RefractionMode.RM_NONE: 3>",
+        "tangent_space_normal": true,
+        "disable_depth_test": false,
+        "output_translucent_velocity": false,
+        "use_material_attributes": false
+      },
+      "outputs": {
+        "MP_BASE_COLOR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_blue_barrel.M_CoveArrival_blue_barrel:MaterialExpressionCustom_0",
+          "output": ""
+        },
+        "MP_NORMAL": {
+          "node": null,
+          "output": ""
+        },
+        "MP_OPACITY": {
+          "node": null,
+          "output": ""
+        },
+        "MP_ROUGHNESS": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_blue_barrel.M_CoveArrival_blue_barrel:MaterialExpressionConstant_0",
+          "output": ""
+        },
+        "MP_SPECULAR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_blue_barrel.M_CoveArrival_blue_barrel:MaterialExpressionConstant_2",
+          "output": ""
+        },
+        "MP_WORLD_POSITION_OFFSET": {
+          "node": null,
+          "output": ""
+        },
+        "MP_EMISSIVE_COLOR": {
+          "node": null,
+          "output": ""
+        },
+        "MP_REFRACTION": {
+          "node": null,
+          "output": ""
+        }
+      },
+      "nodes": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_blue_barrel.M_CoveArrival_blue_barrel:MaterialExpressionConstant_0",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.7900000214576721
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_blue_barrel.M_CoveArrival_blue_barrel:MaterialExpressionConstant_1",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.0
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_blue_barrel.M_CoveArrival_blue_barrel:MaterialExpressionConstant_2",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.3499999940395355
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_blue_barrel.M_CoveArrival_blue_barrel:MaterialExpressionCustom_0",
+          "class": "MaterialExpressionCustom",
+          "properties": {
+            "description": "Custom",
+            "code": "struct Noise {float h(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};Noise v;float broad=v.n(P/12);float fine=v.n(P/1.8);float chips=smoothstep(.70,.83,broad*.82+fine*.30);float dirt=v.n(P*float3(.10,.10,.022));return lerp(float3(0.034,0.1,0.125)*(.78+.4*broad),float3(.12,.043,.017)*(.65+.5*fine),chips)*(1-.20*dirt);"
+          },
+          "input_pin_names": [
+            "P"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_blue_barrel.M_CoveArrival_blue_barrel:MaterialExpressionTransformPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_blue_barrel.M_CoveArrival_blue_barrel:MaterialExpressionTransformPosition_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_blue_barrel.M_CoveArrival_blue_barrel:MaterialExpressionTransformPosition_0",
+          "class": "MaterialExpressionTransformPosition",
+          "properties": {},
+          "input_pin_names": [
+            "None"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_blue_barrel.M_CoveArrival_blue_barrel:MaterialExpressionWorldPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_blue_barrel.M_CoveArrival_blue_barrel:MaterialExpressionWorldPosition_0",
+              "output": "XYZ",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_blue_barrel.M_CoveArrival_blue_barrel:MaterialExpressionWorldPosition_0",
+          "class": "MaterialExpressionWorldPosition",
+          "properties": {
+            "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_CAMERA_RELATIVE_NO_OFFSETS: 3>"
+          },
+          "input_pin_names": [],
+          "output_names": [
+            "XYZ",
+            "XY",
+            "Z"
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        }
+      ],
+      "exact_all_graph_semantics_verified": false
+    },
+    "textures": {}
+  },
+  "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rubber.M_CoveArrival_rubber": {
+    "signature": "58db64edf2e28a1e2742da6c73884bb2134635264e8faec3f8d2a0433e93f88e",
+    "graph": {
+      "material": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rubber.M_CoveArrival_rubber",
+      "settings": {
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+        "two_sided": false,
+        "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+        "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+        "refraction_method": "<RefractionMode.RM_NONE: 3>",
+        "tangent_space_normal": true,
+        "disable_depth_test": false,
+        "output_translucent_velocity": false,
+        "use_material_attributes": false
+      },
+      "outputs": {
+        "MP_BASE_COLOR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rubber.M_CoveArrival_rubber:MaterialExpressionCustom_0",
+          "output": ""
+        },
+        "MP_NORMAL": {
+          "node": null,
+          "output": ""
+        },
+        "MP_OPACITY": {
+          "node": null,
+          "output": ""
+        },
+        "MP_ROUGHNESS": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rubber.M_CoveArrival_rubber:MaterialExpressionConstant_0",
+          "output": ""
+        },
+        "MP_SPECULAR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rubber.M_CoveArrival_rubber:MaterialExpressionConstant_2",
+          "output": ""
+        },
+        "MP_WORLD_POSITION_OFFSET": {
+          "node": null,
+          "output": ""
+        },
+        "MP_EMISSIVE_COLOR": {
+          "node": null,
+          "output": ""
+        },
+        "MP_REFRACTION": {
+          "node": null,
+          "output": ""
+        }
+      },
+      "nodes": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rubber.M_CoveArrival_rubber:MaterialExpressionConstant_0",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.7900000214576721
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rubber.M_CoveArrival_rubber:MaterialExpressionConstant_1",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.0
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rubber.M_CoveArrival_rubber:MaterialExpressionConstant_2",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.3499999940395355
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rubber.M_CoveArrival_rubber:MaterialExpressionCustom_0",
+          "class": "MaterialExpressionCustom",
+          "properties": {
+            "description": "Custom",
+            "code": "struct Noise {float h(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};Noise v;return float3(0.018,0.022,0.019)*(.8+.3*v.n(P/7));"
+          },
+          "input_pin_names": [
+            "P"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rubber.M_CoveArrival_rubber:MaterialExpressionTransformPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rubber.M_CoveArrival_rubber:MaterialExpressionTransformPosition_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rubber.M_CoveArrival_rubber:MaterialExpressionTransformPosition_0",
+          "class": "MaterialExpressionTransformPosition",
+          "properties": {},
+          "input_pin_names": [
+            "None"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rubber.M_CoveArrival_rubber:MaterialExpressionWorldPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rubber.M_CoveArrival_rubber:MaterialExpressionWorldPosition_0",
+              "output": "XYZ",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rubber.M_CoveArrival_rubber:MaterialExpressionWorldPosition_0",
+          "class": "MaterialExpressionWorldPosition",
+          "properties": {
+            "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_CAMERA_RELATIVE_NO_OFFSETS: 3>"
+          },
+          "input_pin_names": [],
+          "output_names": [
+            "XYZ",
+            "XY",
+            "Z"
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        }
+      ],
+      "exact_all_graph_semantics_verified": false
+    },
+    "textures": {}
+  },
+  "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas": {
+    "signature": "987417f2faeb2e264f22f90c65e68508a5d0bc6dbe224a016f9e2ebd61cfe930",
+    "graph": {
+      "material": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas",
+      "settings": {
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+        "two_sided": true,
+        "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+        "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+        "refraction_method": "<RefractionMode.RM_NONE: 3>",
+        "tangent_space_normal": true,
+        "disable_depth_test": false,
+        "output_translucent_velocity": false,
+        "use_material_attributes": false
+      },
+      "outputs": {
+        "MP_BASE_COLOR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionCustom_0",
+          "output": ""
+        },
+        "MP_NORMAL": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionCustom_1",
+          "output": ""
+        },
+        "MP_OPACITY": {
+          "node": null,
+          "output": ""
+        },
+        "MP_ROUGHNESS": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionConstant_0",
+          "output": ""
+        },
+        "MP_SPECULAR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionConstant_2",
+          "output": ""
+        },
+        "MP_WORLD_POSITION_OFFSET": {
+          "node": null,
+          "output": ""
+        },
+        "MP_EMISSIVE_COLOR": {
+          "node": null,
+          "output": ""
+        },
+        "MP_REFRACTION": {
+          "node": null,
+          "output": ""
+        }
+      },
+      "nodes": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionConstant_0",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.9100000262260437
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionConstant_1",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.0
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionConstant_2",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.3499999940395355
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionCustom_0",
+          "class": "MaterialExpressionCustom",
+          "properties": {
+            "description": "Custom",
+            "code": "struct Noise {float h(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};Noise v;float broad=v.n(P/24);float damp=1-smoothstep(-20,35,P.z);float footprint=max(length(ddx(P)),length(ddy(P)));float aa=1-smoothstep(.025,.12,footprint);float weave=sin(P.x*90)*sin((P.y+P.z)*90)*.018*aa;return float3(0.55,0.405,0.215)*(.90+.16*broad-damp*.15+weave);"
+          },
+          "input_pin_names": [
+            "P"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionTransformPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionTransformPosition_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionCustom_1",
+          "class": "MaterialExpressionCustom",
+          "properties": {
+            "description": "Custom",
+            "code": "struct Noise {float h(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};Noise v;float3 q=float3(UV.x*13,UV.y*19,1.7);float h=v.n(q);float2 grad=float2(v.n(q+float3(.02,0,0))-h,v.n(q+float3(0,.02,0))-h)/.02;float aa=1-smoothstep(.001,.003,max(length(ddx(UV)),length(ddy(UV))));float2 weave=float2(sin(UV.x*3900),sin(UV.y*4500))*.045*aa;return normalize(float3(-grad*.18+weave,1));"
+          },
+          "input_pin_names": [
+            "UV"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionTextureCoordinate_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionTextureCoordinate_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionTextureCoordinate_0",
+          "class": "MaterialExpressionTextureCoordinate",
+          "properties": {
+            "coordinate_index": 0,
+            "u_tiling": 1.0,
+            "v_tiling": 1.0
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionTransformPosition_0",
+          "class": "MaterialExpressionTransformPosition",
+          "properties": {},
+          "input_pin_names": [
+            "None"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionWorldPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionWorldPosition_0",
+              "output": "XYZ",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas.M_CoveArrival_canvas:MaterialExpressionWorldPosition_0",
+          "class": "MaterialExpressionWorldPosition",
+          "properties": {
+            "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_CAMERA_RELATIVE_NO_OFFSETS: 3>"
+          },
+          "input_pin_names": [],
+          "output_names": [
+            "XYZ",
+            "XY",
+            "Z"
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        }
+      ],
+      "exact_all_graph_semantics_verified": false
+    },
+    "textures": {}
+  },
+  "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas_seam.M_CoveArrival_canvas_seam": {
+    "signature": "a321b05758f685dd435ce6d0c779f06e9996b4b8e9868d6173e98a1a0adaa208",
+    "graph": {
+      "material": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas_seam.M_CoveArrival_canvas_seam",
+      "settings": {
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+        "two_sided": true,
+        "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+        "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+        "refraction_method": "<RefractionMode.RM_NONE: 3>",
+        "tangent_space_normal": true,
+        "disable_depth_test": false,
+        "output_translucent_velocity": false,
+        "use_material_attributes": false
+      },
+      "outputs": {
+        "MP_BASE_COLOR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas_seam.M_CoveArrival_canvas_seam:MaterialExpressionCustom_0",
+          "output": ""
+        },
+        "MP_NORMAL": {
+          "node": null,
+          "output": ""
+        },
+        "MP_OPACITY": {
+          "node": null,
+          "output": ""
+        },
+        "MP_ROUGHNESS": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas_seam.M_CoveArrival_canvas_seam:MaterialExpressionConstant_0",
+          "output": ""
+        },
+        "MP_SPECULAR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas_seam.M_CoveArrival_canvas_seam:MaterialExpressionConstant_2",
+          "output": ""
+        },
+        "MP_WORLD_POSITION_OFFSET": {
+          "node": null,
+          "output": ""
+        },
+        "MP_EMISSIVE_COLOR": {
+          "node": null,
+          "output": ""
+        },
+        "MP_REFRACTION": {
+          "node": null,
+          "output": ""
+        }
+      },
+      "nodes": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas_seam.M_CoveArrival_canvas_seam:MaterialExpressionConstant_0",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.9100000262260437
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas_seam.M_CoveArrival_canvas_seam:MaterialExpressionConstant_1",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.0
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas_seam.M_CoveArrival_canvas_seam:MaterialExpressionConstant_2",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.3499999940395355
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas_seam.M_CoveArrival_canvas_seam:MaterialExpressionCustom_0",
+          "class": "MaterialExpressionCustom",
+          "properties": {
+            "description": "Custom",
+            "code": "struct Noise {float h(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};Noise v;float broad=v.n(P/24);float damp=1-smoothstep(-20,35,P.z);float footprint=max(length(ddx(P)),length(ddy(P)));float aa=1-smoothstep(.025,.12,footprint);float weave=sin(P.x*90)*sin((P.y+P.z)*90)*.018*aa;return float3(0.32,0.245,0.14)*(.90+.16*broad-damp*.15+weave);"
+          },
+          "input_pin_names": [
+            "P"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas_seam.M_CoveArrival_canvas_seam:MaterialExpressionTransformPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas_seam.M_CoveArrival_canvas_seam:MaterialExpressionTransformPosition_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas_seam.M_CoveArrival_canvas_seam:MaterialExpressionTransformPosition_0",
+          "class": "MaterialExpressionTransformPosition",
+          "properties": {},
+          "input_pin_names": [
+            "None"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas_seam.M_CoveArrival_canvas_seam:MaterialExpressionWorldPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas_seam.M_CoveArrival_canvas_seam:MaterialExpressionWorldPosition_0",
+              "output": "XYZ",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_canvas_seam.M_CoveArrival_canvas_seam:MaterialExpressionWorldPosition_0",
+          "class": "MaterialExpressionWorldPosition",
+          "properties": {
+            "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_CAMERA_RELATIVE_NO_OFFSETS: 3>"
+          },
+          "input_pin_names": [],
+          "output_names": [
+            "XYZ",
+            "XY",
+            "Z"
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        }
+      ],
+      "exact_all_graph_semantics_verified": false
+    },
+    "textures": {}
+  },
+  "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_floor.M_CoveArrival_floor": {
+    "signature": "ced42fe5f5487d406bd1e392cd355f7482355c38f0a96247656fb0e652069c21",
+    "graph": {
+      "material": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_floor.M_CoveArrival_floor",
+      "settings": {
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+        "two_sided": true,
+        "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+        "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+        "refraction_method": "<RefractionMode.RM_NONE: 3>",
+        "tangent_space_normal": true,
+        "disable_depth_test": false,
+        "output_translucent_velocity": false,
+        "use_material_attributes": false
+      },
+      "outputs": {
+        "MP_BASE_COLOR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_floor.M_CoveArrival_floor:MaterialExpressionCustom_0",
+          "output": ""
+        },
+        "MP_NORMAL": {
+          "node": null,
+          "output": ""
+        },
+        "MP_OPACITY": {
+          "node": null,
+          "output": ""
+        },
+        "MP_ROUGHNESS": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_floor.M_CoveArrival_floor:MaterialExpressionConstant_0",
+          "output": ""
+        },
+        "MP_SPECULAR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_floor.M_CoveArrival_floor:MaterialExpressionConstant_2",
+          "output": ""
+        },
+        "MP_WORLD_POSITION_OFFSET": {
+          "node": null,
+          "output": ""
+        },
+        "MP_EMISSIVE_COLOR": {
+          "node": null,
+          "output": ""
+        },
+        "MP_REFRACTION": {
+          "node": null,
+          "output": ""
+        }
+      },
+      "nodes": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_floor.M_CoveArrival_floor:MaterialExpressionConstant_0",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.9100000262260437
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_floor.M_CoveArrival_floor:MaterialExpressionConstant_1",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.0
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_floor.M_CoveArrival_floor:MaterialExpressionConstant_2",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.3499999940395355
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_floor.M_CoveArrival_floor:MaterialExpressionCustom_0",
+          "class": "MaterialExpressionCustom",
+          "properties": {
+            "description": "Custom",
+            "code": "struct Noise {float h(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};Noise v;float broad=v.n(P/24);float damp=1-smoothstep(-20,35,P.z);float footprint=max(length(ddx(P)),length(ddy(P)));float aa=1-smoothstep(.025,.12,footprint);float weave=sin(P.x*90)*sin((P.y+P.z)*90)*.018*aa;return float3(0.1,0.075,0.047)*(.90+.16*broad-damp*.15+weave);"
+          },
+          "input_pin_names": [
+            "P"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_floor.M_CoveArrival_floor:MaterialExpressionTransformPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_floor.M_CoveArrival_floor:MaterialExpressionTransformPosition_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_floor.M_CoveArrival_floor:MaterialExpressionTransformPosition_0",
+          "class": "MaterialExpressionTransformPosition",
+          "properties": {},
+          "input_pin_names": [
+            "None"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_floor.M_CoveArrival_floor:MaterialExpressionWorldPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_floor.M_CoveArrival_floor:MaterialExpressionWorldPosition_0",
+              "output": "XYZ",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_floor.M_CoveArrival_floor:MaterialExpressionWorldPosition_0",
+          "class": "MaterialExpressionWorldPosition",
+          "properties": {
+            "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_CAMERA_RELATIVE_NO_OFFSETS: 3>"
+          },
+          "input_pin_names": [],
+          "output_names": [
+            "XYZ",
+            "XY",
+            "Z"
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        }
+      ],
+      "exact_all_graph_semantics_verified": false
+    },
+    "textures": {}
+  },
+  "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pole.M_CoveArrival_pole": {
+    "signature": "b1354dc8a5572b59e73eb0363953fd0fb707d439d71d3a70a765849b9c3c1c57",
+    "graph": {
+      "material": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pole.M_CoveArrival_pole",
+      "settings": {
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+        "two_sided": false,
+        "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+        "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+        "refraction_method": "<RefractionMode.RM_NONE: 3>",
+        "tangent_space_normal": true,
+        "disable_depth_test": false,
+        "output_translucent_velocity": false,
+        "use_material_attributes": false
+      },
+      "outputs": {
+        "MP_BASE_COLOR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pole.M_CoveArrival_pole:MaterialExpressionCustom_0",
+          "output": ""
+        },
+        "MP_NORMAL": {
+          "node": null,
+          "output": ""
+        },
+        "MP_OPACITY": {
+          "node": null,
+          "output": ""
+        },
+        "MP_ROUGHNESS": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pole.M_CoveArrival_pole:MaterialExpressionConstant_0",
+          "output": ""
+        },
+        "MP_SPECULAR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pole.M_CoveArrival_pole:MaterialExpressionConstant_2",
+          "output": ""
+        },
+        "MP_WORLD_POSITION_OFFSET": {
+          "node": null,
+          "output": ""
+        },
+        "MP_EMISSIVE_COLOR": {
+          "node": null,
+          "output": ""
+        },
+        "MP_REFRACTION": {
+          "node": null,
+          "output": ""
+        }
+      },
+      "nodes": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pole.M_CoveArrival_pole:MaterialExpressionConstant_0",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.7900000214576721
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pole.M_CoveArrival_pole:MaterialExpressionConstant_1",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.0
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pole.M_CoveArrival_pole:MaterialExpressionConstant_2",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.3499999940395355
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pole.M_CoveArrival_pole:MaterialExpressionCustom_0",
+          "class": "MaterialExpressionCustom",
+          "properties": {
+            "description": "Custom",
+            "code": "struct Noise {float h(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};Noise v;return float3(0.26,0.16,0.08)*(.85+.25*v.n(P/4));"
+          },
+          "input_pin_names": [
+            "P"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pole.M_CoveArrival_pole:MaterialExpressionTransformPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pole.M_CoveArrival_pole:MaterialExpressionTransformPosition_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pole.M_CoveArrival_pole:MaterialExpressionTransformPosition_0",
+          "class": "MaterialExpressionTransformPosition",
+          "properties": {},
+          "input_pin_names": [
+            "None"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pole.M_CoveArrival_pole:MaterialExpressionWorldPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pole.M_CoveArrival_pole:MaterialExpressionWorldPosition_0",
+              "output": "XYZ",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pole.M_CoveArrival_pole:MaterialExpressionWorldPosition_0",
+          "class": "MaterialExpressionWorldPosition",
+          "properties": {
+            "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_CAMERA_RELATIVE_NO_OFFSETS: 3>"
+          },
+          "input_pin_names": [],
+          "output_names": [
+            "XYZ",
+            "XY",
+            "Z"
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        }
+      ],
+      "exact_all_graph_semantics_verified": false
+    },
+    "textures": {}
+  },
+  "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_steel.M_CoveArrival_steel": {
+    "signature": "c3cb1274a256c9cf68b674d3dbac43b08113f241763d9961bdcd4785eea2a94b",
+    "graph": {
+      "material": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_steel.M_CoveArrival_steel",
+      "settings": {
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+        "two_sided": false,
+        "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+        "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+        "refraction_method": "<RefractionMode.RM_NONE: 3>",
+        "tangent_space_normal": true,
+        "disable_depth_test": false,
+        "output_translucent_velocity": false,
+        "use_material_attributes": false
+      },
+      "outputs": {
+        "MP_BASE_COLOR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_steel.M_CoveArrival_steel:MaterialExpressionCustom_0",
+          "output": ""
+        },
+        "MP_NORMAL": {
+          "node": null,
+          "output": ""
+        },
+        "MP_OPACITY": {
+          "node": null,
+          "output": ""
+        },
+        "MP_ROUGHNESS": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_steel.M_CoveArrival_steel:MaterialExpressionConstant_0",
+          "output": ""
+        },
+        "MP_SPECULAR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_steel.M_CoveArrival_steel:MaterialExpressionConstant_2",
+          "output": ""
+        },
+        "MP_WORLD_POSITION_OFFSET": {
+          "node": null,
+          "output": ""
+        },
+        "MP_EMISSIVE_COLOR": {
+          "node": null,
+          "output": ""
+        },
+        "MP_REFRACTION": {
+          "node": null,
+          "output": ""
+        }
+      },
+      "nodes": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_steel.M_CoveArrival_steel:MaterialExpressionConstant_0",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.7900000214576721
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_steel.M_CoveArrival_steel:MaterialExpressionConstant_1",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.44999998807907104
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_steel.M_CoveArrival_steel:MaterialExpressionConstant_2",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.3499999940395355
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_steel.M_CoveArrival_steel:MaterialExpressionCustom_0",
+          "class": "MaterialExpressionCustom",
+          "properties": {
+            "description": "Custom",
+            "code": "struct Noise {float h(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};Noise v;return float3(0.085,0.091,0.088)*(.85+.25*v.n(P/4));"
+          },
+          "input_pin_names": [
+            "P"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_steel.M_CoveArrival_steel:MaterialExpressionTransformPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_steel.M_CoveArrival_steel:MaterialExpressionTransformPosition_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_steel.M_CoveArrival_steel:MaterialExpressionTransformPosition_0",
+          "class": "MaterialExpressionTransformPosition",
+          "properties": {},
+          "input_pin_names": [
+            "None"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_steel.M_CoveArrival_steel:MaterialExpressionWorldPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_steel.M_CoveArrival_steel:MaterialExpressionWorldPosition_0",
+              "output": "XYZ",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_steel.M_CoveArrival_steel:MaterialExpressionWorldPosition_0",
+          "class": "MaterialExpressionWorldPosition",
+          "properties": {
+            "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_CAMERA_RELATIVE_NO_OFFSETS: 3>"
+          },
+          "input_pin_names": [],
+          "output_names": [
+            "XYZ",
+            "XY",
+            "Z"
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        }
+      ],
+      "exact_all_graph_semantics_verified": false
+    },
+    "textures": {}
+  },
+  "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_bedroll.M_CoveArrival_bedroll": {
+    "signature": "e415912c571776c5c089934b55d57355aca3e0c73acbad4d4ff288a5cae14994",
+    "graph": {
+      "material": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_bedroll.M_CoveArrival_bedroll",
+      "settings": {
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+        "two_sided": false,
+        "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+        "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+        "refraction_method": "<RefractionMode.RM_NONE: 3>",
+        "tangent_space_normal": true,
+        "disable_depth_test": false,
+        "output_translucent_velocity": false,
+        "use_material_attributes": false
+      },
+      "outputs": {
+        "MP_BASE_COLOR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_bedroll.M_CoveArrival_bedroll:MaterialExpressionCustom_0",
+          "output": ""
+        },
+        "MP_NORMAL": {
+          "node": null,
+          "output": ""
+        },
+        "MP_OPACITY": {
+          "node": null,
+          "output": ""
+        },
+        "MP_ROUGHNESS": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_bedroll.M_CoveArrival_bedroll:MaterialExpressionConstant_0",
+          "output": ""
+        },
+        "MP_SPECULAR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_bedroll.M_CoveArrival_bedroll:MaterialExpressionConstant_2",
+          "output": ""
+        },
+        "MP_WORLD_POSITION_OFFSET": {
+          "node": null,
+          "output": ""
+        },
+        "MP_EMISSIVE_COLOR": {
+          "node": null,
+          "output": ""
+        },
+        "MP_REFRACTION": {
+          "node": null,
+          "output": ""
+        }
+      },
+      "nodes": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_bedroll.M_CoveArrival_bedroll:MaterialExpressionConstant_0",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.9100000262260437
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_bedroll.M_CoveArrival_bedroll:MaterialExpressionConstant_1",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.0
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_bedroll.M_CoveArrival_bedroll:MaterialExpressionConstant_2",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.3499999940395355
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_bedroll.M_CoveArrival_bedroll:MaterialExpressionCustom_0",
+          "class": "MaterialExpressionCustom",
+          "properties": {
+            "description": "Custom",
+            "code": "struct Noise {float h(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};Noise v;float broad=v.n(P/24);float damp=1-smoothstep(-20,35,P.z);float footprint=max(length(ddx(P)),length(ddy(P)));float aa=1-smoothstep(.025,.12,footprint);float weave=sin(P.x*90)*sin((P.y+P.z)*90)*.018*aa;return float3(0.19,0.22,0.13)*(.90+.16*broad-damp*.15+weave);"
+          },
+          "input_pin_names": [
+            "P"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_bedroll.M_CoveArrival_bedroll:MaterialExpressionTransformPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_bedroll.M_CoveArrival_bedroll:MaterialExpressionTransformPosition_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_bedroll.M_CoveArrival_bedroll:MaterialExpressionTransformPosition_0",
+          "class": "MaterialExpressionTransformPosition",
+          "properties": {},
+          "input_pin_names": [
+            "None"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_bedroll.M_CoveArrival_bedroll:MaterialExpressionWorldPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_bedroll.M_CoveArrival_bedroll:MaterialExpressionWorldPosition_0",
+              "output": "XYZ",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_bedroll.M_CoveArrival_bedroll:MaterialExpressionWorldPosition_0",
+          "class": "MaterialExpressionWorldPosition",
+          "properties": {
+            "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_CAMERA_RELATIVE_NO_OFFSETS: 3>"
+          },
+          "input_pin_names": [],
+          "output_names": [
+            "XYZ",
+            "XY",
+            "Z"
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        }
+      ],
+      "exact_all_graph_semantics_verified": false
+    },
+    "textures": {}
+  },
+  "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_leather.M_CoveArrival_leather": {
+    "signature": "7814d212f308fe50cd00e6a973e74464c700cb5f821154d8aeaa1897e27f1709",
+    "graph": {
+      "material": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_leather.M_CoveArrival_leather",
+      "settings": {
+        "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+        "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+        "two_sided": false,
+        "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+        "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+        "refraction_method": "<RefractionMode.RM_NONE: 3>",
+        "tangent_space_normal": true,
+        "disable_depth_test": false,
+        "output_translucent_velocity": false,
+        "use_material_attributes": false
+      },
+      "outputs": {
+        "MP_BASE_COLOR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_leather.M_CoveArrival_leather:MaterialExpressionCustom_0",
+          "output": ""
+        },
+        "MP_NORMAL": {
+          "node": null,
+          "output": ""
+        },
+        "MP_OPACITY": {
+          "node": null,
+          "output": ""
+        },
+        "MP_ROUGHNESS": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_leather.M_CoveArrival_leather:MaterialExpressionConstant_0",
+          "output": ""
+        },
+        "MP_SPECULAR": {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_leather.M_CoveArrival_leather:MaterialExpressionConstant_2",
+          "output": ""
+        },
+        "MP_WORLD_POSITION_OFFSET": {
+          "node": null,
+          "output": ""
+        },
+        "MP_EMISSIVE_COLOR": {
+          "node": null,
+          "output": ""
+        },
+        "MP_REFRACTION": {
+          "node": null,
+          "output": ""
+        }
+      },
+      "nodes": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_leather.M_CoveArrival_leather:MaterialExpressionConstant_0",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.7900000214576721
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_leather.M_CoveArrival_leather:MaterialExpressionConstant_1",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.0
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_leather.M_CoveArrival_leather:MaterialExpressionConstant_2",
+          "class": "MaterialExpressionConstant",
+          "properties": {
+            "r": 0.3499999940395355
+          },
+          "input_pin_names": [],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_leather.M_CoveArrival_leather:MaterialExpressionCustom_0",
+          "class": "MaterialExpressionCustom",
+          "properties": {
+            "description": "Custom",
+            "code": "struct Noise {float h(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};Noise v;return float3(0.09,0.044,0.018)*(.85+.25*v.n(P/4));"
+          },
+          "input_pin_names": [
+            "P"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_leather.M_CoveArrival_leather:MaterialExpressionTransformPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_leather.M_CoveArrival_leather:MaterialExpressionTransformPosition_0",
+              "output": "",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_leather.M_CoveArrival_leather:MaterialExpressionTransformPosition_0",
+          "class": "MaterialExpressionTransformPosition",
+          "properties": {},
+          "input_pin_names": [
+            "None"
+          ],
+          "output_names": [
+            ""
+          ],
+          "input_nodes_in_native_order": [
+            "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_leather.M_CoveArrival_leather:MaterialExpressionWorldPosition_0"
+          ],
+          "input_source_outputs": [
+            {
+              "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_leather.M_CoveArrival_leather:MaterialExpressionWorldPosition_0",
+              "output": "XYZ",
+              "status": "NATIVE_HELPER_RETURN"
+            }
+          ]
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_leather.M_CoveArrival_leather:MaterialExpressionWorldPosition_0",
+          "class": "MaterialExpressionWorldPosition",
+          "properties": {
+            "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_CAMERA_RELATIVE_NO_OFFSETS: 3>"
+          },
+          "input_pin_names": [],
+          "output_names": [
+            "XYZ",
+            "XY",
+            "Z"
+          ],
+          "input_nodes_in_native_order": [],
+          "input_source_outputs": []
+        }
+      ],
+      "exact_all_graph_semantics_verified": false
+    },
+    "textures": {}
+  }
+}

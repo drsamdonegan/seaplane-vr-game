@@ -2280,5 +2280,21 @@ artifacts/islands/island_02/canopy-finish-v001/*.rollback filter=lfs diff=lfs me
 docs/audits/new-island/2026-09-20-canopy-surface/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-canopy-surface/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-canopy-surface/*.zip filter=lfs diff=lfs merge=lfs -text
+# AAA53 jetty surface and verified delivery evidence
+artifacts/islands/island_02/jetty-surface-v001/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/jetty-surface-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/jetty-surface-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/jetty-surface-v001/rust-source/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-20-jetty-surface/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-20-jetty-surface/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-20-jetty-surface/*.zip filter=lfs diff=lfs merge=lfs -text
+# AAA54 short rickety jetty source/evidence
+artifacts/islands/island_02/jetty-shape-v002/*.blend filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/jetty-shape-v002/*.fbx filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/jetty-shape-v002/*.npz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/jetty-shape-v002/*.gz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/jetty-shape-v002/*.rollback filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-20-rickety-jetty/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-20-rickety-jetty/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

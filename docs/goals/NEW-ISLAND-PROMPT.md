@@ -1,36 +1,29 @@
-Continue NI-AAA from CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and the single NEW-ISLAND block
-in GAME-STATE.md. User accepts cliffs/island/jetty; wants beautiful trees, beach and water
-around a compact cosy lagoon with a navigable natural rock arch. References not to scale.
+# Resume NI-AAA
+Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and the top NEW-ISLAND block in GAME-STATE.
 
-Latest AAA52 CanopySurface01 delivered; prior turn PROGRESS. Verify
-gates/mcp/aaa52-canopy-finish-checkpoint/checkpoint-head-verified.json before work.
-Read canopy-finish-v001/AUTHORING.md and2026-09-20-canopy-surface audit. Source0/native1.
-Mapf10e006451de280c7124b4aabca7691744685ec504174fbc4bcc0ae261472d8a; package60374825c96f8d588b8612375f49b4f1b40504bae03053338e8d3cdd93c139d9.
-Both launchers: D:/SeaplaneVR-Builds/new-island-canopy-surface-1/archive/Windows.
-All owners/listeners released. Fresh inventory before launch; one GPU owner, serial MCP.
-Only official Blender/Unreal MCP for scene/asset mutation. Preserve31unrelated pinned
-files including combat; do not reset or stage them. New large source/control/audit and
-native asset namespaces MUST have D-backed junctions before writing/importing.
+**Delivered AAA54 / NI-D10 — half-length rickety jetty; retained AAA53 surface work included.**
+User requested much more haphazard/broken wooden boards and about half the length.
+Nominal overall37m→18.5m; deck26→13m/link11→5.5m.82jagged split/uneven boards,
+12full-size barrels,8fenders; same fixed world shore hinge. Anchor island-local[0,225,0].
+[Review/evidence](../audits/new-island/2026-09-20-rickety-jetty/README.md).
+Read jetty-shape-v002/AUTHORING.md. Source1/native1,30,736triangles/UVs exact;
+source6cdd6166cd707cb97e63b621221bd9574bbafdbfdab4eb1d8602fd7ef897f8e8.
+Native4844/fresh13644 verified and closed.64static contacts and13.0056s/64sample actual
+PIE floating motion passed;4.99794cm bob range, shore endpoints synchronized.
+264protected/31external exact; only jetty transforms/2mesh references changed fromAAA53.
+AAA53 wood/barrel materials retained, including scanned roughness and corrected normal basis.
+Map9e17b375e9a8bb47fac76df86b4db3fc4cbafb8c570a6a5d74cab9d15c27b583.
+BuiltData148e438f... unchanged. Home/cliffs/trees/beach/water/combat preserved; noC++/BPchange.
+Both launchers select **D:/SeaplaneVR-Builds/new-island-rickety-jetty-2/archive/Windows**.
+Package SHAfc6357eadb67baf8082f660ac3de1e8b1cf886fd4ef69d0099a2d95a6b40a998; source/cook/archive/startup verified.
+Packaged600frame mono views: jetty_overview 5.0903 ms; jetty_deck 4.7422 ms; jetty_shore 9.5161 ms.
+554raw records /29actually viewed images retained, including AAA53 rejected material attempts.
+No played character walk, seaplane berth, headset or final user/AAA approval. NI-AAA ACTIVE.
+Scoped proof: gates/mcp/aaa54-jetty-shape-checkpoint/checkpoint-head-verified.json.
 
-Full source is shoreline-form-v001/DriftwoodCove_ShorelineForm01.blend,
-SHA58f199118b2657fda7029aaf4df910c53a4c612dd41c836ed5db1bf7ab7b74b5. Historical trees/grass there are proxies. Actual18TwigContinuity
-tree derivatives and BeachTufts02 remain separately authoritative. Never reimport bulky
-trees. Current near-leaf overrides now use CanopyFinish_V1Trial; distant bough materials,
-leaf mask, pigment, crown-normal blend and wind unchanged. ShorelineForm01 terrain/water, MineralBeach02 dry
-sand and RegionalSky01 remain active.693stone heights follow the revised shoreline.
+**Next:** Retain the user's shorter/rickety jetty. Progress small-camp cloth and ground contact
+from fresh native camp views; inspect existing geometry/materials first and version bounded changes.
+Then continue coherent water/vegetation/shore review and final played/user review. Preserve the
+accepted cliffs, compact arch, current source/native jetty motion and unrelated combat work.
 
-Progress the supporting jetty/camp finish from this delivered scene. Fresh float-height,
-deck and camp views should identify the largest remaining close-detail gap in wood,
-barrel paint, rope and ground contact. Read jetty-finish-v001/AUTHORING.md first: curved
-barrel/rope normals are already corrected, so do not repeat that change. Inspect current
-material slots, textures and density before a bounded copied material/source correction.
-Keep jetty dimensions, barrels, walking/collision, motion and shore-link contracts exact.
-Preserve accepted cliffs, current improved trees/wind/CanopySurface01, ShorelineForm01,
-MineralBeach02, grass, sky, water level and route envelopes. Broad underwater sediment
-variation and shaded crown/aliasing/shadow cost remain open. Do not repeat rejected
-reflection refresh/global radiance/disconnected rocks or leaf-collapse/extraLOD/backface
-normal flips. ReefBed02 remains parked at source2/3,native3/3. Integrated user/played/stereo
-review is still open. NI-AAA stays ACTIVE.
-
-Do not complete the goal on this local shading pass. Keep current sources, saved assets,
-package, stage/next action, owners and evidence synchronized after retained progress.
+Use official Blender MCP/serial Unreal MCP, one GPU owner. Fresh inventory before launch. Preserve unrelated dirty work. Do not mark the full goal complete.

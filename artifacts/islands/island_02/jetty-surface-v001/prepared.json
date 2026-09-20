@@ -1,0 +1,1256 @@
+{
+  "materials": {
+    "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood",
+    "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pale_barrel.M_CoveArrival_pale_barrel": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel",
+    "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_blue_barrel.M_CoveArrival_blue_barrel": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel"
+  },
+  "proof": {
+    "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_wood.M_CoveArrival_wood": {
+      "signature": "d0ed28cd22ab7fa83c0597e6a57bee7babf8d0df842d8e7049953951dda62196",
+      "graph": {
+        "material": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood",
+        "settings": {
+          "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+          "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+          "two_sided": false,
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+          "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+          "refraction_method": "<RefractionMode.RM_NONE: 3>",
+          "tangent_space_normal": false,
+          "disable_depth_test": false,
+          "output_translucent_velocity": false,
+          "use_material_attributes": false
+        },
+        "outputs": {
+          "MP_BASE_COLOR": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionCustom_2",
+            "output": ""
+          },
+          "MP_NORMAL": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionNormalize_0",
+            "output": ""
+          },
+          "MP_OPACITY": {
+            "node": null,
+            "output": ""
+          },
+          "MP_ROUGHNESS": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionCustom_3",
+            "output": ""
+          },
+          "MP_SPECULAR": {
+            "node": null,
+            "output": ""
+          },
+          "MP_WORLD_POSITION_OFFSET": {
+            "node": null,
+            "output": ""
+          },
+          "MP_EMISSIVE_COLOR": {
+            "node": null,
+            "output": ""
+          },
+          "MP_REFRACTION": {
+            "node": null,
+            "output": ""
+          }
+        },
+        "nodes": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionConstant_0",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.8600000143051147
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionCustom_0",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Custom",
+              "code": "float3 N = normalize(LocalNormal);\nfloat3 A = abs(N);\nfloat3 U, V;\nif (A.z >= A.x && A.z >= A.y) {\n    float S = N.z < 0.0 ? -1.0 : 1.0;\n    if (DeckGrainAlongX > 0.5) { U = float3(0,-S,0); V = float3(1,0,0); }\n    else { U = float3(S,0,0); V = float3(0,1,0); }\n} else if (A.x >= A.y) {\n    U = float3(0,N.x < 0.0 ? -1.0 : 1.0,0); V = float3(0,0,1);\n} else {\n    U = float3(N.y < 0.0 ? 1.0 : -1.0,0,0); V = float3(0,0,1);\n}\nreturn float2(dot(LocalPositionCm,U),dot(LocalPositionCm,V))/150.0;\n"
+            },
+            "input_pin_names": [
+              "LocalPositionCm",
+              "LocalNormal",
+              "DeckGrainAlongX"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTransformPosition_0",
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTransform_0",
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionScalarParameter_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTransformPosition_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTransform_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionScalarParameter_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionCustom_1",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Custom",
+              "code": "float3 N = normalize(LocalNormal);\nfloat3 A = abs(N);\nfloat3 U, V;\nif (A.z >= A.x && A.z >= A.y) {\n    float S = N.z < 0.0 ? -1.0 : 1.0;\n    if (DeckGrainAlongX > 0.5) { U = float3(0,-S,0); V = float3(1,0,0); }\n    else { U = float3(S,0,0); V = float3(0,1,0); }\n} else if (A.x >= A.y) {\n    U = float3(0,N.x < 0.0 ? -1.0 : 1.0,0); V = float3(0,0,1);\n} else {\n    U = float3(N.y < 0.0 ? 1.0 : -1.0,0,0); V = float3(0,0,1);\n}\n// The native Normal sampler already decoded BC5/DX; do not decode or flip again.\n// Project the chosen U onto the actual face (including the sloped beach ramp).\nfloat3 T = normalize(U - N * dot(U,N));\nfloat3 B = normalize(cross(N,T));\nreturn normalize(T * DecodedNormal.x + B * DecodedNormal.y + N * DecodedNormal.z);\n"
+            },
+            "input_pin_names": [
+              "DecodedNormal",
+              "LocalNormal",
+              "DeckGrainAlongX"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTextureSample_1",
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTransform_0",
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionScalarParameter_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTextureSample_1",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTransform_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionScalarParameter_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionCustom_2",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Custom",
+              "code": "struct Noise {float h(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};Noise v;float plank=v.h(float3(floor((P.y+1300)/22.3),1,4));float salt=v.n(P/35);float edge=pow(abs(frac((P.y+1300)/22.3)*2-1),8);return Base*float3(.85,.68,.48)*(.77+.36*plank)+edge*float3(.026,.024,.019)+salt*.012;"
+            },
+            "input_pin_names": [
+              "Base",
+              "P"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTextureSample_0",
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTransformPosition_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTextureSample_0",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTransformPosition_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionCustom_3",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Weathered wood grain roughness",
+              "code": "return clamp(.60+.34*R.g,.64,.94);"
+            },
+            "input_pin_names": [
+              "R"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTextureSample_2"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTextureSample_2",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionNormalize_0",
+            "class": "MaterialExpressionNormalize",
+            "properties": {},
+            "input_pin_names": [
+              "VectorInput"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTransform_1"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTransform_1",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionScalarParameter_0",
+            "class": "MaterialExpressionScalarParameter",
+            "properties": {
+              "parameter_name": "DeckGrainAlongX",
+              "default_value": 1.0,
+              "use_custom_primitive_data": false
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTextureSample_0",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Materials/DockWood_V1/T_DockWood_BaseColor.T_DockWood_BaseColor",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionCustom_0",
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionCustom_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTextureSample_1",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Materials/DockWood_V1/T_DockWood_Normal.T_DockWood_Normal",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionCustom_0",
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionCustom_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTextureSample_2",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Materials/DockWood_V1/T_DockWood_ARM.T_DockWood_ARM",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_MASKS: 4>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionCustom_0",
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionCustom_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTransformPosition_0",
+            "class": "MaterialExpressionTransformPosition",
+            "properties": {},
+            "input_pin_names": [
+              "None"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionWorldPosition_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionWorldPosition_0",
+                "output": "XYZ",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTransform_0",
+            "class": "MaterialExpressionTransform",
+            "properties": {},
+            "input_pin_names": [
+              "None"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionVertexNormalWS_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionVertexNormalWS_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionTransform_1",
+            "class": "MaterialExpressionTransform",
+            "properties": {},
+            "input_pin_names": [
+              "None"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionCustom_1"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionCustom_1",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionVertexNormalWS_0",
+            "class": "MaterialExpressionVertexNormalWS",
+            "properties": {},
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood:MaterialExpressionWorldPosition_0",
+            "class": "MaterialExpressionWorldPosition",
+            "properties": {
+              "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_CAMERA_RELATIVE_NO_OFFSETS: 3>"
+            },
+            "input_pin_names": [],
+            "output_names": [
+              "XYZ",
+              "XY",
+              "Z"
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          }
+        ],
+        "exact_all_graph_semantics_verified": false
+      },
+      "changed_outputs": [
+        "MP_ROUGHNESS"
+      ],
+      "compile_errors": []
+    },
+    "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_pale_barrel.M_CoveArrival_pale_barrel": {
+      "signature": "0de8f35fb661df6f4e404219c0db35089ea6ac20027439ddf3d88405f5d357b9",
+      "graph": {
+        "material": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel",
+        "settings": {
+          "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+          "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+          "two_sided": false,
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+          "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+          "refraction_method": "<RefractionMode.RM_NONE: 3>",
+          "tangent_space_normal": true,
+          "disable_depth_test": false,
+          "output_translucent_velocity": false,
+          "use_material_attributes": false
+        },
+        "outputs": {
+          "MP_BASE_COLOR": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionCustom_1",
+            "output": ""
+          },
+          "MP_NORMAL": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionCustom_2",
+            "output": ""
+          },
+          "MP_OPACITY": {
+            "node": null,
+            "output": ""
+          },
+          "MP_ROUGHNESS": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionCustom_3",
+            "output": ""
+          },
+          "MP_SPECULAR": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionConstant_2",
+            "output": ""
+          },
+          "MP_WORLD_POSITION_OFFSET": {
+            "node": null,
+            "output": ""
+          },
+          "MP_EMISSIVE_COLOR": {
+            "node": null,
+            "output": ""
+          },
+          "MP_REFRACTION": {
+            "node": null,
+            "output": ""
+          }
+        },
+        "nodes": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionConstant_0",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.7900000214576721
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionConstant_1",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.0
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionConstant_2",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.3499999940395355
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionCustom_0",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Custom",
+              "code": "struct Noise {float h(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};Noise v;float broad=v.n(P/12);float fine=v.n(P/1.8);float chips=smoothstep(.70,.83,broad*.82+fine*.30);float dirt=v.n(P*float3(.10,.10,.022));return lerp(float3(0.35,0.33,0.235)*(.78+.4*broad),float3(.12,.043,.017)*(.65+.5*fine),chips)*(1-.20*dirt);"
+            },
+            "input_pin_names": [
+              "P"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTransformPosition_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTransformPosition_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionCustom_1",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Photographed paint and corrosion, preserve barrel palette",
+              "code": "float rust=smoothstep(.32,.72,(B.r-B.b)/max(B.r,.04));return lerp(B*float3(.65,.62,.45),B*.45,rust);"
+            },
+            "input_pin_names": [
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTextureSample_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTextureSample_0",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionCustom_2",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Subtle pitted paint normal",
+              "code": "return normalize(float3(N.xy*.40,lerp(1.0,N.z,.40)));"
+            },
+            "input_pin_names": [
+              "N"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTextureSample_1"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTextureSample_1",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionCustom_3",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Paint and oxidation roughness",
+              "code": "return clamp(R.g*.94,.48,.94);"
+            },
+            "input_pin_names": [
+              "R"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTextureSample_2"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTextureSample_2",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTextureCoordinate_0",
+            "class": "MaterialExpressionTextureCoordinate",
+            "properties": {
+              "coordinate_index": 0,
+              "u_tiling": 1.0,
+              "v_tiling": 1.0
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTextureSample_0",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/T_JettyRust_Base.T_JettyRust_Base",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+              "sampler_source": "<SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS: 1>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTextureCoordinate_0",
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTextureCoordinate_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTextureSample_1",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/T_JettyRust_Normal.T_JettyRust_Normal",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+              "sampler_source": "<SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS: 1>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTextureCoordinate_0",
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTextureCoordinate_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTextureSample_2",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/T_JettyRust_ARM.T_JettyRust_ARM",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_MASKS: 4>",
+              "sampler_source": "<SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS: 1>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTextureCoordinate_0",
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTextureCoordinate_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionTransformPosition_0",
+            "class": "MaterialExpressionTransformPosition",
+            "properties": {},
+            "input_pin_names": [
+              "None"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionWorldPosition_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionWorldPosition_0",
+                "output": "XYZ",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_pale_barrel.M_JettySurface01_pale_barrel:MaterialExpressionWorldPosition_0",
+            "class": "MaterialExpressionWorldPosition",
+            "properties": {
+              "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_CAMERA_RELATIVE_NO_OFFSETS: 3>"
+            },
+            "input_pin_names": [],
+            "output_names": [
+              "XYZ",
+              "XY",
+              "Z"
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          }
+        ],
+        "exact_all_graph_semantics_verified": false
+      },
+      "changed_outputs": [
+        "MP_BASE_COLOR",
+        "MP_NORMAL",
+        "MP_ROUGHNESS"
+      ],
+      "compile_errors": []
+    },
+    "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_blue_barrel.M_CoveArrival_blue_barrel": {
+      "signature": "b4bd7ad55ee7cfac4a7ec5557b6aca00a21d1a716fbffcd0bc57398a82bc1fc7",
+      "graph": {
+        "material": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel",
+        "settings": {
+          "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+          "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+          "two_sided": false,
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+          "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+          "refraction_method": "<RefractionMode.RM_NONE: 3>",
+          "tangent_space_normal": true,
+          "disable_depth_test": false,
+          "output_translucent_velocity": false,
+          "use_material_attributes": false
+        },
+        "outputs": {
+          "MP_BASE_COLOR": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionCustom_1",
+            "output": ""
+          },
+          "MP_NORMAL": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionCustom_2",
+            "output": ""
+          },
+          "MP_OPACITY": {
+            "node": null,
+            "output": ""
+          },
+          "MP_ROUGHNESS": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionCustom_3",
+            "output": ""
+          },
+          "MP_SPECULAR": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionConstant_2",
+            "output": ""
+          },
+          "MP_WORLD_POSITION_OFFSET": {
+            "node": null,
+            "output": ""
+          },
+          "MP_EMISSIVE_COLOR": {
+            "node": null,
+            "output": ""
+          },
+          "MP_REFRACTION": {
+            "node": null,
+            "output": ""
+          }
+        },
+        "nodes": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionConstant_0",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.7900000214576721
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionConstant_1",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.0
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionConstant_2",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.3499999940395355
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionCustom_0",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Custom",
+              "code": "struct Noise {float h(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};Noise v;float broad=v.n(P/12);float fine=v.n(P/1.8);float chips=smoothstep(.70,.83,broad*.82+fine*.30);float dirt=v.n(P*float3(.10,.10,.022));return lerp(float3(0.034,0.1,0.125)*(.78+.4*broad),float3(.12,.043,.017)*(.65+.5*fine),chips)*(1-.20*dirt);"
+            },
+            "input_pin_names": [
+              "P"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTransformPosition_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTransformPosition_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionCustom_1",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Photographed paint and corrosion, preserve barrel palette",
+              "code": "float rust=smoothstep(.32,.72,(B.r-B.b)/max(B.r,.04));return lerp(B*float3(.068,.20,.25),B*.45,rust);"
+            },
+            "input_pin_names": [
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTextureSample_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTextureSample_0",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionCustom_2",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Subtle pitted paint normal",
+              "code": "return normalize(float3(N.xy*.40,lerp(1.0,N.z,.40)));"
+            },
+            "input_pin_names": [
+              "N"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTextureSample_1"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTextureSample_1",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionCustom_3",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Paint and oxidation roughness",
+              "code": "return clamp(R.g*.94,.48,.94);"
+            },
+            "input_pin_names": [
+              "R"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTextureSample_2"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTextureSample_2",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTextureCoordinate_0",
+            "class": "MaterialExpressionTextureCoordinate",
+            "properties": {
+              "coordinate_index": 0,
+              "u_tiling": 1.0,
+              "v_tiling": 1.0
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTextureSample_0",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/T_JettyRust_Base.T_JettyRust_Base",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+              "sampler_source": "<SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS: 1>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTextureCoordinate_0",
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTextureCoordinate_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTextureSample_1",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/T_JettyRust_Normal.T_JettyRust_Normal",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+              "sampler_source": "<SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS: 1>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTextureCoordinate_0",
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTextureCoordinate_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTextureSample_2",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/T_JettyRust_ARM.T_JettyRust_ARM",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_MASKS: 4>",
+              "sampler_source": "<SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS: 1>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTextureCoordinate_0",
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTextureCoordinate_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionTransformPosition_0",
+            "class": "MaterialExpressionTransformPosition",
+            "properties": {},
+            "input_pin_names": [
+              "None"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionWorldPosition_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionWorldPosition_0",
+                "output": "XYZ",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_blue_barrel.M_JettySurface01_blue_barrel:MaterialExpressionWorldPosition_0",
+            "class": "MaterialExpressionWorldPosition",
+            "properties": {
+              "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_CAMERA_RELATIVE_NO_OFFSETS: 3>"
+            },
+            "input_pin_names": [],
+            "output_names": [
+              "XYZ",
+              "XY",
+              "Z"
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          }
+        ],
+        "exact_all_graph_semantics_verified": false
+      },
+      "changed_outputs": [
+        "MP_BASE_COLOR",
+        "MP_NORMAL",
+        "MP_ROUGHNESS"
+      ],
+      "compile_errors": []
+    }
+  },
+  "textures": {
+    "Base": {
+      "path": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/T_JettyRust_Base.T_JettyRust_Base",
+      "source_sha256": "b899c9b09b1c0afa837fff59cc360fb07f92b7ebbeb98850e5365d57fe02380c",
+      "max_size": 2048,
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "Normal": {
+      "path": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/T_JettyRust_Normal.T_JettyRust_Normal",
+      "source_sha256": "290bfd861722008d2c69c782aa56470e1818d4d56526b180f9bea63d465f997d",
+      "max_size": 2048,
+      "source_size": [
+        2048,
+        2048
+      ]
+    },
+    "ARM": {
+      "path": "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/T_JettyRust_ARM.T_JettyRust_ARM",
+      "source_sha256": "a0b4d4f30093abfba512fa49dd6d94edd7eb0abfd6a1b746b4dbbf8785d28b1e",
+      "max_size": 2048,
+      "source_size": [
+        2048,
+        2048
+      ]
+    }
+  }
+}

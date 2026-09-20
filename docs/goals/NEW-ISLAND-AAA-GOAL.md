@@ -36,6 +36,8 @@ cliffs at LagoonShore01. Prioritize a coherent trees/beach/water art pass, then 
 jetty/camp and integrated scene work. This is cliff visual acceptance, not acceptance of
 the remaining environment or final playable/performance delivery.
 
+**Latest user direction, NI-D10 (2026-09-20):** make the jetty about half as long, with much more haphazard, rickety and broken-looking wooden boards. This supersedes earlier instructions to preserve jetty dimensions. Retain full-size barrels, credible shore attachment, a usable walking path, floating motion and seaplane access.
+
 ## Accepted foundation and scope change
 
 The user states: “I am satisfied the island and jetty are in tact.” The construction phase
