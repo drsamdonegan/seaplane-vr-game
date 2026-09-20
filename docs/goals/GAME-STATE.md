@@ -10,7 +10,7 @@ includes the same combat source/assets. Combat code is still unrelated uncommitt
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA59 exit-water diagnosis checkpoint; AAA58 remains delivered.**
+Updated 2026-09-21. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA60 water prototype and seabed transition investigation; AAA58 remains delivered.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -143,15 +143,41 @@ BuiltData148e438f… unchanged. AAA58 playable build remains selected, including
 AAA54 half-length rickety jetty. No repackaging, played/headset/performance or art acceptance.
 Scoped proof: gates/mcp/aaa59-water-exit-checkpoint/checkpoint-head-verified.json.
 
-**Next:** Continue NI-V57-EXIT-01 with a minimal combined unlit/constant-emission/
-full-opacity diagnostic on a new copy. The flat-emission-only control retained other
-outputs and is not a fully isolated surface. Use a paired view with the arch visible
-to distinguish material-output interaction from renderer/fog/compositing effects.
-Inspect supported properties before changes. Do not repeat the10failed controls or
-blindly refresh the cube. After locating the cause, make one bounded local fix and
-review exit/approach motion plus home/inner views before normal delivery gates.
-Preserve the exterior improvement and accepted cliffs/jetty. Then NI-V56-CANOPY-01
-and NI-V56-BED-01; full played/performance/user visual criteria remain open. NI-AAA ACTIVE.
+**AAA60 local-water prototype checkpoint — PROGRESS; NI-AAA active.**
+Parent1f86a9e9b86450765e3790d770f6e12d0cf3865a. Previous goal turn PROGRESS: restored
+the diagnostic preview and verified the delivered half-length jetty; no new jetty edit.
+Source0 / diagnostic controls14 / art candidates6. Latest AtlasOptics06 is saved but
+UNASSIGNED, not approved for delivery. Read water-exit-v002/AUTHORING.md and
+[review](../audits/new-island/2026-09-21-water-optics/README.md).
+Depth/opacity/emission probes expose the same outline as the hidden-water scene.
+Consistent local bathymetric depth plus complete long-path extinction removes the
+straight-sided exit panel in inspected prototype views. Neither change alone suffices.
+05 limits correction to lagoon/passage and preserves exterior shore detail;06 lowers
+excess body scattering. However, the lagoon still loses depth/clarity compared with
+the original, and motion shows an abrupt mouth transition. Do not ship this tradeoff.
+NI-V60-TRANSITION-01: retained atlas centre samples jump from11.60m at localY60m to
+45m atY55m;45m is the uncovered fallback (coverage false atY50/55, true atY60/65),
+NOT a new measurement of actual native geometry. Inspect source/native bed next.
+NI-V60-CLARITY-01: recover the original bowl depth/shading while fixing the exit panel.
+40trial packages compiled/saved; fresh editor18088 verified every graph and parent.
+Owners20244/24268/18088 restored and closed.593actor records,310protected files,
+31external files and2selectors exact. Production map58157ad9… andBuiltData148e438f…
+unchanged; AAA58 playable package still selected, including AAA54 rickety jetty.
+78static captures /202moving frames retained;52images actually inspected;
+786raw records archived. Moving samples are editor cameras, not played trips.
+No new performance, package, headset or user visual acceptance.
+Scoped proof: gates/mcp/aaa60-water-optics-checkpoint/checkpoint-head-verified.json.
+
+**Next:** Inspect the actual source/native seabed across the outer arch mouth near
+island-localY55–60m and compare with atlas coverage. If the floor truly ends there,
+author a versioned natural submerged apron/grade through official Blender MCP, retaining
+accepted cliffs and sufficient taxi depth, then import/verify geometry and regenerate
+the bounded optical atlas from it. If geometry exists but coverage is wrong, repair
+the atlas derivation instead. Use the original water and AtlasOptics06 as comparisons;
+do not repeat the20controls or promote06's flatter opaque lagoon. Resolve exit/mouth
+continuity with clear near water, moving exit/approach and matched home/shore/aerial views,
+then save/reopen, measure and package the best coherent result. Continue canopy and
+seabed detail plus the full integrated/played/user review; NI-AAA remains ACTIVE.
 
 **Delivered AAA52 / CanopySurface01 saved, reopened and packaged.**
 Retained close-foliage PROGRESS; NI-AAA ACTIVE, unfinished.
