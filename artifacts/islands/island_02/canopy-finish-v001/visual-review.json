@@ -1,0 +1,11 @@
+{
+ "decision": "retain_working_revision",
+ "revision": "CanopySurface01",
+ "scope": "Local close-leaf shading improvement only; entire NI-AAA remains active.",
+ "viewed_stills": ["aaa52-before-close-1/pilot_close.png", "aaa52-before-canopy-1/canopy_detail.png", "aaa52-before-mid-1/pilot_mid.png", "aaa52-before-bowl-1/bowl_waterline.png", "aaa52-before-unlit-1/pilot_close.png", "aaa52-candidate-close-1/pilot_close.png", "aaa52-candidate-canopy-1/canopy_detail.png", "aaa52-candidate-mid-1/pilot_mid.png"],
+ "motion": {"runs": ["aaa52-surface-motion-1", "aaa52-original-motion-1"], "frames_each": 39, "viewed_each": [3,20,37], "limit": "Sampled native moving-camera frames. Not full-video or LOD-pop acceptance; wind phases differ."},
+ "finding": "Original lit leaves have conspicuous dark contour relief absent in unlit diffuse. Attenuating the scanned tangent normal to0.35 removes the heavy rim, exposing vein/color variation; near and mid foliage reads less like embossed cut-outs. Wide crowns are largely unchanged. Geometry, opacity, wind and distant bough materials remain exact.",
+ "performance": {"frames_per_phase": 600, "ABAB_GPU_medians_ms": [20.5506,20.59265,20.8021,21.06755], "paired_increases_ms": [0.04205,0.26545], "draw_medians": [773,773,773,780], "limit": "Last phase draws differ by7; no fixed draw-count or speedup claim. Basepass and shadow medians remain close. Desktop editor, not90Hz/headset evidence."},
+ "open": ["Overall shaded crown darkness and fine twig noise", "Integrated shoreline/water variation", "Jetty and camp close detail", "Played and final user review"],
+ "whole_goal_accepted": false
+}
