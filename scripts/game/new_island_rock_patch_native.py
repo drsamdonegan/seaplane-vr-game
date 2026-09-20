@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('SKY_COMPOSITION1_'):
+    if mode.startswith('WATER_SKY1_'):
+        sub='water-sky-v001';mode=mode.removeprefix('WATER_SKY1_')
+    elif mode.startswith('SKY_COMPOSITION1_'):
         sub='sky-composition-v001';mode=mode.removeprefix('SKY_COMPOSITION1_')
     elif mode.startswith('REEF_BED2_'):
         sub='reef-bed-v002';mode=mode.removeprefix('REEF_BED2_')

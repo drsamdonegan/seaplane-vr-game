@@ -1,0 +1,19 @@
+{
+  "comparison": "Only allocation addresses normalized after identical RGBA verification; every other field exact.",
+  "differences": [
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.DirectionalLight_0",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.DirectionalLight_0.LightComponent0",
+      "before": "<Struct 'Color' (0x000001A0D60544B8) {b: 255, g: 255, r: 255, a: 255}>",
+      "after": "<Struct 'Color' (0x000001A0D9EBDAB8) {b: 255, g: 255, r: 255, a: 255}>",
+      "rgba_exact": true
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.PointLight_0",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.PointLight_0.LightComponent0",
+      "before": "<Struct 'Color' (0x000001A0D671EDB8) {b: 184, g: 227, r: 255, a: 255}>",
+      "after": "<Struct 'Color' (0x000001A1A9A9A2B8) {b: 184, g: 227, r: 255, a: 255}>",
+      "rgba_exact": true
+    }
+  ]
+}

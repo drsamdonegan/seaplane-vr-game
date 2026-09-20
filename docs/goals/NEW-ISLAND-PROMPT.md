@@ -2,20 +2,21 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
-Current checkpoint: **AAA48 RegionalSky01 delivered**, overAAA45 and existing combat.
-Read GAME-STATE and sky-composition-v001/AUTHORING.md. Fuller photographic cumulus,
-regional1.1–2.1km blend, original sky at home; one SkyDome binding.220protected/31external
-files and all other593actor fields exact. Saved/reopened/packaged; both launchers select
-new-island-sky-composition-1. All owners released. NI-AAA ACTIVE; no final user/VR approval.
+Current checkpoint: **AAA49 reflection refresh rejected**, AAA48 remains delivered.
+Read GAME-STATE and water-sky-v001/AUTHORING.md. Same-time capture comparison showed
+no useful improvement. Original593actor fields,223protected/31external hashes exact.
+Eight saved unassigned study assets. No map/package/launcher changes; all owners released.
+NI-AAA remains ACTIVE. OriginalReflection10 and newRegionalSky01 remain production.
 
-Next: Compare the saved sky, water reflections and shoreline together at beach and float
-height against compact references1/6. Inspect the actual water graph, normal and
-reflection inputs before any new preview; diagnose the remaining uniform turquoise
-surface and broad submerged slab shapes. Keep water level, transparency safety and home
-appearance intact. Do not restart rejected rock scattering or global brightness tuning.
-The ReefBed02 study remains parked at source2/3/native3/3. Fine foliage aliasing, close
-canopy cost and reference-like seabed structure remain unresolved. Preserve accepted
-cliffs/materials, current trees/wind, beach/jetty/camp, combat and navigable arch.
+Next: Inspect the beach-to-water transition at actual beach, close shoreline and float-height
+views against compact references1/6. Read shore-finish-v001, shore-contact-v002,
+beach-occlusion-v001 and beach-tufts-v002 AUTHORING before changes: earlier wet-band,
+stone-contact and thin-grass defects were already addressed. Inspect the current terrain
+material slots/height/slope and sand/gravel scale to identify the largest remaining
+shoreline mismatch, then choose one coherent source or local-material correction.
+Do not resume reflection-refresh, global radiance or disconnected submerged-rock trials.
+Preserve approved cliffs/materials, existing tree prototypes/wind, water and all route/
+turning/depth/jetty envelopes. Broader seabed structure and foliage cost remain open.
 
 ```text
 Continue NI-AAA in docs/goals/NEW-ISLAND-AAA-GOAL.md, resuming the single NEW-ISLAND

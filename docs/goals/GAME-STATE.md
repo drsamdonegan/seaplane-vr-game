@@ -10,7 +10,7 @@ includes the same combat source/assets. Combat code is still unrelated uncommitt
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA48 sky delivered; AAA47 pilot remains rejected.**
+Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA49 reflection study rejected; AAA48 sky delivered.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -36,7 +36,29 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA48 / RegionalSky01 delivered over AAA45 and existing combat.**
+**Current AAA49 / reflection refresh rejected; AAA48 remains delivered.**
+Investigative PROGRESS: matched-time evidence redirects work to shoreline integration.
+[Review/evidence](../audits/new-island/2026-09-20-water-sky/README.md). NI-AAA ACTIVE.
+One refresh of six 1024-pixel cube faces tested against Reflection10; same-time pair shows no useful
+visible improvement. Original593actor fields restored;223protected/31external exact.
+Eight compiled assets saved unassigned; no map/package/launcher changes. Unreal19884
+closed and all owners/listeners released. Read water-sky-v001/AUTHORING.md.
+TextureObject bindings now verified directly; common graph signature omits those fields.
+53raw records/six viewed images retained. Source and AAA48 map/sky remain exact.
+Proof: gates/mcp/aaa49-water-sky-checkpoint/checkpoint-head-verified.json.
+
+**Next:** Inspect the beach-to-water transition at actual beach, close shoreline and float-height
+views against compact references1/6. Read shore-finish-v001, shore-contact-v002,
+beach-occlusion-v001 and beach-tufts-v002 AUTHORING before changes: earlier wet-band,
+stone-contact and thin-grass defects were already addressed. Inspect the current terrain
+material slots/height/slope and sand/gravel scale to identify the largest remaining
+shoreline mismatch, then choose one coherent source or local-material correction.
+Do not resume reflection-refresh, global radiance or disconnected submerged-rock trials.
+Preserve approved cliffs/materials, existing tree prototypes/wind, water and all route/
+turning/depth/jetty envelopes. Broader seabed structure and foliage cost remain open.
+ReefBed02 remains parked at source2/3/native3/3. Full NI-AAA remains unfinished.
+
+**Delivered AAA48 / RegionalSky01 delivered over AAA45 and existing combat.**
 Retained visual PROGRESS; NI-AAA ACTIVE, unfinished. [Review/evidence](../audits/new-island/2026-09-20-sky-composition/README.md).
 Fuller photographic cumulus improves the lagoon/beach composition. Three new assets and
 one SkyDome binding; all other593actor fields exact. Original sky branch remains at home
