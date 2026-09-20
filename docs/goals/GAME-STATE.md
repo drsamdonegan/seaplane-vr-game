@@ -5,12 +5,12 @@
 airborne rival that patrols both islands and attacks on sight. The combat task passed
 3 combat / 17 Journey tests, editor build, package integrity and startup checks;
 controls/limits: [COMBAT](../COMBAT.md), evidence gates/combat/verification.json.
-Its original aerial-combat-1 archive remains intact. The current AAA50 archive below
+Its original aerial-combat-1 archive remains intact. The current AAA51 archive below
 includes the same combat source/assets. Combat code is still unrelated uncommitted work,
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA50 rounded beach sediment delivered; NI-AAA active.**
+Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA51 gentler shoreline delivered; NI-AAA active.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -36,7 +36,29 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA50 / MineralBeach02 delivered over AAA48 and existing combat.**
+**Delivered AAA51 / ShorelineForm01 saved, reopened and packaged.**
+Retained local shoreline PROGRESS; NI-AAA ACTIVE, unfinished.
+[Review/evidence](../audits/new-island/2026-09-20-shoreline-form/README.md).
+Gentler beach bank:1136 vertices /2533 faces, -.168463/+ .467934 m; 693 stones reanchored.
+Source SHA 58f199118b2657fda7029aaf4df910c53a4c612dd41c836ed5db1bf7ab7b74b5; full source saved/reopened/exported.
+Only terrain mesh, dependent water material and measured stone Z shifts differ across
+593 actors. All other fields exact except<=6.67e-16 changed-instance decomposition noise.
+239 protected /31 external hashes exact. Accepted cliffs, trees/wind, grass, sky, jetty,
+home, combat and central route/turning faces preserved. Source 1/native 1 of 3 trials.
+Vertex height thresholds are not exact surface boundaries; read shoreline-form-v001/AUTHORING.
+2,985,174 imported triangles exact; UVs/colors preserved. 45 paired protected collision
+controls exact; 82 changed bank rays within 0.000937 cm of source. No new C++/BP work.
+Close/profile/float pairs, beach/aerial/fresh plus 3 motion samples viewed. 42 frames retained.
+Save 24884/fresh 23816 verified and closed. Map e65a4c147603b9ea5521c0c92f543134fdda2fc3db15637c4c98d68ff1e753ed.
+BuiltData 148e438f... unchanged. Both launchers select
+**D:/SeaplaneVR-Builds/new-island-shoreline-form-1/archive/Windows**.
+Package SHA fe9d5f111a4836458b3a959f3c25cc1bdc776f4cab5db29709c65d08d7a66b9f; full source/cook/archive and startup verified.
+Packaged 600-frame mono timings: shore_close 9.8366 ms; shore_float 6.2023 ms; beach_to_water 11.1043 ms.
+No speedup, full AAA, played arrival/firing or headset acceptance. All owners released.
+267 raw records /17 viewed images retained.
+Scoped proof: gates/mcp/aaa51-shoreline-form-checkpoint/checkpoint-head-verified.json.
+
+**Delivered AAA50 / MineralBeach02 delivered over AAA48 and existing combat.**
 Retained close-beach PROGRESS; NI-AAA ACTIVE, unfinished.
 [Review/evidence](../audits/new-island/2026-09-20-beach-edge/README.md).
 Rounded scanned grains embedded in dry sand replace coarse shell/crackle fragments.
@@ -50,24 +72,25 @@ BuiltData 148e438f... unchanged. Native close/detail/beach/float pairs plus fres
 viewed. 42 motion frames retained; 003/021/040 inspected. ABAB 600-frame GPU
 13.74205/13.8271/13.7132/13.824 ms, 927 draws: +0.08505/+0.1108 ms paired increase.
 Three packaged 600-frame mono views: shore_close 9.8657 ms; shore_float 6.2111 ms; beach_to_water 11.1043 ms.
-Both launchers select **D:/SeaplaneVR-Builds/new-island-beach-edge-1/archive/Windows**.
+At the AAA50 checkpoint, both launchers selected **D:/SeaplaneVR-Builds/new-island-beach-edge-1/archive/Windows**.
 Package SHA 63c6b94b447445bce93df95ba87bc09335972f1dfb945eda5983db77dc0cc438. Full source/cook/archive, beach/sky/water
 dependencies and normal player/aircraft/gangway/rival startup verified. Prior archives
 preserved. No final AAA, played arrival, firing or headset-performance acceptance.
 All owners/listeners released. 211 raw records / 18 viewed images retained.
 Scoped commit proof: gates/mcp/aaa50-beach-edge-checkpoint/checkpoint-head-verified.json.
 
-**Next:** Inspect the hard sand/water intersection and broad smooth submerged bank at the
-current beach, close shoreline and float-height cameras against compact references 1/6.
-Read beach-edge-v001, shore-finish-v001 and shelf-transition-v001 AUTHORING first.
-Inspect the actual shore opacity/foam/depth-atlas inputs and terrain profile to separate
-surface shading from bank geometry before choosing one coherent shoreline correction.
-Retain MineralBeach02 dry detail; do not spend another pass adjusting gravel brightness.
-Preserve approved cliffs/materials, current tree prototypes/wind, water level, home and
-all route/turning/depth/jetty envelopes. Reflection refresh/global radiance and disconnected
-submerged-rock trials remain rejected; ReefBed02 stays parked at source 2/3, native 3/3.
-Foliage aliasing/shadow cost, reference-like seabed, jetty finish and final integrated
-user/played/stereo review remain open.
+**Next:** Progress the canopy appearance from the current delivered scene. Compare beach-to-rim,
+close leaf and aerial views against compact references 1/4/6; inspect current leaf coverage,
+branch silhouettes and shaded foliage response before choosing one bounded correction.
+Read twig-continuity-v001, leaf-polish-v001, leaf-shade-v001 and canopy-wind-v001 AUTHORING
+where present. Keep the improved tree prototypes; never bring back old bulky tree proxies.
+Preserve ShorelineForm01, MineralBeach02, accepted cliffs, grass, water level and all
+route/jetty envelopes. This shoreline pass is locally improved; do not spend another turn
+repeating the same slope or gravel-brightness tweak. Broad underwater sediment still
+needs reference-like variation, but reflection refresh/global radiance and disconnected
+submerged-rock trials remain rejected; ReefBed02 stays parked at source 2/3,native 3/3.
+Foliage aliasing/shadow cost, jetty/camp finish and integrated user/played/stereo review
+remain open. NI-AAA stays ACTIVE.
 
 **Previous AAA49 / reflection refresh rejected; AAA48 was retained.**
 Investigative PROGRESS: matched-time evidence redirects work to shoreline integration.

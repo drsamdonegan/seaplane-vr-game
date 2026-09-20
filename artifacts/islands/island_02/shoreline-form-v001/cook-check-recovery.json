@@ -1,0 +1,8 @@
+{
+  "result": "STALE_DEPENDENCY_CHECK_CORRECTED",
+  "first_error": "Missing required ShelfTransition_V1Trial/T_ShelfFairing01_Bathymetry.uasset",
+  "cause": "Copied checker enumerated old water graph texture after its parent was replaced. Package correctly omits unreferenced old atlas.",
+  "correction": "Enumerate verified source water graph and substitute the single new depth texture exactly as the saved graph proof requires.",
+  "after": "CURRENT_COVE_COOK_DEPENDENCIES_PASS",
+  "package_rebuilt": false
+}

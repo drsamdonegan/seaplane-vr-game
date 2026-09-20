@@ -1,0 +1,55 @@
+{
+  "result": "SHORELINE_FORM_PROPOSAL_ONLY",
+  "pid": 9312,
+  "config": {
+    "near_water_slope_ratio": 0.28,
+    "deep_fixed_m": 2.5,
+    "dry_fixed_m": 0.9,
+    "central_jetty_half_width_m": 8,
+    "full_lateral_weight_m": 14,
+    "protected_turn_north_m": 213,
+    "region_y_m": [
+      210,
+      216,
+      238,
+      244
+    ],
+    "region_x_m": [
+      35,
+      45
+    ],
+    "rock_distance_fade_m": [
+      1,
+      3
+    ],
+    "thin_triangle_anchors": [
+      943212
+    ]
+  },
+  "changed_vertices": 1136,
+  "affected_faces": 2533,
+  "delta_range_m": [
+    -0.16846300661563873,
+    0.4679335951805115
+  ],
+  "changed_bounds_m": [
+    [
+      -40.92516326904297,
+      210.01829528808594,
+      -2.4950249195098877
+    ],
+    [
+      43.351844787597656,
+      233.75930786132812,
+      0.8916524648666382
+    ]
+  ],
+  "only_sand_and_seabed": true,
+  "xy_topology_fixed_vertices_exact": true,
+  "all_central_jetty_and_turning_faces_exact": true,
+  "maximum_ray_delta_above_fixed_dry_threshold_m": 0.04661417007446289,
+  "maximum_ray_delta_below_fixed_deep_threshold_m": 0.19550800323486328,
+  "source_unmodified": true,
+  "proposal_sha256": "08f2f1667ac323ab847943afc6fc0219aab31c048cd526d5670aee1e589a9648",
+  "whole_goal_accepted": false
+}

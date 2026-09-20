@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('BEACH_EDGE1_'):
+    if mode.startswith('SHORELINE_FORM1_'):
+        sub='shoreline-form-v001';mode=mode.removeprefix('SHORELINE_FORM1_')
+    elif mode.startswith('BEACH_EDGE1_'):
         sub='beach-edge-v001';mode=mode.removeprefix('BEACH_EDGE1_')
     elif mode.startswith('WATER_SKY1_'):
         sub='water-sky-v001';mode=mode.removeprefix('WATER_SKY1_')
