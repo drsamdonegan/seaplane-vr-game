@@ -10,7 +10,7 @@ includes the same combat source/assets. Combat code is still unrelated uncommitt
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA46 candidate rejected/restored; AAA45 delivered.**
+Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA47 pilot rejected/restored; AAA45 delivered.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -36,7 +36,31 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA46 / ReefBed01 REJECTED; AAA45 remains delivered.**
+**Current AAA47 / ReefBed02 REJECTED; AAA45 remains delivered.**
+NI-AAA ACTIVE, unfinished. [Review/evidence](../audits/new-island/2026-09-20-reef-bed-02/README.md).
+Twenty scanned ledges in three patches have better fractured shapes but read as isolated
+bright decorations. Ambient fill 0.5 and 0.1, compared at identical poses, both rejected.
+Source/native counters are 2/3 and 3/3; park this scatter/material study. All 593 original
+actors and 599 shore stones restored; 219 protected / 31 external file hashes exact.
+Original mesh, material and textures are exact. One saved unassigned trial material;
+no map save, package or launcher change. Blender 23176 and Unreal 16260 closed; all
+owners/listeners released. Rejected source b0c0a3ac... is NOT production. Normal discrepancy
+diagnosed against original FBXs; all four native LODs pass unchanged precision thresholds.
+Read reef-bed-v002/AUTHORING.md. Retained 76 raw entries and 11 viewed images.
+Checkpoint proof: gates/mcp/aaa47-reef-bed-checkpoint/checkpoint-head-verified.json.
+
+**Next:** Inspect the sky and lagoon together in restored beach/shelf and home views,
+against compact references 1/6. Current SkyDome uses MI_Sky_Island; no cloud actor was
+observed. Inspect its live parent, texture and UV coverage before any change. The historical
+photographic-sky audit already records pale blue with little visible cloud detail; current
+parameters still need inspection. Determine why this coverage remains featureless at the
+new island. Preserve sun/exposure, approved cliff materials, home appearance and all current
+beach/tree/water bindings. If supported, prepare an isolated sky preview, compare both
+islands, measure cost and retain only an improvement. Do not reset the seabed counters,
+repeat ambient tuning or revive global water brightness controls. Natural seabed integration
+remains unresolved.
+
+**Rejected AAA46 / ReefBed01; AAA45 remains delivered.**
 Turn FAILURE after source/native1/3 seabed study. NI-AAA ACTIVE and unfinished.
 [Diagnosis/evidence](../audits/new-island/2026-09-20-reef-bed/README.md).
 278new pieces/18clusters passed source/native pose/route/depth checks but actual oblique

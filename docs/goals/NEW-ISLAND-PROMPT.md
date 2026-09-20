@@ -2,19 +2,17 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
-Current checkpoint: **AAA46 ReefBed01 rejected**, source/native1/3seabed study.
-Read GAME-STATE and reef-bed-v001/AUTHORING.md. Enlarged smoothed pebbles read as dark
-discs;278candidate poses were technically correct but failed actual native visual review.
-Reload restored all593actors exactly;216protected/31external hashes exact. All owners
-closed. No native asset/map changes. Both launchers retain deliveredAAA45 BedBounce01
-and existing combat. NI-AAA ACTIVE, unfinished; this turn FAILURE, no final acceptance.
+Current checkpoint: **AAA47 ReefBed02 rejected**, source2/3/native3/3seabed study.
+Read GAME-STATE and reef-bed-v002/AUTHORING.md. Fractured20-rock pilot and fill reduction
+both fail integration; all593old actors/599stones restored,219protected/31external files
+exact. Editors/listeners closed. Trial material saved unassigned. Current master/map/
+package/launchers remain deliveredAAA45 with combat. NI-AAA ACTIVE and unfinished.
 
-Next inspect available source limestone; build a SMALL angular fractured bedrock pilot
-with sand gaps, separate groups/material, preserving599shore stones. Do not repeat the
-smoothed-pebble enlargement or reset counters. Use the actual seabed survey/route masks
-and accepted BeachStones01 master2669dafe...; rejectedReefBed01is NOT production.
-Keep18current tree derivatives and BeachTufts02. Native pixels decide retention before
-performance/save/reopen/package. Do not repeat global water brightness experiments.
+Next inspect the sky/lagoon composition in restored beach/shelf and home views against
+compact reference6. Inspect MI_Sky_Island parent/texture/UV and historical sky audit;
+diagnose pale featureless coverage before any isolated preview. Preserve accepted
+sun/exposure/cliffs/materials and home. Do not repeat or reset failed seabed scattering
+or global water brightness controls. Natural seabed integration remains unresolved.
 
 ```text
 Continue NI-AAA in docs/goals/NEW-ISLAND-AAA-GOAL.md, resuming the single NEW-ISLAND

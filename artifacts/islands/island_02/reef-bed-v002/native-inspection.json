@@ -1,0 +1,221 @@
+{
+  "mesh": "/Game/SeaplaneVR/Environment/ShoreRocks_V1/SM_ShoreLedge_01.SM_ShoreLedge_01",
+  "material": "/Game/SeaplaneVR/Environment/ShoreRocks_V1/M_coast_rocks_05.M_coast_rocks_05",
+  "signature": "3d6cfbc4b4c5206dd7a70c7ffad68f1cd2d2a528612e12e186a554d46e31cf78",
+  "graph": {
+    "material": "/Game/SeaplaneVR/Environment/ShoreRocks_V1/M_coast_rocks_05.M_coast_rocks_05",
+    "settings": {
+      "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+      "two_sided": false,
+      "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+      "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+      "refraction_method": "<RefractionMode.RM_NONE: 3>",
+      "tangent_space_normal": true,
+      "disable_depth_test": false,
+      "output_translucent_velocity": false,
+      "use_material_attributes": false
+    },
+    "outputs": {
+      "MP_BASE_COLOR": {
+        "node": "/Game/SeaplaneVR/Environment/ShoreRocks_V1/M_coast_rocks_05.M_coast_rocks_05:MaterialExpressionTextureSample_0",
+        "output": "RGB"
+      },
+      "MP_NORMAL": {
+        "node": "/Game/SeaplaneVR/Environment/ShoreRocks_V1/M_coast_rocks_05.M_coast_rocks_05:MaterialExpressionTextureSample_1",
+        "output": "RGB"
+      },
+      "MP_OPACITY": {
+        "node": null,
+        "output": ""
+      },
+      "MP_ROUGHNESS": {
+        "node": "/Game/SeaplaneVR/Environment/ShoreRocks_V1/M_coast_rocks_05.M_coast_rocks_05:MaterialExpressionTextureSample_2",
+        "output": "R"
+      },
+      "MP_SPECULAR": {
+        "node": "/Game/SeaplaneVR/Environment/ShoreRocks_V1/M_coast_rocks_05.M_coast_rocks_05:MaterialExpressionConstant_0",
+        "output": ""
+      },
+      "MP_WORLD_POSITION_OFFSET": {
+        "node": null,
+        "output": ""
+      },
+      "MP_EMISSIVE_COLOR": {
+        "node": null,
+        "output": ""
+      },
+      "MP_REFRACTION": {
+        "node": null,
+        "output": ""
+      }
+    },
+    "nodes": [
+      {
+        "node": "/Game/SeaplaneVR/Environment/ShoreRocks_V1/M_coast_rocks_05.M_coast_rocks_05:MaterialExpressionConstant_0",
+        "class": "MaterialExpressionConstant",
+        "properties": {
+          "r": 0.42169928550720215
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/ShoreRocks_V1/M_coast_rocks_05.M_coast_rocks_05:MaterialExpressionTextureSample_0",
+        "class": "MaterialExpressionTextureSample",
+        "properties": {
+          "texture": "/Game/SeaplaneVR/Environment/ShoreRocks_V1/T_coast_rocks_05_Base.T_coast_rocks_05_Base",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/ShoreRocks_V1/M_coast_rocks_05.M_coast_rocks_05:MaterialExpressionTextureSample_1",
+        "class": "MaterialExpressionTextureSample",
+        "properties": {
+          "texture": "/Game/SeaplaneVR/Environment/ShoreRocks_V1/T_coast_rocks_05_Normal.T_coast_rocks_05_Normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/ShoreRocks_V1/M_coast_rocks_05.M_coast_rocks_05:MaterialExpressionTextureSample_2",
+        "class": "MaterialExpressionTextureSample",
+        "properties": {
+          "texture": "/Game/SeaplaneVR/Environment/ShoreRocks_V1/T_coast_rocks_05_Rough.T_coast_rocks_05_Rough",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE: 7>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      }
+    ],
+    "exact_all_graph_semantics_verified": false
+  },
+  "asset_pins": {
+    "SeaplaneVR/Environment/ShoreRocks_V1/M_coast_rocks_05.uasset": "2e1f373779b51f650474c9902491c3b265ee70738dc1689bd9c9de3e6e8280f9",
+    "SeaplaneVR/Environment/ShoreRocks_V1/T_coast_rocks_05_Rough.uasset": "f1ac9742528c83044b48d296745a8f90a68fbf02a6a8ab5367ce6e345bde7e54",
+    "SeaplaneVR/Environment/ShoreRocks_V1/SM_ShoreLedge_01.uasset": "0a610d6bf4044a608e5685f47a60f73237676df6fb486fa1fe614bba4ef33ebc",
+    "SeaplaneVR/Environment/ShoreRocks_V1/T_coast_rocks_05_Base.uasset": "c19e285a0f0ac4682093305eec88c2e40eca486c423725349bb9e6a22df32b31",
+    "SeaplaneVR/Environment/ShoreRocks_V1/T_coast_rocks_05_Normal.uasset": "b6bbff3022fa98e008654fe7adbf93785d1341841c5a2abfad9efc341f1d1107"
+  },
+  "triangles": [
+    32798,
+    12540,
+    4050,
+    1156
+  ],
+  "sections": [
+    1,
+    1,
+    1,
+    1
+  ]
+}
