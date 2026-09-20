@@ -86,14 +86,28 @@ and docs/audits/new-island/2026-09-20-arrival-review/README.md. All 593 actor re
 Owner 8896 restored camera/settings and closed; no remaining owner. AAA55 map/package
 remain current. These editor camera paths do not establish played arrival or final approval.
 
-**Next:** Continue AAA-04/07/08 with NI-V56-WATER-01: diagnose the pale outer-coast and
-entrance water band in locked-camera/time controls, then moving views. Inspect separately
-shore froth and normal attenuation still fed by raw screen depth (Custom3→6/14), under
-current AAA44 bathymetric opacity. This is a hypothesis, not a proven cause. Preserve home
-water and accepted cliffs/jetty; do not repeat rejected cube-refresh or broad radiance trials.
-Then address NI-V56-CANOPY-01 exposed upper slopes/dotted foliage edges and NI-V56-BED-01
-continuous seabed structure. Keep parked reef history; close camp detail remains secondary.
-NI-AAA ACTIVE; final integrated visual/playable/performance/user-review criteria remain open.
+**AAA57 prototype checkpoint:** PROGRESS; parent5ca179552984cebcafc90b1bf2423086cf00a52a.
+NI-V56-WATER-01 traced to engine specular outside the interior reflection mask. Foam,
+normal-depth and refraction controls did not fix it. Saved unassigned Exterior04Live adds
+local exterior-cliff reflections and resolves03's proxy-boundary cutoff in inspected
+approach samples. Five diagnostic comparators / four exterior revisions; source0. Do not
+reset their history or claim delivery.22trial packages explicitly saved;115original graph
+nodes/textures/parameters preserved by enumerated scope proof. Read water-band-v001/AUTHORING.md
+and docs/audits/new-island/2026-09-20-water-band/README.md.259motion frames/32viewed images;
+671raw records retained. Native24824/23968 restored original scene and closed; no owner.
+268protected/31external and both launchers exact. AAA55 map/build remain authoritative.
+C-space failure recovered with D-backed trial/historical asset storage, byte-exact at the
+same logical paths; storage receipts retain recovery details. NI-V57-EXIT-01: rectangular
+sky-reflection patch through arch is present in original and candidate exit views.
+
+**Next:** Fresh-open Exterior04Live; verify saved shader, compare home water and live aerial/
+oblique/exit views, then bounded ABAB GPU/draw/memory measurements. If retained, save only
+the sea material binding with rollback, reopen, cook/package, verify dependencies/startup
+and packaged arrival before selecting new build. No performance, fresh04 reopen or package
+claim yet. Continue NI-V57-EXIT-01 interior reflection transition, NI-V56-CANOPY-01 upper
+slope/foliage breakup and NI-V56-BED-01 connected seabed after this delivery validation.
+Preserve accepted cliffs and shortened jetty. NI-AAA ACTIVE; full visual/playable/performance/
+user-review criteria remain open.
 
 **Delivered AAA52 / CanopySurface01 saved, reopened and packaged.**
 Retained close-foliage PROGRESS; NI-AAA ACTIVE, unfinished.
