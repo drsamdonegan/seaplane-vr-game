@@ -10,7 +10,33 @@ includes the same combat source/assets. Combat code is still unrelated uncommitt
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-21. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA60 water prototype and seabed transition investigation; AAA58 remains delivered.**
+Updated 2026-09-21. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA61 seabed/grazing-water trial; AAA58 remains delivered.**
+
+**AAA61 trial checkpoint — PROGRESS:** source/native-export comparison confirmed a real
+floor boundary at the entrance (Y50–58m no source hit; Y60m/Z-11.0828m bed).
+EntranceApron01 now provides a separate submerged grade to Z-46m. Saved/reopened Blender
+source e8b63497be29fb6d48ed5fbb99f3dbf04c0ecdbc8bcfb74b685e2970020a55d4;
+64,000 native triangles/UVs exact, maximum normal error .3733degrees. 51 complex collision
+probes matched within .000177cm; sampled centre/±5m lanes minimum depth9.366m.
+These are not complete aircraft swept-volume or played-taxi checks. Original cliffs intact.
+Actual geometry-derived atlas updates76,011raw pixels. Original shader still shows exit
+rectangle; Optics06 removes it but flattens aerial water. Grazing07 restores aerial depth
+but leaves a faint rectangle. Latest **Grazing08** fades extra correction at view cosine
+.30–.45, preserving the inspected aerial depth while smoothing the exit reflection edge.
+However, moving exit frame15 STILL shows sharp horizontal mouth transition:
+**NI-V60-TRANSITION-01 remains open despite continuous source/native bed and updated atlas.**
+Next investigate shader/reflection/region blending on this trial; do not repeat floor-gap
+diagnosis or promote the trial. Check moving approach/exit and downward/near-shore clarity.
+Read bed-apron-v001/AUTHORING.md and
+[review/evidence](../audits/new-island/2026-09-21-bed-apron/README.md).
+Source1/four water variants/11saved native packages. Fresh editor17552 verified parents,
+graphs, mesh metadata/material/count and exact package hashes. Native19752/17552 restored
+the593actor delivered world and closed. Blender852 crashed in libraries.write before
+creating a target;18820 recovered via isolated Save As, saved/reopened/exported and closed.
+350protected/31external/2selectors preserved; production map58157ad9…/BuiltData148e438f…
+and AAA58 package remain current. No owner remains. Ten static views and4of71moving frames
+actually inspected. No new performance/package/headset/user acceptance. NI-AAA ACTIVE.
+AAA54 shorter, broken-board jetty remains delivered; do not halve it again.
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -168,16 +194,13 @@ unchanged; AAA58 playable package still selected, including AAA54 rickety jetty.
 No new performance, package, headset or user visual acceptance.
 Scoped proof: gates/mcp/aaa60-water-optics-checkpoint/checkpoint-head-verified.json.
 
-**Next:** Inspect the actual source/native seabed across the outer arch mouth near
-island-localY55–60m and compare with atlas coverage. If the floor truly ends there,
-author a versioned natural submerged apron/grade through official Blender MCP, retaining
-accepted cliffs and sufficient taxi depth, then import/verify geometry and regenerate
-the bounded optical atlas from it. If geometry exists but coverage is wrong, repair
-the atlas derivation instead. Use the original water and AtlasOptics06 as comparisons;
-do not repeat the20controls or promote06's flatter opaque lagoon. Resolve exit/mouth
-continuity with clear near water, moving exit/approach and matched home/shore/aerial views,
-then save/reopen, measure and package the best coherent result. Continue canopy and
-seabed detail plus the full integrated/played/user review; NI-AAA remains ACTIVE.
+**Next after AAA61:** Use the saved EntranceApron01/Grazing08 trial to isolate the remaining
+shader/reflection/region transition at the arch mouth. Source boundary investigation and
+continuous seabed/atlas trial are complete; do not repeat them. Inspect Custom27 projection
+and related masks with moving exit/approach, matched aerial and close downward shore views.
+Preserve improved clarity, home water and accepted cliffs. Do not promote any trial until
+the combined result is coherent, saved/reopened and measured; then package and review.
+Continue canopy/seabed detail and integrated played/performance/user review. NI-AAA ACTIVE.
 
 **Delivered AAA52 / CanopySurface01 saved, reopened and packaged.**
 Retained close-foliage PROGRESS; NI-AAA ACTIVE, unfinished.

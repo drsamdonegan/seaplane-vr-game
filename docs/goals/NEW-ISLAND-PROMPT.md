@@ -1,40 +1,37 @@
 # Resume NI-AAA
-Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and the top NEW-ISLAND block in GAME-STATE.
+Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and the single top NEW-ISLAND block in GAME-STATE.
 
-**AAA60 local-water prototype checkpoint — PROGRESS; NI-AAA active.**
-Parent1f86a9e9b86450765e3790d770f6e12d0cf3865a. Previous goal turn PROGRESS: restored
-the diagnostic preview and verified the delivered half-length jetty; no new jetty edit.
-Source0 / diagnostic controls14 / art candidates6. Latest AtlasOptics06 is saved but
-UNASSIGNED, not approved for delivery. Read water-exit-v002/AUTHORING.md and
-[review](../audits/new-island/2026-09-21-water-optics/README.md).
-Depth/opacity/emission probes expose the same outline as the hidden-water scene.
-Consistent local bathymetric depth plus complete long-path extinction removes the
-straight-sided exit panel in inspected prototype views. Neither change alone suffices.
-05 limits correction to lagoon/passage and preserves exterior shore detail;06 lowers
-excess body scattering. However, the lagoon still loses depth/clarity compared with
-the original, and motion shows an abrupt mouth transition. Do not ship this tradeoff.
-NI-V60-TRANSITION-01: retained atlas centre samples jump from11.60m at localY60m to
-45m atY55m;45m is the uncovered fallback (coverage false atY50/55, true atY60/65),
-NOT a new measurement of actual native geometry. Inspect source/native bed next.
-NI-V60-CLARITY-01: recover the original bowl depth/shading while fixing the exit panel.
-40trial packages compiled/saved; fresh editor18088 verified every graph and parent.
-Owners20244/24268/18088 restored and closed.593actor records,310protected files,
-31external files and2selectors exact. Production map58157ad9… andBuiltData148e438f…
-unchanged; AAA58 playable package still selected, including AAA54 rickety jetty.
-78static captures /202moving frames retained;52images actually inspected;
-786raw records archived. Moving samples are editor cameras, not played trips.
-No new performance, package, headset or user visual acceptance.
-Scoped proof: gates/mcp/aaa60-water-optics-checkpoint/checkpoint-head-verified.json.
+AAA61 is PROGRESS: a separate actual submerged entrance grade and four saved water
+variants, all UNASSIGNED. Read bed-apron-v001/AUTHORING.md and
+docs/audits/new-island/2026-09-21-bed-apron/README.md. No editor/Blender owner remains.
+Current delivered map/package are still AAA58 and include the accepted AAA54 half-length
+rickety jetty. Do not halve it again. The full NI-AAA goal remains ACTIVE.
 
-**Next:** Inspect the actual source/native seabed across the outer arch mouth near
-island-localY55–60m and compare with atlas coverage. If the floor truly ends there,
-author a versioned natural submerged apron/grade through official Blender MCP, retaining
-accepted cliffs and sufficient taxi depth, then import/verify geometry and regenerate
-the bounded optical atlas from it. If geometry exists but coverage is wrong, repair
-the atlas derivation instead. Use the original water and AtlasOptics06 as comparisons;
-do not repeat the20controls or promote06's flatter opaque lagoon. Resolve exit/mouth
-continuity with clear near water, moving exit/approach and matched home/shore/aerial views,
-then save/reopen, measure and package the best coherent result. Continue canopy and
-seabed detail plus the full integrated/played/user review; NI-AAA remains ACTIVE.
+EntranceApron01 source e8b63497… replaces no original mesh; it underlaps the floor near
+Y59m then slopes to Z-46m. Its64,000 native triangles/UVs match, and51native collision
+rays passed. Updated atlas derives only from actual geometry. Four water comparisons:
+Original, Optics06, Grazing07, Grazing08. Latest Grazing08 adds only view-cosine .30–.45
+fades to the additional optics in Custom3/22/24. Saved parent/instance at
+/Game/SeaplaneVR/Islands/Island02/BedApron_V1Trial/M_Apron_Grazing08 and MI_Apron_Grazing08.
+Signature dc8b6f05f580454cf4bd0d02234b0f1b5e30d47cee063f270d9fb11bdc9323a2.
 
-Use official Blender MCP / serial Unreal MCP, one GPU owner. Preserve unrelated work and the accepted 18.5m rickety jetty. Do not halve it again.
+08 has smooth exit reflection edges in the inspected static view, with aerial depth
+restored relative to06. Moving exit frame15 still shows a sharp horizontal mouth seam.
+This persists WITH continuous seabed and its measured atlas; do not repeat the missing
+floor diagnosis. Next: isolate shader/reflection/region transitions at the mouth,
+using this saved trial as a comparison. Inspect Custom27 reflection projection and
+mask transitions rather than blindly adding opacity or changing accepted cliffs.
+Check moving exit/approach, downward/close shore clarity and home water. Only promote,
+save the production map and package after a coherent improvement passes those checks.
+
+Fresh native17552 verified all11trial packages and restored593actor world. Source/native
+owners closed;350protected/31external/2selectors exact. One source revision/four water
+variants retained with failure history.10static captures and4of71motion frames inspected;
+motion is editor camera movement, not played arrival or VR. No new performance package.
+
+Resume tools: fresh explicit owner, list_toolsets then describe_toolset NewIslandTools.
+Modes use ART_ROCK_PATCH_BED_APRON1_ prefix, via operate and unique hyphenated run_ids.
+INSPECT then APPLY loads existing apron; WATER_Grazing08 selects saved trial. Do not rerun
+IMPORT or PREPARE against existing packages. RESTORE returns delivered scene; CLOSE only
+from restored state. Serial official Unreal MCP and official Blender MCP, one GPU owner.
+Continue water, canopy coverage/seabed detail, integrated played/performance/user review.
