@@ -10,7 +10,31 @@ includes the same combat source/assets. Combat code is still unrelated uncommitt
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-21. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA63 entrance water delivered; canopy and seabed next.**
+Updated 2026-09-21. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA64 rooted canopy trial retained; dotted foliage edges next.**
+
+**AAA64 — denser upper woodland, separate saved trial; NOT in the playable build.**
+Added175 mature trees to6 existing HISM groups; all1162 original plants and594 actor
+records exact except additions.144 new roots fitted; one failed candidate omitted.
+104137 footprint samples,85822 changed samples checked inside terrain; no failures.
+Source03 lowers only new tree116 by31cm to stay inside existing material WPO limits;
+all4 LODs checked, maximum root+breeze129.000005cm. Shared meshes/materials unchanged.
+Saved/reopened linked Blender source DriftwoodCove_CanopyFill03.blend SHA780ee20a27f733a51e39fe620b9f62bdbf21ebade6d2209a9ce3525d7dbfb7ea.
+Native24700 saved L_CanopyFill02 SHA7cdece494a4350ef83d8141f838ab4e92959fbc5a4c4e437ecd415aca8801087;
+fresh9320 verified exact world/poses/custom data and restored production. All owners
+released.371 unique protected files/31 external files/2 launcher selectors exact.
+Warmed native root close-up removes the exposed plates; upper-slope canopy is denser.
+Initial/fresh root captures have unsettled bark textures; warmed24700 view is appearance
+evidence. Two63-frame orbits retained; only010/032/052 from each visually inspected.
+Rooted frame052 still shows dotted/dithered ledge foliage: NI-V56-CANOPY-01 stays OPEN.
+Rooted600-frame ABAB GPU medians13.6842/14.53055/13.66885/14.5786ms, about+.9ms;
+mono D3D11 SM5 editor, not packaged/stereo/90Hz acceptance. Raw176 trial remains rollback.
+Source/control: artifacts/islands/island_02/canopy-fill-v001/AUTHORING.md;
+[review/evidence](../audits/new-island/2026-09-21-canopy-fill/README.md).
+**Next:** investigate frame052's dotted foliage at the actual camera/LOD, preserve rooted
+175-tree trial, then scoped playable delivery and current-package comparisons/performance.
+Do not re-run raw placement or halve the jetty. Connected seabed shelf structure,
+played arrival/turning/escape, broader performance and user visual review remain open.
+NI-AAA remains active. This turn made source/native/visual/timing progress; no blocker.
 
 **Delivered AAA63 — smoother lagoon entrance water and actual submerged apron.**
 Retained MouthBlend02 plus64,000triangle EntranceApron01 now in the playable map.594actors;
@@ -28,7 +52,7 @@ home_water 12.6792ms; arch 9.1658ms; inner 9.7234ms; exit 8.237ms; mouth 7.7895m
 all owners released. Read entrance-delivery-v001/AUTHORING.md and
 [review/evidence](../audits/new-island/2026-09-21-entrance-delivery/README.md).
 
-**Next:** continue NI-V56-CANOPY-01 upper-slope coverage/dotted foliage edges and
+**AAA63 former next action, now advanced by AAA64 above:** continue NI-V56-CANOPY-01 upper-slope coverage/dotted foliage edges and
 NI-V56-BED-01 connected seabed structure (overhead shelf edge still present). Preserve
 accepted cliffs, short rickety jetty and delivered entrance improvement. Final played
 arrival/turning/escape, broader performance and user visual review remain open. NI-AAA active.

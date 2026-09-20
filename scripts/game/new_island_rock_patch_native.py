@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('ENTRANCE_DELIVERY1_'):
+    if mode.startswith('CANOPY_FILL1_'):
+        sub='canopy-fill-v001';mode=mode.removeprefix('CANOPY_FILL1_')
+    elif mode.startswith('ENTRANCE_DELIVERY1_'):
         sub='entrance-delivery-v001';mode=mode.removeprefix('ENTRANCE_DELIVERY1_')
     elif mode.startswith('WATER_MOUTH1_'):
         sub='water-mouth-v001';mode=mode.removeprefix('WATER_MOUTH1_')
