@@ -2,19 +2,19 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
-Current delivered checkpoint: **AAA45 BedBounce01**, over AAA44 and existing combat.
-Read GAME-STATE and lagoon-volume-v001/AUTHORING.md. Localized textured ambient fill
-makes shaded submerged sand more readable; three ground material bindings only.
-Water and approved cliff materials unchanged; all other593actor fields exact.
-212protected/31external files exact. Source master/18tree derivatives/BeachTufts02
-unchanged. Saved/reopened/packaged; both launchers select new-island-lagoon-volume-1.
-All owners closed. NI-AAA ACTIVE and unfinished; no final played/VR/user acceptance.
+Current checkpoint: **AAA46 ReefBed01 rejected**, source/native1/3seabed study.
+Read GAME-STATE and reef-bed-v001/AUTHORING.md. Enlarged smoothed pebbles read as dark
+discs;278candidate poses were technically correct but failed actual native visual review.
+Reload restored all593actors exactly;216protected/31external hashes exact. All owners
+closed. No native asset/map changes. Both launchers retain deliveredAAA45 BedBounce01
+and existing combat. NI-AAA ACTIVE, unfinished; this turn FAILURE, no final acceptance.
 
-Next inspect the actual Blender submerged floor/materials and route/depth masks.
-Reference-like limestone clusters and sand channels outside taxi/turning envelopes
-are the next art priority; avoid another global brightness tweak. Direct cliff shadows
-are legitimate. Review canopy/beach/water cohesion while preserving approved cliffs,
-current trees/wind, beach contact, combat and navigation. Fine aliasing/cost remain.
+Next inspect available source limestone; build a SMALL angular fractured bedrock pilot
+with sand gaps, separate groups/material, preserving599shore stones. Do not repeat the
+smoothed-pebble enlargement or reset counters. Use the actual seabed survey/route masks
+and accepted BeachStones01 master2669dafe...; rejectedReefBed01is NOT production.
+Keep18current tree derivatives and BeachTufts02. Native pixels decide retention before
+performance/save/reopen/package. Do not repeat global water brightness experiments.
 
 ```text
 Continue NI-AAA in docs/goals/NEW-ISLAND-AAA-GOAL.md, resuming the single NEW-ISLAND

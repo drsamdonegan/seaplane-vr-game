@@ -1,0 +1,18 @@
+"""Verify already saved candidate; repair stale lazy matrix sidecar only, never the scene."""
+from pathlib import Path
+import bpy,json,numpy as np,gzip,runpy,os
+from mathutils import Matrix,Vector
+from mathutils.bvhtree import BVHTree
+H=Path(__file__).parent
+def main():
+ helper=runpy.run_path(str(H/'author.py'));sha=helper['sha'];write=helper['write'];base=json.loads((H/'baseline.json').read_text())['saved'];data=json.loads((H/'placements.json').read_text());cfg=data['config'];target=H/cfg['source'];digest=sha(target);assert Path(bpy.data.filepath).resolve()==target.resolve() and not bpy.data.is_dirty;assert sha(Path(base['source_file']))==base['source_sha256'];before=json.loads(gzip.decompress((H/'source-protected.json.gz').read_bytes()));assert helper['protected']()==before
+ terrain=bpy.data.objects['SM_Island02_Continuous69'];bv=BVHTree.FromObject(terrain,bpy.context.evaluated_depsgraph_get());mirror=Matrix(((1,0,0),(0,-1,0),(0,0,1)));proof=[];max_q=0
+ for row in data['rows']:
+  o=bpy.data.objects[row['name']];assert np.array_equal(np.array(row['matrix']),np.eye(4)),'First attempt matrix cache must be the diagnosed identity';assert [o.location.x,-o.location.y,o.location.z]==row['position_m'] and list(o.scale)==row['scale'] and o.data.name=='WeatheredReef_'+row['variant'];nq=(mirror@o.rotation_quaternion.to_matrix()@mirror).to_quaternion();q=[nq.x,nq.y,nq.z,nq.w];err=min(max(abs(a-b) for a,b in zip(q,row['quaternion_xyzw'])),max(abs(a+b) for a,b in zip(q,row['quaternion_xyzw'])));max_q=max(max_q,err);assert err<3e-7
+  points=[o.matrix_world@v.co for v in o.data.vertices];heights=[]
+  for p in points:
+   hit,n,f,d=bv.ray_cast(Vector((p.x,p.y,.05)),Vector((0,0,-1)),15);assert hit is not None;heights.append(p.z-hit.z)
+  margin=min(abs(p.x)-cfg['route_half_width_m'] for p in points);ellipse=min((p.x/cfg['turn_radii'][0])**2+((-p.y-cfg['turn_centre'][1])/cfg['turn_radii'][1])**2 for p in points);highest=max(p.z for p in points);assert margin>0 and ellipse>1 and highest<-cfg['minimum_submergence_m'];assert min(heights)<-.025 and .03<max(heights)<cfg['maximum_exposure_m'];assert abs(highest-row['highest_vertex_m'])<2e-5 and abs(max(heights)-row['surface_range_m'][1])<2e-5
+  row['matrix']=[list(x) for x in o.matrix_world];proof.append(dict(name=o.name,margin=margin,ellipse=ellipse,highest=highest,exposure=max(heights)))
+ assert sha(target)==digest and not bpy.data.is_dirty;write('placements.json',data)
+ r=dict(result='REEF_BED_SOURCE_SAVED_REOPENED',pid=os.getpid(),source=str(target),sha256=digest,parent_sha256=base['source_sha256'],placements_sha256=sha(H/'placements.json'),objects=len(bpy.context.scene.objects),protected_objects_exact=len(before),old_reef_stones_exact=599,added_stones=len(data['rows']),vertices_checked=len(data['rows'])*288,minimum_route_margin_m=min(r['margin'] for r in proof),minimum_turn_equation=min(r['ellipse'] for r in proof),highest_vertex_m=max(r['highest'] for r in proof),maximum_exposure_m=max(r['exposure'] for r in proof),maximum_quaternion_component_error=max_q,meshes_reused=True,terrain_water_collision_unchanged=True,clean=True,native_visual_acceptance=False);write('source-manifest.json',r);write('source-recovery.json',dict(failure='Reopen validation compared lazy identity matrix snapshots taken before view-layer evaluation. Source had already saved and reopened correctly.',action='Verified every expected location/scale/quaternion, mesh and all80064transformed vertices; all8509previous objects exact. Corrected matrix sidecar after evaluation; no source bytes changed.',source_sha256_unchanged=digest,proof=proof));return r

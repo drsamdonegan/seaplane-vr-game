@@ -2211,5 +2211,17 @@ artifacts/islands/island_02/lagoon-volume-v001/*.rollback filter=lfs diff=lfs me
 docs/audits/new-island/2026-09-20-lagoon-volume/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-lagoon-volume/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-lagoon-volume/*.zip filter=lfs diff=lfs merge=lfs -text
+# AAA46 rejected seabed source and native evidence
+artifacts/islands/island_02/reef-bed-v001/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/reef-bed-v001/existing-reef.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/reef-bed-v001/placements*.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/reef-bed-v001/seabed-survey.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/reef-bed-v001/source-recovery.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/reef-bed-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/reef-bed-v001/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-20-reef-bed/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-20-reef-bed/source-recovery.json filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-20-reef-bed/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-20-reef-bed/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

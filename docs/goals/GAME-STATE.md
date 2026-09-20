@@ -10,7 +10,7 @@ includes the same combat source/assets. Combat code is still unrelated uncommitt
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; work resumed after combat release; AAA45 delivered.**
+Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA46 candidate rejected/restored; AAA45 delivered.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -36,7 +36,30 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA45 / BedBounce01 delivered, over AAA44 and existing combat.**
+**Current AAA46 / ReefBed01 REJECTED; AAA45 remains delivered.**
+Turn FAILURE after source/native1/3 seabed study. NI-AAA ACTIVE and unfinished.
+[Diagnosis/evidence](../audits/new-island/2026-09-20-reef-bed/README.md).
+278new pieces/18clusters passed source/native pose/route/depth checks but actual oblique
+and close views show dark flattened discs and separated spot clusters. Rejected before
+map save. Original599stones/all593actor fields restored exactly;216protected/31external
+hashes exact. No native packages changed. Blender13960/Unreal14688 closed; all owners
+and8000/9876listeners released. Production map29e95a86... and both launchers AAA45.
+ReefBed01 is retained rejected source only, SHA9c2abc3d...; never promote it. Initial
+lazy-matrix sidecar failure independently repaired without rewriting source. Read
+reef-bed-v001/AUTHORING.md. 49raw records/5viewed images retained (one data plot).
+Checkpoint proof: gates/mcp/aaa46-reef-bed-checkpoint/checkpoint-head-verified.json.
+
+**Next:** same seabed study, source/native1/3 already used. Prepare a SMALL source-led
+pilot of angular fractured bedrock and sand gaps, with separate native groups/material;
+do not enlarge smoothed shore-pebble prototypes again. Inspect available source rocks
+first. Current grain uses24cm projection and strong depth attenuation, no ambient fill;
+diagnose on the small pilot before full distribution. Keep599shore stones exact and
+use actual3000sample survey/vertex route19m/turn34x31m masks. Parent must be accepted
+BeachStones01 master2669dafe..., not rejected ReefBed01. Preserve18tree derivatives,
+BeachTufts02, accepted cliffs/materials, water, combat and navigation. Judge real pixels
+before performance/save/reopen/package. Broader canopy/beach/water and final review remain.
+
+**Delivered AAA45 / BedBounce01, over AAA44 and existing combat.**
 Retained lagoon PROGRESS; NI-AAA ACTIVE, unfinished. [Review/evidence](../audits/new-island/2026-09-20-lagoon-volume/README.md).
 Shaded sand more readable through water. Sea-hidden controls show broad dark shapes
 follow actual lit seabed/direct shadows. Two duplicate ground parents gain textured
