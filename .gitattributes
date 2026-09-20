@@ -2392,5 +2392,11 @@ artifacts/islands/island_02/coast-optics-v001/*.gz filter=lfs diff=lfs merge=lfs
 docs/audits/new-island/2026-09-21-coast-optics/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-coast-optics/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coast-optics/*.zip filter=lfs diff=lfs merge=lfs -text
+# AAA69 coast depth candidate retained unassigned
+artifacts/islands/island_02/coast-depth-v001/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/coast-depth-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-21-coast-depth/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-21-coast-depth/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-21-coast-depth/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

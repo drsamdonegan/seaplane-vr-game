@@ -1,0 +1,194 @@
+{
+  "result": "WATER_ABAB_METRICS_VERIFIED",
+  "phases": [
+    {
+      "material": "Baseline",
+      "frames": 600,
+      "statistics": {
+        "FrameTime": {
+          "median": 10.47255,
+          "p95": 10.755,
+          "maximum": 573.8085
+        },
+        "GameThreadTime": {
+          "median": 4.4018,
+          "p95": 4.8075,
+          "maximum": 572.8459
+        },
+        "RenderThreadTime": {
+          "median": 0.0003,
+          "p95": 0.0005,
+          "maximum": 0.001
+        },
+        "GPUTime": {
+          "median": 10.4384,
+          "p95": 10.7407,
+          "maximum": 13.3191
+        },
+        "GPU/Translucency": {
+          "median": 0.3318,
+          "p95": 0.342,
+          "maximum": 0.383
+        },
+        "RHI/DrawCalls": {
+          "median": 553.0,
+          "p95": 554.0,
+          "maximum": 554.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 953.8398,
+          "p95": 953.8398,
+          "maximum": 953.8398
+        },
+        "PhysicalUsedMB": {
+          "median": 10807.5273,
+          "p95": 10807.6289,
+          "maximum": 10828.4531
+        }
+      },
+      "csv": "aaa69-wateronly-cost-1-0.csv"
+    },
+    {
+      "material": "CoastExtinction02",
+      "frames": 600,
+      "statistics": {
+        "FrameTime": {
+          "median": 10.4208,
+          "p95": 10.7018,
+          "maximum": 14.4759
+        },
+        "GameThreadTime": {
+          "median": 4.30065,
+          "p95": 4.7946,
+          "maximum": 8.7063
+        },
+        "RenderThreadTime": {
+          "median": 0.0003,
+          "p95": 0.0005,
+          "maximum": 0.0016
+        },
+        "GPUTime": {
+          "median": 10.37045,
+          "p95": 10.7753,
+          "maximum": 12.545
+        },
+        "GPU/Translucency": {
+          "median": 0.3225,
+          "p95": 0.3296,
+          "maximum": 0.385
+        },
+        "RHI/DrawCalls": {
+          "median": 553.0,
+          "p95": 554.0,
+          "maximum": 554.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 953.8398,
+          "p95": 953.8398,
+          "maximum": 953.8398
+        },
+        "PhysicalUsedMB": {
+          "median": 10804.2539,
+          "p95": 10804.332,
+          "maximum": 10804.332
+        }
+      },
+      "csv": "aaa69-wateronly-cost-1-1.csv"
+    },
+    {
+      "material": "Baseline",
+      "frames": 600,
+      "statistics": {
+        "FrameTime": {
+          "median": 10.44015,
+          "p95": 10.7191,
+          "maximum": 14.119
+        },
+        "GameThreadTime": {
+          "median": 4.29075,
+          "p95": 4.7334,
+          "maximum": 8.5344
+        },
+        "RenderThreadTime": {
+          "median": 0.0002,
+          "p95": 0.0006,
+          "maximum": 0.0012
+        },
+        "GPUTime": {
+          "median": 10.39285,
+          "p95": 10.8376,
+          "maximum": 12.7509
+        },
+        "GPU/Translucency": {
+          "median": 0.3318,
+          "p95": 0.341,
+          "maximum": 0.3973
+        },
+        "RHI/DrawCalls": {
+          "median": 553.0,
+          "p95": 554.0,
+          "maximum": 554.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 953.8398,
+          "p95": 953.8398,
+          "maximum": 953.8398
+        },
+        "PhysicalUsedMB": {
+          "median": 10805.1133,
+          "p95": 10805.1133,
+          "maximum": 10805.1133
+        }
+      },
+      "csv": "aaa69-wateronly-cost-1-2.csv"
+    },
+    {
+      "material": "CoastExtinction02",
+      "frames": 600,
+      "statistics": {
+        "FrameTime": {
+          "median": 10.508199999999999,
+          "p95": 11.3741,
+          "maximum": 14.1638
+        },
+        "GameThreadTime": {
+          "median": 4.45775,
+          "p95": 5.9109,
+          "maximum": 8.7662
+        },
+        "RenderThreadTime": {
+          "median": 0.0003,
+          "p95": 0.0005,
+          "maximum": 0.0009
+        },
+        "GPUTime": {
+          "median": 10.46325,
+          "p95": 11.2958,
+          "maximum": 13.9571
+        },
+        "GPU/Translucency": {
+          "median": 0.3236,
+          "p95": 0.3308,
+          "maximum": 0.384
+        },
+        "RHI/DrawCalls": {
+          "median": 553.0,
+          "p95": 554.0,
+          "maximum": 554.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 953.8398,
+          "p95": 953.8398,
+          "maximum": 953.8398
+        },
+        "PhysicalUsedMB": {
+          "median": 10807.4961,
+          "p95": 10807.5508,
+          "maximum": 10807.5508
+        }
+      },
+      "csv": "aaa69-wateronly-cost-1-3.csv"
+    }
+  ],
+  "scope": "600 frames per phase at the same coast camera. Baseline/CoastExtinction02/Baseline/CoastExtinction02. Monoscopic editor; no headset or global performance claim."
+}
