@@ -1,0 +1,26 @@
+from pathlib import Path
+import json,hashlib,zipfile,shutil,subprocess
+H=Path(__file__).parent;R=H.parents[3];A=R/'docs/audits/new-island/2026-09-21-coast-shelf';B=Path('D:/SeaplaneVR-Authoring/new-island/art-native')
+def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def sha(p):
+    with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+assert not subprocess.check_output(['powershell','-NoProfile','-Command',"Get-Process | Where-Object { $_.ProcessName -match '^(UnrealEditor|Blender|SeaplaneVR)' } | Select-Object -ExpandProperty Id"],text=True).strip()
+assert read(H/'preservation.json')['result']=='COAST_TRIAL_PRESERVATION_PASS'
+assert read(H/'assets-verified-14756.json')['packages']==read(H/'assets-verified-21952.json')['packages']
+rows=[]
+for folder,name in read(H/'visual-review.json')['viewed'].items():
+    p=B/folder/name;dest=A/(folder+'-'+name);assert not dest.exists();shutil.copy2(p,dest);rows.append(dict(file=dest.name,source=str(p),sha256=sha(p),actually_viewed=True))
+folders=[('native/'+p.name,p) for p in sorted(B.glob('aaa67-*')) if p.is_dir()]+[('control/'+p.name,p) for p in sorted((R/'gates/mcp').glob('aaa67-coast-shelf-*')) if p.is_dir()]
+entries=[];archive=A/'raw-evidence.zip';assert not archive.exists()
+with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=3) as z:
+    for prefix,folder in folders:
+        for p in sorted(folder.rglob('*')):
+            if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc':
+                name=prefix+'/'+p.relative_to(folder).as_posix();z.write(p,name);entries.append(dict(file=name,sha256=sha(p),bytes=p.stat().st_size))
+with zipfile.ZipFile(archive) as z:
+    assert len(z.namelist())==len(entries)==len(set(z.namelist()))
+    for row in entries:
+        with z.open(row['file']) as f:assert hashlib.file_digest(f,'sha256').hexdigest()==row['sha256']
+(A/'evidence-manifest.json').write_text(json.dumps(dict(result='AAA67_EVIDENCE_RETAINED',archive=archive.name,sha256=sha(archive),entries=entries,viewed_images=rows,whole_goal_accepted=False),indent=2)+'\n')
+(H/'ownership-released.json').write_text(json.dumps(dict(result='ALL_OWNERS_RELEASED',blender=24208,native=[14756,21952],production_restored=True,whole_goal_accepted=False),indent=2)+'\n')
+print(dict(raw_records=len(entries),viewed=len(rows)))
