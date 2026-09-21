@@ -1,0 +1,97 @@
+{
+  "result": "PACKAGED_CAMERA_MOTION_VERIFIED",
+  "sequences": [
+    {
+      "kind": "wall",
+      "frames": 1200,
+      "distinct_verified_poses": 1,
+      "position_error_cm": 2.842170943040401e-14,
+      "direction_error": 3.202210379749104e-05,
+      "statistics": {
+        "FrameTime": {
+          "median": 5.6151,
+          "p95": 12.529,
+          "maximum": 193.0161
+        },
+        "GameThreadTime": {
+          "median": 0.8929,
+          "p95": 8.0135,
+          "maximum": 173.4508
+        },
+        "RenderThreadTime": {
+          "median": 2.25795,
+          "p95": 2.7566,
+          "maximum": 4.8097
+        },
+        "GPUTime": {
+          "median": 5.7237,
+          "p95": 15.6724,
+          "maximum": 168.4818
+        },
+        "RHI/DrawCalls": {
+          "median": 367.0,
+          "p95": 367.0,
+          "maximum": 367.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 2220.9727,
+          "p95": 2220.9727,
+          "maximum": 2220.9727
+        },
+        "PhysicalUsedMB": {
+          "median": 2571.74415,
+          "p95": 2583.5859,
+          "maximum": 2593.8281
+        }
+      },
+      "csv_sha256": "9bf29f4991f1e55308d6f460537b4c93e533d48319a6ca9841f99dd674e18175"
+    },
+    {
+      "kind": "waterline",
+      "frames": 1200,
+      "distinct_verified_poses": 150,
+      "position_error_cm": 0.01558770949486643,
+      "direction_error": 4.986122249517333e-05,
+      "statistics": {
+        "FrameTime": {
+          "median": 8.624500000000001,
+          "p95": 14.601,
+          "maximum": 249.2117
+        },
+        "GameThreadTime": {
+          "median": 0.99315,
+          "p95": 7.0234,
+          "maximum": 200.5459
+        },
+        "RenderThreadTime": {
+          "median": 2.4876,
+          "p95": 3.2253,
+          "maximum": 4.8969
+        },
+        "GPUTime": {
+          "median": 8.79975,
+          "p95": 19.7479,
+          "maximum": 218.0147
+        },
+        "RHI/DrawCalls": {
+          "median": 467.0,
+          "p95": 474.0,
+          "maximum": 478.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 2220.9727,
+          "p95": 2220.9727,
+          "maximum": 2220.9727
+        },
+        "PhysicalUsedMB": {
+          "median": 2608.98245,
+          "p95": 2617.8555,
+          "maximum": 2620.8125
+        }
+      },
+      "csv_sha256": "3a80e401de15e4e55f99cb55018007e449f6b279821e5386b90f53b76b0b2535"
+    }
+  ],
+  "scope": "Packaged monoscopic debug-camera sequence:180discrete poses per stationary wall/waterline and19image samples each. Chained small EXEC batches keep only a few deferred commands pending. No player/aircraft/input changes, flown route, stereo or full temporal acceptance. Native1200frame telemetry/path verifies positions and directions. Selected image samples are reviewed separately; frame timings include deferred command overhead.",
+  "whole_goal_accepted": false
+}

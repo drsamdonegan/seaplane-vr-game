@@ -1,0 +1,36 @@
+{
+  "feature": "NI-D12 reflected water caustics on lagoon cliff faces",
+  "centre_cm": [
+    243900,
+    325200
+  ],
+  "radius_fade_cm": [
+    21000,
+    27000
+  ],
+  "height_rise_cm": [
+    10,
+    65
+  ],
+  "height_fade_cm": [
+    450,
+    1350
+  ],
+  "view_fade_cm": [
+    18000,
+    34000
+  ],
+  "horizontal_tile_cm": 1600,
+  "vertical_tile_cm": 850,
+  "period_seconds": 14,
+  "strength": 1.25,
+  "colour": [
+    0.78,
+    0.96,
+    1.0
+  ],
+  "atlas": "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/T_ShallowCausticsAtlas.T_ShallowCausticsAtlas",
+  "atlas_source": "artifacts/environment/continuation/shallow-caustics-v2/T_ShallowCausticsAtlas.png",
+  "provenance": "Reuse original project-authored deterministic refraction-density atlas. No external imagery or generated texture.",
+  "scope": "Add localized reflected-light emissive contribution on the existing lower lagoon-facing limestone material only. Preserve every existing material output, geometry, water, lights, underwater caustics and home island."
+}
