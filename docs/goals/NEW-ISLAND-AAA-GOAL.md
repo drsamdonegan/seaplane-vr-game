@@ -43,6 +43,13 @@ scattered around the new island's outside circumference along the cliff faces.
 Use varied natural limestone masses, uneven spacing and partial submersion;
 preserve the arch entrance, offshore landing/approach and outward escape route.
 
+**Latest user direction, NI-D12 (2026-09-21):** add beautiful moving, flowing water
+caustics on the rock cliff faces: sunlight reflected from the lagoon should cast
+rippled light above the waterline. Use gentle organic motion, believable scale,
+soft height/distance fades and localized receivers. Preserve accepted rock detail,
+the home environment and the existing underwater caustics. Review actual moving
+Unreal views and the current playable delivery, not only a static shader preview.
+
 ## Accepted foundation and scope change
 
 The user states: “I am satisfied the island and jetty are in tact.” The construction phase
