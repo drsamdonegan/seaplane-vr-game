@@ -1,32 +1,59 @@
 # Resume NI-AAA
-Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and the single top NEW-ISLAND block in GAME-STATE.
+Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and GAME-STATE first.
 
-**AAA74 — leaf edge coverage saved in the integrated working scene.**
-Previous jetty-only response was NO PROGRESS for NI-AAA; resumed verified live21740.
-Native inspection found all10leaf materials had alpha-to-coverage disabled despite
-forward4xMSAA. This corrects the earlier LeafPolish assumption that coverage was active.
-Property-only Coverage01 thins distant crowns and is rejected. CoverageEdge02 centres
-a derivative-width mask transition on the original cutoff, preserving fuller crowns.
-One Custom node/material, no extra texture samples. Original graph nodes/other outputs,
-textures, 607actors/poses/geometry/LODs, water, lighting and18.5m jetty preserved.
-39leaf bindings/1337plants changed;20versioned materials saved,10selected/10rollback.
-Working map: /Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/L_Island02LeafSilhouette01
-SHA 3891fd481f7fc48009c2d45f6ed54ec7bb28712a37006c165d89e05567c4140c;607actors.
-Saved/reopened21740;fresh24244 verified complete world and20material hashes/graphs.
-Recompilation dirtied new trial materials; explicit bounded save recovered this, with
-old/new hashes retained. Both owners restored production and closed; no Blender/C++/BP.
-7stills and7sampled motion frames viewed,105motion frames retained. Close repeated leaf
-shapes/near-far density remain; no final canopy/temporal/stereo/reference acceptance.
-ABAB600frames GPU medians21.528/21.532/21.736/21.676ms,draws501allphases.
-No consistent incremental GPU cost; close view remains expensive, not VR90 acceptance.
-Protected sources/maps,31external,19unrelated tracked files and both launchers exact.
-Playable remainsAAA66 new-island-canopy-1; this is a saved working revision only.
-Existing CustomDepthWorldUnits debug shader error and motion cleanup202 retained.
-**Next:** use this complete607actor map. Resolve NI-V56-BED-01 coast clarity/skirt by
-comparing retained ColumnShelf03 and ClearShelf04 in the full scene, then verify actual
-arrival/taxi/escape and package a coherent result. Do not repeat global water darkening,
-blind resculpting of the probed sunlit shelf cap, or further tiny leaf shader trials.
-NI-V56-CANOPY-01 remains open for close shape/transition/cost; retain current geometry.
-Beach/camp/final reference review remain open. Read leaf-silhouette-v001/AUTHORING.md and
-[review/evidence](../audits/new-island/2026-09-21-leaf-silhouette/README.md).
-NI-AAA ACTIVE; PROGRESS; no blocker.
+**AAA75 — integrated island delivered to both launchers; NI-AAA ACTIVE / PROGRESS.**
+The canonical production map now contains the coherent 607-actor scene: fractured
+shelf03 with ColumnShelf03 water, 12 beach talus rocks and 39 CoverageEdge02 leaf
+bindings across 1,337 plants. The 18.5 m jetty retains its 82 uneven split boards.
+No new jetty resizing this pass; clarification about a further reduction remains
+unanswered. Continue independent art work, and do not halve it again by assumption.
+
+Full-scene comparisons rejected RayTransmission01 (exposes angular deep seabed) and
+PathTransmission02 (loses rock clarity). Their four saved, fresh-verified assets remain
+unassigned. Retain ColumnShelf03; the coastal transition is still visibly unfinished.
+Production SHA: 8efd414759c3f5862ad1e2eee5f09ddf8dfdb6452ebdffe64f462f1d61c36733.
+BuiltData SHA: 148e438ff455bf0e38e27abe7cba44cdf4364ba0e2d22675b210fd6b03b11589.
+Original 5a708f1c and pre-reflection c023b61b maps remain in coast-finish-v001 rollback.
+
+Build1 was rejected after its actual home screenshot showed an unbuilt reflection
+capture. Merely restoring BuiltData did not associate it with the promoted map.
+Native Build Reflection Captures plus explicit same-map save/reopen repaired this;
+all 607 observed actors/components and original BuiltData bytes remained unchanged.
+Fresh editor 20304 verified the production map, 20 leaf graphs and four trial assets.
+Build2 includes all 619 required dependencies, including BuiltData. Full source,
+cook, staged/archive hashes were reverified after packaged review.
+Both launchers now select D:/SeaplaneVR-Builds/new-island-integrated-2/archive/Windows.
+Package receipt SHA: 2f864f1cae4477e0fd564e4e6e9fac2c652768bb797e2636c9280e5fd77eb981.
+The previous AAA66 archive remains intact.
+
+All nine packaged static views were inspected; each has 600 verified CSV frames.
+GPU medians span 10.017–14.347 ms at desktop 1600x900 D3D11/SM5. Startup confirms
+one explorer, one independent aircraft, home gangway BOARD and the 24-part rival.
+These are startup/diagnostic checks, not a walked, boarded or flown arrival.
+Art-map PIE exposed the gangway's production-map-name dependency; canonical PIE
+restored BOARD, but normal resume stayed suspended. No input guard was bypassed.
+Bulk-DEFER motion1 completed but was rejected for excessive command overhead.
+Chained motion2 completed 360 camera calls / 38 images; ten samples were inspected.
+Both 1,200-frame CSV paths verify 150 distinct poses. GPU medians 10.399/10.426 ms;
+p95 18.454/18.559 ms includes command/screenshot overhead. No stereo, 90 Hz,
+continuous temporal, aircraft passage or final AAA/reference acceptance is claimed.
+
+All editor/runtime/Blender owners and native MCP listeners are released. No C++,
+Blueprint, Blender or source mesh changes this pass. All 541 protected pin rows
+(declared production map excepted), 31 external and 19 unrelated files preserved.
+Six older audits moved to verified D-backed junctions to recover about 1.4 GB.
+Seven build-generated unrelated files were restored exactly. A mapped generated
+CookerOpenOrder log required an in-place rename before restoring its original;
+generated bytes are retained. No unrelated process was terminated.
+
+**Next:** continue from canonical L_IslandJourney_V1, not an earlier study map.
+Resolve NI-V56-BED-01: the hard turquoise/deep-blue boundary, conspicuous shelf band
+and angular deeper skirt seen in packaged coast_entrance and aerial orbit. Diagnose
+the responsible surface/mask in this complete scene before another isolated change;
+do not repeat global water darkening or blindly resculpt the probed sunlit shelf cap.
+Then address NI-V56-CANOPY-01: repeated close leaf shapes, near/far density and cost,
+while preserving the accepted cliffs and present geometry. Beach/camp integration,
+actual packaged landing/taxi/escape, final reference review and stereo remain open.
+Use the inspected scene for further art rather than restarting old construction tests.
+Evidence: docs/audits/new-island/2026-09-21-integrated-delivery/README.md and
+artifacts/islands/island_02/coast-finish-v001/AUTHORING.md. No blocker.
