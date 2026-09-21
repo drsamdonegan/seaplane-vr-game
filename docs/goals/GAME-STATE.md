@@ -12,39 +12,42 @@ Headset handling remains for physical playtest. All owners released.
 
 Updated 2026-09-21. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA75 integrated foliage/beach/coast package selected; coastal transitions and close canopy remain open.**
 
-**AAA78 — arch recess authored and tested; rejected for production. NI-AAA ACTIVE.**
-Blender17608 saved/reopened a new ArchRecess01 source from the guarded AAA77
-proposal. 1188 vertices/2753 faces move laterally at most1.199573m; protected
-above-water faces, Z/topology/roles and8508 other objects remain exact. Serial
-Unreal5104 imported the terrain and paired bathymetry; fresh14368 verified all
-four saved native packages. Both restored the exact607-actor production world
-and closed. All owners/listeners released. No production map/package changes.
+**AAA79 — optical path trials saved; NI-AAA ACTIVE / PROGRESS.**
+Previous AAA78 rejected the deep arch recess; this pass traced the actual visible
+boundary. Six native2038x788/FOV90 pixel rays hit Continuous69 while columns at
+their sea-surface intersections hit EntranceApron01. Viewing paths10.97–37.15m
+differ from columns11.81–13.96m. Existing shader mixes these measurements.
 
-Native position/UV/section/color fidelity passed; packed normals max.3891deg.
-45 protected collision rays remain exact;8 changed shallow rays match source.
-Six center/entrance/water-hidden stills show insufficient visible improvement:
-the diagonal entrance boundary and pillar-aligned turquoise region remain.
-Most displacement is around14m deep; shallow clearance gains max2.247cm.
-Only21 combined atlas depth pixels and3 encoded pixels change. Do NOT promote
-this candidate as a seam fix. No new motion/performance/played acceptance.
+Eight new assets retain four trials: OpticalPath12, RefractedPath13, ClearDepth14,
+Transmission15. The last uses a16-step/five-bisection refracted bathymetry path for
+scattering and the longer actual/refracted path for absorption. Its arch approach
+is smoother, but outer angular colour joins remain and near-beach/jetty clarity
+regresses. Saved comparison candidate only; NOT promoted. Keep ColumnShelf03 and
+AAA75 integrated-2 production selected. No source geometry, C++/Blueprint or map
+change. Jetty remains18.5m/82uneven split boards; do not shorten it again.
 
-541 protected pin rows,31external files,19unrelated files and both selectors
-remain exact. Production map8efd4147 and integrated-2 package stay selected.
-User jetty request is already delivered:37m to18.5m,82split/uneven boards;
-do not halve again. No C++/Blueprint change; combat remains unrelated work.
-Evidence: artifacts/islands/island_02/arch-recess-v001/AUTHORING.md and
-docs/audits/new-island/2026-09-21-arch-recess. Initial launch inventory carries
-stale AAA77 metadata; baseline.json parentcab2c802 is authoritative; fresh
-launch metadata is corrected. This pass narrows a failed geometry hypothesis,
-not a delivered visual improvement or final AAA acceptance.
+Twenty stills plus actual viewport inspected; one unsettled PassageHit10 image has
+absent water and is rejected as comparison evidence. Two16s editor approaches:
+53images each, samples008/025/045 inspected from each. No played/stereo/complete
+temporal acceptance. ABAB600frames: GPU medians12.503/12.4999/12.458/12.64315ms;
+translucency.1895/.2171/.1894/.2181ms (about.028ms added here). First baseline
+frame-time653.104ms hitch retained. No desktop timings claimed as VR90 proof.
 
-**Next:** identify the actual visible seam with native viewport pixels and
-screen-to-world traces before more geometry changes. Editor viewport aspect
-differs from1280x900 high-res captures; do not assume matching projection.
-Separate water optics from visible substrate faces. Do not repeat the deep
-corner recess just because technical checks pass. Keep accepted above-water
-cliffs and current ColumnShelf03. Close canopy, beach/camp, coastal collar,
-actual arrival/taxi and final reference/stereo acceptance remain open.
+Serial Unreal7764 and fresh24136 verify18packages (eight new), exact graphs,
+parents and bytes; both restore the607-actor production world, reload and close.
+All owners/listeners released.541pins/31external/19unrelated/two selectors exact.
+Transient missing-BedTex warnings during graph construction resolved after wiring;
+fresh owner reports no new trial failure. Existing engine CustomDepthWorldUnits
+D3D11 debug-shader errors remain. No fresh gameplay/home-view/package claim.
+
+**Next:** use coast-boundary-v001/AUTHORING.md and Transmission15 as a comparison.
+Recover near-beach/jetty transmission without reintroducing the arch edge: measure
+shallow columns and distinguish refracted scattering from grazing background-ray
+opacity; assess a smooth depth-dependent transmission treatment. Do not accept
+opaque shallows, redo deep arch deformation or blindly tune global tint. The
+background image still uses pixel-normal offset, not the new refracted ray.
+Outer collar, close canopy, beach/camp, actual arrival/taxi and final reference/
+stereo remain open. Evidence:docs/audits/new-island/2026-09-21-coast-boundary.
 
 **AAA76 — passage-depth experiment saved/fresh-verified; NI-AAA ACTIVE / PROGRESS.**
 Previous AAA75 turn delivered the integrated scene. This pass isolated the coastal
