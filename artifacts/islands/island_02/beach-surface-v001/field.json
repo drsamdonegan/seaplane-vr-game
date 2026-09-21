@@ -1,0 +1,92 @@
+{
+  "result": "NATIVE_COAST_DISTANCE_FIELD_ENCODED",
+  "rays": 16384,
+  "water_samples": 3659,
+  "grid_size": [
+    128,
+    128
+  ],
+  "local_min_m": [
+    -120,
+    45
+  ],
+  "local_extent_m": [
+    240,
+    230
+  ],
+  "distance_range_m": [
+    0,
+    32
+  ],
+  "encoding": "linear R8, distance_m=R*32; bilinear clamp; y increases down image",
+  "controls": [
+    {
+      "requested_local_m": [
+        0,
+        160
+      ],
+      "sampled_local_m": [
+        -0.9375,
+        159.1015625
+      ],
+      "distance_m": 0.0
+    },
+    {
+      "requested_local_m": [
+        0,
+        210
+      ],
+      "sampled_local_m": [
+        -0.9375,
+        209.4140625
+      ],
+      "distance_m": 0.0
+    },
+    {
+      "requested_local_m": [
+        0,
+        232
+      ],
+      "sampled_local_m": [
+        -0.9375,
+        232.7734375
+      ],
+      "distance_m": 0.0
+    },
+    {
+      "requested_local_m": [
+        -28,
+        237
+      ],
+      "sampled_local_m": [
+        -27.1875,
+        236.3671875
+      ],
+      "distance_m": 15.436361294035587
+    },
+    {
+      "requested_local_m": [
+        -70,
+        180
+      ],
+      "sampled_local_m": [
+        -70.3125,
+        180.6640625
+      ],
+      "distance_m": 16.63310422771408
+    },
+    {
+      "requested_local_m": [
+        70,
+        180
+      ],
+      "sampled_local_m": [
+        70.3125,
+        180.6640625
+      ],
+      "distance_m": 26.797786063229644
+    }
+  ],
+  "sha256": "3ae1d254d0799a5a4a0f424aa28bfb094bfb5b69029b49eb597b4e328ac718a8",
+  "limitations": "Top-down main-terrain samples, finite grid, restricted inner lagoon; approximation to horizontal separation, not physical reflected-light transport. Rebuild if terrain or water elevation changes."
+}

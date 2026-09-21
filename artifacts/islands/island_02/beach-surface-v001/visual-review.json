@@ -1,0 +1,63 @@
+{
+  "result": "BEACH_LIGHT_NATIVE_VISUALLY_REVIEWED",
+  "decision": "retain_for_integration",
+  "images": [
+    {
+      "path": "docs/audits/new-island/2026-09-22-beach-light/aaa98-original-detail-1-beach_detail.png",
+      "sha256": "7329632b3c0995fabf10031453a46d9022fe1b32ee7228a896b79a6720bf1383",
+      "actually_inspected": true
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-22-beach-light/aaa98-candidate-detail-1-beach_detail.png",
+      "sha256": "3864c944e01a75500b11f94b25f25d6b350eb73627b6f048a2434ab35b8242a9",
+      "actually_inspected": true
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-22-beach-light/aaa98-original-shore-1-shore.png",
+      "sha256": "e5316631563710e553691ae8efeb07bd61b1fa1a327ade6c5c223ed0610353ee",
+      "actually_inspected": true
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-22-beach-light/aaa98-candidate-shore-1-shore.png",
+      "sha256": "8e45e047ffba1aeb4dfed23e3c2e248e7916f5335144b6796213c132654a6385",
+      "actually_inspected": true
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-22-beach-light/aaa98-original-beach-1-beach_to_water.png",
+      "sha256": "61a7498a30f0fc106ee74d51887db453aea64990e71ac027e8e50596eb8b0c6b",
+      "actually_inspected": true
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-22-beach-light/aaa98-candidate-beach-1-beach_to_water.png",
+      "sha256": "3e502f269a8c07947d46149a188931ae9c8d0e0c712b9144910f97da1fb05fd9",
+      "actually_inspected": true
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-22-beach-light/aaa98-fresh-shore-1-shore.png",
+      "sha256": "e8409099c517a636c2c3c1700f98136bb4172fb87803aaa60fbcd44d86d8f362",
+      "actually_inspected": true
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-22-beach-light/aaa98-shore-motion-1-native-000.png",
+      "sha256": "3dff88a4fe2c46abea8e43b3c377b7737083b2d6fd8f2c68c6198233ac583421",
+      "actually_inspected": true
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-22-beach-light/aaa98-shore-motion-1-native-021.png",
+      "sha256": "736414e2dbdfd772cd1bfa9dc6ea832fe074e83ea14d0778417e40a7ff44d5bd",
+      "actually_inspected": true
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-22-beach-light/aaa98-shore-motion-1-native-042.png",
+      "sha256": "f5251f92ce88b62b307545976ad8d5500a867312faaf5d9c377b9ddb90896ffe",
+      "actually_inspected": true
+    }
+  ],
+  "assessment": "Matched close and shore pairs soften excessive reflected light behind dry beach while keeping bright flowing patterns next to water. Beach-to-water pair preserves the main lagoon and arch appearance. Fresh saved shore reproduces the candidate. Actual moving000/021/042 samples show stable receiver placement and changing pattern shapes; sparse samples only.",
+  "limitations": [
+    "Artistic distance proxy, not a physical caustic transport solver",
+    "No new packaged/played/stereo acceptance",
+    "Broader beach/shallows/canopy/light reference parity remains incomplete"
+  ],
+  "whole_goal_accepted": false
+}
