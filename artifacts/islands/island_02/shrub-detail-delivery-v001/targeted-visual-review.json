@@ -1,0 +1,22 @@
+{
+  "result": "RETAIN_FINE_UNDERSTOREY_FOR_DELIVERY",
+  "actual_images_inspected": [
+    "aaa105-targeted-close-1/shrub_close.png",
+    "aaa105-targeted-whole-1/whole_island.png",
+    "aaa105-targeted-motion-1/native-004.png",
+    "aaa105-targeted-motion-1/native-020.png",
+    "aaa105-targeted-motion-1/native-036.png"
+  ],
+  "observations": [
+    "Close small shrub retains fine separate leaves; larger ledge tree silhouettes unchanged.",
+    "Aerial canopy and lagoon composition consistent.",
+    "Three actual moving-camera samples reviewed; final sample includes visible dither on right-hand ledge tree during transition. This remains a temporal-review limitation, not a complete motion/stereo acceptance."
+  ],
+  "decision": "Retain finer LOD2 leaves on420small understorey plants in3groups. Larger589shrubs retain previous full LOD geometry. Native aerial ABAB shows no consistent added cost; packaged cost must still be checked.",
+  "performance": [
+    0.09424999999999883,
+    -0.044449999999999434
+  ],
+  "rejected": "All1009fine shrubs added approximately1ms packaged aerial GPU. Range02 .03 far-LOD threshold did not recover it consistently and is not selected.",
+  "whole_goal_accepted": false
+}

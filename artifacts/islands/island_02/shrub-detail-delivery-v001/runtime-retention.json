@@ -1,0 +1,27 @@
+{
+  "result": "RETAIN_TARGETED_SHRUB_DELIVERY",
+  "decision": "Retain finer LOD2 on420small understorey plants only. Packaged close image preserves finer leaves; wide/home scenes visually consistent. Aerial regression of all1009plant candidate recovered. No frame-budget or complete temporal/stereo acceptance.",
+  "pairs": [
+    {
+      "view": "shrub_close",
+      "old_gpu_ms": 11.9777,
+      "new_gpu_ms": 11.97265,
+      "delta_ms": -0.005050000000000665
+    },
+    {
+      "view": "whole_island",
+      "old_gpu_ms": 11.2108,
+      "new_gpu_ms": 11.2517,
+      "delta_ms": 0.040899999999998826
+    }
+  ],
+  "inspected_views": [
+    "shrub_close",
+    "whole_island",
+    "inner_wall",
+    "home_water"
+  ],
+  "whole_goal_accepted": false,
+  "motion_result": "1200telemetry-verified frames,150distinctposes;actualimages000/090/179 inspected. MaxFrameTime213.8475ms/GPU171.6596ms retained; diagnosticcommand overhead, not stable90Hz.",
+  "delivery": "Currentpackage integrity, preservation, startup and motion evidence pass; both launchers select new-island-shrub-detail-4."
+}

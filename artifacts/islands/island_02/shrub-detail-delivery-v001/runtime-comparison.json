@@ -1,0 +1,77 @@
+{
+  "result": "MATCHED_RUNTIME_VIEWS_COMPARED",
+  "pairs": [
+    {
+      "view": "shrub_close",
+      "baseline_gpu_median_ms": 11.99715,
+      "candidate_gpu_median_ms": 11.97265,
+      "gpu_delta_ms": -0.024499999999999744,
+      "baseline_frame_max_ms": 16.6426,
+      "candidate_frame_max_ms": 16.5796
+    },
+    {
+      "view": "whole_island",
+      "baseline_gpu_median_ms": 11.1836,
+      "candidate_gpu_median_ms": 11.2517,
+      "gpu_delta_ms": 0.06809999999999938,
+      "baseline_frame_max_ms": 15.3091,
+      "candidate_frame_max_ms": 15.1841
+    },
+    {
+      "comparison_run": "runtime-shrub-matched-old-2",
+      "view": "shrub_close",
+      "baseline_gpu_median_ms": 11.9777,
+      "candidate_gpu_median_ms": 11.97265,
+      "gpu_delta_ms": -0.005050000000000665,
+      "baseline_frame_max_ms": 16.3083,
+      "candidate_frame_max_ms": 16.5796
+    },
+    {
+      "comparison_run": "runtime-shrub-matched-old-2",
+      "view": "whole_island",
+      "baseline_gpu_median_ms": 11.2108,
+      "candidate_gpu_median_ms": 11.2517,
+      "gpu_delta_ms": 0.040899999999998826,
+      "baseline_frame_max_ms": 15.2774,
+      "candidate_frame_max_ms": 15.1841
+    },
+    {
+      "comparison_run": "runtime-shrub-matched-new-1",
+      "view": "shrub_close",
+      "baseline_gpu_median_ms": 12.0729,
+      "candidate_gpu_median_ms": 11.97265,
+      "gpu_delta_ms": -0.10025000000000084,
+      "baseline_frame_max_ms": 16.5202,
+      "candidate_frame_max_ms": 16.5796
+    },
+    {
+      "comparison_run": "runtime-shrub-matched-new-1",
+      "view": "whole_island",
+      "baseline_gpu_median_ms": 12.18245,
+      "candidate_gpu_median_ms": 11.2517,
+      "gpu_delta_ms": -0.9307499999999997,
+      "baseline_frame_max_ms": 16.1592,
+      "candidate_frame_max_ms": 15.1841
+    },
+    {
+      "comparison_run": "runtime-shrub-review-1",
+      "view": "shrub_close",
+      "baseline_gpu_median_ms": 11.988,
+      "candidate_gpu_median_ms": 11.97265,
+      "gpu_delta_ms": -0.015349999999999753,
+      "baseline_frame_max_ms": 16.5598,
+      "candidate_frame_max_ms": 16.5796
+    },
+    {
+      "comparison_run": "runtime-shrub-review-1",
+      "view": "whole_island",
+      "baseline_gpu_median_ms": 12.3105,
+      "candidate_gpu_median_ms": 11.2517,
+      "gpu_delta_ms": -1.0587999999999997,
+      "baseline_frame_max_ms": 16.1788,
+      "candidate_frame_max_ms": 15.1841
+    }
+  ],
+  "scope": "Current420plant targeted candidate compared with two prior-build captures and two all1009plant candidate captures;600native-pose-verified frames/view. Current startsclose/whole matching both two-view old runs and the matched V1 run. Original four-view V1 sequence included innerwall beforewhole. Same1600x900D3D11SM5 mono; not90Hz VR.",
+  "whole_goal_accepted": false
+}
