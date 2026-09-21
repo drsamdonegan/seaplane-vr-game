@@ -1,0 +1,163 @@
+{
+  "result": "UNDERSTOREY_ABAB_SUMMARIZED",
+  "phases": [
+    {
+      "candidate": false,
+      "frames": 600,
+      "csv": "aaa91-timing-1-0.csv",
+      "sha256": "0d5db4834dd46cce6d0cac4d31ecc3b2367d926529561a57a2f485c06dce55e7",
+      "metrics": {
+        "GPUTime": {
+          "median": 14.9904,
+          "p95": 16.8264,
+          "maximum": 2578.002
+        },
+        "FrameTime": {
+          "median": 15.0239,
+          "p95": 15.6813,
+          "maximum": 2606.9109
+        },
+        "RHI/DrawCalls": {
+          "median": 700.0,
+          "p95": 702.0,
+          "maximum": 720.0
+        },
+        "GPU/Basepass": {
+          "median": 5.0852,
+          "p95": 5.1405,
+          "maximum": 27.9614
+        },
+        "GPU/ShadowDepths": {
+          "median": 3.2604,
+          "p95": 3.285,
+          "maximum": 18.5508
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1372.0469,
+          "p95": 1375.4219,
+          "maximum": 1375.4219
+        }
+      }
+    },
+    {
+      "candidate": true,
+      "frames": 600,
+      "csv": "aaa91-timing-1-1.csv",
+      "sha256": "2b62e5b3271d6935c60dfcc442e1af44ce2823d1c5630a1a684d9b1c2b12fb4c",
+      "metrics": {
+        "GPUTime": {
+          "median": 15.8176,
+          "p95": 16.0953,
+          "maximum": 18.9173
+        },
+        "FrameTime": {
+          "median": 15.852450000000001,
+          "p95": 16.1401,
+          "maximum": 19.6355
+        },
+        "RHI/DrawCalls": {
+          "median": 700.0,
+          "p95": 702.0,
+          "maximum": 720.0
+        },
+        "GPU/Basepass": {
+          "median": 5.68525,
+          "p95": 5.7303,
+          "maximum": 5.802
+        },
+        "GPU/ShadowDepths": {
+          "median": 3.4037,
+          "p95": 3.4181,
+          "maximum": 3.457
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1370.9844,
+          "p95": 1374.3594,
+          "maximum": 1374.3594
+        }
+      }
+    },
+    {
+      "candidate": false,
+      "frames": 600,
+      "csv": "aaa91-timing-1-2.csv",
+      "sha256": "0e601ad30028875a74f6584ab0a358c1e48a3f9dd36f9a2698cf5403156e3aa3",
+      "metrics": {
+        "GPUTime": {
+          "median": 14.7333,
+          "p95": 15.7061,
+          "maximum": 32.4168
+        },
+        "FrameTime": {
+          "median": 14.76895,
+          "p95": 15.3778,
+          "maximum": 31.142
+        },
+        "RHI/DrawCalls": {
+          "median": 700.0,
+          "p95": 702.0,
+          "maximum": 720.0
+        },
+        "GPU/Basepass": {
+          "median": 5.0944,
+          "p95": 5.1466,
+          "maximum": 6.2443
+        },
+        "GPU/ShadowDepths": {
+          "median": 3.2645,
+          "p95": 3.2953,
+          "maximum": 3.6414
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1372.0469,
+          "p95": 1375.4219,
+          "maximum": 1375.4219
+        }
+      }
+    },
+    {
+      "candidate": true,
+      "frames": 600,
+      "csv": "aaa91-timing-1-3.csv",
+      "sha256": "3e5844da07948be004923615bc564df0ad2acc4ad4a071ad3a0b8a54af869bb0",
+      "metrics": {
+        "GPUTime": {
+          "median": 15.7699,
+          "p95": 16.384,
+          "maximum": 18.1218
+        },
+        "FrameTime": {
+          "median": 15.79865,
+          "p95": 16.3595,
+          "maximum": 19.3904
+        },
+        "RHI/DrawCalls": {
+          "median": 700.0,
+          "p95": 702.0,
+          "maximum": 721.0
+        },
+        "GPU/Basepass": {
+          "median": 5.6412,
+          "p95": 5.7026,
+          "maximum": 5.7447
+        },
+        "GPU/ShadowDepths": {
+          "median": 3.3731,
+          "p95": 3.4027,
+          "maximum": 3.412
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1370.9844,
+          "p95": 1374.3594,
+          "maximum": 1374.3594
+        }
+      }
+    }
+  ],
+  "paired_gpu_median_delta_ms": [
+    0.8272000000000013,
+    1.0366
+  ],
+  "scope": "Same fixed aerial camera, native mono editor timing. Phase camera checked; CSV does not prove every frame camera. Raw hitches retained; not headset90Hz acceptance.",
+  "whole_goal_accepted": false
+}

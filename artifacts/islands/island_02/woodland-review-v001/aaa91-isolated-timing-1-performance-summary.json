@@ -1,0 +1,163 @@
+{
+  "result": "UNDERSTOREY_ABAB_SUMMARIZED",
+  "phases": [
+    {
+      "candidate": false,
+      "frames": 600,
+      "csv": "aaa91-isolated-timing-1-0.csv",
+      "sha256": "58552f1a295bd180cafd637981594fac4612af27faaa435e55789ae18f8274ad",
+      "metrics": {
+        "GPUTime": {
+          "median": 14.805399999999999,
+          "p95": 15.1067,
+          "maximum": 25.2269
+        },
+        "FrameTime": {
+          "median": 14.83375,
+          "p95": 15.1375,
+          "maximum": 51.0019
+        },
+        "RHI/DrawCalls": {
+          "median": 713.0,
+          "p95": 719.0,
+          "maximum": 733.0
+        },
+        "GPU/Basepass": {
+          "median": 5.118,
+          "p95": 5.166,
+          "maximum": 5.2153
+        },
+        "GPU/ShadowDepths": {
+          "median": 3.288,
+          "p95": 3.3055,
+          "maximum": 3.5113
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1285.2031,
+          "p95": 1285.4531,
+          "maximum": 1285.4531
+        }
+      }
+    },
+    {
+      "candidate": true,
+      "frames": 600,
+      "csv": "aaa91-isolated-timing-1-1.csv",
+      "sha256": "01b67b7c875f2e4da7c798c108f71bf1d075abb34d173bebea9c2169df5e741f",
+      "metrics": {
+        "GPUTime": {
+          "median": 15.051,
+          "p95": 15.3078,
+          "maximum": 17.4827
+        },
+        "FrameTime": {
+          "median": 15.0989,
+          "p95": 15.3704,
+          "maximum": 18.8368
+        },
+        "RHI/DrawCalls": {
+          "median": 761.0,
+          "p95": 762.0,
+          "maximum": 781.0
+        },
+        "GPU/Basepass": {
+          "median": 5.25515,
+          "p95": 5.2992,
+          "maximum": 5.5593
+        },
+        "GPU/ShadowDepths": {
+          "median": 3.2911,
+          "p95": 3.3004,
+          "maximum": 3.3045
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1285.2031,
+          "p95": 1285.2031,
+          "maximum": 1285.2031
+        }
+      }
+    },
+    {
+      "candidate": false,
+      "frames": 600,
+      "csv": "aaa91-isolated-timing-1-2.csv",
+      "sha256": "43a4ea4fd86cee394502290f4543bfff300a88de527c65324fc81f3da85c3101",
+      "metrics": {
+        "GPUTime": {
+          "median": 14.7196,
+          "p95": 16.5725,
+          "maximum": 18.5189
+        },
+        "FrameTime": {
+          "median": 14.76405,
+          "p95": 15.377,
+          "maximum": 18.3346
+        },
+        "RHI/DrawCalls": {
+          "median": 713.0,
+          "p95": 714.0,
+          "maximum": 733.0
+        },
+        "GPU/Basepass": {
+          "median": 5.0903,
+          "p95": 5.1323,
+          "maximum": 5.4825
+        },
+        "GPU/ShadowDepths": {
+          "median": 3.2757,
+          "p95": 3.2809,
+          "maximum": 3.3086
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1285.2031,
+          "p95": 1285.2031,
+          "maximum": 1285.2031
+        }
+      }
+    },
+    {
+      "candidate": true,
+      "frames": 600,
+      "csv": "aaa91-isolated-timing-1-3.csv",
+      "sha256": "ca6f1a3af03cbc9de30b95d2b520a73b10b8bbf10ad7e5b89aeff6cf0d45540b",
+      "metrics": {
+        "GPUTime": {
+          "median": 15.0511,
+          "p95": 15.3201,
+          "maximum": 17.2522
+        },
+        "FrameTime": {
+          "median": 15.0893,
+          "p95": 15.3784,
+          "maximum": 18.5859
+        },
+        "RHI/DrawCalls": {
+          "median": 761.0,
+          "p95": 763.0,
+          "maximum": 780.0
+        },
+        "GPU/Basepass": {
+          "median": 5.2644,
+          "p95": 5.3043,
+          "maximum": 5.6003
+        },
+        "GPU/ShadowDepths": {
+          "median": 3.2963,
+          "p95": 3.3014,
+          "maximum": 3.3331
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1251.8281,
+          "p95": 1285.2031,
+          "maximum": 1285.2031
+        }
+      }
+    }
+  ],
+  "paired_gpu_median_delta_ms": [
+    0.24560000000000137,
+    0.33150000000000013
+  ],
+  "scope": "Same fixed aerial camera, native mono editor timing. Phase camera checked; CSV does not prove every frame camera. Raw hitches retained; not headset90Hz acceptance.",
+  "whole_goal_accepted": false
+}
