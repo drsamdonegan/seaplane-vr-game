@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('REFLECTED_CAUSTICS1_'):
+    if mode.startswith('LAGOON_SUNLIGHT1_'):
+        sub='lagoon-sunlight-v001';mode=mode.removeprefix('LAGOON_SUNLIGHT1_')
+    elif mode.startswith('REFLECTED_CAUSTICS1_'):
         sub='reflected-caustics-v001';mode=mode.removeprefix('REFLECTED_CAUSTICS1_')
     elif mode.startswith('LAGOON_LOAD1_'):
         sub='lagoon-load-v001';mode=mode.removeprefix('LAGOON_LOAD1_')

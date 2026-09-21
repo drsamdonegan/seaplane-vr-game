@@ -1,0 +1,31 @@
+{
+  "decision": "retain_for_integration",
+  "observed": "Native waterline, aerial and jetty-shore A/B views show deeper sheltered water under the actual cliff shadow; sunlit turquoise and existing reflection patterns remain. Improvement is clearest at shore and aerial. It does not resolve the entrance contrast defect or overall AAA target.",
+  "native_stills_viewed": [
+    "aaa96-original-waterline-1/waterline.png",
+    "aaa96-candidate-waterline-1/waterline.png",
+    "aaa96-original-aerial-1/aerial.png",
+    "aaa96-candidate-aerial-1/aerial.png",
+    "aaa96-original-shore-1/shore.png",
+    "aaa96-candidate-shore-1/shore.png",
+    "aaa96-fresh-shore-1/shore.png"
+  ],
+  "motion_samples_viewed": [
+    "aaa96-candidate-motion-1/native-000.png",
+    "aaa96-candidate-motion-1/native-020.png",
+    "aaa96-candidate-motion-2/native-000.png",
+    "aaa96-candidate-motion-2/native-018.png",
+    "aaa96-candidate-motion-2/native-036.png"
+  ],
+  "rejected_camera": "First motion path began inside the left terrain at local[-65,158,1.4]; first image exposes backfaces. Rejected as movement evidence. Corrected to the previously verified in-basin path[-16,143,1.4] -> [14,193,1.4]. No geometry changed.",
+  "moving_capture_frames": 37,
+  "performance": "ABAB shore GPU medians9.56415/9.59425/9.32915/9.26590ms. Paired+0.03010/-0.06325ms; narrow mono editor evidence, not VR90Hz.",
+  "limits": [
+    "Fixed authored sun; rebuild visibility if geometry or sun direction changes.",
+    "Only main accepted cliff terrain occludes this field; no vegetation/dynamic shadows.",
+    "16texture samplers; shader compiles on D3D11SM5 but no new headset check.",
+    "No production material binding or package change yet."
+  ],
+  "whole_goal_accepted": false,
+  "fresh_review": "Fresh editor11848 matches saved graph and all three package hashes; actual shore image shows the same deeper sheltered water. Both editors restore exact original world before closing."
+}
