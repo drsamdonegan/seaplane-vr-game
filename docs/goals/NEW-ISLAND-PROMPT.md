@@ -1,49 +1,51 @@
 # Resume NI-AAA
 Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and GAME-STATE first.
 
-**AAA107 — compact ledge shrubs reviewed; NI-AAA ACTIVE / PROGRESS.**
-Previous goal turn PROGRESS: AAA106 checkpoint5a47c5f2 rejected placement-only grouping
-because existing shrubs remained miniature trees. Current playable remains shrub-detail-4.
-H107=artifacts/islands/island_02/compact-shrub-v001; candidate.json is ready for integration.
+**AAA108 — compact shrubs delivered; NI-AAA ACTIVE / PROGRESS.**
+Previous goal turn PROGRESS: AAA107 checkpoint 1f240a8a authored and reviewed compact
+shrub geometry, 50 ledge placements, solid-root samples and native near/broad cost.
+H108=artifacts/islands/island_02/compact-shrub-delivery-v001. This stage integrates that
+saved candidate: three mesh references across 420 small shrubs, plus 50 translations
+into 20 uneven ledge pockets. Their scales/headings/materials/custom data remain exact.
+The 589 larger shrubs and 23 accepted mature ledge trees retain their existing assets.
 
-CompactShrubs01.blend5933c007 saved/reopened through official Blender3244. Three variants
-now have short lower stems and lowered foliage, retaining individual leaf shape/size,
-UVs and triangle counts31907/22874/8285/1587 across4LODs. Source heights1.64–1.94m versus
-3.50–3.99m before instance scale. Wood below18cm remains exact. Fine foliage is translated
-by card centre; wood normals follow the stem deformation. No texture, shader, C++ or BP edits.
-An initial unsaved attempt encountered a4triangle farLOD card; original source was reopened,
-that explicit case handled, then saved/exported successfully. Existing source remains exact.
+No source, texture, shader, C++ or Blueprint changes. H107 CompactShrubs01.blend 5933c007
+and all three saved native assets remain exact. Native 14192 inspected all 625 actors,
+applied the reviewed changes, saved/reopened map e78959f4, and closed. Fresh editor 8200
+verified the exact saved scene/assets; actual close view inspected. Independent scope
+comparison passes only the three mesh references and 50 translations. BuiltData148e438f
+unchanged. JourneyBeforeCompactShrubs.umap.rollback preserves the d2bb0df8 map.
 
-Three versioned CompactShrubs_V1Trial assets imported all4LODs in Unreal25848, explicitly
-saved and source/native oriented triangle bijections passed. Fresh3076 verified all saved
-buffers, materials, screen/build settings and zero root custom-data values. Preview changes
-only3mesh references across420smallplants and50translations into20H106ledge pockets. The
-589larger shrubs,23accepted mature ledge trees and all other625actor scene fields remain exact.
+Build new-island-compact-shrubs-1 succeeded (native BuildCookRun 303.33s), with current
+source/cook/archive integrity and 647 integrated dependencies verified after runtime.
+Use default PowerShell7 and EngineRoot C:/Program Files/Epic Games/UE_5.8. The fresh
+package control aaa108-compact-package-1 preserved/restored both generated OpenOrder
+logs; all 19 unrelated files match before-build hashes. All owners/listeners closed.
+One missing-RunId shell invocation launched no runtime; the explicit invocation passed.
 
-All50native centre rays match source within0.000017189m. Blender contact diagnostic10556
-initially classified low farLOD leaf cards as foundations and flagged26plants. Wood-only
-correction24732 passes17659samples across4LODs with nearest-normal sign plus3direction
-parity at EVERY sample, maximum signed distance−0.000301m. Both raw runs remain preserved.
-This is static wood/root containment, not an exhaustive animated shader or collision proof.
+Actual packaged old close/aerial and new close/aerial/inner-wall/home-water views were
+inspected. The shorter, fine-leaf shrubs read as low ledge growth; wider enclosure,
+accepted cliffs, caustics, lagoon and home remain consistent. At matching first two
+cameras, GPU medians old/new: close 11.9972/12.0745ms (+.0773), aerial11.2609/11.3142ms
+(+.0533). New inner/home 10.2185/12.6238ms. All four views contain600native-pose-verified
+frames. New FrameTime maxima16.5606/15.3629/14.0886/16.5298ms; baseline close41.7091ms
+retained. These small measured deltas are not statistical or90Hz/headset acceptance.
 
-Actual baseline/compact/grouped close views, inner-wall/aerial and fresh close/aerial were
-inspected. Lower plants now read as leafy ledge growth rather than repeated tiny trees.
-39motionframes captured;004/020/037 actually inspected, not full temporal/stereo acceptance.
-Retain this candidate FOR INTEGRATION. Close600frame ABAB GPU medians17.7418/17.89365/
-17.7961/17.9779ms, paired+.15185/+.18180ms. Aerial14.1095/14.15525/14.1379/13.99605ms,
-paired+.04575/−.14185ms, no consistent broad cost rise. Raw baseline hitches remain:
-closeFrameMax200.4454ms, aerialGPUmax252.2869ms; not90Hz/VR acceptance. No heavy hashing
-or screenshots overlapped timed captures. No packaged measurement yet for this candidate.
+Packaged motion has1200telemetry-verified frames and150distinct poses; actual images
+000/090/179 inspected among19captured samples. Raw FrameMax213.6826ms/GPU170.0331ms
+remain, with command/screenshot overhead. This is partial mono evidence, not a complete
+continuous temporal/stereo or played-arrival proof. Normal explorer/aircraft/lowered
+ramp and airborne rival initialization pass; no firing/AI encounter/physical-input claim.
 
-Production map d2bb0df8/BuiltData148e438f was restored and never saved during this trial.
-Both public launchers remain new-island-shrub-detail-4. Accepted cliffs, moving reflected
-water caustics, home,1855beach stones,15coastal rocks,18.5m jetty and gameplay remain intact.
-All Blender/editor owners and MCP listeners released; unrelated19combat files preserved.
+Both public launchers now select D:/SeaplaneVR-Builds/new-island-compact-shrubs-1/archive/Windows.
+The old shrub-detail-4 archive remains intact. Accepted cliffs, reflected water light,
+home, 1,757 plants, 1,855 beach stones, 15 coastal rocks, 18.5m jetty and gameplay preserved.
+All editor/build/runtime owners released; checkpoint is scoped to this delivery.
 
-Next: integrate H107candidate.json with rollback; save/reopen the production map; review
-close, inner-wall, aerial and home views; package and verify runtime cost/current delivery
-before selecting a new build. Use the saved3assets and exact50translations—do not reauthor
-or repeat the rejected H106study. Retain old build until delivery checks pass. Then continue
-vegetation/shore composition and beach planting. NI-V56-BED-01 entrance contrast, streaming,
-played arrival/taxi/escape, stereo budgets and final user review remain open. FullAAA01..08
-stays ACTIVE; this retained source/native candidate is progress, not completed delivery.
+Next substantive art: inspect the new island beach at float/foot height and beside the
+camp against compact references, then improve the largest remaining shore-planting or
+material-transition defect. Preserve the newly delivered ledge grouping. Avoid blind
+understorey fill, uniform scaling or repeating the rejected H106 placement-only study.
+Do not rerun this completed integration/package cycle. NI-V56-BED-01 entrance contrast,
+initial streaming, played arrival/taxi/escape, stereo budgets and final user review remain
+open. Full AAA01..08 stays ACTIVE; this is a local refinement delivered, not final approval.
