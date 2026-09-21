@@ -1,0 +1,57 @@
+{
+  "result": "COAST_LAYER_REVIEW",
+  "stills": {
+    "aaa76-baseline-aerial": "aerial.png",
+    "aaa76-baseline-entrance": "entrance.png",
+    "aaa76-baseline-inner": "inner.png",
+    "aaa76-baseline-west": "west.png",
+    "aaa76-coherent-aerial": "aerial.png",
+    "aaa76-coherent-entrance": "entrance.png",
+    "aaa76-coherent-west": "west.png",
+    "aaa76-depth-entrance": "entrance.png",
+    "aaa76-hit-bound-entrance": "entrance.png",
+    "aaa76-no-apron-entrance": "entrance.png",
+    "aaa76-no-deep-entrance": "entrance.png",
+    "aaa76-no-shelf-entrance": "entrance.png",
+    "aaa76-no-water-entrance": "entrance.png",
+    "aaa76-opacity-entrance": "entrance.png",
+    "aaa76-passage-hit-aerial": "aerial.png",
+    "aaa76-passage-hit-arch": "arch_passage.png",
+    "aaa76-passage-hit-entrance": "entrance.png",
+    "aaa76-passage-hit-inner": "inner.png",
+    "aaa76-passage-hit-jetty": "jetty_float_height.png"
+  },
+  "motion_samples": {
+    "aaa76-passage-motion": [
+      "native-005",
+      "native-025",
+      "native-047"
+    ],
+    "aaa76-baseline-center-motion": [
+      "native-005",
+      "native-025",
+      "native-048"
+    ],
+    "aaa76-passage-center-motion": [
+      "native-005",
+      "native-025",
+      "native-048"
+    ]
+  },
+  "candidate": "PassageHit10",
+  "production_accepted": false,
+  "observations": [
+    "Hiding shelf retains the hard entrance boundary; hiding apron exposes another triangular deep edge; hiding deep plane has little visible effect in this view. Water-hidden image exposes actual angular substrate. These are layer-isolation controls, not final art.",
+    "DepthFields reveals a deep vertical column combined with a nearer scene-hit ray. FinalOpacity displays the same projected coastline-dependent variation. This narrows shader contributions but is not a complete physical root-cause proof.",
+    "CoherentRay08 exposes a broad glowing cyan exterior band and is rejected. HitBound09 softens the arch transition but retains the rejected exterior treatment.",
+    "PassageHit10 isolates the bounded atlas correction on original ColumnShelf03. It softens the oblique arch-mouth edge while retaining outer-coast appearance. Inner/jetty stills remain turquoise and shallows more visible. A hard pillar-aligned region remains in center motion sample025; not a complete coast fix.",
+    "Initial oblique camera move intersects a cliff in sample025 and is not usable route footage. Replaced with matched x=0 waterline center approaches, 53 frames each. Only three samples from each sequence viewed. Camera-only, no flown route."
+  ],
+  "notes": [
+    "First host launch tried before prepare process completed and failed without launching; awaited session87215 then launched owner14740.",
+    "First list_toolsets call was before editor endpoint became ready; same owner later connected successfully.",
+    "System Python and bundled Python lack mcp; capture used existing D:/SeaplaneVR-Authoring/new-island/tool-runtimes/blender-mcp-venv/Scripts/python.exe. Failed imports never started native motion.",
+    "Each successful motion reports restored native camera/settings/world. Client session cleanup reported202 after restoration; subsequent official MCP calls worked."
+  ],
+  "whole_goal_accepted": false
+}

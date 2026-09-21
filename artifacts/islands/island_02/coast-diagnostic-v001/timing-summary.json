@@ -1,0 +1,144 @@
+{
+  "result": "COAST_PASSAGE_TIMING_VERIFIED",
+  "phases": [
+    {
+      "phase": "Baseline",
+      "frames": 600,
+      "stats": {
+        "GPUTime": {
+          "median": 12.49995,
+          "p95": 14.5282,
+          "maximum": 614.4692
+        },
+        "FrameTime": {
+          "median": 12.5273,
+          "p95": 12.809,
+          "maximum": 636.5324
+        },
+        "GameThreadTime": {
+          "median": 4.68045,
+          "p95": 5.065,
+          "maximum": 633.3955
+        },
+        "RenderThreadTime": {
+          "median": 0.0002,
+          "p95": 0.0005,
+          "maximum": 0.0009
+        },
+        "RHI/DrawCalls": {
+          "median": 639.0,
+          "p95": 641.0,
+          "maximum": 643.0
+        }
+      }
+    },
+    {
+      "phase": "Candidate",
+      "frames": 600,
+      "stats": {
+        "GPUTime": {
+          "median": 12.4282,
+          "p95": 14.4999,
+          "maximum": 624.8417
+        },
+        "FrameTime": {
+          "median": 12.4351,
+          "p95": 12.7204,
+          "maximum": 650.5422
+        },
+        "GameThreadTime": {
+          "median": 4.58155,
+          "p95": 5.0035,
+          "maximum": 656.1624
+        },
+        "RenderThreadTime": {
+          "median": 0.0002,
+          "p95": 0.0003,
+          "maximum": 0.0013
+        },
+        "RHI/DrawCalls": {
+          "median": 639.0,
+          "p95": 642.0,
+          "maximum": 644.0
+        }
+      }
+    },
+    {
+      "phase": "Baseline",
+      "frames": 600,
+      "stats": {
+        "GPUTime": {
+          "median": 12.45235,
+          "p95": 14.4896,
+          "maximum": 14.9944
+        },
+        "FrameTime": {
+          "median": 12.4679,
+          "p95": 12.7564,
+          "maximum": 16.0418
+        },
+        "GameThreadTime": {
+          "median": 4.5495,
+          "p95": 4.9835,
+          "maximum": 8.6167
+        },
+        "RenderThreadTime": {
+          "median": 0.0002,
+          "p95": 0.0004,
+          "maximum": 0.0009
+        },
+        "RHI/DrawCalls": {
+          "median": 639.0,
+          "p95": 641.0,
+          "maximum": 643.0
+        }
+      }
+    },
+    {
+      "phase": "Candidate",
+      "frames": 600,
+      "stats": {
+        "GPUTime": {
+          "median": 12.502,
+          "p95": 14.505,
+          "maximum": 16.5877
+        },
+        "FrameTime": {
+          "median": 12.52975,
+          "p95": 12.8231,
+          "maximum": 16.4685
+        },
+        "GameThreadTime": {
+          "median": 4.48045,
+          "p95": 4.8675,
+          "maximum": 8.9581
+        },
+        "RenderThreadTime": {
+          "median": 0.0002,
+          "p95": 0.0004,
+          "maximum": 0.0008
+        },
+        "RHI/DrawCalls": {
+          "median": 639.0,
+          "p95": 642.0,
+          "maximum": 644.0
+        }
+      }
+    }
+  ],
+  "camera": {
+    "position_cm": [
+      242400.0,
+      323200.0,
+      300.0
+    ],
+    "rotation_deg": [
+      9.162346839904785,
+      53.130104064941406,
+      0.0
+    ]
+  },
+  "camera_evidence": "Native callback checks identical camera before each CSV phase; editor CSV lacks View/PosX, so no per-frame camera telemetry claim.",
+  "scope": "Mono editor fixed-camera CSV,600frames per phase. ABAB compares original ColumnShelf03 with PassageHit10 on the one shared sea material binding. All 607 actor poses, meshes, LOD settings and lighting remain unchanged. Not VR or played acceptance.",
+  "whole_goal_accepted": false
+}
