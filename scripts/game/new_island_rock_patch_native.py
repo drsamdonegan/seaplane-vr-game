@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('PASSAGE_SLOPE1_'):
+    if mode.startswith('SUBSTRATE1_'):
+        sub='substrate-light-v001';mode=mode.removeprefix('SUBSTRATE1_')
+    elif mode.startswith('PASSAGE_SLOPE1_'):
         sub='passage-slope-native-v001';mode=mode.removeprefix('PASSAGE_SLOPE1_')
     elif mode.startswith('COAST_SEAM1_'):
         sub='coast-seam-v001';mode=mode.removeprefix('COAST_SEAM1_')

@@ -1,0 +1,12 @@
+"""Isolate depth-tinted in-scattering from underwater substrate contrast."""
+from pathlib import Path
+import json
+H=Path(__file__).parent;DEST='/Game/SeaplaneVR/Islands/Island02/SubstrateLight_V1Trial'
+def prepare(N):
+ U=N.U;E=U.MaterialEditingLibrary;W=N.module('new_island_water_native');V=N.module('make_navigation_scene');base=json.loads((H.with_name('coherent-offshore-v001')/'fields-manifest.json').read_text())['candidates']['CoastalEnvelope20'];source=U.load_asset(base['parent']);sig,graph=W.graph_proof(N,source);assert sig==base['signature'];V.C.equal(graph,base['graph'],'Water source graph exact')
+ path=DEST+'/M_ConstantScatter23';assert not U.EditorAssetLibrary.does_asset_exist(path);mat=U.EditorAssetLibrary.duplicate_asset(base['parent'],path);node=U.find_object(None,mat.get_path_name()+':MaterialExpressionCustom_20');old=node.get_editor_property('code');needle='return lerp(original,optical,sharedWeight);';assert old.count(needle)==1
+ change='float3 prior=lerp(original,optical,sharedWeight);float coastal=1-smoothstep(1.05,1.7,length((lagoonLocal-float2(0,16116))/float2(18000,18000)));float clearShallows=smoothstep(250,650,sharedDepth);return lerp(prior,float3(.002,.027,.061),coastal*clearShallows);'
+ code=old.replace(needle,change);node.set_editor_property('code',code);expected=json.loads(json.dumps(graph).replace(base['parent'],mat.get_path_name()));next(n for n in expected['nodes'] if n['node']==node.get_path_name())['properties']['code']=code;errors=list(E.recompile_material(mat));assert not errors,errors;sig,after=W.graph_proof(N,mat);V.C.equal(after,expected,'Only deep scattering colour changes');assert U.EditorAssetLibrary.save_loaded_asset(mat,False)
+ mi=U.EditorAssetLibrary.duplicate_asset(base['material'],DEST+'/MI_ConstantScatter23');E.set_material_instance_parent(mi,mat);E.update_material_instance(mi);assert U.EditorAssetLibrary.save_loaded_asset(mi,False)
+ r=dict(result='CONSTANT_SCATTER_TRIAL_SAVED',material=mi.get_path_name(),parent=mat.get_path_name(),signature=sig,graph=after,compile_errors=errors,before=old,after=code,scope='Diagnostic: constant deep in-scattering colour for island coastal water. Unchanged transmission/refraction and actual bathymetry. Full prior colour at <=2.5m depth; transition complete at6.5m. Island mask exact zero beyond306m; home unchanged. Not accepted.')
+ N.write(H/'water-material.json',r);return {k:v for k,v in r.items() if k not in ('graph','before','after')}
