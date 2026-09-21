@@ -12,6 +12,46 @@ Headset handling remains for physical playtest. All owners released.
 
 Updated 2026-09-21. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA75 integrated foliage/beach/coast package selected; coastal transitions and close canopy remain open.**
 
+**AAA80 — coherent shallow-water candidate retained; NI-AAA ACTIVE / PROGRESS.**
+Previous checkpoint verified the already-delivered jetty and preserved the pending
+water experiment. This pass reviewed it, authored ScenePath17 and CoherentShallows18,
+and obtained native/moving/timing/fresh-reopen evidence. Six new saved assets across
+three trials. No production map or package change; AAA75 integrated-2 stays selected.
+
+ShallowPath16 retains Snell-derived scattering with depth-dependent opacity; its
+first center image has unsettled/absent water and is INVALID. Settled repeat replaces
+that comparison. ScenePath17 makes scene-hit colour and transmission consistent,
+but overly darkens the lagoon from the beach. CoherentShallows18 restores original
+depth/colour/opacity/emission below6.5m bathymetry, blending all four consistently
+to ScenePath17 above11m. Passage waterline is softer, beach/jetty stay turquoise,
+and fresh overhead retains visible lagoon bed while reducing the pale outer halo.
+Retained integration candidate, NOT final coastline approval: angular underwater
+outer shelf joins and inner entrance shape remain visible. No source geometry change.
+
+Final high-start terrain-only25column probes distinguish dry shore from wet depths
+0.10-7.51m. Initial .02m/5m-start probes hit underside/jetty and are rejected as
+shore-depth measurements. Nineteen stills inspected (one invalid) plus6samples from
+two53-frame/16s actual editor approaches. No full temporal, aircraft or stereo claim.
+ABAB600frames GPU medians12.44485/12.3853/12.49725/12.4748ms; translucency
+.1925/.1956/.1935/.1966ms. No consistent total GPU regression established; about
+.0031ms translucency. Baseline frame-time246.1892ms hitch retained. Desktop only.
+
+Editors25020/14876/16708 restore/reload the exact607-actor canonical world and close.
+14876 then fresh16708 verify24trial package graphs/parents/bytes, including all six
+new assets.541pins/31external/19unrelated/two launcher selectors preserved. Home
+assets, C++/Blueprints, geometry, accepted cliffs and18.5m/82board jetty unchanged.
+Evidence:docs/audits/new-island/2026-09-21-shallow-transmission/README.md.
+
+**Next:** use shallow-transmission-v001/AUTHORING.md and CoherentShallows18 for
+integration review. Check fresh home and wider exterior views, then promote this
+useful water improvement only if those views hold; save/reopen with BuiltData
+association, package and review current moving views before changing launchers.
+Do not claim the outer shelf solved: follow with a bounded submerged-shelf continuity
+pass informed by actual visible silhouette/scene depth, preserving accepted dry cliffs
+and navigation. Do not repeat deep arch-recess deformation or global tint tuning.
+Close canopy, beach/camp details, played arrival/taxi and final reference/stereo
+acceptance remain open. No blocker; full NI-AAA objective remains unchanged.
+
 **AAA79 — optical path trials saved; NI-AAA ACTIVE / PROGRESS.**
 Previous AAA78 rejected the deep arch recess; this pass traced the actual visible
 boundary. Six native2038x788/FOV90 pixel rays hit Continuous69 while columns at

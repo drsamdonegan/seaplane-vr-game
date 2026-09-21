@@ -1,0 +1,130 @@
+{
+  "result": "BOUNDARY_TIMING_VERIFIED",
+  "phases": [
+    {
+      "phase": "Baseline",
+      "frames": 600,
+      "stats": {
+        "GPUTime": {
+          "median": 12.444849999999999,
+          "p95": 12.79299,
+          "maximum": 19.2338
+        },
+        "FrameTime": {
+          "median": 12.47955,
+          "p95": 12.832135000000001,
+          "maximum": 246.1892
+        },
+        "GPU/Translucency": {
+          "median": 0.1925,
+          "p95": 0.2038,
+          "maximum": 0.2396
+        },
+        "GPU/Distortion": {
+          "median": 0.1157,
+          "p95": 0.1218,
+          "maximum": 0.1393
+        },
+        "RHI/DrawCalls": {
+          "median": 644.0,
+          "p95": 650.0,
+          "maximum": 652.0
+        }
+      }
+    },
+    {
+      "phase": "Candidate",
+      "frames": 600,
+      "stats": {
+        "GPUTime": {
+          "median": 12.3853,
+          "p95": 12.856705,
+          "maximum": 14.6954
+        },
+        "FrameTime": {
+          "median": 12.4535,
+          "p95": 12.767014999999999,
+          "maximum": 15.9417
+        },
+        "GPU/Translucency": {
+          "median": 0.1956,
+          "p95": 0.206705,
+          "maximum": 0.2344
+        },
+        "GPU/Distortion": {
+          "median": 0.1126,
+          "p95": 0.1157,
+          "maximum": 0.1383
+        },
+        "RHI/DrawCalls": {
+          "median": 643.0,
+          "p95": 646.0,
+          "maximum": 648.0
+        }
+      }
+    },
+    {
+      "phase": "Baseline",
+      "frames": 600,
+      "stats": {
+        "GPUTime": {
+          "median": 12.497250000000001,
+          "p95": 14.014999999999993,
+          "maximum": 15.9436
+        },
+        "FrameTime": {
+          "median": 12.5652,
+          "p95": 13.32394,
+          "maximum": 16.286
+        },
+        "GPU/Translucency": {
+          "median": 0.1935,
+          "p95": 0.20384999999999998,
+          "maximum": 0.2417
+        },
+        "GPU/Distortion": {
+          "median": 0.1167,
+          "p95": 0.1219,
+          "maximum": 0.1392
+        },
+        "RHI/DrawCalls": {
+          "median": 643.0,
+          "p95": 646.0,
+          "maximum": 647.0
+        }
+      }
+    },
+    {
+      "phase": "Candidate",
+      "frames": 600,
+      "stats": {
+        "GPUTime": {
+          "median": 12.4748,
+          "p95": 13.206584999999986,
+          "maximum": 15.1614
+        },
+        "FrameTime": {
+          "median": 12.54375,
+          "p95": 12.865635,
+          "maximum": 16.2293
+        },
+        "GPU/Translucency": {
+          "median": 0.1966,
+          "p95": 0.2079,
+          "maximum": 0.2304
+        },
+        "GPU/Distortion": {
+          "median": 0.1127,
+          "p95": 0.1167,
+          "maximum": 0.1362
+        },
+        "RHI/DrawCalls": {
+          "median": 643.0,
+          "p95": 645.05,
+          "maximum": 647.0
+        }
+      }
+    }
+  ],
+  "scope": "Mono editor fixed-camera CSV,600frames per phase. ABAB compares original ColumnShelf03 with CoherentShallows18 on the one shared sea material binding. All 607 actor poses, meshes, LOD settings and lighting remain unchanged. Not VR or played acceptance."
+}

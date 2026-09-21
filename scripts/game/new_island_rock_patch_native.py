@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('COAST_BOUNDARY1_'):
+    if mode.startswith('SHALLOW_TRANSMISSION1_'):
+        sub='shallow-transmission-v001';mode=mode.removeprefix('SHALLOW_TRANSMISSION1_')
+    elif mode.startswith('COAST_BOUNDARY1_'):
         sub='coast-boundary-v001';mode=mode.removeprefix('COAST_BOUNDARY1_')
     elif mode.startswith('ARCH_RECESS1_'):
         sub='arch-recess-v001';mode=mode.removeprefix('ARCH_RECESS1_')
