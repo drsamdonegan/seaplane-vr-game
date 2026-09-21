@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('WATER_DELIVERY1_'):
+    if mode.startswith('COHERENT_OFFSHORE1_'):
+        sub='coherent-offshore-v001';mode=mode.removeprefix('COHERENT_OFFSHORE1_')
+    elif mode.startswith('WATER_DELIVERY1_'):
         sub='coherent-water-delivery-v001';mode=mode.removeprefix('WATER_DELIVERY1_')
     elif mode.startswith('SHALLOW_TRANSMISSION1_'):
         sub='shallow-transmission-v001';mode=mode.removeprefix('SHALLOW_TRANSMISSION1_')
