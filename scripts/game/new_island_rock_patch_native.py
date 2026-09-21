@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('SHALLOW_TRANSMISSION1_'):
+    if mode.startswith('WATER_DELIVERY1_'):
+        sub='coherent-water-delivery-v001';mode=mode.removeprefix('WATER_DELIVERY1_')
+    elif mode.startswith('SHALLOW_TRANSMISSION1_'):
         sub='shallow-transmission-v001';mode=mode.removeprefix('SHALLOW_TRANSMISSION1_')
     elif mode.startswith('COAST_BOUNDARY1_'):
         sub='coast-boundary-v001';mode=mode.removeprefix('COAST_BOUNDARY1_')
@@ -47,7 +49,7 @@ def main(N,mode,run_id):
     elif mode.startswith('WATER_EXIT1_'):
         sub='water-exit-v001';mode=mode.removeprefix('WATER_EXIT1_')
     elif mode.startswith('WATER_DELIVERY1_'):
-        sub='water-delivery-v001';mode=mode.removeprefix('WATER_DELIVERY1_')
+        sub='coherent-water-delivery-v001';mode=mode.removeprefix('WATER_DELIVERY1_')
     elif mode.startswith('WATER_BAND1_'):
         sub='water-band-v001';mode=mode.removeprefix('WATER_BAND1_')
     elif mode.startswith('ARRIVAL_REVIEW1_'):
