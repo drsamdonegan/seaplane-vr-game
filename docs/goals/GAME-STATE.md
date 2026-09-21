@@ -12,42 +12,39 @@ Headset handling remains for physical playtest. All owners released.
 
 Updated 2026-09-21. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA75 integrated foliage/beach/coast package selected; coastal transitions and close canopy remain open.**
 
-**AAA77 — submerged arch corner isolated; NI-AAA ACTIVE / PROGRESS.**
-The preceding turn reverified the delivered jetty only (NO PROGRESS); this pass resumed
-coastal work. Exact canonical AAA75 world inspected by23520 and fresh1856. Both restored
-all607 actors, reloaded production and closed. Map8efd4147 and both launchers selecting
-new-island-integrated-2 remain unchanged. No active callback or native listener remains.
+**AAA78 — arch recess authored and tested; rejected for production. NI-AAA ACTIVE.**
+Blender17608 saved/reopened a new ArchRecess01 source from the guarded AAA77
+proposal. 1188 vertices/2753 faces move laterally at most1.199573m; protected
+above-water faces, Z/topology/roles and8508 other objects remain exact. Serial
+Unreal5104 imported the terrain and paired bathymetry; fresh14368 verified all
+four saved native packages. Both restored the exact607-actor production world
+and closed. All owners/listeners released. No production map/package changes.
 
-At local[0,37,2.6]m looking through the arch, PassageHit10 exposes a conspicuous
-pillar-aligned turquoise region. It remains with flat unlit shading on all three main
-substrate components, so rock textures/direct lighting are not its sole cause.
-RefractedColumn11 (atlas column / Snell cosine in lagoon/passage only) exposes a sharp
-submerged pillar end and leaves the outer diagonal region: rejected for production.
-Water-hidden native pixels and source sections identify straight passage sides near
-X+/-14m with abrupt submerged inner corners nearY94/97m. Do not claim all seams solved.
-Two neutral-substrate depth/opacity images were uniformly grey and inconclusive;
-restored-substrate opacity view works. All10 native stills and one source plot viewed.
+Native position/UV/section/color fidelity passed; packed normals max.3891deg.
+45 protected collision rays remain exact;8 changed shallow rays match source.
+Six center/entrance/water-hidden stills show insufficient visible improvement:
+the diagonal entrance boundary and pillar-aligned turquoise region remain.
+Most displacement is around14m deep; shallow clearance gains max2.247cm.
+Only21 combined atlas depth pixels and3 encoded pixels change. Do NOT promote
+this candidate as a seam fix. No new motion/performance/played acceptance.
 
-Three new unassigned assets saved/fresh-verified with exact graphs/parents/bytes.
-Default material override restoration first expanded a null slot; exact original arrays
-were then restored and complete world equality passed. Existing engine debug-shader
-D3D11 errors remain; new trial compile errors empty. No geometry, Blender master,
-C++, Blueprint, production map or package change.541 pins/31external/19unrelated/two
-selectors remain byte-exact. Jetty remains18.5m/82boards. No new motion/perf/played claim.
+541 protected pin rows,31external files,19unrelated files and both selectors
+remain exact. Production map8efd4147 and integrated-2 package stay selected.
+User jetty request is already delivered:37m to18.5m,82split/uneven boards;
+do not halve again. No C++/Blueprint change; combat remains unrelated work.
+Evidence: artifacts/islands/island_02/arch-recess-v001/AUTHORING.md and
+docs/audits/new-island/2026-09-21-arch-recess. Initial launch inventory carries
+stale AAA77 metadata; baseline.json parentcab2c802 is authoritative; fresh
+launch metadata is corrected. This pass narrows a failed geometry hypothesis,
+not a delivered visual improvement or final AAA acceptance.
 
-**Next:** work from coast-substrate-v001/AUTHORING.md and corner-proposal.json.
-Inspect current ShorelineForm01 via Blender MCP; independently verify and author the
-numerical submerged-inner-corner recess in a new source version. Proposal only:1188
-vertices/2753faces, max1.199573m XY displacement, zero face-normal reversals after a
-boundary-distance fade. First attempt78 reversals rejected. All faces reaching above
--0.8m and central abs(X)<11m vertices exact; Z/topology/material roles unchanged.
-It has NOT been authored, imported or collision/visually tested. Recompute affected
-normals, verify contacts/navigation, update actual bathymetry if needed, then compare
-native centre/entrance/lagoon/jetty and motion before selection. Judge sufficiency;
-do not treat a small verified move as final art acceptance. Keep accepted above-water
-cliffs exact. Retain ColumnShelf03 production until combined result is better.
-Outer collar/skirt, close canopy, beach/camp, actual arrival/taxi and final reference/
-stereo remain open. No blocker. Evidence:docs/audits/new-island/2026-09-21-coast-substrate.
+**Next:** identify the actual visible seam with native viewport pixels and
+screen-to-world traces before more geometry changes. Editor viewport aspect
+differs from1280x900 high-res captures; do not assume matching projection.
+Separate water optics from visible substrate faces. Do not repeat the deep
+corner recess just because technical checks pass. Keep accepted above-water
+cliffs and current ColumnShelf03. Close canopy, beach/camp, coastal collar,
+actual arrival/taxi and final reference/stereo acceptance remain open.
 
 **AAA76 — passage-depth experiment saved/fresh-verified; NI-AAA ACTIVE / PROGRESS.**
 Previous AAA75 turn delivered the integrated scene. This pass isolated the coastal
