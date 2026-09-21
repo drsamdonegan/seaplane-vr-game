@@ -1,0 +1,158 @@
+{
+  "result": "SHALLOW_CORNER_REFINED_PROPOSAL",
+  "proposal_sha256": "0f1ea364eb8bb829fc2b537a3aabc725ca36cee5d5963f550f4924dd20c56328",
+  "old_triangles": 2985174,
+  "new_triangles": 2995942,
+  "new_vertices": 5384,
+  "refined_faces": 12626,
+  "affected_faces": 14849,
+  "amplitude_scale": 0.5,
+  "amplitude_trials": [
+    {
+      "scale": 1.0,
+      "reversals": 20,
+      "first_faces": [
+        167087,
+        167091,
+        167092,
+        167093,
+        167094,
+        167096,
+        167097,
+        167099,
+        167102,
+        167116,
+        167136,
+        167139,
+        167140,
+        379053,
+        379061,
+        379078,
+        386759,
+        2983788,
+        2987262,
+        2989005
+      ]
+    },
+    {
+      "scale": 0.75,
+      "reversals": 1,
+      "first_faces": [
+        2989005
+      ]
+    },
+    {
+      "scale": 0.5,
+      "reversals": 0,
+      "first_faces": []
+    }
+  ],
+  "no_orientation_reversals": true,
+  "unmoved_dry_surface": true,
+  "maximum_coplanar_refinement_error_m": 2.842170943040401e-14,
+  "depth_intervals": [
+    {
+      "depth_interval_m": [
+        -2.5,
+        -0.8
+      ],
+      "vertices": 617,
+      "max_recess_m": 1.3876882203239036
+    },
+    {
+      "depth_interval_m": [
+        -6,
+        -2.5
+      ],
+      "vertices": 1812,
+      "max_recess_m": 1.3901240379038524
+    },
+    {
+      "depth_interval_m": [
+        -10,
+        -6
+      ],
+      "vertices": 2399,
+      "max_recess_m": 1.3900849847502337
+    },
+    {
+      "depth_interval_m": [
+        -16,
+        -10
+      ],
+      "vertices": 2347,
+      "max_recess_m": 0.7873839585209428
+    }
+  ],
+  "history": [
+    {
+      "plane": -0.8,
+      "edges": 165,
+      "affected_faces": 167,
+      "triangles": 2985504
+    },
+    {
+      "plane": -2.5,
+      "edges": 225,
+      "affected_faces": 227,
+      "triangles": 2985954
+    },
+    {
+      "plane": -6.0,
+      "edges": 277,
+      "affected_faces": 279,
+      "triangles": 2986508
+    },
+    {
+      "plane": -12.0,
+      "edges": 185,
+      "affected_faces": 187,
+      "triangles": 2986878
+    },
+    {
+      "plane": -16.0,
+      "edges": 242,
+      "affected_faces": 244,
+      "triangles": 2987362
+    },
+    {
+      "plane": null,
+      "edges": 1783,
+      "affected_faces": 1917,
+      "triangles": 2990928
+    },
+    {
+      "plane": null,
+      "edges": 2085,
+      "affected_faces": 2309,
+      "triangles": 2995098
+    },
+    {
+      "plane": null,
+      "edges": 382,
+      "affected_faces": 628,
+      "triangles": 2995862
+    },
+    {
+      "plane": null,
+      "edges": 29,
+      "affected_faces": 54,
+      "triangles": 2995920
+    },
+    {
+      "plane": null,
+      "edges": 7,
+      "affected_faces": 10,
+      "triangles": 2995934
+    },
+    {
+      "plane": null,
+      "edges": 4,
+      "affected_faces": 8,
+      "triangles": 2995942
+    }
+  ],
+  "scope": "Data proposal only. Added topology at submerged depths permits shallow recess; z and all surface positions above -0.8m remain fixed. New corner normals/UVs require source authoring and native review.",
+  "whole_goal_accepted": false,
+  "central_abs_x_11m_exact": true
+}

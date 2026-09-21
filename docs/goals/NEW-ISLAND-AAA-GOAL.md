@@ -38,6 +38,11 @@ the remaining environment or final playable/performance delivery.
 
 **Latest user direction, NI-D10 (2026-09-20):** make the jetty about half as long, with much more haphazard, rickety and broken-looking wooden boards. This supersedes earlier instructions to preserve jetty dimensions. Retain full-size barrels, credible shore attachment, a usable walking path, floating motion and seaplane access.
 
+**Latest user direction, NI-D11 (2026-09-21):** add giant rocks in the water,
+scattered around the new island's outside circumference along the cliff faces.
+Use varied natural limestone masses, uneven spacing and partial submersion;
+preserve the arch entrance, offshore landing/approach and outward escape route.
+
 ## Accepted foundation and scope change
 
 The user states: “I am satisfied the island and jetty are in tact.” The construction phase

@@ -10,7 +10,64 @@ includes the same combat source/assets. Combat code is still unrelated uncommitt
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-21. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA83 corrected water/foliage/beach package selected; coastal transitions and close canopy remain open.**
+Updated 2026-09-21. **NI-AAA priority: AAA85 giant coastal boulders delivered; water/coast and canopy refinement remain open.**
+
+**AAA85 — giant coastal boulders delivered; NI-AAA ACTIVE / PROGRESS.**
+Previous goal turn PROGRESS: source trial saved/exported and preservation verified.
+NI-D11:15giant irregular limestone rocks now scatter around the exterior cliff feet,
+15-29m across and5-12m above water. Reused closed scanned boulder with four LODs and
+accepted limestone material. Five terrain support samples per rock;45paired route
+rays unchanged and15rock collision controls pass. All607previous actors preserved;
+world now622actors. Accepted cliffs, home island, controls and18.5m/82board jetty intact.
+Four native views and a fresh-editor coast view inspected; owners19376/23788closed.
+Saved/reopened map SHA7cb9e738b2e6dba5f25dd563dc371babdd687ef566937e43f6d393e9708c699e; BuiltData148e438f unchanged.
+Prior AAA83 map89ca8310 is retained in coastal-boulders-v001 rollback.
+
+Both launchers select D:/SeaplaneVR-Builds/new-island-coastal-boulders-1/archive/Windows.
+Previous CoastalEnvelope archive remains intact. Full source/cook/archive checked;
+619required scene/graph dependencies verified. Six packaged views inspected,
+600camera-verified frames each; GPU medians8.494-12.656ms desktop1600x900D3D11SM5.
+Approach/orbit each1200CSVframes verified;10actual motion samples inspected.
+Player/aircraft/gangway and airborne rival startup pass. No played arrival, physical
+headset90Hz, complete temporal review or final AAA acceptance is claimed. Raw hitches retained.
+569pins (declared map promotion excepted),31external and19unrelated files preserved;
+build-generated logs restored exactly. Native/build/runtime owners released.
+Evidence: docs/audits/new-island/2026-09-21-coastal-boulders.
+
+AAA84 ShallowCorner02 remains a separate UNPROMOTED trial. Source topology, native
+positions/UVs/normals/colours and matched bathymetry pass; original/candidate native
+views still show the wide entrance boundary. Exact production restored before NI-D11.
+Do not repeat its import or claim it solved NI-V56-BED-01. Collision/fresh trial review
+remain unrun; see coast-continuity-v001/AUTHORING.md for failed trials and raster fix.
+
+**Next:** review these giant rocks with the user and continue the largest visible
+water/coast and canopy gaps. Outer shelf joins and straight entrance seam remain
+visible between rocks. Diagnose their actual visible contributors before another
+bounded geometry change. Continue canopy repetition/density/cost, beach/camp detail,
+integrated lighting/reference comparison and played arrival/taxi/escape plus final
+stereo/performance review. Preserve full AAA-01..08 scope. No blocker; goal ACTIVE.
+
+**AAA84 — shallow-corner source candidate checkpoint; NI-AAA ACTIVE / PROGRESS.**
+The requested shorter, rickety jetty is already delivered: 37m to18.5m,82
+staggered/split/chipped boards and12 full-size barrels. Latest AAA83 packaged
+jetty_shore image re-inspected; retain this length, do not halve it again.
+AAA83 remains the production map and selected package below.
+
+Coast-continuity-v001 contains a saved/reopened/exported ShallowCorner02 source
+candidate, not an accepted native change. Source SHA785f8307c78d1f457f915fc64fb186ceae2219051651752831d7248a51455c45;
+FBX SHA83075fe55532f51be0bac6d774a3a0fdfd0943ca0b7656d95bacfff313dff76f.
+Closed topology proof passes: no new boundary edges, unchanged dry surface and
+central22m corridor; shallow corner recess up to1.39m. Source01 is REJECTED for
+refinement gaps and must never be imported. Original master remains exact.
+569prior pins,31external,19unrelated files and both selectors verified unchanged.
+Unreal19376 restored/reloaded production and closed before Blender12272 authoring;
+Blender source close returned success. No production or launcher change this pass.
+
+**Next AAA action:** inspect/import02 through serial Unreal MCP into a unique trial,
+verify native fidelity/collision and recompute combined bathymetry before visual
+comparison. Preserve CoastalEnvelope20 shader treatment; compare actual entrance,
+water-hidden corners, lagoon and jetty views. Do not promote on source checks alone.
+Resume details: artifacts/islands/island_02/coast-continuity-v001/AUTHORING.md.
 
 **AAA83 — corrected coastal water delivered; NI-AAA ACTIVE / PROGRESS.**
 Previous turn PROGRESS: shared-depth envelope corrected rejected18's offshore

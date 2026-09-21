@@ -1,0 +1,181 @@
+{
+  "result": "SHALLOW_CORNER_REFINED_PROPOSAL",
+  "proposal_sha256": "c14776359b4c4d44980e4fa2b80c17dcd24e72afc70def5fae4eaf400ef24304",
+  "old_triangles": 2985174,
+  "new_triangles": 3005054,
+  "new_vertices": 9950,
+  "refined_faces": 21974,
+  "affected_faces": 24222,
+  "amplitude_scale": 0.25,
+  "amplitude_trials": [
+    {
+      "scale": 1.0,
+      "reversals": 33,
+      "first_faces": [
+        167087,
+        167091,
+        167092,
+        167093,
+        167094,
+        167096,
+        167097,
+        167099,
+        167102,
+        167116,
+        167136,
+        167139,
+        167140,
+        378834,
+        378842,
+        378859,
+        386540,
+        2983549,
+        2987214,
+        2989090
+      ]
+    },
+    {
+      "scale": 0.75,
+      "reversals": 11,
+      "first_faces": [
+        2989090,
+        3003391,
+        3003392,
+        3003393,
+        3003394,
+        3003395,
+        3003396,
+        3003397,
+        3003398,
+        3003399,
+        3003400
+      ]
+    },
+    {
+      "scale": 0.5,
+      "reversals": 8,
+      "first_faces": [
+        3003392,
+        3003393,
+        3003394,
+        3003395,
+        3003396,
+        3003397,
+        3003398,
+        3003399
+      ]
+    },
+    {
+      "scale": 0.25,
+      "reversals": 0,
+      "first_faces": []
+    }
+  ],
+  "no_orientation_reversals": true,
+  "unmoved_dry_surface": true,
+  "maximum_coplanar_refinement_error_m": 2.842170943040401e-14,
+  "depth_intervals": [
+    {
+      "depth_interval_m": [
+        -2.5,
+        -0.8
+      ],
+      "vertices": 617,
+      "max_recess_m": 0.6938441101619518
+    },
+    {
+      "depth_interval_m": [
+        -6,
+        -2.5
+      ],
+      "vertices": 1812,
+      "max_recess_m": 0.6950620189519262
+    },
+    {
+      "depth_interval_m": [
+        -10,
+        -6
+      ],
+      "vertices": 4173,
+      "max_recess_m": 0.6950424923751168
+    },
+    {
+      "depth_interval_m": [
+        -16,
+        -10
+      ],
+      "vertices": 5225,
+      "max_recess_m": 0.3936919792604714
+    }
+  ],
+  "history": [
+    {
+      "plane": -0.8,
+      "edges": 165,
+      "affected_faces": 167,
+      "triangles": 2985500
+    },
+    {
+      "plane": -2.5,
+      "edges": 225,
+      "affected_faces": 226,
+      "triangles": 2985946
+    },
+    {
+      "plane": -6.0,
+      "edges": 277,
+      "affected_faces": 277,
+      "triangles": 2986496
+    },
+    {
+      "plane": -12.0,
+      "edges": 185,
+      "affected_faces": 187,
+      "triangles": 2986862
+    },
+    {
+      "plane": -16.0,
+      "edges": 242,
+      "affected_faces": 244,
+      "triangles": 2987342
+    },
+    {
+      "plane": null,
+      "edges": 2080,
+      "affected_faces": 2153,
+      "triangles": 2991502
+    },
+    {
+      "plane": null,
+      "edges": 2690,
+      "affected_faces": 2931,
+      "triangles": 2996882
+    },
+    {
+      "plane": null,
+      "edges": 1314,
+      "affected_faces": 1734,
+      "triangles": 2999510
+    },
+    {
+      "plane": null,
+      "edges": 564,
+      "affected_faces": 597,
+      "triangles": 3000638
+    },
+    {
+      "plane": null,
+      "edges": 1172,
+      "affected_faces": 1203,
+      "triangles": 3002982
+    },
+    {
+      "plane": null,
+      "edges": 1036,
+      "affected_faces": 1380,
+      "triangles": 3005054
+    }
+  ],
+  "scope": "Data proposal only. Added topology at submerged depths permits shallow recess; z and all surface positions above -0.8m remain fixed. New corner normals/UVs require source authoring and native review.",
+  "whole_goal_accepted": false
+}
