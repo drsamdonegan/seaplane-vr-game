@@ -2503,5 +2503,9 @@ artifacts/islands/island_02/camp-geometry-v002/*.blend filter=lfs diff=lfs merge
 docs/audits/new-island/2026-09-21-camp-geometry/*.png filter=lfs diff=lfs merge=lfs -text
 # Preserve the byte-exact Blender crash receipt as raw diagnostic data.
 artifacts/islands/island_02/camp-geometry-v002/scene-library-write-crash.txt -text -diff
+artifacts/islands/island_02/camp-review-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/camp-review-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/camp-review-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-21-camp-review/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

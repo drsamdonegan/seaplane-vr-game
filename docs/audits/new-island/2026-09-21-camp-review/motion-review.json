@@ -1,0 +1,51 @@
+{
+  "result": "CAMP_REVIEW1_MOTION_SAMPLES_VERIFIED",
+  "runs": [
+    {
+      "run": "aaa90-motion-approach-1",
+      "frames": 42,
+      "camera_samples": 520,
+      "camera_first": [
+        247460,
+        328780,
+        310
+      ],
+      "camera_last": [
+        249112,
+        329416,
+        340
+      ],
+      "end_to_end_cm": 1770.4519197086377,
+      "result": "CAMP_REVIEW1_MOTION_RESTORED",
+      "elapsed_seconds": 17.97564690001309,
+      "scope": "Actual monoscopic editor camera movement; no aircraft, physics, gameplay, stereo or performance acceptance.",
+      "logging_caveat": null
+    },
+    {
+      "run": "aaa90-motion-orbit-3",
+      "frames": 43,
+      "camera_samples": 547,
+      "camera_first": [
+        249373.01430537502,
+        329265.8950368987,
+        297.78407013105607
+      ],
+      "camera_last": [
+        248785.96723933273,
+        330411.60087843006,
+        300
+      ],
+      "end_to_end_cm": 1287.3503965172304,
+      "result": "CAMP_REVIEW1_MOTION_RESTORED",
+      "elapsed_seconds": 17.98113219998777,
+      "scope": "Actual monoscopic editor camera movement; no aircraft, physics, gameplay, stereo or performance acceptance.",
+      "logging_caveat": "Orbit3 sample seconds field accidentally stores interpolation fraction; engine_frame, position and fraction are valid. Host capture timestamps and elapsed duration retained. Future helper fixed."
+    }
+  ],
+  "inspected_frames": [
+    "000",
+    "020",
+    "041/042"
+  ],
+  "scope": "Six actual frames inspected across complete approach and terrain-following orbit capture. Sparse monoscopic review; not full temporal/stereo or played acceptance."
+}

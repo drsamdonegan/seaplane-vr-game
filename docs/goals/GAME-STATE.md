@@ -10,49 +10,56 @@ includes the same combat source/assets. Combat code is still unrelated uncommitt
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-21. **NI-AAA priority: AAA89 camp study saved; fresh moving review next.**
+Updated 2026-09-21. **NI-AAA priority: AAA90 camp delivery complete; canopy/environment comparison next.**
 
-**AAA89 — camp geometry study saved; NI-AAA ACTIVE / PROGRESS.**
-Previous goal turn PROGRESS: AAA88 material attribution left the entrance seam open
-and selected camp geometry. This turn authors Tent02 with broad sag, gathered ends,
-seam tapes/rolled edges, plus Bedroll04 with closed outward-facing cloth, spiral end
-layers and visible leather straps. The matched original close-up reveals the old
-Bedroll01 body/straps also faced inward. This revision fixes that existing defect.
-The tent improvement is modest and both cloth props still look too smooth for final
-AAA acceptance. Source saved/reopened through Blender MCP; serial native import,
-every triangle/UV source comparison, six peg ground samples and two prop collision
-hits pass. Source support polygons retained; native support vertices/counts match,
-but export changed some diagonals (peg area +2.519cm2). Do not claim identical topology.
+**AAA90 — camp geometry delivered; NI-AAA ACTIVE / PROGRESS.**
+Previous goal turn PROGRESS: AAA89 saved Tent02/Bedroll04 study and source/fidelity
+checks. This turn fresh-opened that study, reviewed actual approach/orbit samples,
+measured ABAB cost, and integrated exactly two mesh bindings. Tent02 adds modest
+canvas sag/gathering and seam thickness; Bedroll04 fixes the existing inward-facing
+body/strap defect and adds spiral ends. Cloth still looks simplified; not final AAA.
 
-Study `/Game/SeaplaneVR/Islands/Island02/CampGeometry_V2Trial/L_Island02CampGeometry02`
-saved/reopened, SHA c30c91141b6872549f5c0f1cefbec75925ed23d421ebcc382693d0d4d9b33728,
-622 actors; only two declared mesh substitutions. Source04 SHA
-9911413eb3744a5ba76d6837de73de7791c9594824007d34ef83d9631cc9aa01.
-Tent02 FBX ee254f40; Bedroll04 FBX c4565f80. Bedroll02/03 are REJECTED winding
-intermediates and must not be promoted. A Blender scene-library write crashed;
-normal isolated-scene save recovered without touching the accepted full source.
+Production map SHA7dcc5ee2ae42b637508666f93673f5741bbfcdfc94945514931a6952c680ab9d,
+BuiltData148e438f unchanged,622actors. Rollback7cb9e738 in camp-review-v001/
+JourneyBeforeCampGeometry.umap.rollback. Source04 SHA9911413e remains pinned in
+camp-geometry-v002; Tent02/Bedroll04 only. Do not promote rejected Bedroll02/03.
+Cloth02, crate, home island, accepted cliffs/trees/water,15giant coastal rocks and
+18.5m/82-board jetty preserved.45paired route rays,6peg samples,2prop collision hits
+pass; full aircraft/player navigation is not inferred. Saved/reopened and fresh
+production Unreal11128 verified. Unreal440/11128 and build/runtime owners released.
 
-Original 622-actor production world restored/reloaded. All Blender/Unreal owners
-released, last Unreal24416. Production map7cb9e738/BuiltData148e438f and both AAA85
-launchers unchanged: 15 giant coastal rocks, accepted cliffs, 18.5m/82-board jetty,
-home island and controls intact. Study is UNPROMOTED. No fresh-editor study review,
-moving/performance/package or final AAA acceptance. No blocker.
+Editor approach42frames and terrain-following orbit43frames retained,6samples
+inspected. First two camera paths rejected for tent/terrain penetration, not scene
+defects. Final orbit uses65terrain samples; its sample-seconds field has a logging
+bug, with frame/position/fraction and host timing valid. Future helper corrected.
+ABAB600frames each GPU medians8.1146/8.06965/8.1439/8.10645ms: no measurable increase
+in this mono test. Original first phase2.05s FrameTime hitch retained.
 
-**Next action:** fresh-editor reopen of the saved camp study, matched close views
-with texture streaming settled, a short camp approach/orbit and measured cost.
-If retained, verify affected route/contact, then promote exactly these two bindings
-with production rollback, fresh reopen and package/startup/moving review. Read
-camp-geometry-v002/AUTHORING.md first; helper currently expects a production OPEN
-and owner PID from gates/mcp/aaa89-camp-native-1/editor-process.json. Add a bounded
-study-open/fresh audit mode; do not re-import existing assets or rerun source author.
-Retain Cloth02 and all crate bindings. Further art should address believable cloth
-surface and seam finish, then remaining canopy/beach/integrated-lighting gaps.
+Both launchers now select D:/SeaplaneVR-Builds/new-island-camp-geometry-1/archive/Windows.
+Previous coastal-boulders archive retained. Full source/cook/archive verification,
+integrated dependencies, normal player/aircraft/gangway and rival startup pass.
+Three packaged camera views and six motion samples inspected. Each static view has
+600camera-verified CSVframes; each approach/orbit1200verified frames. GPU medians:
+cloth_detail 4.626ms, bedroll_detail 4.552ms, jetty 7.61ms. Desktop1600x900D3D11SM5 only; raw hitches retained.
+No played arrival/taxi/escape, physical headset90Hz, full temporal or final AAA pass.
+569protected pins (declared map change excepted),31external,19unrelated files and
+all prior checkpoint content preserved. First package preflight used unsupported
+PowerShell5.1 and exited before launch; preserved and recovered with PowerShell7.
 
-NI-V56-BED-01 entrance contrast remains open; AAA88 substrate/water23 derivatives
-did not fix it. Do not repeat rejected slope/water/material trials without evidence.
-Full AAA-01..08 scope remains, including played arrival/taxi/escape and final
-reference/stereo/performance. Evidence: camp-geometry-v002 and
-docs/audits/new-island/2026-09-21-camp-geometry.
+**Next art action:** return to the largest trees/beach/water/lighting gaps. Inspect
+fresh aerial and waterline canopy views against the compact-island references,
+rank remaining repeated silhouettes, sparse transitions and colour/shadow issues,
+then make a substantive vegetation/environment revision from current assets. Keep
+accepted cliffs, compact arch topology and navigable route. Do not spend another
+turn merely repeating camp checks or tiny cloth colour changes; camp finish remains
+backlog alongside the broader scene. Read camp-review-v001/AUTHORING.md for delivery
+scope, failure records and exact evidence. No blocker; full AAA-01..08 stays active.
+
+NI-V56-BED-01 entrance contrast remains open. Prior slope/water21/22/23 and WET/HALF
+material trials did not solve it; do not repeat without new evidence. Full reference,
+canopy density/cost, beach/contact, integrated light, played arrival/taxi/escape and
+final stereo/performance review remain. Evidence: camp-review-v001 and
+docs/audits/new-island/2026-09-21-camp-review.
 
 **AAA85 — giant coastal boulders delivered; NI-AAA ACTIVE / PROGRESS.**
 Previous goal turn PROGRESS: source trial saved/exported and preservation verified.

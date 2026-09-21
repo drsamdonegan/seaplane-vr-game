@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('CAMP_GEOMETRY2_'):
+    if mode.startswith('CAMP_REVIEW1_'):
+        sub='camp-review-v001';mode=mode.removeprefix('CAMP_REVIEW1_')
+    elif mode.startswith('CAMP_GEOMETRY2_'):
         sub='camp-geometry-v002';mode=mode.removeprefix('CAMP_GEOMETRY2_')
     elif mode.startswith('SUBSTRATE1_'):
         sub='substrate-light-v001';mode=mode.removeprefix('SUBSTRATE1_')
