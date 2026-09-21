@@ -1,0 +1,31 @@
+{
+  "result": "PACKAGED_MOTION_SAMPLES_REVIEWED",
+  "images": [
+    {
+      "file": "waterline-000.png",
+      "sha256": "e88ee74866ae2e6009949d0db27c8444fdea565582da0eb54cc6480c3a320316",
+      "actually_inspected": true
+    },
+    {
+      "file": "waterline-090.png",
+      "sha256": "94894afe87941d97f0df319c56cdb14ad594c571b1acd65a5c479bb4fd96c673",
+      "actually_inspected": true
+    },
+    {
+      "file": "waterline-179.png",
+      "sha256": "77ff36d93588de47084339dead78360a011b7892426f10c22b16c457a5317213",
+      "actually_inspected": true
+    }
+  ],
+  "findings": [
+    "Beginning, middle and end samples retain coherent irregular stone outlines and ground contact.",
+    "Old oversized AO halos are absent in these samples; sand/stone transition stays grounded.",
+    "Grass still looks sparse/repeated and has fine aliasing. Middle sample includes diagnostic CSV profiler text."
+  ],
+  "limitations": [
+    "Only3of19image samples inspected; no full video, stereo or player input review.",
+    "1200frame telemetry verifies150distinct sampled camera poses, not a walked route.",
+    "FrameTime peak183.1423ms/GPU162.9878ms retained; screenshot/deferred-command overhead is included and not isolated from game cost."
+  ],
+  "whole_goal_accepted": false
+}

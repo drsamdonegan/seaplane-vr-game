@@ -1,0 +1,36 @@
+{
+  "result": "PACKAGED_INTEGRATED_VISUALLY_REVIEWED",
+  "images": [
+    {
+      "file": "pebble_close.png",
+      "sha256": "28b4dd3bfedf1036484e2b22d0f5566cdbb286b32d717157b446823917e1f8be",
+      "actually_inspected": true
+    },
+    {
+      "file": "beach_detail.png",
+      "sha256": "351119078921f4354c9d827955cc941d7558badbd9825d39fd3fd9594fac80aa",
+      "actually_inspected": true
+    },
+    {
+      "file": "shore.png",
+      "sha256": "b88d3095eb1e280d87884e02fcc8d00006aef576ae8c76780c08379670eb1187",
+      "actually_inspected": true
+    },
+    {
+      "file": "home_water.png",
+      "sha256": "7e6c9446e227e7b55d694ccc423572164a9d18e1bd0b640629c1a7f57a9eea78",
+      "actually_inspected": true
+    }
+  ],
+  "findings": [
+    "Close and beach-detail views show irregular chipped stone silhouettes mixed with the retained rounded variant. Ground contact matches the new outlines, without the old diagnostic halos.",
+    "Shore image retains the short weathered barrel jetty, waterline shelf and localized reflected cliff light. The stone change is deliberately subtle at this distance.",
+    "Home-water view retains aircraft, gangway and original island appearance.",
+    "Sparse repeated beach grass and generally weak vegetation/ground transitions remain visible. Full reference fidelity is not achieved by this stone pass."
+  ],
+  "limitations": [
+    "Four static diagnostic camera views only; not played arrival or stereo.",
+    "The read-only protected-file hashing audit overlapped this static capture. Timings are diagnostic, not isolated benchmark or performance acceptance."
+  ],
+  "whole_goal_accepted": false
+}
