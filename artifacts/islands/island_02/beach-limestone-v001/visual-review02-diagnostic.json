@@ -1,0 +1,11 @@
+{
+  "decision": "continue_with_matching_contact_bake",
+  "candidate": "BeachLimestone02",
+  "inspected_images": [
+    "aaa100-beach-candidate-2/beach_detail.png",
+    "aaa100-beach-no-ao-2/beach_detail.png"
+  ],
+  "assessment": "Scanned geometry removes the obvious cut caps. Old baked contact shadows extend beyond changed footprints; disabling only BeachContactAO removes those dark halos. Contact must be regenerated from the new shapes, not disabled for delivery. New CUDA bake inspected as an atlas, awaiting native combined review.",
+  "production_changed": false,
+  "whole_goal_accepted": false
+}
