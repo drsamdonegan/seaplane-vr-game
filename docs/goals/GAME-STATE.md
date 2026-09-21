@@ -12,6 +12,43 @@ Headset handling remains for physical playtest. All owners released.
 
 Updated 2026-09-21. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA75 integrated foliage/beach/coast package selected; coastal transitions and close canopy remain open.**
 
+**AAA77 — submerged arch corner isolated; NI-AAA ACTIVE / PROGRESS.**
+The preceding turn reverified the delivered jetty only (NO PROGRESS); this pass resumed
+coastal work. Exact canonical AAA75 world inspected by23520 and fresh1856. Both restored
+all607 actors, reloaded production and closed. Map8efd4147 and both launchers selecting
+new-island-integrated-2 remain unchanged. No active callback or native listener remains.
+
+At local[0,37,2.6]m looking through the arch, PassageHit10 exposes a conspicuous
+pillar-aligned turquoise region. It remains with flat unlit shading on all three main
+substrate components, so rock textures/direct lighting are not its sole cause.
+RefractedColumn11 (atlas column / Snell cosine in lagoon/passage only) exposes a sharp
+submerged pillar end and leaves the outer diagonal region: rejected for production.
+Water-hidden native pixels and source sections identify straight passage sides near
+X+/-14m with abrupt submerged inner corners nearY94/97m. Do not claim all seams solved.
+Two neutral-substrate depth/opacity images were uniformly grey and inconclusive;
+restored-substrate opacity view works. All10 native stills and one source plot viewed.
+
+Three new unassigned assets saved/fresh-verified with exact graphs/parents/bytes.
+Default material override restoration first expanded a null slot; exact original arrays
+were then restored and complete world equality passed. Existing engine debug-shader
+D3D11 errors remain; new trial compile errors empty. No geometry, Blender master,
+C++, Blueprint, production map or package change.541 pins/31external/19unrelated/two
+selectors remain byte-exact. Jetty remains18.5m/82boards. No new motion/perf/played claim.
+
+**Next:** work from coast-substrate-v001/AUTHORING.md and corner-proposal.json.
+Inspect current ShorelineForm01 via Blender MCP; independently verify and author the
+numerical submerged-inner-corner recess in a new source version. Proposal only:1188
+vertices/2753faces, max1.199573m XY displacement, zero face-normal reversals after a
+boundary-distance fade. First attempt78 reversals rejected. All faces reaching above
+-0.8m and central abs(X)<11m vertices exact; Z/topology/material roles unchanged.
+It has NOT been authored, imported or collision/visually tested. Recompute affected
+normals, verify contacts/navigation, update actual bathymetry if needed, then compare
+native centre/entrance/lagoon/jetty and motion before selection. Judge sufficiency;
+do not treat a small verified move as final art acceptance. Keep accepted above-water
+cliffs exact. Retain ColumnShelf03 production until combined result is better.
+Outer collar/skirt, close canopy, beach/camp, actual arrival/taxi and final reference/
+stereo remain open. No blocker. Evidence:docs/audits/new-island/2026-09-21-coast-substrate.
+
 **AAA76 — passage-depth experiment saved/fresh-verified; NI-AAA ACTIVE / PROGRESS.**
 Previous AAA75 turn delivered the integrated scene. This pass isolated the coastal
 layers in that exact 607-actor world and retained a useful, unassigned water candidate.
