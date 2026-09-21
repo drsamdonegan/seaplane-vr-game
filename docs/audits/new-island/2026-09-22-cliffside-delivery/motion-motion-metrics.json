@@ -1,0 +1,52 @@
+{
+  "result": "PACKAGED_CAMERA_MOTION_VERIFIED",
+  "sequences": [
+    {
+      "kind": "wall",
+      "frames": 1200,
+      "distinct_verified_poses": 150,
+      "position_error_cm": 0.01558770949486643,
+      "direction_error": 5.00057461377823e-05,
+      "statistics": {
+        "FrameTime": {
+          "median": 10.44225,
+          "p95": 17.0797,
+          "maximum": 212.4645
+        },
+        "GameThreadTime": {
+          "median": 0.98445,
+          "p95": 6.8189,
+          "maximum": 151.469
+        },
+        "RenderThreadTime": {
+          "median": 2.50245,
+          "p95": 2.862,
+          "maximum": 4.9206
+        },
+        "GPUTime": {
+          "median": 11.16415,
+          "p95": 18.4085,
+          "maximum": 171.4811
+        },
+        "RHI/DrawCalls": {
+          "median": 490.0,
+          "p95": 506.0,
+          "maximum": 518.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 2404.4102,
+          "p95": 2404.4102,
+          "maximum": 2404.4102
+        },
+        "PhysicalUsedMB": {
+          "median": 2596.1719,
+          "p95": 2618.3516,
+          "maximum": 2620.1797
+        }
+      },
+      "csv_sha256": "79a7e003229db9b44b9612290318e1a82f010aed5a3f6d02bdb94969ab385a56"
+    }
+  ],
+  "scope": "Packaged monoscopic debug-camera sequence:180discrete poses along the reviewed cliffside tree path with240frames of initial post-teleport settling and19image samples each. Chained small EXEC batches keep only a few deferred commands pending. No player/aircraft/input changes, flown route, stereo or full temporal acceptance. Native1200frame telemetry/path verifies positions and directions. Selected image samples are reviewed separately; frame timings include deferred command overhead.",
+  "whole_goal_accepted": false
+}
