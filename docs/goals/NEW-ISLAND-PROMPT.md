@@ -1,38 +1,47 @@
 # Resume NI-AAA
 Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and GAME-STATE first.
 
-**AAA88 — substrate attribution completed; NI-AAA ACTIVE / PROGRESS.**
-Previous goal turn PROGRESS: AAA87 rejected the broad underwater slope after native
-comparison. This turn inspects the current LagoonShore01 graph and tests two saved
-rock-only derivatives: WET removes underwater exponential attenuation; HALF halves
-its rate. Dry equations and every other graph node remain exact. Neither visibly
-softens the entrance seam. A transient seabed-slot limestone replacement also leaves
-the boundary. ConstantScatter23 changes only deep coastal water colour: it shifts
-overall water colour but retains the edge. All three derivatives are UNPROMOTED.
-Eight actual native images inspected, including restored beach/jetty/camp views.
+**AAA89 — camp geometry study saved; NI-AAA ACTIVE / PROGRESS.**
+Previous goal turn PROGRESS: AAA88 material attribution left the entrance seam open
+and selected camp geometry. This turn authors Tent02 with broad sag, gathered ends,
+seam tapes/rolled edges, plus Bedroll04 with closed outward-facing cloth, spiral end
+layers and visible leather straps. The matched original close-up reveals the old
+Bedroll01 body/straps also faced inward. This revision fixes that existing defect.
+The tent improvement is modest and both cloth props still look too smooth for final
+AAA acceptance. Source saved/reopened through Blender MCP; serial native import,
+every triangle/UV source comparison, six peg ground samples and two prop collision
+hits pass. Source support polygons retained; native support vertices/counts match,
+but export changed some diagonals (peg area +2.519cm2). Do not claim identical topology.
 
-Original materials and exact622actor world restored/reloaded; Unreal21928 closed.
-Map7cb9e738 / BuiltData148e438f,15giant coastal rocks, accepted cliffs,18.5m/82-board
-jetty, home island, controls and both AAA85 coastal-boulders launchers remain intact.
-No geometry, collision, physics, light, C++ or Blueprint change. No fresh trial reopen,
-moving, performance, package or final AAA acceptance. No blocker; goal remains active.
+Study `/Game/SeaplaneVR/Islands/Island02/CampGeometry_V2Trial/L_Island02CampGeometry02`
+saved/reopened, SHA c30c91141b6872549f5c0f1cefbec75925ed23d421ebcc382693d0d4d9b33728,
+622 actors; only two declared mesh substitutions. Source04 SHA
+9911413eb3744a5ba76d6837de73de7791c9594824007d34ef83d9631cc9aa01.
+Tent02 FBX ee254f40; Bedroll04 FBX c4565f80. Bedroll02/03 are REJECTED winding
+intermediates and must not be promoted. A Blender scene-library write crashed;
+normal isolated-scene save recovered without touching the accepted full source.
 
-**Next art action:** a substantive camp geometry revision using the current accepted
-ArrivalCamp source, preserving placement/contact and the Cloth02 material. Fresh
-camp_close confirms rigid planar tent silhouette and simplified seam/bedroll geometry.
-Author believable canvas sag/tension folds, seam thickness and rolled cloth ends;
-compare actual close and lagoon views. Do not substitute another tiny cloth shader
-iteration. Read arrival-camp-v001 source/placements and camp-finish-v001/AUTHORING.md;
-retain the accepted beach/jetty and navigable route. Use versioned Blender MCP source,
-then serial Unreal import/fidelity/contact checks, save/reopen, motion and package
-review if retained. No camp geometry edit has been made in AAA88.
+Original 622-actor production world restored/reloaded. All Blender/Unreal owners
+released, last Unreal24416. Production map7cb9e738/BuiltData148e438f and both AAA85
+launchers unchanged: 15 giant coastal rocks, accepted cliffs, 18.5m/82-board jetty,
+home island and controls intact. Study is UNPROMOTED. No fresh-editor study review,
+moving/performance/package or final AAA acceptance. No blocker.
 
-NI-V56-BED-01 remains open: the contrast is not resolved by the tested substrate or
-constant scattering colour changes. Do not repeat AAA84/86/87 geometry or water21/22/
-23 and WET/HALF trials without new evidence. Full AAA-01..08 remains: canopy shape,
-density/cost, beach/camp, integrated lighting, played arrival/taxi/escape and final
-reference/stereo/performance. Sources/evidence: substrate-light-v001/AUTHORING.md
-and docs/audits/new-island/2026-09-21-substrate-light.
+**Next action:** fresh-editor reopen of the saved camp study, matched close views
+with texture streaming settled, a short camp approach/orbit and measured cost.
+If retained, verify affected route/contact, then promote exactly these two bindings
+with production rollback, fresh reopen and package/startup/moving review. Read
+camp-geometry-v002/AUTHORING.md first; helper currently expects a production OPEN
+and owner PID from gates/mcp/aaa89-camp-native-1/editor-process.json. Add a bounded
+study-open/fresh audit mode; do not re-import existing assets or rerun source author.
+Retain Cloth02 and all crate bindings. Further art should address believable cloth
+surface and seam finish, then remaining canopy/beach/integrated-lighting gaps.
+
+NI-V56-BED-01 entrance contrast remains open; AAA88 substrate/water23 derivatives
+did not fix it. Do not repeat rejected slope/water/material trials without evidence.
+Full AAA-01..08 scope remains, including played arrival/taxi/escape and final
+reference/stereo/performance. Evidence: camp-geometry-v002 and
+docs/audits/new-island/2026-09-21-camp-geometry.
 
 **AAA85 — giant coastal boulders delivered; NI-AAA ACTIVE / PROGRESS.**
 Previous goal turn PROGRESS: source trial saved/exported and preservation verified.
