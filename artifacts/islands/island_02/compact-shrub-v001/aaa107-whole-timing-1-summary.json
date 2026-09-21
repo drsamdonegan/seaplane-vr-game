@@ -1,0 +1,183 @@
+{
+  "result": "SHRUB_DETAIL_ABAB_SUMMARIZED",
+  "phases": [
+    {
+      "candidate": false,
+      "frames": 600,
+      "csv": "aaa107-whole-timing-1-0.csv",
+      "sha256": "aec1886d05f83d73c198106c36c7be19ae80a75cdddf5e1649ed9055dd476dd4",
+      "metrics": {
+        "GPUTime": {
+          "median": 14.1095,
+          "p95": 15.8966,
+          "maximum": 252.2869
+        },
+        "FrameTime": {
+          "median": 14.16365,
+          "p95": 14.5378,
+          "maximum": 17.1114
+        },
+        "RHI/DrawCalls": {
+          "median": 621.0,
+          "p95": 624.0,
+          "maximum": 649.0
+        },
+        "GPU/Basepass": {
+          "median": 5.672499999999999,
+          "p95": 5.7416,
+          "maximum": 6.272
+        },
+        "GPU/Translucency": {
+          "median": 0.342,
+          "p95": 0.3473,
+          "maximum": 0.3728
+        },
+        "GPU/ShadowDepths": {
+          "median": 2.4801,
+          "p95": 2.5057,
+          "maximum": 5.3248
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1595.0781,
+          "p95": 1600.0781,
+          "maximum": 1750.2812
+        }
+      }
+    },
+    {
+      "candidate": true,
+      "frames": 600,
+      "csv": "aaa107-whole-timing-1-1.csv",
+      "sha256": "b54b5dce238d04749d1c345a5522dce25ac6f154f0356fd8724ecb6a45db8463",
+      "metrics": {
+        "GPUTime": {
+          "median": 14.155249999999999,
+          "p95": 14.5674,
+          "maximum": 16.6245
+        },
+        "FrameTime": {
+          "median": 14.227350000000001,
+          "p95": 14.4799,
+          "maximum": 18.0688
+        },
+        "RHI/DrawCalls": {
+          "median": 621.0,
+          "p95": 623.0,
+          "maximum": 626.0
+        },
+        "GPU/Basepass": {
+          "median": 5.6934,
+          "p95": 5.7518,
+          "maximum": 5.9904
+        },
+        "GPU/Translucency": {
+          "median": 0.343,
+          "p95": 0.3481,
+          "maximum": 0.3584
+        },
+        "GPU/ShadowDepths": {
+          "median": 2.4842,
+          "p95": 2.5078,
+          "maximum": 2.5119
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1594.9531,
+          "p95": 1594.9531,
+          "maximum": 1594.9531
+        }
+      }
+    },
+    {
+      "candidate": false,
+      "frames": 600,
+      "csv": "aaa107-whole-timing-1-2.csv",
+      "sha256": "cef8770e65f8533ad6336f1d69d3b4e5904442be5b2d18f011e3c400a72be968",
+      "metrics": {
+        "GPUTime": {
+          "median": 14.1379,
+          "p95": 14.634,
+          "maximum": 16.3092
+        },
+        "FrameTime": {
+          "median": 14.2103,
+          "p95": 14.4796,
+          "maximum": 17.8506
+        },
+        "RHI/DrawCalls": {
+          "median": 621.0,
+          "p95": 623.0,
+          "maximum": 625.0
+        },
+        "GPU/Basepass": {
+          "median": 5.7082999999999995,
+          "p95": 5.7477,
+          "maximum": 5.7948
+        },
+        "GPU/Translucency": {
+          "median": 0.34355,
+          "p95": 0.3482,
+          "maximum": 0.3595
+        },
+        "GPU/ShadowDepths": {
+          "median": 2.4944,
+          "p95": 2.4986,
+          "maximum": 2.517
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1594.9531,
+          "p95": 1594.9531,
+          "maximum": 1594.9531
+        }
+      }
+    },
+    {
+      "candidate": true,
+      "frames": 600,
+      "csv": "aaa107-whole-timing-1-3.csv",
+      "sha256": "016723ef3c285a5eb5b5333db92a42f94bd3e3906471094764a861312c2504fd",
+      "metrics": {
+        "GPUTime": {
+          "median": 13.99605,
+          "p95": 14.2981,
+          "maximum": 16.1126
+        },
+        "FrameTime": {
+          "median": 14.0516,
+          "p95": 14.3465,
+          "maximum": 17.8831
+        },
+        "RHI/DrawCalls": {
+          "median": 621.0,
+          "p95": 623.0,
+          "maximum": 626.0
+        },
+        "GPU/Basepass": {
+          "median": 5.6371,
+          "p95": 5.6863,
+          "maximum": 5.7169
+        },
+        "GPU/Translucency": {
+          "median": 0.3399,
+          "p95": 0.344,
+          "maximum": 0.3553
+        },
+        "GPU/ShadowDepths": {
+          "median": 2.45965,
+          "p95": 2.473,
+          "maximum": 2.4801
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1594.9531,
+          "p95": 1594.9531,
+          "maximum": 1594.9531
+        }
+      }
+    }
+  ],
+  "paired_gpu_median_delta_ms": [
+    0.04574999999999818,
+    -0.1418499999999998
+  ],
+  "scope": "Same fixed recorded camera; compares compact shrubs on420plants and50ledge translations, native mono editor timing. Phase camera checked; CSV does not prove every frame camera. Raw hitches retained; not headset90Hz acceptance.",
+  "whole_goal_accepted": false
+}
