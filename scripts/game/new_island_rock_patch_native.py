@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('LAGOON_PALETTE1_'):
+    if mode.startswith('OCEAN_WAVE1_'):
+        sub='ocean-wave-detail-v001';mode=mode.removeprefix('OCEAN_WAVE1_')
+    elif mode.startswith('LAGOON_PALETTE1_'):
         sub='lagoon-palette-v001';mode=mode.removeprefix('LAGOON_PALETTE1_')
     elif mode.startswith('BEACH_REMESH1_'):
         sub='beach-remesh-integration-v001';mode=mode.removeprefix('BEACH_REMESH1_')

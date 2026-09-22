@@ -1,0 +1,44 @@
+{
+  "result": "PACKAGED_INTEGRATED_VISUALLY_REVIEWED",
+  "decision": "retain_working_revision",
+  "shots": [
+    {
+      "view": "aerial",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-ocean-wave-review-1\\aerial.png",
+      "sha256": "3dcbdea5d96d10da18e841cf4fa080b81318eb562cc8036481f58412a88261c1",
+      "visually_inspected": true
+    },
+    {
+      "view": "offshore_approach",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-ocean-wave-review-1\\offshore_approach.png",
+      "sha256": "4281b88259493335d241b0f32c7af677f81dadc825049144ff06d02b31765468",
+      "visually_inspected": true
+    },
+    {
+      "view": "waterline",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-ocean-wave-review-1\\waterline.png",
+      "sha256": "71cbe8157a1e1f69af1fe92778f62b36906196bfd28f2b031301b9645f60cd1d",
+      "visually_inspected": true
+    },
+    {
+      "view": "home_water",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-ocean-wave-review-1\\home_water.png",
+      "sha256": "1aa264b6e2cf54847e3f00d3287cdc4027ed1511ae4ff62122ea4befd4d227ca",
+      "visually_inspected": true
+    }
+  ],
+  "findings": [
+    "Resolved exterior wave groups appear in the packaged aerial and offshore approach.",
+    "Arch reflection remains readable on the moving-pattern surface.",
+    "Sheltered lagoon and home water retain existing appearance.",
+    "Existing flowing cliff caustics are present; their motion is documented separately in AAA129."
+  ],
+  "open_items": [
+    "NI-AAA-WATER-PALETTE129: shallow sand/water colour needs combined bed/surface investigation.",
+    "NI-AAA-SHORE-JETTY129: preserve the usable berth envelope while reviewing near-shore grading.",
+    "Final played arrival/berthing, stereo performance and user AAA visual approval remain open.",
+    "NI-AAA-PERF-AERIAL131: mono packaged aerial GPUmedian14.32575ms/p9515.9119ms; final optimization/stereo acceptance open."
+  ],
+  "scope": "Four1600x900D3D11/SM5 diagnostic camera views. Startup and600frame timing records checked separately. These do not establish physical flight/taxi or VR acceptance.",
+  "whole_goal_accepted": false
+}

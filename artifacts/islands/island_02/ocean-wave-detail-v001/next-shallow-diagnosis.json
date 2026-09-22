@@ -1,0 +1,34 @@
+{
+  "scope": "Read-only next-step leads; no extra art edits this pass. Verify current native binding/graph before changing.",
+  "material_graph_source": "beach-limestone-v001/contact-candidate.json",
+  "world_materials": [
+    "/Game/SeaplaneVR/Environment/CliffMaterialCost_V1/MI_PlateauLimestone.MI_PlateauLimestone",
+    "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V14/MI_PlateauLimestone.MI_PlateauLimestone",
+    "/Game/SeaplaneVR/Environment/CosyBeach_V1/MI_BeachGravel.MI_BeachGravel",
+    "/Game/SeaplaneVR/Environment/ScannedCliffs_V1/M_ScannedLimestone.M_ScannedLimestone",
+    "/Game/SeaplaneVR/Environment/SubmergedLimestone_V1/MI_CliffFront.MI_CliffFront",
+    "/Game/SeaplaneVR/Islands/Island02/BeachLight_V1Trial/MI_BeachLight01.MI_BeachLight01",
+    "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/MI_MineralBeachScanned02.MI_MineralBeachScanned02",
+    "/Game/SeaplaneVR/Islands/Island02/BeachOcclusion_V1Trial/M_BeachPebble03_Contact01.M_BeachPebble03_Contact01",
+    "/Game/SeaplaneVR/Islands/Island02/GrassCoverage_V1Trial/M_BeachGrassSoft01.M_BeachGrassSoft01",
+    "/Game/SeaplaneVR/Islands/Island02/LagoonVolume_V1Trial/MI_BedBounce01_1.MI_BedBounce01_1"
+  ],
+  "underwater_colour_nodes": [
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionCustom_18",
+      "active": true,
+      "code": "return lerp(Fine*2.45*float3(1.16,1.065,.89),C,W)*.38*exp(-max(-P.z,0)/float3(280,850,1250));"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionCustom_28",
+      "active": true,
+      "code": "float2 d=P.xy-float2(234000,312000);float2 local=float2(.8*d.x-.6*d.y,.6*d.x+.8*d.y);float radius=length((local-float2(0,16116))/float2(9500,10500));float mask=(1-smoothstep(0.85,1.15,radius))*smoothstep(30,180,-P.z);return C*0.7*mask;"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionCustom_3",
+      "active": true,
+      "code": "return G*0.38*exp(-max(-P.z,0)/float3(280,850,1250));"
+    }
+  ],
+  "finding": "Bed graph independently attenuates RGB irradiance by depth and multiplies warm scanned sand. AAA130 four surface literals did not resolve shallow green. Inspect this combined contribution before repeating surface-only palette tweaks."
+}
