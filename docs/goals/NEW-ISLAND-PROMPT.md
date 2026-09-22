@@ -1,25 +1,32 @@
 # Resume NI-AAA
-Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and GAME-STATE first.
+Read CLAUDE.md and GAME-STATE first.
 
-**AAA123 — beach transition diagnosis complete; NI-AAA ACTIVE.**
-Current AAA122 camp-detail-1 package/selectors remain unchanged; parent0e60f4c7.
-H123=artifacts/islands/island_02/beach-transition-v001 owns six actual inspected native
-views,737 terrain-only rays (655hits), source comparison and REVIEW.md. The broad bank
-persists with water hidden and neutral sediment shading. Triangle slopes beside the
-jetty include40–68deg;334 source/native heights agree within0.000937cm. AAA51 softened
-only a narrow near-water band; deeper steep geometry remains outside its central
-protected strip too. No new scene/asset/source/package mutation or final acceptance.
-Native26088 restored all overrides/visibility, reloaded exact625world, restored camera
-and game view, then exited. Ownership receipt confirms no authoring/game process or
-MCP listener remains.
-Map f5742161 and both camp-detail-1 launchers unchanged. Flowing caustics preserved.
-Preservation passed569pins,31external,19unrelated and prior checkpoint content.
+**AAA124 — broad beach-bank source/native trial retained; NOT promoted.**
+Previous AAA123 PROGRESS measured the steep bank; parent6dbdbbb1.
+H124=artifacts/islands/island_02/beach-grading-v002 owns reproducible saved/reopened
+BeachGrading02 source a6a0e354 and terrain FBX d137ae3b.1823vertices/3952faces regraded;
+427stones moved Zonly;6054other source objects exact. Whole jetty corridor x[-3,3],
+rock/turn/upper beach/root-support faces preserved.527722stone vertices checked,
+minimum grass root burial2.04cm. Initial underside/sensitive-face proposal refusals
+and narrow-fade steepening corrected before the saved source; full evidence retained.
+Native23596 imported6unassigned BeachGrading_V2Trial assets;2,985,174triangle positions
+and UVs exact, normals within0.3891deg. Four actual neutral/water-hidden before/after
+views inspected: broader concave bank, worth integrated review but NOT accepted yet.
+Native stone shifts/updated optics were not applied in those geometry-only previews;
+floating stones there are diagnostic limitations, not a delivered production state.
+Full625world/materials/visibility/camera restored, native23596 and source19028 exited.
+Ownership receipt confirms no owners/listeners. Map f5742161, current camp-detail-1
+package/selectors and flowing caustics unchanged. No new performance/flight/headset pass.
+Preservation passed569pins,31external,19unrelated and all prior checkpoint content.
+Source plots show some shallow shelf narrowing/waterline shift; judge this tradeoff
+against the references in the integrated trial, not just slope statistics.
 
-NEXT: follow H123/REVIEW.md: inspect current ShorelineForm01 via Blender MCP and derive
-one broad sediment-bank grading trial, protecting rock faces and the ACTUAL current
-JettyShape02/shore-link contact plus navigation. Do not simply relax central protection
-or repeat narrow waterline compression. Validate profiles/no inversions/prop embedding,
-update affected optical depth and compare matched native views/motion before promotion.
-No fresh geometry has been authored yet. Keep accepted home, cliffs, camp and controls.
-Do not repeat the exhausted arch-corner micro-tuning branch or unchanged suspended-PIE
-resume attempts. User visual and actual flown/headset acceptance remain open.
+NEXT: H124/REVIEW.md exact queue. Update changed footprint in CURRENT coast-column-v001
+atlas (not old AAA51 atlas), preserving apron/coastal pixels. HorizonFiltered01 uses
+T_CoastShelf03_Bathymetry in TextureSample_1 AND TextureObject_3. Duplicate current water
+material/instance and change both bindings only. Map427source stone shifts to actual
+current instances, verify each before mutation. Native colours/collision/contact and
+route/jetty/aircraft margins still required. Compare integrated water-visible matched
+views and actual motion before promotion; only then save/reopen/package if better.
+Do not redo source authoring/import or repeat arch-corner studies. NI-AAA ACTIVE;
+user visual acceptance and actual flown/headset acceptance remain open.
