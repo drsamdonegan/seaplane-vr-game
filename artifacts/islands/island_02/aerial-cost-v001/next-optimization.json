@@ -1,0 +1,15 @@
+{
+  "result": "NEXT_OPTIMIZATION_HYPOTHESIS",
+  "priority": "Terrain render LOD trial before additional water/ground compromises",
+  "basis": "Current single-LOD terrain renders 3028866 triangles at every distance. Removing it lowers GPU time 4.384ms in the selected overhead view, including 2.808ms base pass and 1.262ms shadow depths. This is a diagnostic upper bound, not an achievable saving or isolated geometry cost.",
+  "source_mesh": "/Game/SeaplaneVR/Islands/Island02/BeachRemesh_V1Trial/SM_Island02_BeachRemesh01.SM_Island02_BeachRemesh01",
+  "required_steps": [
+    "Inspect fresh source/native state and original bounds, collision, topology, UVs, normals, vertex colors and material slots.",
+    "Create a versioned copy with render-only reduced distant LODs. Retain original LOD0 and collision exactly; never decimate the accepted production source in place.",
+    "Choose transition screens from actual world bounds and cameras, and record their values. Compare same-camera GPU timing, full-island/overhead/approach, entrance, waterline and shore views.",
+    "Inspect moving transitions for popping, arch/shore silhouette changes, cracks and depth-atlas mismatch. Keep caustics, shading and all material bindings unchanged.",
+    "Only retain an improvement with actual visual and timing evidence; save/reopen, focused collision/berth checks and verified package follow promotion."
+  ],
+  "fallback": "If geometry reduction does not pay for acceptable visual error, inspect terrain shading cost separately before changing it. Canopy is second priority; do not remove plants or disable shadows to claim a win.",
+  "whole_goal_accepted": false
+}

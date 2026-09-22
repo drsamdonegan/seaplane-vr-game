@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('SHORE_ARRIVAL1_'):
+    if mode.startswith('AERIAL_COST1_'):
+        sub='aerial-cost-v001';mode=mode.removeprefix('AERIAL_COST1_')
+    elif mode.startswith('SHORE_ARRIVAL1_'):
         sub='shore-arrival-v001';mode=mode.removeprefix('SHORE_ARRIVAL1_')
     elif mode.startswith('SHALLOW_COLOUR1_'):
         sub='shallow-colour-v001';mode=mode.removeprefix('SHALLOW_COLOUR1_')

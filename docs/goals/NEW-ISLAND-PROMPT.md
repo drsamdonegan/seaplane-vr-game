@@ -1,23 +1,26 @@
 # Resume NI-AAA
 Read CLAUDE.md, goal and GAME-STATE.
 
-**AAA133 — near-jetty shoulder retreat REVIEWED, NOT ADOPTED; NI-AAA ACTIVE.**
-H133=artifacts/islands/island_02/shore-arrival-v001. Read REVIEW.md.
-Production/launchers remain AAA132, checkpoint28b17151,625actors/map6e835473.
-Fresh native five views opened; first dark canopy cleared after loading. No native edits.
-Official Blender MCP inspected accepted source dbe13ab8 and rendered four matched
-neutral before/after views, all opened. Studies01/02 rejected for thin-triangle spikes.
-Study03 mesh-aware displacement smoothing passes shape invariants:2027vertices,
-4343faces, maxlower0.65m, affected-face p95 slope32.32->29.34deg and max53.85->53.44.
-Final proposal3b25eda2; topology/materials/XY, patch boundary, centre/shore link/camp
-and protected berth exact. Minimum required berth depth retained (top -3.001m).
-Visual benefit modest; broad shelf transition remains. Would require reseating1054
-stones and191other dressing objects. NOT adopted; no blend/FBX/native/package edits.
-Final proposal-review/fair-invariants are authoritative; study01/02 files are rejected.
-Unreal26512 and Blender8180 closed cleanly; listeners8000/9876 absent.
-Current playable keeps turquoise shallows, ocean waves, accepted cliffs and moving
-caustics. Do not repeat narrow-shoulder lowering or mark this as a delivered sculpt.
-NEXT retainH132; investigate NI-AAA-PERF-AERIAL131 with a measured, reversible
-overhead cost breakdown before any foliage/water optimization. Preserve visual quality.
-Played arrival/berthing, stereo/90Hz and final user AAA review remain open.
-Scoped checkpoint receipt: gates/mcp/aaa133-shore-arrival-checkpoint/head-verified.json.
+**AAA134 — aerial cost diagnosis RECORDED; NI-AAA ACTIVE.**
+H134=artifacts/islands/island_02/aerial-cost-v001. Read REVIEW.md/next-optimization.json.
+Previous turn PROGRESS: AAA133 completed/rejected a narrow shoreline retreat study.
+Current625world/map6e835473 and H132 launchers exact; no production asset changes.
+Native26172 inspected21canopy components/1337instances,33ground/7775instances,
+one sea and one continuous terrain. Before/restored overhead views opened.
+First nine-phase run hit300s watchdog during final baseline; restored cleanly.
+Only first seven complete600frame phases support canopy/ground/sea comparisons;
+unbracketed terrain and partial final baseline excluded. Failed receipt retained.
+Separate baseline/terrain/baseline run completed in48.2s,600frames each,restored exact.
+GPU savings when hidden (diagnostic, NOT shipped/additive): canopy3.770ms,
+ground0.194ms,sea0.633ms,terrain4.384ms. Baselines13.21..13.29ms; drift<1%.
+Mono editor fixed overhead camera, not stereo90Hz or played acceptance.
+Current terrain has ONE LOD of3,028,866triangles. Canopy748large trees use
+258427/9891/8116/8116triangles (last2screen thresholds0);589small plants use
+31907/22874/3513/1587. Actual meshes/settings/material graphs recorded.
+Native26172 closed cleanly; no saved visibility/LOD changes. Owners/listeners absent.
+NEXT trial render-only distant terrain LODs in a versioned copy. Preserve original
+LOD0/collision/source, arch/shore silhouettes, materials/caustics and water atlas.
+Measure visual and GPU changes; no removing canopy or shadows to manufacture savings.
+Canopy secondary. No water/ground simplification justified by this overhead profile.
+Full played arrival/berthing, stereo/90Hz and user AAA review remain open.
+Scoped receipt: gates/mcp/aaa134-aerial-cost-checkpoint/head-verified.json.
