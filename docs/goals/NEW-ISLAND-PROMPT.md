@@ -1,42 +1,45 @@
 # Resume NI-AAA
 Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and GAME-STATE first.
 
-**AAA118 — coarse corner erosion reviewed and rejected; current island preserved.**
-NI-AAA ACTIVE / PROGRESS. H118=artifacts/islands/island_02/arch-corner-study-v001.
-Parent AAA117 checkpoint eb370fb7; its live journey remains unverified. No new
-readiness response; do not repeat the unchanged foreground/resume attempts.
+**AAA119 — original arch shape and shading isolated; scene restored.**
+NI-AAA ACTIVE / PROGRESS. H119=artifacts/islands/island_02/arch-shading-study-v001.
+Parent AAA118 checkpoint8a69416a rejected coarse radius erosion. Native13880 opened
+the canonical625-actor AAA115 world. Two texture-free grey diagnostic materials
+compiled with zero errors, explicitly saved unassigned in ArchShadingStudy_V1Trial.
+One keeps interpolated normals; one uses derivative geometric face normals aligned
+to vertex orientation. Full original ShorelineForm01 mesh unchanged throughout.
 
-Source cross-sections (10 heights, 3688 segments) confirm the arch side near local
-X14,Y94.24 is almost vertical between -6m and -1m; the adjoining bed curves with
-depth. Exact source faces and geometric/corner normals inspected. No sole-cause
-claim. Original ShorelineForm01 source and full terrain remain untouched.
-Blender13724 made a cropped decimated matched concept pair, with a bounded inward
-multi-axis corner radius and narrow waterline fade. Concept01 failed orientation
-preflight (33 reversals, five original near-zero faces). Blender14372 saved/reopened
-Concept02 after pinning underside caps, reducing local displacement and removing
-the same five near-zero faces from both controls. Each has 11,631 vertices and
-22,213 triangles; 317 adjusted vertices, maximum movement 3.011m. This is a cropped
-shape study, not closed production topology or a gameplay mesh. Both Blender owners closed.
+Six actual1280x900 native captures inspected: production/neutral/face-normal shading
+at matching downward and oblique-close poses, with water/deep surfaces hidden.
+The broad straight underwater face persists in both grey controls, proving a
+geometric contribution. Production colour strengthens it. Interpolated normals
+make the narrow triangular strip more conspicuous; face normals reduce the strip
+but facet upper detail and do not fix the broad form. Neither control is production art.
+Read-only hash-pinned source survey:3101 faces in absX12..20,Y85..108,Z-12..2m;
+17 faces over30deg corner-to-face normal disagreement, none over60deg, maximum
+35.00030deg. Original author.py explicitly caps these normals at35deg: deliberate
+smoothing, not evidence of corrupt import. Do not replace all normals or dry cliffs.
 
-Source02 f47a51e3; control FBX5415ef4e, eroded FBXabff03d5. Native17724 imported and
-explicitly saved seven unassigned ArchCornerStudy_V1Trial packages. Initial import
-stopped because FBX omitted the unused fifth beach-contact slot: inspected four
-occupied slots, restored original fifth slot for component compatibility, then
-continued. Read-only inspection serialization and offline Python-environment errors
-were corrected; no production mutation. All imported positions exact and material
-section triangle connectivity matched source02. Not UV/normal/colour/collision acceptance.
+Initial documentation UTF8 read corrected before write. First downward capture
+was absent after asynchronous shader compilation/subsequent capture; discarded and
+recaptured after waiting for actual files. Built-in CustomDepthWorldUnits SM5
+diagnostic shader emitted D3D11 compiler warnings; new control materials had zero
+compile errors. No use of that failed engine mode as evidence. All six reviewed
+images are saved, with matching camera/visibility receipts and source survey.
 
-Four actual native water-hidden captures compared. Radius erosion pinches the
-waterline into an artificial shelf and leaves a straight underwater edge: REJECTED.
-Do not promote, regenerate a depth atlas, refine the full mesh or package this study.
-Full625-actor world restored and reloaded; editor17724 closed. Production map
-a3ed9b08/BuiltData148e438f and both horizon-water-1 launchers unchanged. Existing
-flowing caustics, accepted cliffs, trees, beach and rickety jetty remain current.
+Original five material overrides and visibility restored; full world reloaded and
+editor13880 closed. Map a3ed9b08/BuiltData148e438f and both horizon-water-1 launchers
+unchanged. Accepted flowing caustics, home, cliffs, trees, beach and jetty preserved.
+No Blender/C++/Blueprint/package change; two diagnostic assets remain unassigned.
 
-NEXT: show/review the existing moving caustics with the user. Independent NI-V56-BED-01
-work should first isolate silhouette using neutral shading, then compare material
-and normal transitions on the accepted terrain; do not repeat radius erosion,
-detached talus, minor relief or broad one-axis footing. Coarse concept failure is
-not evidence for another dense terrain edit. Normal played arrival/taxi/escape,
-current packaged journey, final stereo measurement and user visual review remain
-open. Continue from new user feedback or a clearly discriminating diagnostic.
+NEXT: if continuing NI-V56-BED-01, separate the narrow normal transition from the
+broad vertical face. A local source normal experiment should target surveyed corner
+faces only and retain all positions/UVs/colours/materials/dry normals; judge against
+production shading in actual native views, not grey controls. It cannot by itself
+resolve the larger geometric form. Any later landform concept must propose a clear
+rock-to-bed relationship before another dense export; do not repeat rejected radius
+erosion, talus cover, minor relief or broad one-axis footing. Keep user-accepted dry
+cliffs intact and prioritise coherent water/shore appearance. Live normal journey
+still requires new readiness evidence; do not repeat unchanged resume attempts.
+Played arrival/taxi/escape, final package journey, stereo measurement and user visual
+review remain open; this diagnostic is progress, not final AAA acceptance.

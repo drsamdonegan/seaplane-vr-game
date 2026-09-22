@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('ARCH_CORNER_STUDY1_'):
+    if mode.startswith('ARCH_SHADING_STUDY1_'):
+        sub='arch-shading-study-v001';mode=mode.removeprefix('ARCH_SHADING_STUDY1_')
+    elif mode.startswith('ARCH_CORNER_STUDY1_'):
         sub='arch-corner-study-v001';mode=mode.removeprefix('ARCH_CORNER_STUDY1_')
     elif mode.startswith('JOURNEY_REVIEW1_'):
         sub='journey-review-v001';mode=mode.removeprefix('JOURNEY_REVIEW1_')
