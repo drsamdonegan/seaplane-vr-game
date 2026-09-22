@@ -1,0 +1,22 @@
+{
+  "result": "CURRENT_PACKAGED_ADDITIONAL_VIEWS_REVIEWED",
+  "all_four_views_opened": true,
+  "findings": {
+    "offshore_approach": "Compact wooded silhouette, pale cliff faces, coastal rocks and navigable-looking arch read together. This is a static visual observation, not measured flight clearance.",
+    "landing_final_proxy": "Island remains recognizable on the horizon across continuous visible sea. Camera is a diagnostic landing-final framing proxy, not a cockpit or played descent.",
+    "jetty_float_height": "Lagoon enclosure, tent, barrel jetty, reflective water and lower-cliff caustics are visible. This camera is useful for context; fine plank condition is clearer in beach_to_water.",
+    "beach_to_water": "Short uneven planks and full-size worn barrels, tent edge, wooded rim, arch and flowing cliff light are present. A conspicuous angular turquoise submerged shelf transition crosses the foreground beside the jetty and needs a discriminating diagnosis. This prevents a claim that shore joins are finished."
+  },
+  "priority_defect": {
+    "id": "NI-AAA-SHORE-TRANSITION139",
+    "view": "beach_to_water",
+    "description": "Straight/angled underwater colour and shelf boundary visible from the normal beach-side view beside the jetty.",
+    "relation_to_history": "Near-jetty shelf/berth presentation also remained visible after AAA133. Do not conflate this with the separate NI-V56-BED-01 submerged arch support edge.",
+    "root_cause": "Not established from the lit image. Geometry/surface-normal boundaries and material depth/absorption transitions must be separated.",
+    "next_test": "At this exact current camera, inspect selected mesh/material boundaries and compare original, water-hidden and neutral-bed views in a transient editor session. Restore the complete world afterwards. Do not deform the source before identifying which contribution creates the visible boundary.",
+    "avoid": "Do not repeat AAA133 narrow shoulder lowering, previously ineffective attenuation-only studies, detached rock cover or another tiny albedo change. Retain berth depth and collision clearance."
+  },
+  "performance_limit": "600 actual pose-verified frames per view. Beach-back GPU median11.6992ms/p95 11.8599ms, maximum66.2272ms; frame maximum89.1102ms. The isolated spike has not been diagnosed and is not a stereo or clean-pacing pass.",
+  "pending": "User final visual feedback and actual played route outcome; current moving approach/taxi/orbit, genuine cockpit final and quantitative stereo acceptance remain open.",
+  "whole_goal_accepted": false
+}
