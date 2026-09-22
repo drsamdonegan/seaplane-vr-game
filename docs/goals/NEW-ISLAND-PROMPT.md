@@ -1,27 +1,22 @@
 # Resume NI-AAA
 Read CLAUDE.md, goal and GAME-STATE.
 
-**AAA139 — additional packaged views reviewed; shoreline defect remains; NI-AAA ACTIVE.**
-H139=artifacts/islands/island_02/final-review-v001; read findings.json and COVERAGE.md.
-Previous turn PROGRESS: AAA138 delivered canopy-distance-1. Current package retained.
-Four actual1600x900D3D11SM5 views opened: offshore_approach, landing_final_proxy,
-jetty_float_height and beach_to_water;600actual pose-verified frames each. Runtime14796
-exited0, startup contract PASS. Landing framing is not a genuine cockpit/played final.
-Beach-back exposes NI-AAA-SHORE-TRANSITION139: angular submerged shelf/colour boundary
-beside the jetty. Root cause unproven. Distinct from NI-V56-BED-01 arch support edge.
-AAA133 narrow shoulder lowering failed to remove the broad transition; do not repeat.
-NEXT at this exact camera compare original, water-hidden and neutral-bed render;
-inspect material/depth/surface-normal boundaries before any source deformation.
-Restore complete world and preserve berth depth/geometry/route on any accepted change.
-Beach-back GPUmedian/p95/max11.6992/11.8599/66.2272ms; frame max89.1102ms. Spike
-not diagnosed; no clean pacing or stereo90Hz pass. Other timing retained in runtime-metrics.
-Current map d4d8b1da, all23selected packages,19unrelated/31external and both launchers
-exact; prior full package verification linked. No scene/source/control/launcher edits.
-All owned GPU processes released. Both launchers remain canopy-distance-1.
-User asked for final visuals/current played route feedback; no reply yet. AAA117 normal
-resume refusal remains unisolated; do not repeat identical attempts without new evidence.
-REVIEW-GUIDE.md gives the short normal route; COVERAGE.md preserves every AAA01..08
-and final acceptance gap. Current moving approach/taxi/orbit, genuine cockpit final,
-played arrival/berth/escape, stereo metrics and final user visual acceptance remain open.
-Close forest exploration is outside this goal; avoid further tiny trunk optimization.
-Scoped receipt: gates/mcp/aaa139-final-review-checkpoint/head-verified.json.
+**AAA140 — underwater boundary diagnosis complete; current caustics delivered; NI-AAA ACTIVE.**
+H140=artifacts/islands/island_02/shore-boundary-v001; read REVIEW.md and findings.json.
+Eight native beach-back diagnostic views inspected. Water-hidden retains the band;
+neutral beach slots1/3 remove it, neutral deeper-volume slot4 does not. It lies within
+the beach material, rather than at its join to the deeper volume. Transient no-depth
+and soft-depth600 tests washed out the shallows and were rejected as fixes.
+Retained source profiles show a steep bank beginning near straight localY199;
+continuous faces steepen up to35 degrees. Depth tint accentuates the bank. The graph
+multiplies absorption tint into textured bed; it does not simply erase the texture.
+NEXT trial a broader curved, lower-only underwater grade beyond that old authoring
+boundary, preserving berth depth and route clearance; judge native views before
+promotion. Do not repeat AAA133 narrow retreat or conflate the separate arch edge.
+No source/asset/map/package/launcher changes. All transient overrides restored;
+editor8828 exited cleanly, listeners released. Mapd4d8b1da,23selected packages,
+19unrelated/31external files and2selectors verified. Prior full archive audit linked.
+Both launchers retain canopy-distance-1. The requested flowing cliff caustics are
+already delivered; shore-review-v001/cliff-caustics-preview.gif is a retained native
+motion preview of the effect, not a newly captured view of all current environment art.
+Final user visual acceptance, played arrival/berth and stereo performance remain open.
