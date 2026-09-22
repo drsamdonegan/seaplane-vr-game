@@ -1,0 +1,45 @@
+{
+  "result": "CURRENT_THREE_VIEW_TIMINGS_RECORDED",
+  "frames_per_view": 600,
+  "csv_benchmark_command": 0,
+  "views": {
+    "waterline": {
+      "GPUTime": {
+        "median": 10.0946,
+        "p95": 10.2133,
+        "maximum": 10.6578
+      },
+      "FrameTime": {
+        "median": 10.090499999999999,
+        "p95": 10.4002,
+        "maximum": 10.7912
+      }
+    },
+    "beach_to_water": {
+      "GPUTime": {
+        "median": 11.8713,
+        "p95": 11.9746,
+        "maximum": 17.5554
+      },
+      "FrameTime": {
+        "median": 11.863150000000001,
+        "p95": 12.1423,
+        "maximum": 16.4947
+      }
+    },
+    "home_water": {
+      "GPUTime": {
+        "median": 12.5614,
+        "p95": 12.8675,
+        "maximum": 14.2213
+      },
+      "FrameTime": {
+        "median": 12.57265,
+        "p95": 12.9273,
+        "maximum": 14.3133
+      }
+    }
+  },
+  "scope": "All1800stationary rows retained. Separate monoD3D11SM5 review; beach and home medianGPU exceed11.111ms. No causal performance improvement or VR90Hz/pacing pass.",
+  "whole_goal_accepted": false
+}

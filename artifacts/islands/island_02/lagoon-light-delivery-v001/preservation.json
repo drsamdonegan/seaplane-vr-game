@@ -1,0 +1,59 @@
+{
+  "result": "INTEGRATED_PRESERVATION_PASS",
+  "unrelated": 19,
+  "external": 31,
+  "selectors": 2,
+  "current_packages": 24,
+  "prior_current_and_candidate_assets": 24,
+  "map_sha256": "3dee2a6478a8d871e0c30487a072e59411d0e03d5b3fe85a4bed6b1173ad501c",
+  "rollback_sha256": "cae475a6a22406ca873d0d556a062dd2e185a97454d3eb750df952c46cf1dae8",
+  "prepromotion_sha256": "b62f23cede6d29859818e8599e1e629f10ce75669fb6e8e86450a5f031e51879",
+  "package_reverification_sha256": "711ad1bc234ff54de85aeb079c12461b4fb92855b17afe12f1754e302d5f26b4",
+  "changed_tracked": [
+    "docs/goals/GAME-STATE.md",
+    "docs/goals/NEW-ISLAND-PROMPT.md",
+    "scripts/game/continuous_cliff_native.json",
+    "scripts/game/lagoon_flight_review.py",
+    "scripts/game/new_island_flight_review.py",
+    "scripts/game/new_island_rock_patch_native.py",
+    "scripts/game/summarize_new_island_flight.py",
+    "scripts/game/verify_eastern_cliff_native.py",
+    "unreal/SeaplaneVR/Build/Windows/FileOpenOrder/CookerOpenOrder.log",
+    "unreal/SeaplaneVR/Build/Windows/FileOpenOrder/EditorOpenOrder.log",
+    "unreal/SeaplaneVR/Config/DefaultGame.ini",
+    "unreal/SeaplaneVR/Content/Python/init_unreal.py",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/RecoveryWorldSubsystem.cpp",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneCockpitInteractionComponent.cpp",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneJourneyAircraft.cpp",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneJourneyGameMode.cpp",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/VRExplorerCharacter.cpp",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneCockpitInteractionComponent.h",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneJourneyAircraft.h",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneJourneyGameMode.h",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplanePointerComponent.h",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/VRExplorerCharacter.h"
+  ],
+  "scope": "Current and previous/candidate assets, saved map/BuiltData/rollback,19unrelated/31external files and both selectors exact. Full package audit linked. Historical unmodified source geometry audit not repeated.",
+  "whole_goal_accepted": false,
+  "selected_new_package": true,
+  "selected_existing_package_preserved": false,
+  "previous_archive_retained": true,
+  "post_selection": {
+    "prior_audit": "preservation-before-selection.json",
+    "prior_audit_sha256": "a218a82014cfc3cc8179364ed61c06053e962a495165a449acf94c681f53f5b0",
+    "selectors": [
+      {
+        "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\tools\\psvr2\\.local\\machine.json",
+        "sha256": "c31fb19d97a6894b7fd54138552c354e5c367b43e5d987198a06058ace13b670",
+        "package": "D:\\SeaplaneVR-Builds\\new-island-lagoon-light-1\\archive\\Windows"
+      },
+      {
+        "path": "C:\\Users\\User\\Desktop\\seaplane-vr-playtest\\tools\\psvr2\\.local\\machine.json",
+        "sha256": "c31fb19d97a6894b7fd54138552c354e5c367b43e5d987198a06058ace13b670",
+        "package": "D:\\SeaplaneVR-Builds\\new-island-lagoon-light-1\\archive\\Windows"
+      }
+    ],
+    "scope": "Fresh affected/source/external checks and linked historical preservation audit preceded selection. Afterwards only two launcher files were externally changed; both rechecked, plus current map, all24 selected packages and nineteen unrelated files."
+  }
+}
