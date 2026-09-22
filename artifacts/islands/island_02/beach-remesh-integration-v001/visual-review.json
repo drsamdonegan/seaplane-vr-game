@@ -1,0 +1,75 @@
+{
+  "decision": "retain_working_revision",
+  "whole_goal_accepted": false,
+  "stills": [
+    {
+      "file": "before-close.png",
+      "sha256": "f8ff00a1772235ed8cad57347fa40f5bc4187ecd83c8036771317590343fc75f",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa129-before-close-1\\shore_close.png"
+    },
+    {
+      "file": "before-profile.png",
+      "sha256": "6872ccae7cd5a7be9d0167f6d1ffc0ea9a1a352331c84977e248901b160db35f",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa129-before-profile-1\\shore_profile.png"
+    },
+    {
+      "file": "before-float.png",
+      "sha256": "60a58fce96784432aab3b7602ff1cf36e924e78ff1164d226409de8e226ec308",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa129-before-float-1\\shore_float.png"
+    },
+    {
+      "file": "after-close.png",
+      "sha256": "06c80c1e783c61ca447d9b9c0e6356c674c185b212998d6cdecebbef17687596",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa129-after-close-1\\shore_close.png"
+    },
+    {
+      "file": "after-profile.png",
+      "sha256": "07d2b50bc55ad93b42900821109545d7ccda49dd867c151db78b9ecf3203891a",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa129-after-profile-1\\shore_profile.png"
+    },
+    {
+      "file": "after-float.png",
+      "sha256": "b112e98bc529369a6289c6227eadaf8d3fe6a50e61fae9a44343fdecf05241c7",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa129-after-float-1\\shore_float.png"
+    }
+  ],
+  "motion": [
+    {
+      "kind": "shore",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa129-shore-motion-1",
+      "frames": 41,
+      "first_seconds": 4.031944200047292,
+      "last_seconds": 16.651846799999475,
+      "inspected_frames": [
+        0,
+        20,
+        40
+      ],
+      "scope": "Actual monoscopic editor camera movement; no aircraft, physics, gameplay, stereo or performance acceptance."
+    },
+    {
+      "kind": "wall",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa129-wall-motion-1",
+      "frames": 40,
+      "first_seconds": 4.0625262999674305,
+      "last_seconds": 16.631388499983586,
+      "inspected_frames": [
+        0,
+        19,
+        39
+      ],
+      "scope": "Actual monoscopic editor camera movement; no aircraft, physics, gameplay, stereo or performance acceptance."
+    }
+  ],
+  "gains": [
+    "Smoother curved beach-to-water surface in matched close, profile and float views.",
+    "Broader readable sand bed, with adjusted stones meeting the surface.",
+    "Sampled native sequence shows moving water and changing cliff light; no discontinuity observed in inspected frames."
+  ],
+  "remaining": [
+    "Shallower water reads greener than previous cyan; retain as an integrated palette review item.",
+    "Near-jetty bank still has a visible steep section; do not claim a uniformly shallow landing beach.",
+    "Cliff and overall AAA visual acceptance, played flight/taxi/boarding and stereo performance remain separate."
+  ],
+  "decision_scope": "Retain this geometry/atlas/contact revision for a production checkpoint after cost and save/reopen checks. This is not final user or AAA acceptance."
+}
