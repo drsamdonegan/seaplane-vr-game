@@ -1,0 +1,14 @@
+{
+  "result": "HISTORICAL_SCOPE_RESTORED",
+  "files": [
+    {
+      "path": "artifacts/islands/island_02/beach-surface-v001/baseline.json",
+      "restored_sha256": "0714eacb646da853912bc38fd0c15ac13015bfd8816ac22119cc595d6834ebd9"
+    },
+    {
+      "path": "artifacts/islands/island_02/beach-surface-v001/verify-preservation.py",
+      "restored_sha256": "ee54fb6349fbe090d8c1d83c803c22d2c08d1a947a52c900d44b337cf76bc2c7"
+    }
+  ],
+  "note": "Namespace beach-surface-v001 already existed. Two tracked files accidentally overwritten during setup restored from HEAD with original line endings and verified against AAA98 hashes; helpers copied to new beach-continuity-v001 scope. No historical assets changed."
+}
