@@ -1,0 +1,89 @@
+{
+  "result": "LAGOON_LIGHT_INSPECTED",
+  "mode": "OPEN",
+  "pid": 25716,
+  "whole_goal_accepted": false,
+  "actors": 625,
+  "fill": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.PointLight_0.LightComponent0",
+  "intensity": 3.0,
+  "lights": [
+    {
+      "label": "Sun",
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.DirectionalLight_0.LightComponent0",
+      "settings": {
+        "intensity": "10.0",
+        "cast_shadows": "True",
+        "specular_scale": "1.0",
+        "indirect_lighting_intensity": "1.0",
+        "dynamic_shadow_distance_movable_light": "120000.0",
+        "dynamic_shadow_cascades": "3",
+        "cascade_distribution_exponent": "3.0",
+        "shadow_bias": "0.5",
+        "shadow_slope_bias": "0.5",
+        "contact_shadow_length": "0.0"
+      },
+      "unsupported": [
+        "attenuation_radius",
+        "light_falloff_exponent",
+        "use_inverse_squared_falloff",
+        "source_angle",
+        "lower_hemisphere_is_black",
+        "occlusion_max_distance",
+        "occlusion_exponent",
+        "occlusion_contrast"
+      ]
+    },
+    {
+      "label": "Sky",
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SkyLight_0.SkyLightComponent0",
+      "settings": {
+        "intensity": "1.0",
+        "cast_shadows": "True",
+        "indirect_lighting_intensity": "1.0",
+        "lower_hemisphere_is_black": "True",
+        "occlusion_max_distance": "1000.0",
+        "occlusion_exponent": "1.0"
+      },
+      "unsupported": [
+        "attenuation_radius",
+        "light_falloff_exponent",
+        "use_inverse_squared_falloff",
+        "specular_scale",
+        "dynamic_shadow_distance_movable_light",
+        "dynamic_shadow_cascades",
+        "cascade_distribution_exponent",
+        "shadow_bias",
+        "shadow_slope_bias",
+        "contact_shadow_length",
+        "source_angle",
+        "occlusion_contrast"
+      ]
+    },
+    {
+      "label": "Island02_CoveFill_BeachBounce",
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.PointLight_0.LightComponent0",
+      "settings": {
+        "intensity": "3.0",
+        "cast_shadows": "False",
+        "attenuation_radius": "10000.0",
+        "light_falloff_exponent": "2.0",
+        "use_inverse_squared_falloff": "False",
+        "specular_scale": "0.0",
+        "indirect_lighting_intensity": "0.0",
+        "shadow_bias": "0.5",
+        "shadow_slope_bias": "0.5",
+        "contact_shadow_length": "0.0"
+      },
+      "unsupported": [
+        "dynamic_shadow_distance_movable_light",
+        "dynamic_shadow_cascades",
+        "cascade_distribution_exponent",
+        "source_angle",
+        "lower_hemisphere_is_black",
+        "occlusion_max_distance",
+        "occlusion_exponent",
+        "occlusion_contrast"
+      ]
+    }
+  ]
+}
