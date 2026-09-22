@@ -1,0 +1,36 @@
+{
+  "result": "BROAD_BANK_ATLAS_PREPARED",
+  "source_sha256": "14b9f53353603b2fd0791ce6cbcf407be9410ae1e56c64785b16e453fefa8ac0",
+  "prior_arrays_sha256": "fe1388bcdb8aed5c77181f37c899f0ccaa8b2e652ac83e17f630b8c92eb82fc4",
+  "arrays_sha256": "070dba849376c286fed7958f04cead284f8c7a940f1df1c5ae748c6b8b5d2464",
+  "image_sha256": "c73fa1ed5de8008f0a606f7c51aba13fd84ff2046cebc79caa1a1983ee49e0dc",
+  "static_overlap_inputs": [
+    {
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\coast-fracture-v001\\native-expectations.npz",
+      "sha256": "4bdcc7345c6fbe54b27b9d672deb89858cc90bac01b8afca44d09f5004daeb1c",
+      "overlapping_triangles": 0
+    },
+    {
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\bed-apron-v001\\native-expectations.npz",
+      "sha256": "59c994016256afd090d78d1d8e518ac22c9a9a9934ae15e295b68b8a3b8b7553",
+      "overlapping_triangles": 0
+    }
+  ],
+  "rasterized_terrain_triangles": [
+    8345,
+    8345
+  ],
+  "changed_geometry_pixels": 1259,
+  "changed_encoded_pixels": 1021,
+  "maximum_raw_depth_change_cm": 263.9246032377433,
+  "old_atlas_before_error_cm_quantiles": [
+    0.0,
+    0.0,
+    7.708089196967197e-05,
+    0.0004462132628236762,
+    0.0008384803634839955
+  ],
+  "unchanged_raw_pixels_exact": true,
+  "elapsed_seconds": 3.75,
+  "scope": "Current CoastColumn03 atlas, actual terrain plus overlapping fixed apron/coastal geometry, inherited finite filter and encoding. No shader/physics change."
+}
