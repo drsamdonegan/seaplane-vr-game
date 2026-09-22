@@ -1,31 +1,27 @@
 # Resume NI-AAA
 Read CLAUDE.md, goal and GAME-STATE.
 
-**AAA135 â€” terrain distant LOD trial QUALIFIED, NOT INTEGRATED; NI-AAA ACTIVE.**
-H135=artifacts/islands/island_02/terrain-distance-v001; parent85071505.
-Previous turn PROGRESS: AAA134 identified the single-LOD terrain aerial cost.
-Saved unassigned TerrainDistance_V1Trial/SM_Island02_TerrainDistance01 package223a9fc8.
-Render LOD triangles3028866/1514432/757216; screen thresholds2/1.5/.85.
-Original render LOD0 positions/indices/normals/UV0/tangents/vertex colours EXACT.
-Five sections/materials, complex collisionLOD0 and build settings preserved.
-Initial generation failed exact aggregate bounds check after~14min; receipt retained.
-All original bounds enclosed; generated distant LODs expand them at most2.061cm.
-DECISIONS.md records the corrected criterion; actual renderUVs verified on both LODs.
-Paired shore, arch, overhead, whole-island and offshore views opened: no evident damage.
-45 actual moving frames120->520m captured; six representative/transition-neighbour
-frames opened, no obvious pops there. Not every frame or stereo visually approved.
-ABA600frames/phase: GPU median original13.16935ms versus candidate12.61435ms,
-4.214% reduction, baseline drift0.222%. Whole-frame primitives16.34M->12.55M.
-Mono fixed editor overhead only; NOT packaged/stereo90Hz acceptance.
-Fresh editor15576 reloaded package and verified facts/hash plus fullLOD0 fingerprint.
-Editors15324/15576 closed cleanly; no owners/listeners8000/9876 remain.
-Current625world/map6e835473/BuiltData148e438f and source dbe13ab8 unchanged.
-Both launchers retain D:/SeaplaneVR-Builds/new-island-shallow-colour-1/archive/Windows.
-Moving cliff caustics, water, canopy, jetty, boulders and home remain delivered as H132.
-NEXT integrate this qualified copy: check berth/arch collision, single-component swap
-with original five effective material overrides, explicit save/reopen and exact-world
-audit, fresh package and matched packaged visuals/performance before launcher selection.
-Do not regenerate the expensive mesh or repeat the failed aggregate-bounds assertion.
-Source original stays authoritative; render-only copy has no Blender geometry changes.
-Played arrival/berthing, stereo90Hz and user AAA review remain open.
-Scoped checkpoint receipt: gates/mcp/aaa135-terrain-distance-checkpoint/head-verified.json.
+**AAA136 — terrain distance detail DELIVERED; NI-AAA ACTIVE.**
+H136=artifacts/islands/island_02/terrain-distance-delivery-v001; read REVIEW.md.
+Previous turn PROGRESS: AAA135 qualified the render-only terrain copy.
+Saved625world uses TerrainDistance01 with3028866/1514432/757216 render triangles.
+LOD0/collision exact original,5effective materials/every other world property preserved.
+Map541c460587e243430ede5b71f7004ed05c23172a2a1bad0d1b3f7d183e8dc53e; BuiltData148e438f unchanged.
+Original source dbe13ab8 unchanged; rollback JourneyBeforeTerrainDistance pins6e835473.
+Arch/offshore/turning10sweeps and4644berth sweeps clear with positive controls.
+Saved/reopened and fresh7012 verified world, materials, package hashes and mesh facts.
+First missing shore screenshot retained; completed task inspected, replacement opened.
+Engine debug-view CustomDepthWorldUnits SM5 warning recorded; normal lit views rendered.
+Fresh package/source/cook/archive and current direct dependency checks passed.
+Six actual1600x900D3D11SM5 packaged images opened and600pose-verified frames perview.
+GPUmedian/p95(ms): shore_float 6.9499/7.0328; lagoon_overhead 11.3019/11.4647; entrance_taxi 10.3578/10.4018; whole_island 10.0024/10.1346; waterline 10.2630/10.3199; home_water 12.6536/12.9659.
+Separate-run comparison is scoped; AAA135 ABA editor benefit4.214% remains its own proof.
+Both launchers now D:/SeaplaneVR-Builds/new-island-terrain-distance-1/archive/Windows.
+Prior shallow-colour-1 archive retained; caustics, water, trees, jetty, boulders and home intact.
+All owned editors/build/game closed; listeners8000/9876 absent. Preservation exact.
+NEXT address remaining NI-AAA-PERF-AERIAL131 canopy cost using AAA134 evidence.
+Inspect leaf-silhouette/crown distance decisions before a versioned far-canopy trial;
+preserve accepted nearby trees, varied silhouette, shadowing and wind. Do not blindly
+reenable previously rejected low LODs or hide canopy/shadows for a performance claim.
+Final played arrival/berthing, stereo90Hz and user AAA quality review remain open.
+Scoped receipt: gates/mcp/aaa136-terrain-distance-checkpoint/head-verified.json.

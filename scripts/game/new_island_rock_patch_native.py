@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('TERRAIN_DISTANCE1_'):
+    if mode.startswith('TERRAIN_DELIVERY1_'):
+        sub='terrain-distance-delivery-v001';mode=mode.removeprefix('TERRAIN_DELIVERY1_')
+    elif mode.startswith('TERRAIN_DISTANCE1_'):
         sub='terrain-distance-v001';mode=mode.removeprefix('TERRAIN_DISTANCE1_')
     elif mode.startswith('AERIAL_COST1_'):
         sub='aerial-cost-v001';mode=mode.removeprefix('AERIAL_COST1_')
