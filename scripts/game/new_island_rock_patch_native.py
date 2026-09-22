@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('ARCH_FOOTING1_'):
+    if mode.startswith('JOURNEY_REVIEW1_'):
+        sub='journey-review-v001';mode=mode.removeprefix('JOURNEY_REVIEW1_')
+    elif mode.startswith('ARCH_FOOTING1_'):
         sub='arch-footing-v001';mode=mode.removeprefix('ARCH_FOOTING1_')
     elif mode.startswith('HORIZON_WATER1_'):
         sub='horizon-water-v001';mode=mode.removeprefix('HORIZON_WATER1_')

@@ -1,0 +1,13 @@
+{
+  "result": "NORMAL_RESUME_REFUSED_NO_PLAYED_ROUTE",
+  "actually_inspected_image": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\journey-review-v001\\actual-paused-pie.png",
+  "findings": [
+    "Ordinary PIE started with one real explorer and independent aircraft at home; no spawn override. Full current625-actor editor world matched canonical AAA115 before and after PIE.",
+    "Normal ConfirmSittingOrResume returned false before and after selecting the editor window and clicking the viewport through official Slate tools. F key was sent through Slate; subsequent native state remained Suspended.",
+    "The actual viewport capture is black. Slate top-level focused status does not prove the gameplay viewport/OS focus predicate; combined readiness gate was not isolated. Do not call this a confirmed product regression or assume a sole cause.",
+    "No character movement, boarding, engine start, flight, landing, taxi, berth or escape took place. No pose, physics, input/readiness guards or authored settings changed.",
+    "An asynchronous request for a foreground user check was sent; no reply received during this bounded run. PIE stopped, observers removed, exact editor world restored, editor closed."
+  ],
+  "scope": "Desktop review attempt, not a played route or current packaged/headset pass",
+  "whole_goal_accepted": false
+}
