@@ -1,0 +1,34 @@
+{
+  "diagnostic": "aaa132-hidden-shore-1:green cast remains with sea component hidden; this isolated the bed as a contributor.",
+  "scope": "Two active submerged irradiance nodes only; copied material on destination terrain slots1/3. Dry and deeper-than11m branches unchanged; actual material luminance normalized per pixel.",
+  "attenuation_cm_before": [
+    280,
+    850,
+    1250
+  ],
+  "attenuation_cm_candidate": [
+    280,
+    500,
+    2200
+  ],
+  "depth_mask_cm": [
+    25,
+    110,
+    650,
+    1100
+  ],
+  "changes": [
+    {
+      "node": "MaterialExpressionCustom_3",
+      "before": "return G*0.38*exp(-max(-P.z,0)/float3(280,850,1250));",
+      "after": "float depth=max(-P.z,0);\nfloat3 substrate=G*0.38;\nfloat3 original=substrate*exp(-depth/float3(280,850,1250));\nfloat3 corrected=substrate*exp(-depth/float3(280,500,2200));\n// Preserve irradiance luminance while shifting the submerged colour balance.\nfloat3 luminance=float3(.2126,.7152,.0722);\ncorrected*=dot(original,luminance)/max(dot(corrected,luminance),.00001);\nfloat influence=smoothstep(25,110,depth)*(1-smoothstep(650,1100,depth));\nreturn lerp(original,corrected,influence);\n"
+    },
+    {
+      "node": "MaterialExpressionCustom_18",
+      "before": "return lerp(Fine*2.45*float3(1.16,1.065,.89),C,W)*.38*exp(-max(-P.z,0)/float3(280,850,1250));",
+      "after": "float depth=max(-P.z,0);\nfloat3 substrate=lerp(Fine*2.45*float3(1.16,1.065,.89),C,W)*.38;\nfloat3 original=substrate*exp(-depth/float3(280,850,1250));\nfloat3 corrected=substrate*exp(-depth/float3(280,500,2200));\n// Preserve irradiance luminance while shifting the submerged colour balance.\nfloat3 luminance=float3(.2126,.7152,.0722);\ncorrected*=dot(original,luminance)/max(dot(corrected,luminance),.00001);\nfloat influence=smoothstep(25,110,depth)*(1-smoothstep(650,1100,depth));\nreturn lerp(original,corrected,influence);\n"
+    }
+  ],
+  "reference": "docs/reference/new-island-compact-arch-2026-09-13/photo-6.jpg",
+  "physical_spectral_calibration_claim": false
+}

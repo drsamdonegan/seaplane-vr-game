@@ -1,36 +1,34 @@
 # Resume NI-AAA
-Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and GAME-STATE first.
+Read CLAUDE.md, goal and GAME-STATE.
 
-**AAA131 — exterior ocean waves DELIVERED; NI-AAA ACTIVE.**
-Previous AAA130 PROGRESS: deferred palette comparison; checkpoint8825f298.
-H131=artifacts/islands/island_02/ocean-wave-detail-v001. Read H131/REVIEW.md.
-SeaBands01 rejected for regular ridges. SeaGroups02 retained:5noise-warped bands
-3.5/6.5/12.5/24/45m independently filtered; destination exterior only, fading1800..3000m.
-Only final normal expression changed; old fine-wave filtering retained. No physical
-surface displacement. Calm lagoon/home, depth atlas, palette, geometry, controls exact.
-Nine native images opened; aerial40/approach46actual frames (~13s) sampled andGIFs saved.
-ABAB600frames/phase approach GPU12.786675→12.95085ms(+1.28395%); mono editor only.
-Shader4409→5068pixel instructions;190vertex/16samplers. Not stereo/90Hz acceptance.
-Saved/reloaded625world except GEN_Sea material. Fresh17288 verified graph and2assets.
-Mapf10f03fd9b42b90985250b62d089a59812576143b365759e6641fe5f8aa6789d;BuiltData148e438f unchanged.
-Rollback H131/JourneyBeforeOceanWaves.umap.rollback pins prior AAA129 map5b02bed4.
-Both launchers NOW D:/SeaplaneVR-Builds/new-island-ocean-waves-2/archive/Windows.
-Previous beach-remesh-2 archive retained. Full source/cook/archive reverified;
-652required dependencies present. Run1 failedPowerShell5.1 preflight before nativebuild;
-run2pwsh7 succeeded. Runtime-ocean-wave-review-1:4actual packaged views opened,
-startup/player/aircraft/ramp and24part rival pass.600frames/camera1600x900D3D11SM5.
-GPUmedian/p95(ms): aerial14.32575/15.9119,approach9.6727/9.7546,
-lagoon10.2001/10.2963,home12.64025/12.9372. NI-AAA-PERF-AERIAL131 remains open;
-these are not played flight/taxi or stereo acceptance. All owners/listeners absent:
-editors18048/17288,game8384.8historical Massing dirs relocated exactly to D-backed
-junctions after Cfilled;~384MBfreed, no asset content removed.19unrelated files restored.
-569pins,31external,19unrelated and prior checkpoints throughAAA130 preserved.
-Scoped checkpoint: gates/mcp/aaa131-ocean-wave-checkpoint/head-verified.json.
+**AAA132 — turquoise shallows DELIVERED; NI-AAA ACTIVE.**
+H132=artifacts/islands/island_02/shallow-colour-v001. Read REVIEW.md.
+Absorption01 changes effective SandAbsorbColor from(.015,.48,.34) to(.012,.445,.62)
+on two copied instances in terrain slots1/3/4. Same parents and other overrides;
+625world otherwise exact, including all geometry, sea waves, cliff caustics and home.
+Initial BedSpectrum01/VolumeSpectrum01 attenuation studies ineffective/unassigned.
+Water-hidden/terrain-hidden diagnostics restored.10native stills opened;41actual
+moving shore frames over13.1s, first/middle/final opened; shore-preview.gif retained.
+Native instructions2671/3172,357vertex,10/12samplers unchanged; no GPU delta claim.
+Saved/reloaded world; fresh editor22796 verified hashes, graphs and override scope.
+Map6e8354737dbfd7175dbb9d267e3da30b71f7a10467f4336db632e28127f986b2;
+BuiltData148e438f unchanged. Rollback JourneyBeforeShallowColour pinsH131/f10f03fd.
+Both launchers NOW D:/SeaplaneVR-Builds/new-island-shallow-colour-1/archive/Windows.
+Previous ocean-waves-2 retained. Full source/cook/archive checks and653live required
+assets pass. Initial checker incorrectly expected replaced old sand instance to cook;
+old source still checked, current instances required from actual saved-world bindings.
+Packaged shore_float/lagoon_overhead/waterline/home_water opened. Startup/player/
+aircraft/ramp and24-part rival pass.600actual-pose frames each1600x900D3D11SM5.
+GPUmedian/p95(ms): shore6.9432/7.04,overhead13.0918/13.1605,
+lagoon10.1929/10.284,home12.6403/12.9515. Not stereo/90Hz or played journey acceptance.
+Editors24308/22796,game17520,build4120 closed; listeners8000/9876 absent.
+569pins,31external,19unrelated and prior checkpoints throughAAA131 preserved.
+Scoped receipt: gates/mcp/aaa132-shallow-colour-checkpoint/head-verified.json.
 
-NEXT: preserve current ocean waves/caustics/remeshed beach. NI-AAA-WATER-PALETTE129
-needs combined submerged-bed/surface diagnosis, not another4surface-literal tweak.
-H131/next-shallow-diagnosis.json identifies active bed attenuation/irradiance nodes
-in MineralBeachScanned02; inspect actual current native graph before edits. Shallow
-grade/berth envelope remains protected. NI-AAA-PERF-AERIAL131 andSHORE129 require
-later measured optimization; user AAA review, actual played arrival/berth/stereo open.
-AAA130Turquoise01 remains deferred/unassigned. Full NI-AAA remains active.
+NEXT: retain H132 and approved cliffs/caustics/trees/jetty. Green shallows addressed by
+active absorption control; do not repeat weak irradiance-only or surface-only studies.
+Review the near-jetty shoreline silhouette/reference relationship without encroaching
+on the protected berth. Use current shore_float/shore_profile/jetty_bank views andH129
+berth sweep evidence; do not repeat rejected bulk lifts or triangle-warp edits.
+NI-AAA-PERF-AERIAL131 remains open; native/playable arrival/berthing/stereo and final
+user AAA review still required. Full goal remains active, not blocked or complete.

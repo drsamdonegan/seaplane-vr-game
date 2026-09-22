@@ -1,0 +1,11 @@
+{
+  "BedSpectrum01": {
+    "MaterialExpressionCustom_3": "float depth=max(-P.z,0);\nfloat3 substrate=G*0.38;\nfloat3 original=substrate*exp(-depth/float3(280,850,1250));\nfloat3 corrected=substrate*exp(-depth/float3(280,500,2200));\n// Preserve irradiance luminance while shifting the submerged colour balance.\nfloat3 luminance=float3(.2126,.7152,.0722);\ncorrected*=dot(original,luminance)/max(dot(corrected,luminance),.00001);\nfloat influence=smoothstep(25,110,depth)*(1-smoothstep(650,1100,depth));\nreturn lerp(original,corrected,influence);\n",
+    "MaterialExpressionCustom_18": "float depth=max(-P.z,0);\nfloat3 substrate=lerp(Fine*2.45*float3(1.16,1.065,.89),C,W)*.38;\nfloat3 original=substrate*exp(-depth/float3(280,850,1250));\nfloat3 corrected=substrate*exp(-depth/float3(280,500,2200));\n// Preserve irradiance luminance while shifting the submerged colour balance.\nfloat3 luminance=float3(.2126,.7152,.0722);\ncorrected*=dot(original,luminance)/max(dot(corrected,luminance),.00001);\nfloat influence=smoothstep(25,110,depth)*(1-smoothstep(650,1100,depth));\nreturn lerp(original,corrected,influence);\n"
+  },
+  "VolumeSpectrum01": {
+    "_inspection": "volume-inspection.json",
+    "MaterialExpressionCustom_383": "float depth=max(-P.z,0);\nfloat3 substrate=lerp(Fine*2.45*float3(1.16,1.065,.89),C,W)*.38;\nfloat3 original=substrate*exp(-depth/float3(280,850,1250));\nfloat3 corrected=substrate*exp(-depth/float3(280,500,2200));\n// Preserve irradiance luminance while shifting the submerged colour balance.\nfloat3 luminance=float3(.2126,.7152,.0722);\ncorrected*=dot(original,luminance)/max(dot(corrected,luminance),.00001);\nfloat influence=smoothstep(25,110,depth)*(1-smoothstep(650,1100,depth));\nreturn lerp(original,corrected,influence);\n",
+    "MaterialExpressionCustom_391": "float depth=max(-P.z,0);\nfloat3 substrate=G*0.38;\nfloat3 original=substrate*exp(-depth/float3(280,850,1250));\nfloat3 corrected=substrate*exp(-depth/float3(280,500,2200));\n// Preserve irradiance luminance while shifting the submerged colour balance.\nfloat3 luminance=float3(.2126,.7152,.0722);\ncorrected*=dot(original,luminance)/max(dot(corrected,luminance),.00001);\nfloat influence=smoothstep(25,110,depth)*(1-smoothstep(650,1100,depth));\nreturn lerp(original,corrected,influence);\n"
+  }
+}
