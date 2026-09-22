@@ -1,24 +1,24 @@
 # Resume NI-AAA
 Read CLAUDE.md, goal and GAME-STATE.
 
-**AAA148 - seabed visibility diagnosis complete; NI-AAA ACTIVE.**
-H148=artifacts/islands/island_02/seabed-visibility-v001; parent7e37e8d3.
-Previous turn PROGRESS: actual comparisons rejected coupled arch fairing.
-Fresh current625world checked. Six native views opened: close/broad/overhead,
-water on/off. Existing599stones visible through clear shallows; broad isolated
-bed remains smooth between them. Water opacity alone is not the missing detail.
-Four current HISM groups visible,572tris each mesh, current depth material.
-Current transform/source-vertex measurements: median24x25x18cm stone bounds;
-summed53.48m2 projected hull area is upperbound, includes burial/overlap.
-No universal contact/culling or new mesh-buffer proof. Read REVIEW.md and limits.
-Compactrefs1/6 reinspected. AAA46/47 enlarged/disconnected scatter remains rejected;
-source2/3/native3/3 history intact. Do not re-scatter big pebbles or repeat fill tuning.
-NEXT next-study.json: survey current source windowx[-61,-38],y[151,195]m for one
-continuous fractured bedrock/sand-channel prototype. Inspect via BlenderMCP;
-coarse connected surface/perimeter/topology/depth/route proof then matched native
-comparison before dense source/atlas. Only seabed, no accepted dry-cliff changes.
-This is proposed, not authored; distinct from rejected archfoot NI-V56-BED-01.
-Native full625world restored/reloaded, owner24040 closed, ports8000/9876free.
-Mapcae475a6/sourcebbca346d/BuiltData/24packages/19unrelated/31external/2selectors
-exact. Playable remains shore-release-2; no art/package/C++/Blueprint change.
-Final user visuals, played arrival/berth and stereo remain open; goal active.
+**AAA149 - connected bedrock prototype REJECTED; NI-AAA ACTIVE.**
+H149=artifacts/islands/island_02/bedrock-surface-v001; parentc6ea7342.
+PROGRESS: current-source survey, matched connected crop, neutral source pair and
+four native water-on views tested a distinct continuous bedrock mechanism.
+Clean pair30673vertices/60552triangles,7100moved, max.550001mrelief; highestchanged
+-5.666m. PairedXY/triangles/boundaries/protectedroute/turnfaces exact; zero
+nonmanifold edges. Native oriented triangles/semantic sections match at.01cm.
+REJECT: angular terraced lips, pinched facets and broad dark footprint visible
+through water. No full-source/atlas/cook/promotion; read REVIEW.md and limits.
+Failed orientation/cleanup attempts retained. Initial host preservation script
+expected2packages but importer also saved6materials; corrected to8 and passed.
+No UV/normal/collision/selfintersection acceptance. Source02c65ab3e0 retained;
+two meshes and six importer materials saved unassigned in BedrockSurface_V1Trial.
+Complete625world restored/reloaded; owners26224/6228closed, ports9876/8000free.
+Currentmapcae475a6/sourcebbca346d/BuiltData/24packages/19unrelated/31external/
+2selectors exact. Playable remains shore-release-2; cliff caustics retained.
+NEXT defer this bedrock mechanism. Compare retainedAAA145wide lagoon/beach views
+with compactreference6 to prioritize remaining composition work before authoring.
+Do not repeat rejected scatter/terraces, hide them with water opacity, or reset
+AAA46/47/147 failure history. No unchanged capture/timing campaign.
+WholeNI-AAA, finaluserreview, playedarrival/berth andstereo exits remain open.

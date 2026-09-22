@@ -2708,5 +2708,13 @@ artifacts/islands/island_02/arch-bed-fairing-v001/*.bin filter=lfs diff=lfs merg
 artifacts/islands/island_02/arch-bed-fairing-v001/*.log -text -whitespace
 artifacts/islands/island_02/seabed-visibility-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/seabed-visibility-v001/*.png filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/bedrock-surface-v001/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/bedrock-surface-v001/*.png filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/bedrock-surface-v001/*.npz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/bedrock-surface-v001/*.npy filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/bedrock-surface-v001/*.blend filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/bedrock-surface-v001/*.fbx filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/bedrock-surface-v001/*.bin filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/bedrock-surface-v001/*.log -text -whitespace
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

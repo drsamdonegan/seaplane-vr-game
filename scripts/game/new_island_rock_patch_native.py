@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('SEABED_VISIBILITY1_'):
+    if mode.startswith('BEDROCK_SURFACE1_'):
+        sub='bedrock-surface-v001';mode=mode.removeprefix('BEDROCK_SURFACE1_')
+    elif mode.startswith('SEABED_VISIBILITY1_'):
         sub='seabed-visibility-v001';mode=mode.removeprefix('SEABED_VISIBILITY1_')
     elif mode.startswith('ARCH_FAIRING1_'):
         sub='arch-bed-fairing-v001';mode=mode.removeprefix('ARCH_FAIRING1_')
