@@ -1,24 +1,25 @@
 # Resume NI-AAA
 Read CLAUDE.md, goal and GAME-STATE.
 
-**AAA153 - sampled orbit/traverse reviewed; timeout recorded; NI-AAA ACTIVE.**
-H153=artifacts/islands/island_02/moving-environment-review-v001; parent01d232df.
-Read H153/REVIEW.md. PROGRESS: current-package full360degree orbit and offshore-to-
-arch-to-jetty diagnostic sequence retained; no authored scene/package changes.
-Owned PID15108/exec52677 hit300s deadline and was stopped; capture run FAILED.
-All302 native1600x900PNGs and finalized660+960CSVrows survived. Separate verifier
-confirms all121orbit/181traverse planned samples with <=0.0155cm position error.
-No clean-exit/native-camera-call log PASS; motion-verified explicitly limited to
-retained data from failed run. Large DEFER warning dumps/timing stalls retained.
-Do not rerun unchanged capture to obtain green status.310 raw files hash-verified
-inside raw-evidence.zip; two800x45010fps GIFs are sampled diagnostics, not realtime.
-12 original images +62 every-fifth-pose contact images inspected; cliff caustics
-visible from arch through lagoon, short jetty/camp readable. Smooth shore/substrate
-and sharp broken water reflections remain. No full-frame temporal/played/stereo pass.
+**AAA154 - ReflectionFilter01 qualified; saved unassigned; delivery NEXT.**
+H154=artifacts/islands/island_02/reflection-filter-v001; parentde8dbf7a.
+PROGRESS: one native local reflection-sampling candidate visually improves harsh lines
+at lagoon/jetty/arch level. Read REVIEW.md and qualification.json. Only copied Custom27
+code changes cubemap mip selection by pixel footprint; graph/settings/instance params,
+normal/depth/opacity/foam/displacement/home/caustics unchanged. Compile0errors;
+5085pixel/190vertex/16samplers. Signature76563a07; two ReflectionFilter_V1Trial assets.
+Matched float/jetty/arch/aerial views opened; settled home comparison and fresh-session
+float view opened. Two36s glides each120native images, both full0..1camera paths,
+maximum sample gaps.404/.431s. No continuous-frame-rate, played or stereo acceptance.
+12x240frame ABBA (all2880rows retained) GPU mean-median deltas: float-.0470ms,
+arch+.0509ms,aerial+.2382ms. EditorD3D11SM5mono only; settings/world fully restored.
+Native26572/fresh16856 verified then restored canonical625world and closed normally.
+No GPU owner,8000/9876listener or live execution handle.552raw files hash-archived.
 Production map3dee2a64/BuiltData/24packages/19unrelated/31external/2launchers exact.
-All owners closed, no GPU process or8000/9876 listeners; playable lagoon-light-1.
-NEXT localized water reflection-detail investigation from current graph and low-angle
-reference water: normal/specular filtering only if evidence improves arch/close/aerial
-views; preserve depth/opacity, caustics, accepted cliffs, collision and home island.
-No global AA/renderer switch, fourth foam trial or resumed bedrock/scatter/fairing loop.
-Physical headset setup is not an art prerequisite. Full NI-AAA remains incomplete.
+Current playable remains lagoon-light-1; candidate NOT promoted or packaged yet.
+NEXT apply exact qualified binding, rollback/save/reopen/full-world/fresh verification,
+then cook/package/launch and verify archive before selecting both launchers. No new
+shader sweep or unchanged timing run. Use new delivery folder/helper with current
+canonical baseline; H154 native-pilot intentionally restores original on CLOSE.
+C had303648768bytes free, D~1.125TB: inspect build space and keep heavy outputs D-backed.
+Earlier foam/bedrock/scatter/fairing caps remain closed; full NI-AAA ACTIVE/incomplete.

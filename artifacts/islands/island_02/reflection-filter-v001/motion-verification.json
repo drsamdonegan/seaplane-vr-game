@@ -1,0 +1,28 @@
+{
+  "result": "BOTH_SAMPLED_EDITOR_GLIDES_VERIFIED",
+  "variants": {
+    "filter01": {
+      "result": "REFLECTION_FILTER_MOTION_RESTORED",
+      "frames": 120,
+      "native_samples": 750,
+      "first_fraction": 0.0,
+      "last_fraction": 1.0,
+      "maximum_camera_path_error_cm": 4.661160346586257e-12,
+      "maximum_request_gap_seconds": 0.40400249999947846,
+      "elapsed_seconds": 42.4565984000219,
+      "scope": "Actual monoscopic editor camera movement; no aircraft, physics, gameplay, stereo or performance acceptance."
+    },
+    "original": {
+      "result": "REFLECTION_FILTER_MOTION_RESTORED",
+      "frames": 120,
+      "native_samples": 744,
+      "first_fraction": 0.0,
+      "last_fraction": 1.0,
+      "maximum_camera_path_error_cm": 4.661160346586257e-12,
+      "maximum_request_gap_seconds": 0.43080130009911954,
+      "elapsed_seconds": 42.480202900012955,
+      "scope": "Actual monoscopic editor camera movement; no aircraft, physics, gameplay, stereo or performance acceptance."
+    }
+  },
+  "limits": "NativeCaptureViewport frames are spaced~0.32seconds, not continuous frame-rate footage. CLI exited0 but printed session termination202 after successful native result; both full-world restorations independently verified."
+}
