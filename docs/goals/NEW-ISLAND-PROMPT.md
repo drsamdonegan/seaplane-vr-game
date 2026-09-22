@@ -1,44 +1,42 @@
 # Resume NI-AAA
 Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and GAME-STATE first.
 
-**AAA117 — current-world clearance verified; live journey not yet demonstrated.**
-NI-AAA ACTIVE / PROGRESS. H117=artifacts/islands/island_02/journey-review-v001.
-Previous AAA116 checkpoint573e98f7 rejected broad submerged footing. No further
-terrain/material trial this stage. Native3580 opened the exact625-actor AAA115
-world, started ordinary PIE at home with one explorer and independent aircraft.
-Normal resume returned false on three bounded observations before/after official
-Slate window selection and viewport click. A normal F event also left Suspended.
-Actual1280x720 viewport capture inspected: black. Slate's top-level focused status
-does not prove the gameplay/OS focus predicate. Combined readiness gate not isolated;
-do not claim a sole cause or confirmed product regression. No played movement,
-boarding, flight, landing, taxi/berth/escape occurred. No guard or physics bypass.
-An asynchronous user foreground check was requested; no reply during this run.
+**AAA118 — coarse corner erosion reviewed and rejected; current island preserved.**
+NI-AAA ACTIVE / PROGRESS. H118=artifacts/islands/island_02/arch-corner-study-v001.
+Parent AAA117 checkpoint eb370fb7; its live journey remains unverified. No new
+readiness response; do not repeat the unchanged foreground/resume attempts.
 
-Independent read-only native sweeps now cover the main aircraft's current visual
-bounds AND physics-root bounds. Initial containment guard correctly rejected visual
-bounds alone: root415x525x198cm half-extents exceed visible nose/bottom. The union
-8.3x10.5x3.96m includes both; no actor was altered. Added clearance margins50cm
-fore/aft,75cm lateral,50cm vertical.108entrance box sweeps cover both simple/complex
-collision queries, both directions, localX=-3/0/3m, Y=-400..190m, sampled pitch
--6/0/6deg and roll-8/0/8deg.288level sweeps cover a20m-radius turn about local[0,170]
-in both directions, with1m additional inflation verified against5deg segment yaw
-and chord sag. All396route sweeps clear;4wall positive controls correctly block.
-Nominal body height1.265m; no claim for every wave/attitude, dynamic manoeuvre,
-close berth/gangway contact, water-provider coherence or physical headset use.
+Source cross-sections (10 heights, 3688 segments) confirm the arch side near local
+X14,Y94.24 is almost vertical between -6m and -1m; the adjoining bed curves with
+depth. Exact source faces and geometric/corner normals inspected. No sole-cause
+claim. Original ShorelineForm01 source and full terrain remain untouched.
+Blender13724 made a cropped decimated matched concept pair, with a bounded inward
+multi-axis corner radius and narrow waterline fade. Concept01 failed orientation
+preflight (33 reversals, five original near-zero faces). Blender14372 saved/reopened
+Concept02 after pinning underside caps, reducing local displacement and removing
+the same five near-zero faces from both controls. Each has 11,631 vertices and
+22,213 triangles; 317 adjusted vertices, maximum movement 3.011m. This is a cropped
+shape study, not closed production topology or a gameplay mesh. Both Blender owners closed.
 
-PIE stopped, both Slate observers removed, exact full editor world restored and
-editor3580 closed. Production map a3ed9b08, BuiltData148e438f and both horizon-water-1
-launchers unchanged; flowing caustics and accepted environment retained. Initial
-documentation UTF8 read failed before mutation and was corrected. Two pre-sweep
-containment refusals retained; union envelope corrects the measurement, not a
-relaxed clearance guard. No source assets, C++, Blueprints or package changed.
+Source02 f47a51e3; control FBX5415ef4e, eroded FBXabff03d5. Native17724 imported and
+explicitly saved seven unassigned ArchCornerStudy_V1Trial packages. Initial import
+stopped because FBX omitted the unused fifth beach-contact slot: inspected four
+occupied slots, restored original fifth slot for component compatibility, then
+continued. Read-only inspection serialization and offline Python-environment errors
+were corrected; no production mutation. All imported positions exact and material
+section triangle connectivity matched source02. Not UV/normal/colour/collision acceptance.
 
-NEXT: if the user reports a successful foreground resume, reopen a bounded current
-world session and continue the normal journey from home; inspect current jetty
-placement before adapting the old berth pilot. Do not repeat failed resume attempts
-without new evidence. Otherwise continue independent NI-V56-BED-01 art: source
-cross-sections and a coarse geological topology concept, not detached scatter,
-minor relief, broad one-axis footing or whole-seabed material swaps. Prototype at
-low complexity and inspect composition before density/atlas work. Current geometric
-queries do not replace the still-required played arrival/taxi/escape, current package
-journey, stereo90Hz measurement and final user visual review. Goal remains ACTIVE.
+Four actual native water-hidden captures compared. Radius erosion pinches the
+waterline into an artificial shelf and leaves a straight underwater edge: REJECTED.
+Do not promote, regenerate a depth atlas, refine the full mesh or package this study.
+Full625-actor world restored and reloaded; editor17724 closed. Production map
+a3ed9b08/BuiltData148e438f and both horizon-water-1 launchers unchanged. Existing
+flowing caustics, accepted cliffs, trees, beach and rickety jetty remain current.
+
+NEXT: show/review the existing moving caustics with the user. Independent NI-V56-BED-01
+work should first isolate silhouette using neutral shading, then compare material
+and normal transitions on the accepted terrain; do not repeat radius erosion,
+detached talus, minor relief or broad one-axis footing. Coarse concept failure is
+not evidence for another dense terrain edit. Normal played arrival/taxi/escape,
+current packaged journey, final stereo measurement and user visual review remain
+open. Continue from new user feedback or a clearly discriminating diagnostic.

@@ -1,0 +1,16 @@
+{
+  "result": "COARSE_RADIUS_EROSION_REJECTED",
+  "images": {
+    "control-down.png": "124ba57f343bfc69f8212defddc35e0670e327e9738583b7c8a41d452530b4a7",
+    "control-close.png": "01e9af42dfc4fc1217467ceb15fd8857f65ba8943401f23acdee2f887dd9235c",
+    "eroded-down.png": "7872109fd9383f95e4986620389988b5f1d9f413d6cf5b78df222a6d0d0c31c2",
+    "eroded-close.png": "f5cae45858b45c4e9496af9f00b26e07fe35b67a1b3b31c53ef0dbaeba5bb79f"
+  },
+  "findings": [
+    "Four actual Unreal captures inspected: matched coarse control and eroded concept, downward and oblique close views. Water and deep-water surface components hidden identically; existing apron/shelf and accepted materials unchanged. These are cropped concept meshes, not the original full-resolution cliffs.",
+    "The erosion produces a pinched horizontal recess near the wave-contact transition and retains a conspicuous straight underwater edge. It does not deliver a convincing geological transition. Reject this radius projection; do not spend a full-resolution refinement or bathymetry/package cycle on it.",
+    "No claim that material seams or normals are the sole cause. Coarse simplification and geometric normals limit attribution. A later investigation should isolate the silhouette with neutral material and independently inspect material/normal transitions before changing terrain again.",
+    "All 625 production actors restored, original map reloaded, no map save. Both public launchers retain horizon-water-1 and accepted flowing cliff caustics."
+  ],
+  "whole_goal_accepted": false
+}
