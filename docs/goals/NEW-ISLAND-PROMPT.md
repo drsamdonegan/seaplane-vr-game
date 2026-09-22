@@ -1,25 +1,30 @@
 # Resume NI-AAA
 Read CLAUDE.md, goal and GAME-STATE.
 
-**AAA154 - ReflectionFilter01 qualified; saved unassigned; delivery NEXT.**
-H154=artifacts/islands/island_02/reflection-filter-v001; parentde8dbf7a.
-PROGRESS: one native local reflection-sampling candidate visually improves harsh lines
-at lagoon/jetty/arch level. Read REVIEW.md and qualification.json. Only copied Custom27
-code changes cubemap mip selection by pixel footprint; graph/settings/instance params,
-normal/depth/opacity/foam/displacement/home/caustics unchanged. Compile0errors;
-5085pixel/190vertex/16samplers. Signature76563a07; two ReflectionFilter_V1Trial assets.
-Matched float/jetty/arch/aerial views opened; settled home comparison and fresh-session
-float view opened. Two36s glides each120native images, both full0..1camera paths,
-maximum sample gaps.404/.431s. No continuous-frame-rate, played or stereo acceptance.
-12x240frame ABBA (all2880rows retained) GPU mean-median deltas: float-.0470ms,
-arch+.0509ms,aerial+.2382ms. EditorD3D11SM5mono only; settings/world fully restored.
-Native26572/fresh16856 verified then restored canonical625world and closed normally.
-No GPU owner,8000/9876listener or live execution handle.552raw files hash-archived.
-Production map3dee2a64/BuiltData/24packages/19unrelated/31external/2launchers exact.
-Current playable remains lagoon-light-1; candidate NOT promoted or packaged yet.
-NEXT apply exact qualified binding, rollback/save/reopen/full-world/fresh verification,
-then cook/package/launch and verify archive before selecting both launchers. No new
-shader sweep or unchanged timing run. Use new delivery folder/helper with current
-canonical baseline; H154 native-pilot intentionally restores original on CLOSE.
-C had303648768bytes free, D~1.125TB: inspect build space and keep heavy outputs D-backed.
-Earlier foam/bedrock/scatter/fairing caps remain closed; full NI-AAA ACTIVE/incomplete.
+**AAA155 - ReflectionFilter01 delivered; current playable selected; NI-AAA ACTIVE.**
+H155=artifacts/islands/island_02/reflection-delivery-v001; parent2f49f40e.
+PROGRESS: exact qualified H154 water material saved/reopened/fresh/package delivered.
+Read H155/REVIEW.md. Only sea material0/override_material0 changed in the625world;
+independent world-difference.json confirms every other recorded field unchanged.
+Map4de01fee, BuiltData148e438f,24selected packages. Prior3dee2a64 rollback retained.
+Native14864 saved/reopened; fresh24152 checked graph/params/packages/625world and
+actual float view. Third3456 explicitly checked all11texture fields including6
+TextureObject bindings omitted by generic graph proof. All equal original parent.
+Preliminary648dependency audit retained; corrected653dependency audit PASS.
+Build new-island-reflection-filter-1: nativeexit0,0errors/6warnings (XR,MCP,4cache).
+Full source/cook/stage/archive verified and reverified after runtime. Both launchers
+now D:/SeaplaneVR-Builds/new-island-reflection-filter-1/archive/Windows; prior
+lagoon-light-1 retained. All19unrelated/31external files and26old+new assets exact.
+Runtime-reflection-review-1 exited0; startup/rival checks PASS. Three original1600x900
+views opened: float_water,arch_passage,home_water. Broad reflected ripples/turquoise
+water and flowing cliff light remain; home appearance consistent.1800CSVrows pose-
+verified. GPUmedians9.60155/10.7059/12.6689ms,monoD3D11SM5 only,notVR90 acceptance.
+H154 remains the sampled36s motion/ABBA qualification; no new shader sweep.
+58raw files archived with every member rehashed. AllGPU owners/listeners released.
+C~267MB free,D~1.12TB; keep heavy outputs D-backed. Saved parent alreadyD-backed;
+three Saved subfolders re-junctioned insideD did not recoverCspace. No deletions.
+NEXT short current-package low-angle moving reflection/caustic review using a bounded
+capture with low command count; preserve honest sampled/full-frame distinction.
+Avoid AAA153's302poseDEFER flood/time-out. Start from H155 canonical world/material,
+not helpers that restore H151. User visual approval,played arrival/taxi/berth/escape
+and stereo performance remain open. Foam/bedrock/fairing/scatter caps stay closed.
