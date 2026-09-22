@@ -1,0 +1,39 @@
+{
+  "source_signature": "d2ac279cabac69ac2d09c5918563f2794ca72956a2857080318e4ce714bb4a4a",
+  "active_vector_parameters": {
+    "WaterColor": false,
+    "ShallowColour": false,
+    "DeepColour": false
+  },
+  "changed_literals": [
+    {
+      "node": "MaterialExpressionCustom_20",
+      "before": "float3(0.018,0.255,0.21)",
+      "after": "float3(0.01,0.25,0.27)",
+      "before_linear_luminance": 0.20136479999999998,
+      "after_linear_luminance": 0.20042
+    },
+    {
+      "node": "MaterialExpressionCustom_20",
+      "before": "float3(0.004,0.225,0.215)",
+      "after": "float3(0.003,0.218,0.282)",
+      "before_linear_luminance": 0.1772934,
+      "after_linear_luminance": 0.17691179999999998
+    },
+    {
+      "node": "MaterialExpressionCustom_20",
+      "before": "float3(.008,.145,.115)",
+      "after": "float3(.004,.137,.196)",
+      "before_linear_luminance": 0.11370779999999998,
+      "after_linear_luminance": 0.112984
+    },
+    {
+      "node": "MaterialExpressionCustom_13",
+      "before": "float3(0.012,0.19,0.18)",
+      "after": "float3(0.007,0.183,0.26)",
+      "before_linear_luminance": 0.1514352,
+      "after_linear_luminance": 0.1511418
+    }
+  ],
+  "scope": "Only four RGB literals in two active colour/scattering nodes. Approximate luminance preservation is a design aid, not proof of rendered appearance. Existing spatial masks leave home branches unchanged."
+}
