@@ -1,0 +1,65 @@
+{
+  "result": "MEASURED_AIRCRAFT_BERTH_DESIGN",
+  "body_half_extent_m": [
+    4.15,
+    5.25,
+    1.98
+  ],
+  "body_center_local_m": [
+    8.0,
+    213.0,
+    1.265
+  ],
+  "mirrored_berth_center_local_m": [
+    -8,
+    213,
+    1.265
+  ],
+  "sampled_pitch_degrees": [
+    -6,
+    0,
+    6
+  ],
+  "sampled_roll_degrees": [
+    -8,
+    0,
+    8
+  ],
+  "design_margin_m": [
+    0.75,
+    0.5,
+    0.5
+  ],
+  "additional_downward_heave_allowance_m": 0.5,
+  "conservative_body_bottom_m": -2.845438965116096,
+  "positive_berth_expanded_xy_bounds_m": [
+    [
+      1.775529899205826,
+      208.09140731986284
+    ],
+    [
+      14.224470100794175,
+      217.90859268013716
+    ]
+  ],
+  "protected_sediment_rectangle_m": [
+    [
+      -14.5,
+      199
+    ],
+    [
+      14.5,
+      218.5
+    ]
+  ],
+  "target_bed_ceiling_m": -3.001,
+  "bed_vertical_margin_after_allowances_m": 0.15556103488390383,
+  "nominal_nose_to_jetty_tip_m": 1.3428437500000143,
+  "expanded_body_to_deck_lateral_gap_m": 0.34184239920582105,
+  "provenance": {
+    "physical-root-inspection.json": "1a94a969c6c2e756a21f7aca7234131ce3dbc57545946eccfc2d249049d036d8",
+    "aircraft-envelope.json": "7cce11d054576f6ca6ef33ee561e8c6ccf9b66fddf44cbabddce4d6ecb454780"
+  },
+  "scope": "Sampled measured aircraft box, including nominal source jetty bounds. Heave is a conservative art design allowance, not a measured wave maximum. Requires native collision, actual taxi/berth and physical water verification before promotion.",
+  "whole_goal_accepted": false
+}

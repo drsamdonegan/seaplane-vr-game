@@ -1,23 +1,24 @@
 # Resume NI-AAA
 Read CLAUDE.md and GAME-STATE first.
 
-**AAA127 — source continuity studies REJECTED before import. NI-AAA ACTIVE.**
-H127=artifacts/islands/island_02/beach-continuity-v001; parent59a8fb8f.
-Topology survey found one visible upward sediment surface; the second ray surface
-is buried underside, not visible folding. Horizontal warp proposal1194a485 rejected:
-neutral oblique render makes the underwater drop steeper. Its evidence is retained.
-Measured inflated turn envelope ends at localY197.753m; formal6m route endsY185.
-Previous Y213 art freeze is not itself the measured gameplay boundary. Proposal a33404af
-keeps whole faces throughY199 and dry/root faces exact:2514vertices/5371faces raised,
-max4.6823m.286fixed props have exact support.18profiles and2new neutral AFTER views
-reviewed: gentler slope but oblique ridges remain. Exact clipping of880triangles finds
-114new intrusions into provisional2m channel, worstZ=-1.10276m. Vertex-only check is
-INSUFFICIENT. Also81preexisting shallow faces; this is not a verified berth envelope.
-Affected plan edges reach10.179m, aspect401.779. REJECT before authoring or import.
-No source mesh saved/exported, no native or production changes. Blender18228 closed
-clean; owners/listeners absent. Current625world, camp-detail-1 and caustics unchanged.
-NEXT: H127/REVIEW.md. Refine/remesh local sediment with shared boundaries, transferred
-attributes and whole-triangle clearance constraints; derive actual near-jetty berth
-and wave margin. No more lifts on long triangles or vertex-only clearance claims.
-Neutral/source continuity review before export, then stone/atlas/native visual checks.
-Final user/played/headset acceptance remains open. NI-AAA is not blocked or complete.
+**AAA128 — refined beach source saved/reopened/exported; NOT promoted. NI-AAA ACTIVE.**
+Previous AAA127 was PROGRESS: source diagnosis changed the required geometry method;
+checkpoint29c144c2. H128=artifacts/islands/island_02/beach-remesh-v001.
+Source BeachRemesh01 dbe13ab8, terrain FBXbf13aafa, authored through official Blender MCP.
+Conforming patch refinement10,614->54,306faces,21,846addedvertices,382boundaryedges exact.
+Two raw shape studies rejected for abrupt underwater cuts. Constrained thin-plate
+fairing b763d2f1 produces smoother neutral oblique/close views, inspected; promising
+SOURCE study only. Full assembly ee289b15:1,514,455vertices/3,028,866triangles;
+2,974,560outside triangles exact.15,495whole channel triangles stay below-3.001m.
+Berth design centre[+/-8,213,1.265], measured attitude/margin footprint fits rectangle
+x+/-14.5,Y199..218.5;0.5mheave is a design allowance, not measured wave acceptance.
+Contact review checked2103stones/698414vertices;200Z reseats, max3.712m; other checked
+props support exact.6054protected objects exact; all existing colours and outside
+triangle geometry/UV/materials/effective normals exact. Added UV/colours interpolated;
+sharp parent edges inherited.20profiles reviewed; no scatter/reef stones in channel.
+Blender25356 closed clean; actual owners/listeners absent. No native import this pass.
+NEXT H128/REVIEW.md: integrated Unreal import/stone/atlas/visual/collision review.
+Topology changed: atlas must rasterize separate OLD and NEW face arrays. Use current
+CoastColumn03 atlas, not any rejected atlas. Native triangle/colour fidelity and actual
+berth checks required. Do not regenerate source or import raw/rejected studies.
+Current625world/camp-detail-1 and caustics unchanged; native/playable proof open.
