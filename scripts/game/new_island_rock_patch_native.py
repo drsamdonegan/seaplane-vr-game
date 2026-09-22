@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('SHORE_BOUNDARY1_'):
+    if mode.startswith('SHORE_GRADE1_'):
+        sub='shore-grade-native-v001';mode=mode.removeprefix('SHORE_GRADE1_')
+    elif mode.startswith('SHORE_BOUNDARY1_'):
         sub='shore-boundary-v001';mode=mode.removeprefix('SHORE_BOUNDARY1_')
     elif mode.startswith('CANOPY_DELIVERY1_'):
         sub='canopy-distance-delivery-v001';mode=mode.removeprefix('CANOPY_DELIVERY1_')

@@ -1,0 +1,53 @@
+{
+  "result": "SHORELINE_FORM1_WATER_PREPARED_UNASSIGNED",
+  "mode": "PREPARE_WATER",
+  "pid": 15856,
+  "whole_goal_accepted": false,
+  "source_sha256": "bbca346d9916202c9fd87ce4a704aac984cd56eab0568c979f3dde7954885127",
+  "image_sha256": "e4f7f410ef83867ddc6a80e353a21baf79b3f8a55507b839e07683ab986a956a",
+  "texture": "/Game/SeaplaneVR/Islands/Island02/ShoreGradeWater_V1Trial/T_ShoreGrade01_Bathymetry.T_ShoreGrade01_Bathymetry",
+  "parent": "/Game/SeaplaneVR/Islands/Island02/ShoreGradeWater_V1Trial/M_ShoreGrade01_Water.M_ShoreGrade01_Water",
+  "material": "/Game/SeaplaneVR/Islands/Island02/ShoreGradeWater_V1Trial/MI_ShoreGrade01_Water.MI_ShoreGrade01_Water",
+  "graph_signature": "e62600849035b4bf1383cb1e0da3164787ece22459cd28bf59f8784ff526dce5",
+  "source_graph_signature": "e1116eb145d4ebcd21e991843232b6b8f84f0b20047f0aea4809060bea5d1b6d",
+  "compile_errors": [],
+  "parameters": {
+    "scalar": {
+      "OpacityFlat": 0.4399999976158142,
+      "OpacityEdge": 0.9399999976158142,
+      "WaveATiling": 880.0,
+      "WaveBTiling": 3300.0,
+      "WaveCTiling": 14000.0,
+      "SparkleAmount": 0.550000011920929,
+      "WaveStrength": 1.25,
+      "WaterRough": 0.07500000298023224,
+      "WaterSpec": 0.2199999988079071
+    },
+    "vector": {
+      "WaterColor": [
+        0.003000000026077032,
+        0.01600000075995922,
+        0.041999999433755875,
+        1.0
+      ],
+      "ShallowColour": [
+        0.004000000189989805,
+        0.08500000089406967,
+        0.06499999761581421,
+        1.0
+      ],
+      "DeepColour": [
+        0.001500000013038516,
+        0.012000000104308128,
+        0.03500000014901161,
+        1.0
+      ]
+    },
+    "texture": {
+      "WaveA": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+      "WaveB": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+      "WaveC": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal"
+    }
+  },
+  "scope": "Only destination atlas texture differs in copied parent. All accepted wave/colour/scatter logic, parameters, material flags and home atlas exact."
+}
