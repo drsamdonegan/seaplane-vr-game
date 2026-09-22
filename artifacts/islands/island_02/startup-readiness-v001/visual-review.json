@@ -1,0 +1,36 @@
+{
+  "result": "RETAIN_PRODUCTION_NO_STREAMING_CHANGE_JUSTIFIED",
+  "previous_turn": "PROGRESS",
+  "whole_goal_accepted": false,
+  "inspected": {
+    "runtime-startup-readiness-1": [
+      "home-8",
+      "home-65",
+      "match_roof-1",
+      "match_roof-8",
+      "match_roof-30",
+      "match_roof-120",
+      "match_roof-400",
+      "shore_float-1",
+      "shore_float-400"
+    ],
+    "runtime-readiness-approach-1": [
+      "offshore-90",
+      "offshore-115",
+      "offshore-120",
+      "taxi-30",
+      "taxi-50",
+      "match_roof-1",
+      "match_roof-400"
+    ]
+  },
+  "findings": [
+    "Abrupt early teleport under the arch shows visibly soft near rock in first/+8 frames, improved by +30 and sharp at +120/+400. Global streaming backlog reaches zero with >=99.9 percent at 2.09937 seconds after pose start in this instrumented run; not a per-texture completion time.",
+    "Subsequent shore_float first and settled images retain comparable beach/cliff detail. Moving water/caustics change naturally; image identity is not expected.",
+    "Fresh-process 181-pose offshore-to-arch visibility proxy reaches final pose at CSV row5490 /94.81113 capture seconds. First and +400 captured arch views show comparable sharp detail. All630 final-pose CSV frames report global DesiredDataLoadedPercent100 and PendingStreamInData0.",
+    "Black initial player frames are consistent with intentional flat-mode initial suspension/fade awaiting F resume; the offscreen run sends no player input. They are not evidence of missing environment textures.",
+    "NI-V114-HORIZON-01: dark dotted horizontal band extends across water beside the island in offshore-90,115,120 and taxi-30. Cause unproven; independently inspect actual sea geometry/material/scene layers before changing assets."
+  ],
+  "scope": "Current immutable entrance-light-1 package, monoscopic D3D11/SM5 1600x900. Two fresh processes, not cold OS/driver caches. Approach is half-second camera steps, not player input, flight/landing/taxi or a complete moving/stereo review. Screenshots and profiler perturb timings. PSO -1 means unavailable. No changed assets, C++, Blueprints, launch selectors or package.",
+  "next": "Investigate NI-V114-HORIZON-01 using the recorded offshore/taxi poses, inspect authoritative sea and nearby layer bounds/materials first, then reversible native isolation. Preserve wave height/physical water, caustics, home sea, arch and routes. Do not repeat static streaming captures or alter global residency without new evidence."
+}
