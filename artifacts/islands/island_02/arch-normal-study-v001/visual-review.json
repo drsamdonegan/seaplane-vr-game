@@ -1,0 +1,42 @@
+{
+  "result": "NORMAL_ONLY_TRIAL_REJECTED_INSUFFICIENT_VISIBLE_BENEFIT",
+  "images": {
+    "original-down.png": "13d5d8f1b0821f58519870ad510b1ea3a16a5bc07d4ac8ac431b4b5e7a5f1cee",
+    "original-close.png": "63e3b80bef80ca75f6372882d7413b5eed001397c20206cdeed6e89532fd2f02",
+    "candidate-down.png": "874d834b9480f7d937a1df641d81208843061d367602b3b4d704d8191abc3d58",
+    "candidate-close.png": "861a1f8692e942a300f5774dd6ad62befa3afe97b769731a633a3dcc61ded4a6"
+  },
+  "cameras": {
+    "down": [
+      [
+        241020.0,
+        321360.0,
+        1200.0
+      ],
+      [
+        -37.5685920715332,
+        -126.8698959350586,
+        0.0
+      ]
+    ],
+    "close": [
+      [
+        243760.0,
+        319180.0,
+        1500.0
+      ],
+      [
+        -29.20329475402832,
+        -170.5376739501953,
+        0.0
+      ]
+    ]
+  },
+  "findings": [
+    "Four actual native1280x900 captures inspected: original and candidate downward/oblique-close, matching poses with normal production water and materials. Animation phase was not locked, so water/caustic pixel changes are not evidence of the normal edit.",
+    "The normal change produces at most a small local shading difference; the long hard corner and conspicuous vertical underwater face remain. No clear worthwhile visual improvement established. Reject the normal-only candidate and stop this micro-adjustment branch.",
+    "Full source positions/topology/UVs/colours/materials and dry/unselected normals preserved;8508otherobjects exact. Every native triangle position and UV matched source; normals within.38910degree packing precision. Native colours and collision were not separately evaluated because the visual trial was rejected.",
+    "Original625-actor world reloaded, original mesh/materials/water restored, both owners closed. Source and six native study packages retained unassigned. No production map, bathymetry, material or package change."
+  ],
+  "whole_goal_accepted": false
+}

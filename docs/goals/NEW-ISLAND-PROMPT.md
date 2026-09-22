@@ -1,45 +1,47 @@
 # Resume NI-AAA
 Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and GAME-STATE first.
 
-**AAA119 — original arch shape and shading isolated; scene restored.**
-NI-AAA ACTIVE / PROGRESS. H119=artifacts/islands/island_02/arch-shading-study-v001.
-Parent AAA118 checkpoint8a69416a rejected coarse radius erosion. Native13880 opened
-the canonical625-actor AAA115 world. Two texture-free grey diagnostic materials
-compiled with zero errors, explicitly saved unassigned in ArchShadingStudy_V1Trial.
-One keeps interpolated normals; one uses derivative geometric face normals aligned
-to vertex orientation. Full original ShorelineForm01 mesh unchanged throughout.
+**AAA120 — local normal test rejected; accepted island preserved.**
+NI-AAA ACTIVE / PROGRESS. H120=artifacts/islands/island_02/arch-normal-study-v001.
+Parent AAA119 checkpoint5506f9f8 isolated geometry and shading. Blender12676 inspected
+the original8509-object ShorelineForm01; source hash58f19911 unchanged. Authored a
+normal-only derivative limited to wholly submerged seabed triangles beside the arch.
+10degree cap with spatial fades changes881corner normals on567faces (max25degree
+delta). Every vertex, triangle, UV, colour, material, dry/unselected normal and8508
+otherobjects exact. Saved/reopened source8950b450, FBX3cd2279a; Blender closed.
 
-Six actual1280x900 native captures inspected: production/neutral/face-normal shading
-at matching downward and oblique-close poses, with water/deep surfaces hidden.
-The broad straight underwater face persists in both grey controls, proving a
-geometric contribution. Production colour strengthens it. Interpolated normals
-make the narrow triangular strip more conspicuous; face normals reduce the strip
-but facet upper detail and do not fix the broad form. Neither control is production art.
-Read-only hash-pinned source survey:3101 faces in absX12..20,Y85..108,Z-12..2m;
-17 faces over30deg corner-to-face normal disagreement, none over60deg, maximum
-35.00030deg. Original author.py explicitly caps these normals at35deg: deliberate
-smoothing, not evidence of corrupt import. Do not replace all normals or dry cliffs.
+Native25660 opened exact canonical625-actor world, imported and explicitly saved
+six unassigned ArchNormalStudy_V1Trial packages. Mesh f677fd1e,2,985,174triangles;
+build/collision settings and material slots preserved. Every imported triangle
+position and UV exact; maximum normal packing error.38910degrees. Exported arrays
+independently confirm only567 submerged slot3 faces changed normals. Native colours
+and collision not separately evaluated; rejected visual test does not claim those passes.
 
-Initial documentation UTF8 read corrected before write. First downward capture
-was absent after asynchronous shader compilation/subsequent capture; discarded and
-recaptured after waiting for actual files. Built-in CustomDepthWorldUnits SM5
-diagnostic shader emitted D3D11 compiler warnings; new control materials had zero
-compile errors. No use of that failed engine mode as evidence. All six reviewed
-images are saved, with matching camera/visibility receipts and source survey.
+Four actual native views compared with production water visible, matching downward
+and oblique-close cameras. At most a small shading difference; the hard corner and
+vertical underwater slab remain. Insufficient visible benefit: REJECTED. Animation
+phase not locked, so water/caustic pixel differences are not attributed to normals.
+Do not promote or iterate another small normal clamp; no bathymetry/package work.
+Original terrain restored, full world reloaded and editor25660 closed. Production
+map a3ed9b08/BuiltData148e438f, water, accepted caustics and horizon-water-1 launchers
+unchanged. No C++/Blueprint change or new package. All owners released.
 
-Original five material overrides and visibility restored; full world reloaded and
-editor13880 closed. Map a3ed9b08/BuiltData148e438f and both horizon-water-1 launchers
-unchanged. Accepted flowing caustics, home, cliffs, trees, beach and jetty preserved.
-No Blender/C++/Blueprint/package change; two diagnostic assets remain unassigned.
+Generated Saved/Logs and ShaderDebugInfo moved with211file hashes preserved and
+junctions retaining original paths. Saved was already D-backed, so this did not
+materially free C. When C reached0free, three completed historical read-evidence
+folders (right35-read-1/right35-fresh-read-1/right29-read-1) were relocated to D
+with every file hash checked and original paths retained by junctions. C then had
+495,607,808bytes free. No evidence deleted; evidence-relocation.json owns the receipts.
+Heavy source/native/evidence/temp files use D. Initial Unreal tool-description transport
+failure recovered on the same live editor; no restart or duplicated import.
 
-NEXT: if continuing NI-V56-BED-01, separate the narrow normal transition from the
-broad vertical face. A local source normal experiment should target surveyed corner
-faces only and retain all positions/UVs/colours/materials/dry normals; judge against
-production shading in actual native views, not grey controls. It cannot by itself
-resolve the larger geometric form. Any later landform concept must propose a clear
-rock-to-bed relationship before another dense export; do not repeat rejected radius
-erosion, talus cover, minor relief or broad one-axis footing. Keep user-accepted dry
-cliffs intact and prioritise coherent water/shore appearance. Live normal journey
-still requires new readiness evidence; do not repeat unchanged resume attempts.
-Played arrival/taxi/escape, final package journey, stereo measurement and user visual
-review remain open; this diagnostic is progress, not final AAA acceptance.
+NEXT: the normal micro-adjustment branch is exhausted. Reassess the remaining
+environment from integrated lagoon/approach views before allocating another pass
+to NI-V56-BED-01. A geometric solution must change the broad sidewall-to-bed form,
+with a clearly reviewed low-complexity silhouette/section concept before another
+full terrain export; preserve accepted dry cliffs and the measured route. Do not
+repeat normal caps, detached talus, minor relief, radius erosion or broad one-axis
+footing. Prioritize meaningful reference alignment across water/beach/trees rather
+than an imperceptible corner change. Normal played journey still awaits new readiness
+evidence; no repeated unchanged resume attempts. Final played/package/headset and
+user visual acceptance remain open. Goal stays ACTIVE.
