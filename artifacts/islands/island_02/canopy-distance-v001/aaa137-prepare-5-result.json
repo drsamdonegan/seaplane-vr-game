@@ -1,0 +1,7 @@
+{
+  "result": "FAIL",
+  "mode": "PREPARE_THREE",
+  "pid": 26228,
+  "whole_goal_accepted": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\canopy-distance-v001\\native-pilot.py\", line 46, in main\n    assert s;verify()\n             ^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\canopy-distance-v001\\native-pilot.py\", line 24, in verify\n    N.clean_world();V.C.equal(observe(),s['after'],'Only declared canopy mesh preview');saved=read(P/'production-manifest.json')\n    ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\new_island_native.py\", line 64, in clean_world\n    raise RuntimeError(\"Inspect unsaved packages first: \" + str([p.get_path_name() for p in dirty]))\nRuntimeError: Inspect unsaved packages first: ['/Game/SeaplaneVR/Islands/Island02/CanopyDistance_V1Trial/SM_Island02_Twig01_Crown_A04_MidHold01_WoodLite01']\n"
+}

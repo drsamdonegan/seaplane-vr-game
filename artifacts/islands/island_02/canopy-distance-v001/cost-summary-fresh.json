@@ -1,0 +1,207 @@
+{
+  "result": "CANOPY_DISTANCE_MONO_COMPARISON_RECORDED",
+  "phase_order": [
+    "Candidate",
+    "Original",
+    "Candidate"
+  ],
+  "phases": [
+    {
+      "phase": "Candidate",
+      "frames": 600,
+      "camera": {
+        "position_cm": [
+          243500.0,
+          320500.0,
+          21000.0
+        ],
+        "rotation_deg": [
+          -76.4510498046875,
+          82.73455047607422,
+          0.0
+        ]
+      },
+      "csv": "aaa137-overhead-timing-2-0.csv",
+      "sha256": "85b2a689ee5347c9c6e2f27c356dee618bb04fcbe81634026a9ee2ff8c715789",
+      "metrics": {
+        "FrameTime": {
+          "median": 12.4525,
+          "p95": 12.854
+        },
+        "GameThreadTime": {
+          "median": 4.704549999999999,
+          "p95": 5.2607
+        },
+        "RenderThreadTime": {
+          "median": 0.0003,
+          "p95": 0.0005
+        },
+        "GPUTime": {
+          "median": 12.4047,
+          "p95": 14.3503
+        },
+        "GPU/Translucency": {
+          "median": 0.4168,
+          "p95": 0.4352
+        },
+        "GPU/Basepass": {
+          "median": 4.70275,
+          "p95": 4.777
+        },
+        "GPU/ShadowDepths": {
+          "median": 2.0756,
+          "p95": 2.1135
+        },
+        "GPU/Prepass": {
+          "median": 1.1602,
+          "p95": 1.1807
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 12554526.0,
+          "p95": 12578302.0
+        },
+        "RHI/DrawCalls": {
+          "median": 687.0,
+          "p95": 690.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1193.4336,
+          "p95": 1193.4336
+        }
+      }
+    },
+    {
+      "phase": "Original",
+      "frames": 600,
+      "camera": {
+        "position_cm": [
+          243500.0,
+          320500.0,
+          21000.0
+        ],
+        "rotation_deg": [
+          -76.4510498046875,
+          82.73455047607422,
+          0.0
+        ]
+      },
+      "csv": "aaa137-overhead-timing-2-1.csv",
+      "sha256": "de6419584899d00d01510c2f35ee974cb3c1724ffb8b60bf4867d24b168cc055",
+      "metrics": {
+        "FrameTime": {
+          "median": 12.863499999999998,
+          "p95": 13.209
+        },
+        "GameThreadTime": {
+          "median": 4.6875,
+          "p95": 5.1472
+        },
+        "RenderThreadTime": {
+          "median": 0.0003,
+          "p95": 0.0005
+        },
+        "GPUTime": {
+          "median": 12.8162,
+          "p95": 13.4902
+        },
+        "GPU/Translucency": {
+          "median": 0.4177,
+          "p95": 0.424
+        },
+        "GPU/Basepass": {
+          "median": 4.8302,
+          "p95": 4.8845
+        },
+        "GPU/ShadowDepths": {
+          "median": 2.2856,
+          "p95": 2.3204
+        },
+        "GPU/Prepass": {
+          "median": 1.2268,
+          "p95": 1.2411
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 12554502.0,
+          "p95": 12578278.0
+        },
+        "RHI/DrawCalls": {
+          "median": 688.0,
+          "p95": 690.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1102.0586,
+          "p95": 1102.0586
+        }
+      }
+    },
+    {
+      "phase": "Candidate",
+      "frames": 600,
+      "camera": {
+        "position_cm": [
+          243500.0,
+          320500.0,
+          21000.0
+        ],
+        "rotation_deg": [
+          -76.4510498046875,
+          82.73455047607422,
+          0.0
+        ]
+      },
+      "csv": "aaa137-overhead-timing-2-2.csv",
+      "sha256": "13bfa11f180d97054eb1076faa3e5b664a451357feff012efa2659a1f3d8cb7c",
+      "metrics": {
+        "FrameTime": {
+          "median": 12.364799999999999,
+          "p95": 12.716
+        },
+        "GameThreadTime": {
+          "median": 4.75535,
+          "p95": 5.2722
+        },
+        "RenderThreadTime": {
+          "median": 0.0002,
+          "p95": 0.0004
+        },
+        "GPUTime": {
+          "median": 12.3228,
+          "p95": 12.8543
+        },
+        "GPU/Translucency": {
+          "median": 0.4157,
+          "p95": 0.4229
+        },
+        "GPU/Basepass": {
+          "median": 4.6777,
+          "p95": 4.736
+        },
+        "GPU/ShadowDepths": {
+          "median": 2.0644,
+          "p95": 2.091
+        },
+        "GPU/Prepass": {
+          "median": 1.154,
+          "p95": 1.1694
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 12554478.0,
+          "p95": 12578278.0
+        },
+        "RHI/DrawCalls": {
+          "median": 688.0,
+          "p95": 690.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1102.0586,
+          "p95": 1102.0586
+        }
+      }
+    }
+  ],
+  "original_median_mean_ms": 12.8162,
+  "candidate_median_mean_ms": 12.36375,
+  "relative_percent": -3.5302975921099877,
+  "baseline_drift_percent": 0.6624203821655986,
+  "scope": "Single lagoon overhead camera, three600frame phases, editor viewport and host conditions only. Camera checked at each phase start; CSV has no View channel. No concurrent screenshots during measurement. Not headset/native90Hz or whole-scene budget acceptance."
+}

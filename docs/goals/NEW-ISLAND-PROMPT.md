@@ -1,27 +1,32 @@
 # Resume NI-AAA
 Read CLAUDE.md, goal and GAME-STATE.
 
-**AAA136 — terrain distance detail DELIVERED; NI-AAA ACTIVE.**
-H136=artifacts/islands/island_02/terrain-distance-delivery-v001; read REVIEW.md.
-Previous turn PROGRESS: AAA135 qualified the render-only terrain copy.
-Saved625world uses TerrainDistance01 with3028866/1514432/757216 render triangles.
-LOD0/collision exact original,5effective materials/every other world property preserved.
-Map541c460587e243430ede5b71f7004ed05c23172a2a1bad0d1b3f7d183e8dc53e; BuiltData148e438f unchanged.
-Original source dbe13ab8 unchanged; rollback JourneyBeforeTerrainDistance pins6e835473.
-Arch/offshore/turning10sweeps and4644berth sweeps clear with positive controls.
-Saved/reopened and fresh7012 verified world, materials, package hashes and mesh facts.
-First missing shore screenshot retained; completed task inspected, replacement opened.
-Engine debug-view CustomDepthWorldUnits SM5 warning recorded; normal lit views rendered.
-Fresh package/source/cook/archive and current direct dependency checks passed.
-Six actual1600x900D3D11SM5 packaged images opened and600pose-verified frames perview.
-GPUmedian/p95(ms): shore_float 6.9499/7.0328; lagoon_overhead 11.3019/11.4647; entrance_taxi 10.3578/10.4018; whole_island 10.0024/10.1346; waterline 10.2630/10.3199; home_water 12.6536/12.9659.
-Separate-run comparison is scoped; AAA135 ABA editor benefit4.214% remains its own proof.
-Both launchers now D:/SeaplaneVR-Builds/new-island-terrain-distance-1/archive/Windows.
-Prior shallow-colour-1 archive retained; caustics, water, trees, jetty, boulders and home intact.
-All owned editors/build/game closed; listeners8000/9876 absent. Preservation exact.
-NEXT address remaining NI-AAA-PERF-AERIAL131 canopy cost using AAA134 evidence.
-Inspect leaf-silhouette/crown distance decisions before a versioned far-canopy trial;
-preserve accepted nearby trees, varied silhouette, shadowing and wind. Do not blindly
-reenable previously rejected low LODs or hide canopy/shadows for a performance claim.
-Final played arrival/berthing, stereo90Hz and user AAA quality review remain open.
-Scoped receipt: gates/mcp/aaa136-terrain-distance-checkpoint/head-verified.json.
+**AAA137 — canopy distance trial QUALIFIED, NOT INTEGRATED; NI-AAA ACTIVE.**
+H137=artifacts/islands/island_02/canopy-distance-v001; read REVIEW.md/DECISIONS.md.
+Previous turn PROGRESS: AAA136 terrain distance detail delivered.
+18 saved WoodLite01 copies cover748 mature trees; heldLOD1 9891->8116 triangles.
+All originalLOD0 and leaf/twig buffers exact; materials/collision/final bounds exact;
+[1,.3,0,0] screens unchanged, no added distant transition, plants/shadows/wind retained.
+Fresh editor984 reloaded all18 packages and verified all4 render buffers and metadata.
+Failed overlay/bounds/struct-alias attempts retained; final comparison not weakened.
+3 matched static pairs plus fresh overhead opened. 36+36 actual moving frames captured;
+000/010/020/035 opened per run, intermediate poses differ slightly. Existing transient
+near-transition dotted patches visible in both; no exhaustive/stereo motion approval.
+ABA GPUmedian original12.673475/candidate12.3073ms (-2.889%, drift.520%). Fresh BAB
+original12.8162/candidate12.36375ms (-3.530%). GPU p95 variable; not90Hz/stereo pass.
+Fresh phase scene/mesh assignments checked after warmup. RHI primitive counts unchanged;
+local engine D3D11 indirect draws increment draws only, so this is not full foliage count.
+Do not claim measured triangle savings from CSV. Prepared mesh geometry reduction exact.
+Original625world/map541c4605 and both terrain-distance-1 launchers unchanged.
+Full prior preservation audit and scoped post-check pass;19unrelated/31external retained.
+Editors26228/984 closed, listeners8000/9876 absent. Global EditorSettings.ini save failed
+on shutdown when C: became full; project assets already fresh-verified. Recovered1.51GB
+by checksum-copying14 repository blender files to D:/SeaplaneVR-Authoring/workspace-storage/
+blender-aaa137 and preserving original R/blender path by junction. No content changed.
+Global preference-save repair is not claimed; incident/offload receipts retained.
+NEXT integrate only18 qualified copied mesh assignments with exact instance/override
+preservation, save/reopen/fresh world audit, current package and matched packaged
+canopy/lagoon/approach visuals and GPU checks before switching launchers.
+Original authored/source assets retained; do not regenerate copies or rerun failed bounds.
+Played arrival/berth, stereo90Hz and final user AAA quality review remain open.
+Scoped receipt: gates/mcp/aaa137-canopy-distance-checkpoint/head-verified.json.
