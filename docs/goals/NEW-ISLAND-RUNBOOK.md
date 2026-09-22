@@ -8,6 +8,16 @@ NI-D08 now requires the compact enclosed lagoon and natural rock arch in GAME-ST
 Old open-mouth geometry, camera and taxi coordinates below are historical; use the current
 versioned art config and measured passage for this revision.
 
+**Packaged timing, AAA146:** set `csv.Benchmark 0` before future environment timing
+captures. The development default runs 10,000 benchmark iterations at capture start,
+adding about 80,000 timestamps; with `-csvNoProcessingThread`, their processing occurs
+on the game thread. Keep screenshots and camera changes outside timed samples. Retain
+all raw rows and report startup separately; do not silently discard spikes or infer
+VR performance from a fixed monoscopic camera. The on/off/on control and limits are in
+`artifacts/islands/island_02/waterline-capture-v001/REVIEW.md`. This is a measurement
+setting, not a production rendering change. The original 144 ms spike's full cause
+remains unproven.
+
 Delegated by [GAME-RUNBOOK](GAME-RUNBOOK.md) for `island_02`. Requirements and acceptance are in
 [NEW-ISLAND-PLAN](NEW-ISLAND-PLAN.md); the next action and evidence belong to the `NEW-ISLAND`
 block in [GAME-STATE](GAME-STATE.md). Read that live queue for completed steps.

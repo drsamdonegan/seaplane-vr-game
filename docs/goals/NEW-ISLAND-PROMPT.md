@@ -1,31 +1,26 @@
 # Resume NI-AAA
-Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and GAME-STATE.
+Read CLAUDE.md, goal and GAME-STATE.
 
-**AAA145 - reviewed shoreline DELIVERED; NI-AAA ACTIVE.**
-H145=artifacts/islands/island_02/shore-release-v001; read REVIEW.md.
-PROGRESS: H144 qualified shoreline saved into production, exact625world verified
-after save/reopen and fresh editor. Sourcebbca346d, new ShoreDistance3LODs,
-matched water atlas, depth450 Beach/Volume materials and392stone Z shifts retained.
-Mapcae475a6a22406ca873d0d556a062dd2e185a97454d3eb750df952c46cf1dae8;
-24selected packages; BuiltData unchanged. Rollbackd4d8b1da and prior archive intact.
-Native owners4060/23980 and runtime owners21304/1792 closed; no GPU owner left.
-Buildnew-island-shore-release-2 PASS,0errors6warnings; full source/cook/archive
-reverified,653required cooked dependencies, startup player/aircraft/ramp/rival pass.
-Both launchers now select D:/SeaplaneVR-Builds/new-island-shore-release-2/archive/Windows.
-Seven actual1600x900packaged views opened,600frames each. GPUmedian ms beach11.8436,
-overhead10.6691,entrance9.8202,waterline10.156,offshore7.296,whole9.5074,home12.6582.
-Waterline rawGPU119.6247/frame144.1361ms spike unexplained: no pacing/VR90Hz pass.
-Packaged shore motion121camera steps,600CSVframes prove120actual poses;16screens
-retained,000/040/080/120opened. Caustic patterns/reflections change; grading coherent
-in sampled views. Middle shots have small profiler text. Not continuous played proof.
-Shore transition contrast improved; bank contour still visible. Separate submerged
-arch support edge NI-V56-BED-01 remains visible. No final user visual approval.
-19unrelated/31external files exact; two selectors only intended external mutations.
-First build attempt stopped before build on PowerShell5 API mismatch; retained,
-retried unique run2 withpwsh7. No source/test exceptions or fake passes.
-NEXT user review of this playable revision and remaining bounded art/performance
-issues. Do not regenerate saved assets or repeat unchanged fingerprints/package
-checks. Treat the bank contour and NI-V56-BED-01 separately; consult prior rejected
-geometry trials before editing. Genuine played arrival/berth and stereo remain
-unproven. Do not repeat AAA117 suspended PIE attempts without new evidence or
-request the user's already-completed headset setup again. NI-AAA remains active.
+**AAA146 - capture-start overhead isolated; NI-AAA ACTIVE.**
+H146=artifacts/islands/island_02/waterline-capture-v001; parent636f35b3.
+PROGRESS: all7AAA145frame maxima occurred at CSVrow0 with~80kextra timestamps.
+Installed UE5.8CsvProfiler.cpp confirms development benchmark defaulton,10000
+iterations/fourtimed scopes,80000begin/end stamps. csvNoProcessingThread processes
+them on the game thread. This contaminates startup, not proof of full144ms cause.
+Current packaged waterline control on600/off3600/on600frames, actual camera exact
+on all4800rows. On-start timestamp peaks80327/80304; offmaximum386. Frame medians
+10.14245/10.00015/10.10445ms, maxima15.1034/14.2116/14.4364ms; noframe>20ms.
+OffGPUmedian9.9922/p9510.1724/max11.0264ms. Two off-phase frames exceed11.111ms.
+Original144ms did not recur; its full cause remains unproven. No VR90Hz/pacing
+acceptance. All raw rows retained, including first8; no discarded-hitch pass.
+Set csv.Benchmark0 for future timing captures; runbook updated. Avoid screenshots
+and camera changes inside timing samples. No production performance/art changes.
+Current waterline native screenshot opened; supplied caustics/lagoon art retained.
+Owner21572 exited0, listeners free. Currentmap/24packages/9archiveexecutionfiles,
+19unrelated/31external/2selectors exact; unchanged full AAA145 archive audit linked.
+Playable remains new-island-shore-release-2; all sources and assets unchanged.
+NEXT remaining reference-led art/user feedback, with shoreline bank contour and
+NI-V56-BED-01 entrance support treated separately. Consult AAA118..120 rejected
+geometry trials before any new broad submerged-form concept. Do not repeat this
+unchanged fixed-camera timing loop or infer headset readiness. Final user visuals,
+genuine played arrival/berth and stereo remain open; NI-AAA stays active.
