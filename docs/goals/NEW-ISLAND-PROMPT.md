@@ -1,32 +1,30 @@
 # Resume NI-AAA
 Read CLAUDE.md and GAME-STATE first.
 
-**AAA124 — broad beach-bank source/native trial retained; NOT promoted.**
-Previous AAA123 PROGRESS measured the steep bank; parent6dbdbbb1.
-H124=artifacts/islands/island_02/beach-grading-v002 owns reproducible saved/reopened
-BeachGrading02 source a6a0e354 and terrain FBX d137ae3b.1823vertices/3952faces regraded;
-427stones moved Zonly;6054other source objects exact. Whole jetty corridor x[-3,3],
-rock/turn/upper beach/root-support faces preserved.527722stone vertices checked,
-minimum grass root burial2.04cm. Initial underside/sensitive-face proposal refusals
-and narrow-fade steepening corrected before the saved source; full evidence retained.
-Native23596 imported6unassigned BeachGrading_V2Trial assets;2,985,174triangle positions
-and UVs exact, normals within0.3891deg. Four actual neutral/water-hidden before/after
-views inspected: broader concave bank, worth integrated review but NOT accepted yet.
-Native stone shifts/updated optics were not applied in those geometry-only previews;
-floating stones there are diagnostic limitations, not a delivered production state.
-Full625world/materials/visibility/camera restored, native23596 and source19028 exited.
-Ownership receipt confirms no owners/listeners. Map f5742161, current camp-detail-1
-package/selectors and flowing caustics unchanged. No new performance/flight/headset pass.
-Preservation passed569pins,31external,19unrelated and all prior checkpoint content.
-Source plots show some shallow shelf narrowing/waterline shift; judge this tradeoff
-against the references in the integrated trial, not just slope statistics.
+**AAA125 — integrated BeachGrading02 REJECTED; original restored. NI-AAA ACTIVE.**
+Previous AAA124 PROGRESS: source/native trial; parent977ed501.
+H125=artifacts/islands/island_02/beach-integration-v002. Updated CURRENT CoastColumn03
+atlas2832geometry/2236encoded pixels; all other raw pixels exact, no overlapping shelf
+or apron.49old dry-land pixels misrecorded15–17m deep, now actual surface. Three copied
+water assets saved/compiled0errors, only BOTH atlas bindings changed. This rejected
+geometry atlas must NOT be applied to the original terrain.
+All2454stone instances mapped;427Z-only shifts applied. Full625world scope exact except
+terrain/water/stone Z, rotation roundoff8.89e-16.4,891,151native render colours verified.
+Six actual water-visible before/after close/profile/float views inspected against
+reference6: candidate loses shallow shelf, reads as a steeper bank and exposes a blunt
+shelf end. Reject despite better deep slope statistics. No motion/gameplay/perf/package
+acceptance claimed for this visually failing trial. All new assets remain unassigned.
+RESTORE/CLOSE reloaded exact current625world/materials/instances and camera/game view;
+Unreal17852 exited, no owners/listeners. Current map f5742161, both camp-detail-1
+launchers and delivered flowing caustics unchanged.
+Preservation passed: 569 pins, 31 external files, 19 unrelated changes, both launchers
+and all prior checkpoint content through AAA124. No production assets changed.
 
-NEXT: H124/REVIEW.md exact queue. Update changed footprint in CURRENT coast-column-v001
-atlas (not old AAA51 atlas), preserving apron/coastal pixels. HorizonFiltered01 uses
-T_CoastShelf03_Bathymetry in TextureSample_1 AND TextureObject_3. Duplicate current water
-material/instance and change both bindings only. Map427source stone shifts to actual
-current instances, verify each before mutation. Native colours/collision/contact and
-route/jetty/aircraft margins still required. Compare integrated water-visible matched
-views and actual motion before promotion; only then save/reopen/package if better.
-Do not redo source authoring/import or repeat arch-corner studies. NI-AAA ACTIVE;
-user visual acceptance and actual flown/headset acceptance remain open.
+NEXT: H125/REVIEW.md. Work from ACCEPTED ShorelineForm01, not rejected BeachGrading02.
+Investigate a genuinely different shallow apron extending toward water, keeping the
+current waterline/dry beach/jetty roots and navigation depths. Do not lower the upper
+submerged bank or repeat broad cubic deep-to-dry grading. Check shallow shelf width
+before export; actual native visual gain required. Reuse H125 current stone mapping
+and exact water-copy workflow only after current-state/new-source checks. Do not
+repeat rejected import/colour/package work or arch-corner micro-tuning. User visual,
+actual played flight and headset acceptance remain open.
