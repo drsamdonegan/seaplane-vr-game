@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('ENTRANCE_REVIEW1_'):
+    if mode.startswith('ARCH_TALUS1_'):
+        sub='arch-talus-v001';mode=mode.removeprefix('ARCH_TALUS1_')
+    elif mode.startswith('ENTRANCE_REVIEW1_'):
         sub='entrance-review-v001';mode=mode.removeprefix('ENTRANCE_REVIEW1_')
     elif mode.startswith('ENTRANCE_FIELDS1_'):
         sub='entrance-fields-v001';mode=mode.removeprefix('ENTRANCE_FIELDS1_')
