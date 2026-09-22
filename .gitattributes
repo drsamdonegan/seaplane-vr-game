@@ -2691,5 +2691,10 @@ artifacts/islands/island_02/shore-delivery-v002/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/shore-delivery-v002/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-delivery-v002/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-delivery-v002/*.log -text -whitespace
+artifacts/islands/island_02/shore-release-v001/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/shore-release-v001/*.png filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/shore-release-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/shore-release-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/shore-release-v001/*.log -text -whitespace
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

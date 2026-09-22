@@ -1,0 +1,42 @@
+{
+  "result": "PACKAGED_SHORE_MOTION_REVIEWED",
+  "verified": {
+    "result": "PACKAGED_SHORE_MOTION_VERIFIED",
+    "frames": 600,
+    "actual_distinct_camera_poses": 120,
+    "first_pose": 0,
+    "last_pose": 119,
+    "maximum_position_error_cm": 0.010466666659340262,
+    "maximum_forward_component_error": 5.002403144827028e-05,
+    "shots": {
+      "motion000.png": "61f88b3c2a2d1f93751d04f580470bd20e764b7f5067cbc1e3d4becb6537483b",
+      "motion008.png": "8f36b2e834f2633035b9782edec12c92d94574f7ec538917f4ae3685adf5c8a3",
+      "motion016.png": "c7cf26a5fd71e8690528687329601a42996cd28b1d4ef0a6a550b85f2a46933a",
+      "motion024.png": "ff9942c44882391d4d2bae3ace53f4d1ca3d8eb7a5ff2095238aeace5cd73364",
+      "motion032.png": "82da9daf88675c5febeca8e714c94dc099e668a849f81e3591beb831d86b6b1f",
+      "motion040.png": "4ecdadfe42a2dcac5ea496425162748de3b500a5d99547916f5694e53fe4b350",
+      "motion048.png": "fc282000bced1301d0a315cbdbbae7ac506a46438773a4c12285fdefc45a6339",
+      "motion056.png": "f5e8e1dd8caf8de45974015e2a412d847417ac0ff913b6a2243d1d8a3a884d2b",
+      "motion064.png": "a3cab9b49b56e9730af0de9554cd87efa22490d162a052075265088a2789e1dd",
+      "motion072.png": "79ac598656ceff701935b34b29922ebc34d940ad138a6a75b65c58e4ba7f952b",
+      "motion080.png": "7491b7cb685a33e211071d1d77984307bc977bdd3aaea25e871e5e6bbb53921b",
+      "motion088.png": "3ff0a79047ed4cd383650f603beb51b59cec812d68045af9479968ccb2301c71",
+      "motion096.png": "9d5d4f57d8e39c78fd40620f388f0840cbe5098b60682c1b8e6a2d7f07f7488d",
+      "motion104.png": "0f95147638e10057510d365923ed3ffed974f7bc92c90a3c0886109db9a85613",
+      "motion112.png": "989158601af3d8ef710d99a2e5c81040c97dff674d86afa3263cd9cbc26e97f6",
+      "motion120.png": "81fe76d9370f8cc69df75033f131fcb082bb64c2823f9ad871fd2600b7247f39"
+    },
+    "package_sha256": "0023035f4b845ce414a59c7e8f1eae471ac5ba974e33109313dd47067361b5bc",
+    "scope": "Packaged diagnostic camera follows shore waterline in121small steps; sixteen actual native screenshots and600moving CSVframes. No player/aircraft moves, played arrival, stereo or continuous capture acceptance.",
+    "whole_goal_accepted": false
+  },
+  "opened": [
+    "motion000.png",
+    "motion040.png",
+    "motion080.png",
+    "motion120.png"
+  ],
+  "finding": "Four actual packaged frames show coherent shoreline grading, retained pebbles/jetty, changing water reflections and different cliff caustic patterns. Visible underwater bank contour remains; no new tears or detached rocks observed in sampled views.",
+  "limitations": "Sixteen frames retained; four opened. Camera traverses121small steps and600CSVframes confirm120distinct actual poses. This is sampled moving-camera review, not a continuous video/frame-pacing/played/VR pass. Middle screenshots retain a small CsvProfiler text overlay; it is diagnostic UI, not game art.",
+  "whole_goal_accepted": false
+}
