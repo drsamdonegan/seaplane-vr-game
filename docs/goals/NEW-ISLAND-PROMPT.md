@@ -1,28 +1,24 @@
 # Resume NI-AAA
 Read CLAUDE.md, goal and GAME-STATE.
 
-**AAA152 - integrated views reviewed; exterior wash trials REJECTED; NI-AAA ACTIVE.**
-H152=artifacts/islands/island_02/integrated-view-audit-v001; parent79244414.
-Previous turn PROGRESS: AAA151 softer lagoon light saved/fresh/package delivered.
-Read H152/REVIEW.md. Nine new current-package1600x900 views all opened: whole island,
-overhead, offshore approach, entrance, arch passage, jetty float, landing-final proxy,
-cliff crown and camp.600 native pose-verified CSVframes each; csv.Benchmark=0.
-These are desktop diagnostic views, not cockpit/played/stereo acceptance.
-NI-AAA-COAST-WASH152: references have broken white wash at exterior cliff/rock feet.
-Native cycle1/3 CoastWash01 rejected camera-dependent white streaks. Cycle2/3
-CoastWash02 uses measured shoreline distance; streaks absent but wash too faint.
-Cycle3/3 CoastWash03 produces smooth white rings/strips; REJECT. No fourth width/
-intensity retune of this mechanism. No moving/performance qualification of rejected art.
-Read-only native LOD0 extraction: actual terrain+15 giant rocks,16881 z=0 segments.
-2048-square unsigned distance atlas,24.414cm cells,<=1.177cm encoding error. Retained
-as measured data, not approved art. Seven new saved unassigned CoastWash_V1Trial assets;
-all compile0errors,16samplers; no fresh-editor acceptance. Raw failed attempts retained.
-Complete625world restored/reloaded. Production map3dee2a64/BuiltData/24selected
-packages/19unrelated/31external/2launchers exact. Playable remains lagoon-light-1.
-Runtime24040/editor21200 closed; no GPU owners/listeners/active execution handles.
-NEXT current-package moving aerial orbit and arch-to-berth diagnostic camera traverse
-using retained views; inspect transitions and prioritize newly demonstrated large defects.
-Keep camera evidence separate from actual played arrival/berth. AAA117 PIE refusal
-remains parked; no bypass/repeat without new evidence. Do not repeat rejected foam,
-bedrock/scatter, completed fill sweep or unchanged timing. Shore139 and arch-bank
-presentation remain visible; final user visual review/played route/stereo still open.
+**AAA153 - sampled orbit/traverse reviewed; timeout recorded; NI-AAA ACTIVE.**
+H153=artifacts/islands/island_02/moving-environment-review-v001; parent01d232df.
+Read H153/REVIEW.md. PROGRESS: current-package full360degree orbit and offshore-to-
+arch-to-jetty diagnostic sequence retained; no authored scene/package changes.
+Owned PID15108/exec52677 hit300s deadline and was stopped; capture run FAILED.
+All302 native1600x900PNGs and finalized660+960CSVrows survived. Separate verifier
+confirms all121orbit/181traverse planned samples with <=0.0155cm position error.
+No clean-exit/native-camera-call log PASS; motion-verified explicitly limited to
+retained data from failed run. Large DEFER warning dumps/timing stalls retained.
+Do not rerun unchanged capture to obtain green status.310 raw files hash-verified
+inside raw-evidence.zip; two800x45010fps GIFs are sampled diagnostics, not realtime.
+12 original images +62 every-fifth-pose contact images inspected; cliff caustics
+visible from arch through lagoon, short jetty/camp readable. Smooth shore/substrate
+and sharp broken water reflections remain. No full-frame temporal/played/stereo pass.
+Production map3dee2a64/BuiltData/24packages/19unrelated/31external/2launchers exact.
+All owners closed, no GPU process or8000/9876 listeners; playable lagoon-light-1.
+NEXT localized water reflection-detail investigation from current graph and low-angle
+reference water: normal/specular filtering only if evidence improves arch/close/aerial
+views; preserve depth/opacity, caustics, accepted cliffs, collision and home island.
+No global AA/renderer switch, fourth foam trial or resumed bedrock/scatter/fairing loop.
+Physical headset setup is not an art prerequisite. Full NI-AAA remains incomplete.
