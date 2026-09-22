@@ -1,32 +1,29 @@
 # Resume NI-AAA
 Read CLAUDE.md, goal and GAME-STATE.
 
-**AAA137 — canopy distance trial QUALIFIED, NOT INTEGRATED; NI-AAA ACTIVE.**
-H137=artifacts/islands/island_02/canopy-distance-v001; read REVIEW.md/DECISIONS.md.
-Previous turn PROGRESS: AAA136 terrain distance detail delivered.
-18 saved WoodLite01 copies cover748 mature trees; heldLOD1 9891->8116 triangles.
-All originalLOD0 and leaf/twig buffers exact; materials/collision/final bounds exact;
-[1,.3,0,0] screens unchanged, no added distant transition, plants/shadows/wind retained.
-Fresh editor984 reloaded all18 packages and verified all4 render buffers and metadata.
-Failed overlay/bounds/struct-alias attempts retained; final comparison not weakened.
-3 matched static pairs plus fresh overhead opened. 36+36 actual moving frames captured;
-000/010/020/035 opened per run, intermediate poses differ slightly. Existing transient
-near-transition dotted patches visible in both; no exhaustive/stereo motion approval.
-ABA GPUmedian original12.673475/candidate12.3073ms (-2.889%, drift.520%). Fresh BAB
-original12.8162/candidate12.36375ms (-3.530%). GPU p95 variable; not90Hz/stereo pass.
-Fresh phase scene/mesh assignments checked after warmup. RHI primitive counts unchanged;
-local engine D3D11 indirect draws increment draws only, so this is not full foliage count.
-Do not claim measured triangle savings from CSV. Prepared mesh geometry reduction exact.
-Original625world/map541c4605 and both terrain-distance-1 launchers unchanged.
-Full prior preservation audit and scoped post-check pass;19unrelated/31external retained.
-Editors26228/984 closed, listeners8000/9876 absent. Global EditorSettings.ini save failed
-on shutdown when C: became full; project assets already fresh-verified. Recovered1.51GB
-by checksum-copying14 repository blender files to D:/SeaplaneVR-Authoring/workspace-storage/
-blender-aaa137 and preserving original R/blender path by junction. No content changed.
-Global preference-save repair is not claimed; incident/offload receipts retained.
-NEXT integrate only18 qualified copied mesh assignments with exact instance/override
-preservation, save/reopen/fresh world audit, current package and matched packaged
-canopy/lagoon/approach visuals and GPU checks before switching launchers.
-Original authored/source assets retained; do not regenerate copies or rerun failed bounds.
-Played arrival/berth, stereo90Hz and final user AAA quality review remain open.
-Scoped receipt: gates/mcp/aaa137-canopy-distance-checkpoint/head-verified.json.
+**AAA138 — canopy integration DELIVERED; NI-AAA ACTIVE.**
+H138=artifacts/islands/island_02/canopy-distance-delivery-v001; read REVIEW.md.
+Previous turn PROGRESS: AAA137 qualified18 WoodLite01 copied meshes.
+Only18 HISM mesh bindings changed for748 mature trees. Original near geometry,
+leaf/twig buffers, placements, materials/wind, shadows and NoCollision remain exact.
+Every other property of the625actor world matches the previous canonical world.
+Mapd4d8b1da33cf531a7afa4c2b59c72da58e8947f806e0c5bda172ed470b210827; BuiltData148e438f unchanged.
+Rollback JourneyBeforeCanopyDistance pins541c4605; original source dbe13ab8 unchanged.
+10 arch/offshore/turning sweeps clear with positive controls; no colliding geometry
+changed. AAA136 berth sweep proof retained, not rerun or claimed as played arrival.
+Saved/reopened and fresh25512 verified complete world and all23 selected packages.
+Crown/overhead/fresh whole-island views opened. Fresh package/source/cook/archive
+and direct dependency checks passed; all8 actual1600x900D3D11SM5 packaged views opened.
+600pose-verified frames perview. GPUmedian/p95(ms): shore_float 6.9023/7.6177; lagoon_overhead 10.7315/10.8318; entrance_taxi 9.7203/9.8140; whole_island 9.4587/9.5222; waterline 9.9835/10.0567; home_water 12.6546/12.9679; cliff_crown_transition 9.2713/9.3604; canopy_pilot_close 19.9659/20.2374.
+Separate-run timing comparison is scoped; AAA137 editor ABA/BAB evidence is separate.
+Close canopy19.9659ms GPU median remains a cost issue; no earlier packaged baseline
+for this added view. Original close geometry is exact. Do not claim stereo90Hz pass.
+Both launchers select D:/SeaplaneVR-Builds/new-island-canopy-distance-1/archive/Windows.
+Prior terrain-distance-1 archive retained. Caustics, water, jetty, boulders and home intact.
+All owned editors/build/game closed; listeners8000/9876 absent.19unrelated/31external
+files preserved. Fresh affected/source audit linked to retained historical audit.
+NEXT review the integrated environment in a played offshore arrival, arch taxi and
+berth sequence; verify visual continuity in motion and preserve all current art.
+Do not restart tiny optimization trials without a measured remaining cost/quality issue.
+Physical stereo90Hz and final user AAA quality review remain open; no whole-goal pass.
+Scoped receipt: gates/mcp/aaa138-canopy-distance-checkpoint/head-verified.json.

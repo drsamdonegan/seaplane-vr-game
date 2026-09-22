@@ -1,0 +1,71 @@
+{
+  "result": "PACKAGED_INTEGRATED_VISUALLY_REVIEWED",
+  "decision": "retain_working_revision",
+  "shots": [
+    {
+      "view": "shore_float",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-canopy-distance-review-1\\shore_float.png",
+      "sha256": "f245e58267d5486bcc0add7f73d58611b50e3add3b1862b87dcaad7235ede078",
+      "visually_inspected": true
+    },
+    {
+      "view": "lagoon_overhead",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-canopy-distance-review-1\\lagoon_overhead.png",
+      "sha256": "8fcb23a2f72b0df6240ddb70d7a5231dd900a95e948d9b59031b555654f1fe46",
+      "visually_inspected": true
+    },
+    {
+      "view": "entrance_taxi",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-canopy-distance-review-1\\entrance_taxi.png",
+      "sha256": "03b9e6db8d96c7e1e100dc2b3266d511973d113bf4e3c027ba8406221832b79d",
+      "visually_inspected": true
+    },
+    {
+      "view": "whole_island",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-canopy-distance-review-1\\whole_island.png",
+      "sha256": "a677a09f58cf09f8c60439030d6b86bcca50b502d9d89fff7322a6efc700a5c8",
+      "visually_inspected": true
+    },
+    {
+      "view": "waterline",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-canopy-distance-review-1\\waterline.png",
+      "sha256": "7ff898da0a6ccf42ba1300bd52c15ae08426e935d51d5ba4b35e24794328cd17",
+      "visually_inspected": true
+    },
+    {
+      "view": "home_water",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-canopy-distance-review-1\\home_water.png",
+      "sha256": "127e7d24a7963df990c4f3eb3a00a0ca21efa50b340ade00e45dae6d8643008a",
+      "visually_inspected": true
+    },
+    {
+      "view": "cliff_crown_transition",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-canopy-distance-review-1\\cliff_crown_transition.png",
+      "sha256": "dd4f325b8d9597d10b6c76e03cf0b544296161ea8f03afb885f272909e0c7505",
+      "visually_inspected": true
+    },
+    {
+      "view": "canopy_pilot_close",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-canopy-distance-review-1\\canopy_pilot_close.png",
+      "sha256": "25812d1b6e6399fd70e7f78df68f6c63cc789958ecd4bf02f8249b022183f662",
+      "visually_inspected": true
+    }
+  ],
+  "findings": [
+    "All eight actual packaged PNGs opened: shore_float, lagoon_overhead, entrance_taxi, whole_island, waterline, home_water, cliff_crown_transition and canopy_pilot_close.",
+    "Overhead compared with AAA136 packaged overhead: wooded perimeter density, irregular crown silhouettes, beach, short jetty, enclosed lagoon, arch and coastal rocks remain consistent. No new canopy gaps or obvious held-distance trunk degradation seen.",
+    "Crown view compared with AAA137 original native crown: branching trunks, leaf clusters, cliff vegetation and shadows retained. Native and packaged aspect ratios differ; this is a visual comparison, not pixel equality.",
+    "Close canopy shows preserved individual leaves, fine branches and dark understorey. Dense overlapping leaf cards remain visually apparent at this unusually close camera; this pass does not claim to improve that existing limitation.",
+    "Shore and waterline retain clear turquoise water, seabed caustics, beach stones and the small tent. Bright reflected ripple bands remain visible on lower lagoon cliffs and under the arch-side crown.",
+    "Arch approach remains open; exterior rock and canopy silhouettes remain coherent. Home water view shows the original aircraft, pier, vegetation and shoreline.",
+    "Each view has 600 verified actual camera-pose timing frames. New-island median GPU times are lower than the six-view prior package where comparable; this is a separate-run comparison, not a controlled attribution. Prior AAA137 ABA/BAB evidence remains independently scoped."
+  ],
+  "open_items": [
+    "The newly measured close canopy camera costs 19.9659ms median GPU / 20.2374ms p95 in this mono1600x900 run. No prior matched packaged baseline exists for this added view; do not label it a new regression or stereo90Hz pass.",
+    "Home view remains approximately12.65ms GPU median; its scene and behavior were not changed by this pass.",
+    "Stationary frames cannot establish transition quality throughout flight. Prior AAA137 motion review remains limited and includes existing transient near-transition dotted foliage patches.",
+    "Actual offshore landing, arch taxi and berth sequence, physical headset performance and final user AAA visual acceptance remain open."
+  ],
+  "scope": "Eight1600x900D3D11/SM5 stationary debug-camera views;600frame pose-verified timing for each. Not actual arrival/berthing or stereo acceptance.",
+  "whole_goal_accepted": false
+}
