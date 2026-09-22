@@ -1,25 +1,27 @@
 # Resume NI-AAA
 Read CLAUDE.md, goal and GAME-STATE.
 
-**AAA142 — broad seabed grade NATIVE TRIAL RETAINED; NI-AAA ACTIVE.**
-H142=artifacts/islands/island_02/shore-grade-native-v001; read REVIEW.md.
-PROGRESS: six matched native camera pairs opened. Candidate improves the central/right
-shore grade; left bright shelf and near-straight dark boundary remain. Retain the
-beneficial geometry foundation, but do not call the shoreline resolved or adopt yet.
-All3045530triangle positions and UVs exact to source; normals within0.390degrees;
-4921625render colors verified.392stone Z adjustments exact; all other625world
-fields exact. Current OceanWave graph copied with only destination atlas replaced;
-zero compile errors. Four primary trial assets and five FBX-import materials saved; unassigned in production.
-4644static berth sweeps clear with2positive controls; not a played route proof.
-40native moving-camera frames retained; frames000/020/039 visually inspected.
-Camera traverses approximately12m along beach; left residual remains. Existing moving cliff light
-is visible and water/jetty remain coherent in sampled frames. No full motion-quality,
-performance or stereo acceptance. SingleLOD candidate still lacks current3LOD benefit.
-All transient changes restored; editor15856 closed and listeners released. Map,
-23current packages,19unrelated/31external and both selectors exact. Current playable
-remains canopy-distance-1. No trial source/native fidelity reruns needed unchanged.
-NEXT isolate the left residual using exact native camera/pixel-to-surface evidence;
-do not repeat broad blind fairing or washed-out depth-tint tests. Preserve candidate
-improvement. Before adoption, preserve terrain distance LODs, fresh-editor asset
-reopen, affected collision and moving package/performance review. Final user visual
-acceptance, normal played arrival/berth and stereo performance remain open.
+**AAA143 - shoreline contrast softened; material candidates SAVED; NI-AAA ACTIVE.**
+H143=artifacts/islands/island_02/shore-edge-analysis-v001; read REVIEW.md.
+PROGRESS: native camera/ray correspondence identifies near-bed silhouette accentuated
+by depth tint. Native projection within0.000126pixel, nearest hits within8.703cm.
+At x800/y440..450 depth jumps7.559->3.738m within the same seabed section. Water-hidden
+control confirms edge persists. Stop blind broad geometry changes for this boundary.
+Reviewed SandDeepDepth850->450cm reduces edge contrast while retaining turquoise
+shallows, sand detail and deep lagoon colour. Absorption160cm and all other parameters
+exact. Two separate saved Beach/Volume instances in ShoreDepthBalance_V1Trial remain
+unassigned in production; prefer them for integration with H141/H142 geometry.
+Exact-camera, overhead and waterline views opened;41native moving frames retained,
+frames000/020/040 opened. Sampled view acceptance only; no final/continuous/stereo pass.
+Initial scalar-setter return assertion stopped save; inspected partial Beach450 then
+recovered with value verification and saved both. Raw failure/recovery retained.
+First450capture had editor overlays; depth450-clean.png is the valid comparison.
+Nine prior H142 assets freshly loaded/hash-verified; two new MIs need fresh reopen.
+Canonical625world restored, editor25656 closed, listeners released. Currentmap,
+23selected packages,9prior trial assets,19unrelated/31external and2selectors exact.
+NEXT integrate retained sourcebbca346d, H142 mesh/water/392stone shifts and saved450MIs;
+preserve current distance LOD benefit in a versioned mesh with exact LOD0/collision.
+Then fresh save/reopen, native near/far and moving packaged review, affected berth/
+performance checks before production/launcher adoption. Do not repeat unchanged
+shore diagnosis. Current playable remains canopy-distance-1. Final user visuals,
+normal played arrival/berth and stereo performance remain open.

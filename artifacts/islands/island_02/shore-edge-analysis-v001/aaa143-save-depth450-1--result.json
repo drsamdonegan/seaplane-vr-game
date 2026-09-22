@@ -1,0 +1,7 @@
+{
+  "result": "FAIL",
+  "mode": "SAVE_DEPTH450",
+  "pid": 25656,
+  "whole_goal_accepted": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\shore-edge-analysis-v001\\native-pilot.py\", line 46, in main\n    elif mode=='SAVE_DEPTH450':r.update(runpy.run_path(str(H/'save-depth.py'))['run'](N,s,out))\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\shore-edge-analysis-v001\\save-depth.py\", line 11, in run\n    assert E.set_material_instance_scalar_parameter_value(candidate,'SandDeepDepth',450.0);E.update_material_instance(candidate)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}
