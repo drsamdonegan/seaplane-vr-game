@@ -1,49 +1,41 @@
 # Resume NI-AAA
 Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and GAME-STATE first.
 
-**AAA110 — entrance colour/shadow study saved; NI-AAA ACTIVE / PROGRESS.**
-Previous AAA109 was review-only. H110=artifacts/islands/island_02/entrance-fields-v001.
-Current canonical map e78959f4/BuiltData148e438f and both compact-shrubs-1 launchers
-remain exact. No production promotion or new package. The requested cliff caustics
-remain delivered; preserve them. Owners26556/25964 restored625actors and closed.
+**AAA111 — entrance lighting integrated and delivered; NI-AAA ACTIVE / PROGRESS.**
+Previous AAA110 saved/fresh-verified a water-lighting trial. H111=artifacts/islands/
+island_02/entrance-review-v001. Three matched original/02still pairs inspected: outer
+entrance, under roof and inner lagoon. Original also has the green entrance band;
+02reduces overbright turquoise strips beneath the shaded arch and retains lagoon colour.
+Original40frame motion000/020/039 and candidate14frame motion000/007/013 inspected.
+Unequal sparse samples are not full-video/frame-rate acceptance. Compactreference6
+inspected. This accepts a bounded lighting improvement, not submerged geometry completion.
 
-Fourteen saved unassigned diagnostic assets attribute a pillar-aligned entrance colour
-edge to the original volume contribution even with reflections isolated; region weight
-is uniform there. This is not a complete geometry/refraction diagnosis. EntranceVolume01
-adds entrance-local Snell/bathymetry column+path to Custom13/20 colour/scattering; opacity,
-refraction, normals, physical waves and reflection equations stay unchanged. It smooths
-colour but revealed bright mint water beneath the roof. Original compile failed reserved
-word shared; preserved bounded regionalWeight correction compiled/saved successfully.
+Only GEN_Sea material0/override0 -> EntranceFields_V1Trial/MI_EntranceVolume02 changed
+across625actors. No new source assets, shader edits, geometry/collision/C++/Blueprint
+changes; all19saved trial assets remain exact. Native15008 saved/reopened map56085884;
+BuiltData148e438f unchanged. Fresh11336 verified saved world,19assets/fourgraphs and
+actual roof view. Rollback H111/JourneyBeforeEntranceLight.umap.rollback is byte-exact
+oldmap e78959f4. All authoring owners closed. First promote failed before mutation on
+missing transient flag; bounded adoption then promote2passed. First original-roof shot
+has no PNG, excluded; roof-2 actual image inspected. Wait for screenshot files.
 
-EntranceVolume02 adds128x128 visibility from16,384 actual cliff-to-sun rays,7,239occluded,
-and a small binomial filter. One new texture reuses ExistingSampler; old texture exact.
-It shades volume before the unchanged reflection terms, localized at the arch. This is
-fixed-sun approximation, not dynamic raytracing.19packages total;02uses4404pixel/190vertex
-instructions and16samplers, zero compile errors. All19 hashes/four graphs fresh-verified
-by editor25964; actual fresh centre capture inspected. No C++/Blueprint/collision edits.
+Build new-island-entrance-light-1 passed native BuildCookRun and full current package
+verification. Actual selected02material/texture/graph and whole-world dependencies
+verified in cook. Runtime-entrance-light-review-1 checked outer/roof/shore/home views,
+600pose-verified frames each; player/independent-plane/gangway/rival startup passed.
+Current source/cook/archive reverified after runtime,19unrelated files exact, both
+launchers now select D:/SeaplaneVR-Builds/new-island-entrance-light-1/archive/Windows.
+Previous compact-shrubs-1 archive retained. Runtime medians are in H111/runtime-summary.
+This is mono diagnostic camera/startup evidence, not played flight/taxi/stereo90Hz.
 
-01motion41frames:000/020/040 inspected;02motion40:000/020/039 inspected.02has darker roof
-water with the bright lagoon beyond, but a green entrance transition remains visible.
-The corrected downward camera shows unchanged blocky submerged geometry; NI-V56-BED-01
-is still open. First down-1 camera intersected roof: reject both baseline/candidate
-down-1 captures as camera evidence, not mesh defects. Compactreference5 inspected.
-Both ABAB runs completed4x600frames and restored settings.02GPUmedians17.65265,17.59925,
-17.5473,17.6179ms; paired-.0534/+.0706ms establishes no meaningful cost change. Raw maxima
-retained. This is mono editor evidence, not played motion or headset90Hz acceptance.
+New task-local motion client mcp1.12.4 works through site.addsitedir with dependencies
+onD (client-requirements.txt). No system Python packages changed; failed2.2client
+import was never used for native work. Fullraw54nativeframes, runtime outputs, receipts
+and hashes retained. No repeating preparation/fresh/package checks without a new change.
 
-Retain02 UNASSIGNED for further review;01alone rejected for under-roof glow. Next:
-compare remaining transition at matched original/02 camera poses during movement;
-isolate volume coverage versus reflected/contact geometry before revising. Original
-motion capture did NOT run (both queried Python interpreters lacked mcp); locate prior
-working client environment or use serial official CaptureViewport. Earlier01/02 motion
-is intact. Do not rerun PREPARE or repeat old broad colour/substrate experiments. If02
-is accepted as a bounded improvement, explicitly integrate with rollback, fresh saved
-world, current cook/package and scoped runtime review before launcher changes.
-
-Storage: first editor shutdown failed global EditorSettings.ini write with C disk full;
-project asset verification/restoration passed. Byte-exact relocation of VideoCaptures to
-D with junction and manifest recovered about118MB; fresh editor exited cleanly (~112MB
-remaining). NavigationImport relocation had only moved already-D-backed data. All new
-stage/native/raw output and TEMP/TMP useD. Do not claim general disk cleanup complete.
-Full AAA01..08 active; initial streaming, normal played arrival/taxi/escape, stereo
-budgets and final user review still open. Detailed source/evidence: H110/AUTHORING.md.
+Next: address remaining NI-V56-BED-01 submerged rock/shelf geometry, using the corrected
+downward view and existing source/diagnostic findings before another change. Preserve
+accepted cliffs, physical route/arch,15coastal rocks,18.5m jetty, foliage, beach and
+flowing cliff light. Previous broad colour/substrate trials did not fix that geometry.
+Initial streaming, normal played arrival/taxi/escape, stereo budgets and final user
+review also remain open. Full AAA01..08 active; no final AAA/headset approval claimed.

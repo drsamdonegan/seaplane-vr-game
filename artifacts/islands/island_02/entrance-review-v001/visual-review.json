@@ -1,0 +1,42 @@
+{
+  "result": "ENTRANCE_VOLUME02_ACCEPTED_FOR_BOUNDED_INTEGRATION",
+  "candidate": "MI_EntranceVolume02",
+  "matching_stills": {
+    "candidate": [
+      "aaa111-candidate-outer-1",
+      "aaa111-candidate-roof-1",
+      "aaa111-candidate-inner-1"
+    ],
+    "original": [
+      "aaa111-original-outer-1",
+      "aaa111-original-roof-2",
+      "aaa111-original-inner-1"
+    ]
+  },
+  "motion_inspected": {
+    "aaa111-original-motion-1": [
+      0,
+      20,
+      39
+    ],
+    "aaa111-candidate-motion-1": [
+      0,
+      7,
+      13
+    ]
+  },
+  "motion_frames": {
+    "original": 40,
+    "candidate": 14
+  },
+  "scope": "Three matched stationary poses and sparse samples along identical camera route; motion sample times differ. Not actual player navigation, complete video or stereo acceptance.",
+  "findings": [
+    "Original also has green transition near entrance; not a new candidate-only defect.",
+    "Candidate reduces overbright turquoise strips beneath shaded arch while preserving broader lagoon colour.",
+    "Candidate roof and inner views retain reflections and cliff caustics.",
+    "Submerged geometry remains unfinished; NI-V56-BED-01 stays open.",
+    "Initial original motion sample had softer streamed rock textures, excluded from material detail comparison; settled stationary views used instead."
+  ],
+  "missing_capture": "original-roof-1 has request receipt but no PNG; roof-2 actual PNG inspected.",
+  "whole_goal_accepted": false
+}
