@@ -1,26 +1,31 @@
 # Resume NI-AAA
 Read CLAUDE.md, goal and GAME-STATE.
 
-**AAA134 — aerial cost diagnosis RECORDED; NI-AAA ACTIVE.**
-H134=artifacts/islands/island_02/aerial-cost-v001. Read REVIEW.md/next-optimization.json.
-Previous turn PROGRESS: AAA133 completed/rejected a narrow shoreline retreat study.
-Current625world/map6e835473 and H132 launchers exact; no production asset changes.
-Native26172 inspected21canopy components/1337instances,33ground/7775instances,
-one sea and one continuous terrain. Before/restored overhead views opened.
-First nine-phase run hit300s watchdog during final baseline; restored cleanly.
-Only first seven complete600frame phases support canopy/ground/sea comparisons;
-unbracketed terrain and partial final baseline excluded. Failed receipt retained.
-Separate baseline/terrain/baseline run completed in48.2s,600frames each,restored exact.
-GPU savings when hidden (diagnostic, NOT shipped/additive): canopy3.770ms,
-ground0.194ms,sea0.633ms,terrain4.384ms. Baselines13.21..13.29ms; drift<1%.
-Mono editor fixed overhead camera, not stereo90Hz or played acceptance.
-Current terrain has ONE LOD of3,028,866triangles. Canopy748large trees use
-258427/9891/8116/8116triangles (last2screen thresholds0);589small plants use
-31907/22874/3513/1587. Actual meshes/settings/material graphs recorded.
-Native26172 closed cleanly; no saved visibility/LOD changes. Owners/listeners absent.
-NEXT trial render-only distant terrain LODs in a versioned copy. Preserve original
-LOD0/collision/source, arch/shore silhouettes, materials/caustics and water atlas.
-Measure visual and GPU changes; no removing canopy or shadows to manufacture savings.
-Canopy secondary. No water/ground simplification justified by this overhead profile.
-Full played arrival/berthing, stereo/90Hz and user AAA review remain open.
-Scoped receipt: gates/mcp/aaa134-aerial-cost-checkpoint/head-verified.json.
+**AAA135 â€” terrain distant LOD trial QUALIFIED, NOT INTEGRATED; NI-AAA ACTIVE.**
+H135=artifacts/islands/island_02/terrain-distance-v001; parent85071505.
+Previous turn PROGRESS: AAA134 identified the single-LOD terrain aerial cost.
+Saved unassigned TerrainDistance_V1Trial/SM_Island02_TerrainDistance01 package223a9fc8.
+Render LOD triangles3028866/1514432/757216; screen thresholds2/1.5/.85.
+Original render LOD0 positions/indices/normals/UV0/tangents/vertex colours EXACT.
+Five sections/materials, complex collisionLOD0 and build settings preserved.
+Initial generation failed exact aggregate bounds check after~14min; receipt retained.
+All original bounds enclosed; generated distant LODs expand them at most2.061cm.
+DECISIONS.md records the corrected criterion; actual renderUVs verified on both LODs.
+Paired shore, arch, overhead, whole-island and offshore views opened: no evident damage.
+45 actual moving frames120->520m captured; six representative/transition-neighbour
+frames opened, no obvious pops there. Not every frame or stereo visually approved.
+ABA600frames/phase: GPU median original13.16935ms versus candidate12.61435ms,
+4.214% reduction, baseline drift0.222%. Whole-frame primitives16.34M->12.55M.
+Mono fixed editor overhead only; NOT packaged/stereo90Hz acceptance.
+Fresh editor15576 reloaded package and verified facts/hash plus fullLOD0 fingerprint.
+Editors15324/15576 closed cleanly; no owners/listeners8000/9876 remain.
+Current625world/map6e835473/BuiltData148e438f and source dbe13ab8 unchanged.
+Both launchers retain D:/SeaplaneVR-Builds/new-island-shallow-colour-1/archive/Windows.
+Moving cliff caustics, water, canopy, jetty, boulders and home remain delivered as H132.
+NEXT integrate this qualified copy: check berth/arch collision, single-component swap
+with original five effective material overrides, explicit save/reopen and exact-world
+audit, fresh package and matched packaged visuals/performance before launcher selection.
+Do not regenerate the expensive mesh or repeat the failed aggregate-bounds assertion.
+Source original stays authoritative; render-only copy has no Blender geometry changes.
+Played arrival/berthing, stereo90Hz and user AAA review remain open.
+Scoped checkpoint receipt: gates/mcp/aaa135-terrain-distance-checkpoint/head-verified.json.

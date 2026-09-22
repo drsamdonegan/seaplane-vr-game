@@ -1,0 +1,7 @@
+{
+  "result": "FAIL",
+  "mode": "GENERATE",
+  "pid": 15324,
+  "whole_goal_accepted": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\terrain-distance-v001\\native-pilot.py\", line 21, in main\n    if candidate:assert read(H/'lod0-proof.json')['result']=='TERRAIN_DISTANCE_RENDER_LOD0_EXACT'\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\terrain-distance-v001\\mesh-tools.py\", line 27, in generate\n    for key in ('bounds','collision','collision_lod','body_flags','materials','material_slots','nanite_enabled'):assert before[key]==after[key],key\n                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: bounds\n"
+}
