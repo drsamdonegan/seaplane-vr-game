@@ -1,50 +1,41 @@
 # Resume NI-AAA
 Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and GAME-STATE first.
 
-**AAA115 — distant water speckles fixed and delivered; NI-AAA ACTIVE / PROGRESS.**
-H115=artifacts/islands/island_02/horizon-water-v001. NI-V114-HORIZON-01 was a dark
-horizontal dotted band on distant water. Reversible native isolation retained it
-with deep ocean/terrain hidden, refraction disabled and shore-gradient normals
-removed. Flat final normals removed it. The accepted HorizonFiltered01 fades final
-normal detail at pixel world footprints150..600cm; nearby ripples/reflections remain.
-This is rendering attribution, not proof of an exact GPU arithmetic failure.
-Only Custom17 changed; all other graph nodes, outputs, settings and explicit texture
-bindings are exact. Physical waves, displacement and gameplay remain unchanged.
+**AAA116 — broad submerged footing rejected; NI-AAA ACTIVE / PROGRESS.**
+H116=artifacts/islands/island_02/arch-footing-v001. Previous AAA115 delivery remains
+current: horizon-water-1, checkpoint c334cf6f. Flowing cliff caustics are delivered.
+Blender MCP26588 surveyed the original ShorelineForm01 with2193 vertical,816 side
+and357 lagoon-facing rays. The rear support at X14,Y94.24 is vertical for six metres.
+Standalone ArchFooting01 extends its submerged foundation lagoonward up to9m.
+Source da5981da / FBX f26bcd03 saved/reopened/exported, original8509-object source
+preserved.3437034triangles (+451860/+15.14%); no new unmatched topology edges or
+float32 face reversals. Dry refinement error<=.000007548m; complete central22m
+face corridor protected by pinning15 underside vertices.1367vertices constrained
+for face orientation/gradient, max adjustment1.431m. Source owner closed cleanly.
 
-Four matched native view pairs inspected, with warmed home-2 replacing soft home-1.
-Both moving camera runs have47 actual frames;000/023/046 inspected in each. The
-candidate clears the distant dots through those sampled views. Four600-frame native
-ABAB phases measured mean GPU medians11.51965ms original /11.45235ms filtered,
-comparable mono-editor cost rather than a speedup or headset budget acceptance.
-Six material packages saved with no compiler errors; fresh17440 verified all graphs,
-TextureObject/TextureSample bindings and bytes. Two diagnostics remain unassigned.
+Native26224 imported/saved9unassigned packages in ArchFooting_V1Trial. All imported
+corner positions/UVs exact, packed-normal error<=.3891degrees;6174742render colours
+verified within8bit quantization.279source/native rays agree within.001682cm;
+51protected route/jetty contact pairs pass predeclared roundoff guards. Not a full
+aircraft sweep or self-intersection proof. Combined bathymetry15935pixels changed,
+9619encoded; prior reconstruction error<=.000015371cm, unchanged.05cm guard.
+Current HorizonFiltered01 copied with only its measured bathymetry sample AND
+TextureObject3 changed. Full explicit bindings/graph match; zero compiler errors.
 
-Only GEN_Sea slot0/override0 changed across625 actors. Map a3ed9b08 saved/reloaded;
-BuiltData148e438f exact. Rollback is byte-exact previous map56085884. Both editors
-10544/17440 closed. BuildCookRun horizon-water-1 succeeded. Initial finish check
-caught the explicit Windows archive-root layout; files were moved intact into its
-Windows child and unchanged integrity checks rerun. No verifier threshold weakened.
-Both public launchers now select:
-D:/SeaplaneVR-Builds/new-island-horizon-water-1/archive/Windows/Windows
-Previous entrance-light-1 archive remains intact. Current package/source/cook/archive
-hashes, required dependencies and four packaged views passed. Native camera poses
-and600 CSV frames/view verified at1600x900 D3D11/SM5. Startup retains one possessed
-explorer, independent aircraft, initial gangway state and the airborne rival. These
-are diagnostic stationary views, not played flight/taxi/escape or stereo evidence.
+Four matched actual downward/taxi views inspected. The broader footing enlarges
+the slab/curtain appearance and leaves the straight edge prominent: REJECTED,
+not pending promotion. One further ORIGINAL-terrain diagnostic assigns cliff
+material to seabed slot3; its actual downward view retains the straight underwater
+edge. Material identity alone is not the cause. This is not a production candidate.
+All geometry/water/materials restored, full625-actor baseline reloaded and editor
+26224 closed. Production map a3ed9b08, BuiltData148e438f and both horizon-water-1
+launchers remain exact. No rebuild or new performance acceptance for rejected work.
 
-Flowing cliff caustics, accepted cliffs, canopy, beach,15coastal rocks and18.5m jetty
-are preserved. Protected authored pins,31 external files,19 unrelated files and prior
-AAA85..114 checkpoint files remain exact outside declared map/shared-document edits.
-Original route and home environment remain intact. Saved current material is4409
-pixel/190vertex instructions and16 samplers. The bounded horizon fix is delivered;
-full AAA01..08 and user/headset acceptance remain open.
-
-NEXT: present the existing actual cliff-caustics motion preview and updated playable
-build for user visual review. Continue the largest remaining evidenced issue, with
-NI-V56-BED-01 (submerged arch support edge) still open. AAA112 detached rock cover
-and AAA113 small recessed relief are rejected; do not repeat them or add tiny tint/
-scatter trials. Before any further bed change, inspect a materially different broad
-seabed-to-wall transition in the source against the accepted dry cliffs and protected
-central route, using matched downward/taxi views. Normal played arrival/taxi/escape,
-stereo90Hz and final user visual review remain separate outstanding requirements.
-Do not repeat successful warm/static/package checks on unchanged content.
+Next: user review of the existing actual cliff-caustics motion preview and playable
+build. NI-V56-BED-01 remains open. Do not repeat detached rock coverage, small relief,
+one-axis broad footing warps or whole-seabed material replacement. Further bed work
+needs a different geological shape/topology concept, with source cross-sections and
+a coarse visual proof before high-density refinement, atlas generation or import.
+Preserve accepted dry cliffs and central route. Normal played arrival/taxi/escape,
+stereo90Hz performance and final user visual review remain outstanding. The overall
+goal stays ACTIVE; no full AAA acceptance. All authoring owners released.

@@ -1,0 +1,18 @@
+{
+  "result": "REJECT_ARCH_FOOTING01_FOR_PRODUCTION",
+  "actually_inspected": [
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\new-island\\2026-09-22-arch-footing\\aaa116-before-down-1.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\new-island\\2026-09-22-arch-footing\\aaa116-candidate-down-1.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\new-island\\2026-09-22-arch-footing\\aaa116-before-exit-1.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\new-island\\2026-09-22-arch-footing\\aaa116-candidate-exit-1.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\new-island\\2026-09-22-arch-footing\\aaa116-rock-bed-down-1.png"
+  ],
+  "findings": [
+    "The broad continuous footing makes the underwater support mass larger and more slab-like; the left side becomes a dark sloping curtain. The prominent straight edge persists.",
+    "The matched taxi-height view does not show a convincing improvement sufficient to retain the added geometry.",
+    "One diagnostic on ORIGINAL terrain replaced only seabed slot3 with cliff slot0 material. The straight underwater edge remains visible. Material identity alone is not the cause; geometry and normals remain unresolved. This whole-seabed substitution is not a proposed art treatment.",
+    "Original geometry, water and all material overrides restored, full 625-actor baseline reloaded, editor closed."
+  ],
+  "scope": "Five actual Unreal stills; matched camera poses, live wave phases differ. Not a pixel difference, motion, cost, fresh candidate, packaged candidate, full played route or stereo acceptance.",
+  "whole_goal_accepted": false
+}
