@@ -1,24 +1,27 @@
 # Resume NI-AAA
 Read CLAUDE.md, goal and GAME-STATE.
 
-**AAA171 - rectangular water patch isolated beyond cubemap/parallax; transmission NEXT.**
-H171=artifacts/islands/island_02/reflection-parallax-v001; parent ee2d3eb5. PROGRESS.
-Fresh native18080/7712 verified current625world and WaterFacet01 graph/texture fields.
-Two Custom27-only diagnostic materials compiled0errors, saved UNASSIGNED (4packages).
-Nine Original/NoLagoonReflection/Unprojected and six Original/WaterHidden/ApronHidden
-finals opened; all60 warmup/final poses/rotations/FOV verified. Read REVIEW.md.
-Rectangle retains its hard outline with no lagoon cubemap and no parallax correction.
-Water-hidden view exposes the same projected submerged aperture boundary; apron-hidden
-does not fix it and reveals a thin line. Never promote the controls or remove the apron.
-Exact water term still unisolated. Custom22 opacity Actual=Custom0 straight SceneDepth;
-Custom33 Snell path affects volume only; Custom3 historical optical code returnsactual.
-NEXT bounded opacity versus entrance-volume isolation, then one coherent localized
-transmission candidate. Read closedAAA133/147/149/152 before changing optical policy.
-Do not repeat cubemap/parallax tuning or reshape accepted cliffs to conceal the edge.
-Both editors restored/reloaded625world and closed normally; client close warnings
-followed native success. All 182 raw members archived/rehashed; no owners remain.
-H170 canonical map7566bdb0/BuiltData148e438f/source9d67657d/mesh997982fc/3LODs/
-shader71e2f717 and30packages exact, plus19unrelated/31external/2selectors/51payload.
-Both launchers still select D:/SeaplaneVR-Builds/new-island-arch-continuity-1/archive/Windows;
-package9a99724e. No production change/cook. Saved source authority remains H170.
-Full NI-AAA ACTIVE: reflection/transmission, beach, user review, played route, stereo.
+**AAA172 - coherent entrance illumination QUALIFIED; playable integration NEXT.**
+H172=artifacts/islands/island_02/arch-transmission-v001; parent44b073eb. PROGRESS.
+Read REVIEW.md/candidate-status.json. CoherentVolume01 graph3fd9bf25 saved UNASSIGNED;
+twoCustom expressions+oneMeasuredinput; exact11textures/parameters/reflection flags.
+Fresh native14788 graph/assets verified. Final compile0errors; temporary missing-input
+warning during wiring resolved. Full-opacity control retains rectangle; zero-volume
+removes it. Candidate uses coherent entrance-local measured depth for volume colour/
+scattering/weighting. Original opacity/reflection/refraction/normals/cliffs/caustics exact.
+25stationary originals opened; all100warmup/final poses/rotations/FOV passed. Rectangle
+absent; submerged foot retained. Wider entrance/overhead/beach/home checked. Existing
+beach-bank edge remains.40motioncaptures/420callbackposes verified;40sheet+3originals
+reviewed, maxsamplegap1.2252s. Not continuous video/played/stereo acceptance.
+12ABBAprofiles/all2880rows: GPUmedian deltas+.0069/-.018875/+.050175ms. Two row0
+5.55s/10.02s frame spikes localized to same-frame CSV CaptureStarting->started gaps
+5.534s/9.999s; exact initializer sub-operation unknown. No pacing/90Hz claim.
+All3editors9308/14028/14788 restored/reloaded625world and closed normally; noowners.
+All 381 rawmembers archived/rehashed. H170 map7566bdb0/BuiltData148e438f/source
+9d67657d/30packages,19unrelated/31external/2selectors/51payload exact.6newpackages
+unassigned; never promote OpaqueLocal01/NoVolumeLocal01. Source/canonical stays H170.
+Both launchers still new-island-arch-continuity-1; no map promotion/cook in this study.
+NEXT promote exactCoherentVolume01, save/reopen, package, native current-package
+inside/down/entrance/home checks, then launcher selection. Reuse established water
+delivery flow; no repeated opacity/cubemap/geometry sweep. Keep profiler limits.
+FullNI-AAA ACTIVE: playable integration, beach, user review, played route and stereo.

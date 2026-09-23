@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('REFLECTION_PARALLAX1_'):
+    if mode.startswith('ARCH_TRANSMISSION1_'):
+        sub='arch-transmission-v001';mode=mode.removeprefix('ARCH_TRANSMISSION1_')
+    elif mode.startswith('REFLECTION_PARALLAX1_'):
         sub='reflection-parallax-v001';mode=mode.removeprefix('REFLECTION_PARALLAX1_')
     elif mode.startswith('ARCH_DELIVERY1_'):
         sub='arch-delivery-v001';mode=mode.removeprefix('ARCH_DELIVERY1_')
