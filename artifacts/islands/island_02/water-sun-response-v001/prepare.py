@@ -37,7 +37,7 @@ def run(N,H,name):
   pin=U.CustomInput();pin.set_editor_property('input_name','SunVisibility');inputs.append(pin);node.set_editor_property('inputs',inputs)
  assert len(inputs)==9
  assert E.connect_material_expressions(nodes['MaterialExpressionTextureObject_4'],'',node,'SunVisibility')
- (H/(name+'.hlsl')).write_text(code+'\n')
+ (H/(name+'.hlsl')).write_text(code.rstrip()+'\n')
  expected=json.loads(json.dumps(old['graph']).replace(old['parent'],mat.get_path_name()))
  for row in expected['nodes']:
   if row['node']==node.get_path_name():

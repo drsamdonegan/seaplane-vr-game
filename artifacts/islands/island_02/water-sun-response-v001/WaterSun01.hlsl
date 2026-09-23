@@ -40,4 +40,3 @@ float uvEdge=min(min(sunUV.x,sunUV.y),min(1-sunUV.x,1-sunUV.y));
 float visible=Texture2DSample(SunVisibility,SunVisibilitySampler,sunUV).r*smoothstep(0,.035,uvEdge);
 float3 direct=float3(11.1070692539,9.75198984146,9.19530630112)*distribution*smith*fresnel*NoL*visible;
 return E+(reflected*brdf+direct)*M;
-
