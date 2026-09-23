@@ -1,0 +1,30 @@
+{
+  "result": "INTEGRATED_PRESERVATION_PASS",
+  "pins": 69,
+  "unrelated": 19,
+  "external_files": 31,
+  "selectors": 2,
+  "prior_payload_files": 51,
+  "postpromotion": true,
+  "selected_new_package": true,
+  "scope": "Only terrain material slot0 and selected launch archive may change; exact old/new assets and unrelated work retained.",
+  "whole_goal_accepted": false,
+  "previous_archive_retained": true,
+  "post_selection": {
+    "prior_audit": "preservation-before-selection.json",
+    "prior_audit_sha256": "4063f4186b240c2572dd74b9bce119cb156b88aacc7d60a08040a71fe0b4eb0a",
+    "selectors": [
+      {
+        "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\tools\\psvr2\\.local\\machine.json",
+        "sha256": "c22324c9fd056332ec446473321a45457144e63f53ec4854aaa6afb9520b3297",
+        "package": "D:\\SeaplaneVR-Builds\\new-island-cliff-coverage-1\\archive\\Windows"
+      },
+      {
+        "path": "C:\\Users\\User\\Desktop\\seaplane-vr-playtest\\tools\\psvr2\\.local\\machine.json",
+        "sha256": "c22324c9fd056332ec446473321a45457144e63f53ec4854aaa6afb9520b3297",
+        "package": "D:\\SeaplaneVR-Builds\\new-island-cliff-coverage-1\\archive\\Windows"
+      }
+    ],
+    "scope": "Fresh affected/source/external checks and linked historical preservation audit preceded selection. Afterwards only two launcher files were externally changed; both rechecked, plus current map, all33 selected packages and nineteen unrelated files."
+  }
+}

@@ -1,36 +1,37 @@
 # Resume NI-AAA
 Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and GAME-STATE first.
 
-**AAA178 — softer cliff-light coverage reviewed; in-place delivery NEXT.**
-H178=artifacts/islands/island_02/cliff-light-coverage-v001; parent1d11b2dd. PROGRESS.
-Read REVIEW.md, STATE.json, visual-review.json, performance-review.json and watcher-recovery.json.
-One smooth world-space envelope changes only Custom99 in copied Coverage01 graph
-4970b7c7ada30475fedaba1d046954a22276553a2f5bd83aa3112a73eb7eef20.
-Parent/instance saved unassigned to production under LightCoverage_V1Trial, exact
-parameters/textures/base overrides, zero compile errors, fresh26488 asset verification.
-Six native stills plus two420-frame14s consecutive native movies reviewed through
-originals/sheets. Both450-row pose sequences exact; all1244 lossless-master frames
-pixel-verified. Sampled views show softer separated light patches; ripple motion/scale,
-beach transport, rock outputs and all water unchanged. Video queued, no user approval.
-Separate L_CoverageReview01 map48fa228a saved/reopened625world exact except map identity
-and terrain slot0. Diagnostic only. Production H176 map e7c640e1 and selected package
-91fbe53f / shallow-blend-1 remain current, unchanged; no launcher edit or new cook.
-Control runtime11924 exit0. Trial8512 complete frame/pose evidence and normal exit log,
-but OS exit code UNOBSERVED after monitor path-guard error; never claim exit0. Same
-native owner continued to terminal; no restart/kill. Future monitor corrected, old retained.
-Native screenshot-event mapping157..576; log frame tags are not a reliable frame clock.
-Fresh editor ABBA7200rows: west GPUmed original12.107/12.095 vs candidate12.040/12.168ms;
-arch13.083/13.117 vs13.134/13.122ms. Typical cost comparable, NOT pacing/90Hz acceptance.
-Retain unattributed noninitial spikes: original frame838.78/5517.92/274.15ms; candidate
-frame60.07ms. Full rows/counters in performance-review; no cause assigned or rows omitted.
-All owners closed.977 evidence files archived/rehashed.69pins/19unrelated/31external/
-31selectedpackages/2selectors/51archivefiles exact; protected state rechecked after review.
-NEXT: integrate reviewed Coverage01 into production terrain SLOT0 ONLY with rollback,
-exact world diff, save/reopen; derive full production manifest from H176. Cook a new
-current package, verify matched cliff/arch/beach/home views and normal-zero-exit moving
-runtime before changing selectors. Do not promote the diagnostic map or redo the shader.
-Preserve all other terrain slots, geometry/collision, water/underwater caustics, beach,
-jetty/canopy/home/controls. Then continue deeper bank and full remaining art/playability.
-NI-SKY-STREAK-01 remains unattributed; do not alter unrelated combat without diagnosis.
-Full NI-AAA ACTIVE: user visual review, played arrival/taxi/berth/escape, real-time pacing
-and final stereo evidence remain open. Offline movie time is not performance evidence.
+**AAA179 — flowing cliff light delivered in the current playable build.**
+H179=artifacts/islands/island_02/cliff-light-delivery-v001; parent07d81b58. PROGRESS.
+Production map266e4c7bcd4e0db111fcf39ed2856c4f55d5e8196ff00d480475eb76b12c335b
+binds reviewed Coverage01 to terrain slot0; graph4970b7c7. Exact625actor world diff:
+only slot0 material/override changed. Geometry/collision, other materials, water,
+1757plants, beach, jetty, home and controls unchanged. BuiltData148e438f exact.
+33selected packages; source remains H168ArchContinuity01, sha9d67657d.
+Editors4180/19172 saved/reopened exact scene and exited normally. Fresh cliff image
+reviewed. New build new-island-cliff-coverage-1: nativeexit0,351.75s,0errors/6warnings,
+659required cook dependencies, full source/cook/archive hashes reverified after runtime.
+Package receipt a1fad7232c5a5f991dd9000574301a1147d3fbb11c063077b518be83a1c799fd.
+Both launcher configs now select D:/SeaplaneVR-Builds/new-island-cliff-coverage-1/archive/Windows.
+Previous shallow-blend-1 archive51files preserved. Rollback: H179/JourneyBeforeCliffCoverage.umap.rollback
+(oldmap e7c640e1), old cliff binding and launcher settings in baseline/launcher-selection.
+Runtime952exit0: west/arch/beach/home_water native1600x900 stills all opened;
+2400CSVrows exact requested camera poses; startup/gangway/rival contracts pass.
+Runtime17856exit0:420explicit named native SHOT frames with420distinct actual poses
+in exact450CSVsequence. Fourteen seconds at fixed30fps; no invented/interpolated imagery.
+All420lossless-master frames decoded pixel-exact. Preview packaged-motion-review.mp4
+sha2ca4e78f, queued to open. Two full native frames and15contact-sheet samples opened;
+this is sampled visual review, not user approval or input-driven flight/stereo.
+H179/native-evidence.zip retains487native/build/runtime files with each member rehashed.
+69pins,19unrelatedtracked/31externalfiles, selected old/new assets and old payload exact.
+All native owners closed. H179/REVIEW.md,STATE.json,continuation.json own details.
+Pacing: westGPUmedian9.0926ms,arch10.4115,beach6.913,home12.63055 at1600x900 mono.
+Beach noninitial row384Frame111.2237ms,rows386/387GPU94.9965ms retained/unattributed.
+Earlier H173/H176/H178 outliers remain open; typical shader-cost ABBA evidence inH178
+is comparable, not stereo/90Hz acceptance. NI-SKY-STREAK-01 still visible above arch.
+NEXT prioritize user review of this delivered light. Continue remaining NI-AAA art from
+current33package manifest: deeper beach-bank silhouette NI-SHORE-01 remains open;
+inspect current source and references before a bounded shore change. Preserve accepted
+cliffs/light; do not restart closed wet/cavity/AO/fairing/foam or caustic-coverage sweeps.
+Full NI-AAA ACTIVE: final user visual acceptance, played arrival/taxi/berth/escape,
+stereo and resolved pacing remain open. Do not manufacture technical or visual approval.
