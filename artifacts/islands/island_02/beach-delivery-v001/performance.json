@@ -1,0 +1,1361 @@
+{
+  "result": "COMPLETE_3600_FRAME_OVERHEAD_ABBA_DATA",
+  "summary": {
+    "original": {
+      "median": [
+        11.570450000000001,
+        11.6373
+      ],
+      "p95": [
+        13.5055,
+        13.687
+      ],
+      "p99": [
+        13.7634,
+        14.1883
+      ],
+      "max": [
+        14.2039,
+        14.8009
+      ]
+    },
+    "candidate": {
+      "median": [
+        11.56145,
+        11.606
+      ],
+      "p95": [
+        12.2539,
+        13.5383
+      ],
+      "p99": [
+        13.6311,
+        14.0339
+      ],
+      "max": [
+        14.2766,
+        188.8065
+      ]
+    }
+  },
+  "profiles": [
+    {
+      "index": 0,
+      "view": "bank_overhead",
+      "material": "original",
+      "file": "aaa176-long-overhead-cost-0.csv",
+      "position_cm": [
+        246840.0,
+        329120.0,
+        3500.0
+      ],
+      "rotation_deg": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "seconds": 0.014939500018954277,
+      "frames": 900,
+      "sha256": "e4defbe1eff23111a9dc2f3b56177327dd183b36c044a468cb0d59453bd368ce",
+      "statistics": {
+        "GPU/RayTracingGeometry": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0006
+        },
+        "GPU/DistanceFields": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0006,
+          "min": 0.0,
+          "max": 0.0009
+        },
+        "GPU/AllocateRendertargets": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.001
+        },
+        "GPU/VisibilityCommands": {
+          "median": 0.001,
+          "p95": 0.0016,
+          "p99": 0.0018,
+          "min": 0.0,
+          "max": 0.0023
+        },
+        "GPU/FXSystemPreRender": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.001,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/GPUSceneUpdate": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/BuildRenderingCommandsDeferred": {
+          "median": 0.039,
+          "p95": 0.0441,
+          "p99": 0.0503,
+          "min": 0.0378,
+          "max": 0.1782
+        },
+        "GPU/Prepass": {
+          "median": 0.4291,
+          "p95": 0.4536,
+          "p99": 0.4608,
+          "min": 0.4076,
+          "max": 0.514
+        },
+        "GPU/HZB": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0011,
+          "min": 0.0,
+          "max": 0.002
+        },
+        "GPU/BeginOcclusionTests": {
+          "median": 0.0635,
+          "p95": 0.0696,
+          "p99": 0.0707,
+          "min": 0.0604,
+          "max": 0.0881
+        },
+        "GPU/LightGrid": {
+          "median": 0.0235,
+          "p95": 0.0246,
+          "p99": 0.0287,
+          "min": 0.0225,
+          "max": 0.0297
+        },
+        "GPU/LightFunctionAtlasGeneration": {
+          "median": 0.0,
+          "p95": 0.001,
+          "p99": 0.0011,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/SkyAtmosphereLUTs": {
+          "median": 0.0359,
+          "p95": 0.0369,
+          "p99": 0.0379,
+          "min": 0.0348,
+          "max": 0.0399
+        },
+        "GPU/ShadowDepths": {
+          "median": 4.9244,
+          "p95": 4.9746,
+          "p99": 5.0032,
+          "min": 4.8599,
+          "max": 5.0913
+        },
+        "GPU/ShadowProjection": {
+          "median": 0.0809,
+          "p95": 0.0829,
+          "p99": 0.1127,
+          "min": 0.0788,
+          "max": 0.1147
+        },
+        "GPU/Basepass": {
+          "median": 1.6599,
+          "p95": 1.6916,
+          "p99": 1.7039,
+          "min": 1.6128,
+          "max": 1.7173
+        },
+        "GPU/RenderVelocities": {
+          "median": 0.0,
+          "p95": 0.0011,
+          "p99": 0.0011,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/PostRenderOpsFX": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.001,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/FXSystemPostRenderOpaque": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/Translucency": {
+          "median": 0.5304,
+          "p95": 0.5407,
+          "p99": 0.6227,
+          "min": 0.5202,
+          "max": 0.6318
+        },
+        "GPU/Distortion": {
+          "median": 0.2785,
+          "p95": 0.2826,
+          "p99": 0.3072,
+          "min": 0.2734,
+          "max": 0.3154
+        },
+        "GPU/PostProcessing": {
+          "median": 0.1075,
+          "p95": 0.1086,
+          "p99": 0.1321,
+          "min": 0.1044,
+          "max": 0.1352
+        },
+        "GPU/VirtualTextureUpdate": {
+          "median": 0.0225,
+          "p95": 0.0256,
+          "p99": 0.0297,
+          "min": 0.0215,
+          "max": 0.0328
+        },
+        "GPU/SlateUI": {
+          "median": 0.5253,
+          "p95": 0.5376,
+          "p99": 0.5663,
+          "min": 0.5028,
+          "max": 0.7414
+        },
+        "GPU/Unaccounted": {
+          "median": 2.84055,
+          "p95": 4.783,
+          "p99": 5.0407,
+          "min": 0.6581,
+          "max": 5.3738
+        },
+        "RHI/DrawCalls": {
+          "median": 666.0,
+          "p95": 668.0,
+          "p99": 668.0,
+          "min": 666.0,
+          "max": 669.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 3100.125,
+          "p95": 3100.125,
+          "p99": 3100.125,
+          "min": 3100.125,
+          "max": 3100.125
+        },
+        "FrameTime": {
+          "median": 11.9994,
+          "p95": 12.0407,
+          "p99": 13.0214,
+          "min": 8.3294,
+          "max": 23.9054
+        },
+        "PhysicalUsedMB": {
+          "median": 11216.0039,
+          "p95": 11233.8633,
+          "p99": 11233.8672,
+          "min": 11215.6328,
+          "max": 11233.8867
+        },
+        "RenderThreadTime": {
+          "median": 0.0003,
+          "p95": 0.0005,
+          "p99": 0.0008,
+          "min": 0.0001,
+          "max": 0.0014
+        },
+        "GameThreadTime": {
+          "median": 5.2997,
+          "p95": 5.937,
+          "p99": 6.3736,
+          "min": 4.4883,
+          "max": 17.6515
+        },
+        "GPUTime": {
+          "median": 11.570450000000001,
+          "p95": 13.5055,
+          "p99": 13.7634,
+          "min": 9.3164,
+          "max": 14.2039
+        }
+      },
+      "metadata": [
+        "[HasHeaderRowAtEnd]",
+        "1",
+        "[EventTimestamps]",
+        "1",
+        "[platform]",
+        "Windows",
+        "[config]",
+        "Development",
+        "[buildversion]",
+        "++UE5+Release-5.8-CL-56702186",
+        "[engineversion]",
+        "5.8.2-56702186+++UE5+Release-5.8",
+        "[enginereleaseversion]",
+        "5.8.2",
+        "[os]",
+        "Windows 10 (22H2) [10.0.19045.6466] ",
+        "[cpu]",
+        "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+        "[pgoenabled]",
+        "0",
+        "[pgoprofilingenabled]",
+        "0",
+        "[ltoenabled]",
+        "0",
+        "[asan]",
+        "0",
+        "[mergedmodules]",
+        "0",
+        "[compacttset]",
+        "0",
+        "[loginid]",
+        "f9c6591d46504bec2cccb4b075c4b533",
+        "[llm]",
+        "0",
+        "[zenstreaming]",
+        "0",
+        "[systemresolution.resx]",
+        "1920",
+        "[systemresolution.resy]",
+        "1080",
+        "[extradevelopmentmemorymb]",
+        "0",
+        "[verbatimrhiname]",
+        "D3D11",
+        "[rhiname]",
+        "D3D11",
+        "[rhifeaturelevel]",
+        "SM5",
+        "[shaderplatform]",
+        "PCD3D_SM5",
+        "[gpu]",
+        "NVIDIA GeForce RTX 3070",
+        "[gpudriver]",
+        "560.94",
+        "[deviceprofile]",
+        "WindowsEditor",
+        "[largeworldcoordinates]",
+        "1",
+        "[raytracing]",
+        "0",
+        "[streamingpoolsizemb]",
+        "1000",
+        "[csvid]",
+        "6792DB134EA563820428838A39A68D1C",
+        "[targetframerate]",
+        "60",
+        "[starttimestamp]",
+        "1790156818",
+        "[namedevents]",
+        "0",
+        "[hasgtstalls]",
+        "0",
+        "[vsyncenabled]",
+        "0",
+        "[endtimestamp]",
+        "1790156828",
+        "[captureduration]",
+        "10.480086",
+        "[csvmaxfilebytesreached]",
+        "0",
+        "[commandline]",
+        " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\aaa176-beach-delivery-native-1\\editor.log -nohmd -flat"
+      ]
+    },
+    {
+      "index": 1,
+      "view": "bank_overhead",
+      "material": "candidate",
+      "file": "aaa176-long-overhead-cost-1.csv",
+      "position_cm": [
+        246840.0,
+        329120.0,
+        3500.0
+      ],
+      "rotation_deg": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "seconds": 15.65553479990922,
+      "frames": 900,
+      "sha256": "b90ae281e56509c103b73c7b86f062b9dcfed4451369a4d566b2d3014629fcb5",
+      "statistics": {
+        "GPUMem/LocalUsedMB": {
+          "median": 3100.6875,
+          "p95": 3100.6875,
+          "p99": 3100.6875,
+          "min": 3100.6875,
+          "max": 3100.6875
+        },
+        "FrameTime": {
+          "median": 11.99935,
+          "p95": 12.0416,
+          "p99": 13.0183,
+          "min": 8.3264,
+          "max": 23.95
+        },
+        "PhysicalUsedMB": {
+          "median": 11205.3633,
+          "p95": 11208.7266,
+          "p99": 11212.1367,
+          "min": 11205.3477,
+          "max": 11212.1367
+        },
+        "RenderThreadTime": {
+          "median": 0.0003,
+          "p95": 0.0005,
+          "p99": 0.0008,
+          "min": 0.0001,
+          "max": 0.0011
+        },
+        "GameThreadTime": {
+          "median": 5.36275,
+          "p95": 6.2863,
+          "p99": 7.0308,
+          "min": 4.5866,
+          "max": 18.0269
+        },
+        "GPUTime": {
+          "median": 11.56145,
+          "p95": 12.2539,
+          "p99": 13.6311,
+          "min": 9.3099,
+          "max": 14.2766
+        },
+        "GPU/RayTracingGeometry": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0006
+        },
+        "GPU/DistanceFields": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0005,
+          "min": 0.0,
+          "max": 0.001
+        },
+        "GPU/AllocateRendertargets": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0006
+        },
+        "GPU/VisibilityCommands": {
+          "median": 0.001,
+          "p95": 0.0015,
+          "p99": 0.0018,
+          "min": 0.0,
+          "max": 0.0021
+        },
+        "GPU/FXSystemPreRender": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.001,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/GPUSceneUpdate": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/BuildRenderingCommandsDeferred": {
+          "median": 0.039,
+          "p95": 0.0441,
+          "p99": 0.0655,
+          "min": 0.0378,
+          "max": 0.1832
+        },
+        "GPU/Prepass": {
+          "median": 0.4342,
+          "p95": 0.4526,
+          "p99": 0.4741,
+          "min": 0.4075,
+          "max": 0.5807
+        },
+        "GPU/HZB": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0011,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/BeginOcclusionTests": {
+          "median": 0.0635,
+          "p95": 0.0696,
+          "p99": 0.0706,
+          "min": 0.0614,
+          "max": 0.0881
+        },
+        "GPU/LightGrid": {
+          "median": 0.0235,
+          "p95": 0.0246,
+          "p99": 0.0287,
+          "min": 0.0215,
+          "max": 0.0307
+        },
+        "GPU/LightFunctionAtlasGeneration": {
+          "median": 0.0,
+          "p95": 0.001,
+          "p99": 0.0011,
+          "min": 0.0,
+          "max": 0.002
+        },
+        "GPU/SkyAtmosphereLUTs": {
+          "median": 0.0359,
+          "p95": 0.0369,
+          "p99": 0.0379,
+          "min": 0.0348,
+          "max": 0.0379
+        },
+        "GPU/ShadowDepths": {
+          "median": 4.9111,
+          "p95": 4.9685,
+          "p99": 5.0074,
+          "min": 4.8588,
+          "max": 5.1333
+        },
+        "GPU/ShadowProjection": {
+          "median": 0.0799,
+          "p95": 0.082,
+          "p99": 0.1126,
+          "min": 0.0788,
+          "max": 0.1147
+        },
+        "GPU/Basepass": {
+          "median": 1.65685,
+          "p95": 1.6886,
+          "p99": 1.7019,
+          "min": 1.6056,
+          "max": 1.7091
+        },
+        "GPU/RenderVelocities": {
+          "median": 0.0,
+          "p95": 0.0011,
+          "p99": 0.0011,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/PostRenderOpsFX": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/FXSystemPostRenderOpaque": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.001,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/Translucency": {
+          "median": 0.5303,
+          "p95": 0.5407,
+          "p99": 0.6185,
+          "min": 0.5201,
+          "max": 0.6328
+        },
+        "GPU/Distortion": {
+          "median": 0.2775,
+          "p95": 0.2826,
+          "p99": 0.3061,
+          "min": 0.2734,
+          "max": 0.3113
+        },
+        "GPU/PostProcessing": {
+          "median": 0.1065,
+          "p95": 0.1086,
+          "p99": 0.1331,
+          "min": 0.1044,
+          "max": 0.1352
+        },
+        "GPU/VirtualTextureUpdate": {
+          "median": 0.0225,
+          "p95": 0.0247,
+          "p99": 0.0318,
+          "min": 0.0205,
+          "max": 0.0328
+        },
+        "GPU/SlateUI": {
+          "median": 0.5242,
+          "p95": 0.5386,
+          "p99": 0.5622,
+          "min": 0.4977,
+          "max": 0.7311
+        },
+        "GPU/Unaccounted": {
+          "median": 2.84775,
+          "p95": 3.5275,
+          "p99": 4.9011,
+          "min": 0.6765,
+          "max": 5.5308
+        },
+        "RHI/DrawCalls": {
+          "median": 666.0,
+          "p95": 668.0,
+          "p99": 668.0,
+          "min": 666.0,
+          "max": 670.0
+        }
+      },
+      "metadata": [
+        "[HasHeaderRowAtEnd]",
+        "1",
+        "[EventTimestamps]",
+        "1",
+        "[platform]",
+        "Windows",
+        "[config]",
+        "Development",
+        "[buildversion]",
+        "++UE5+Release-5.8-CL-56702186",
+        "[engineversion]",
+        "5.8.2-56702186+++UE5+Release-5.8",
+        "[enginereleaseversion]",
+        "5.8.2",
+        "[os]",
+        "Windows 10 (22H2) [10.0.19045.6466] ",
+        "[cpu]",
+        "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+        "[pgoenabled]",
+        "0",
+        "[pgoprofilingenabled]",
+        "0",
+        "[ltoenabled]",
+        "0",
+        "[asan]",
+        "0",
+        "[mergedmodules]",
+        "0",
+        "[compacttset]",
+        "0",
+        "[loginid]",
+        "f9c6591d46504bec2cccb4b075c4b533",
+        "[llm]",
+        "0",
+        "[zenstreaming]",
+        "0",
+        "[systemresolution.resx]",
+        "1920",
+        "[systemresolution.resy]",
+        "1080",
+        "[extradevelopmentmemorymb]",
+        "0",
+        "[verbatimrhiname]",
+        "D3D11",
+        "[rhiname]",
+        "D3D11",
+        "[rhifeaturelevel]",
+        "SM5",
+        "[shaderplatform]",
+        "PCD3D_SM5",
+        "[gpu]",
+        "NVIDIA GeForce RTX 3070",
+        "[gpudriver]",
+        "560.94",
+        "[deviceprofile]",
+        "WindowsEditor",
+        "[largeworldcoordinates]",
+        "1",
+        "[raytracing]",
+        "0",
+        "[streamingpoolsizemb]",
+        "1000",
+        "[csvid]",
+        "624CD9B6443776EAD630F3B98A7AFF56",
+        "[targetframerate]",
+        "60",
+        "[starttimestamp]",
+        "1790156833",
+        "[namedevents]",
+        "0",
+        "[hasgtstalls]",
+        "0",
+        "[vsyncenabled]",
+        "0",
+        "[endtimestamp]",
+        "1790156844",
+        "[captureduration]",
+        "10.491192",
+        "[csvmaxfilebytesreached]",
+        "0",
+        "[commandline]",
+        " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\aaa176-beach-delivery-native-1\\editor.log -nohmd -flat"
+      ]
+    },
+    {
+      "index": 2,
+      "view": "bank_overhead",
+      "material": "candidate",
+      "file": "aaa176-long-overhead-cost-2.csv",
+      "position_cm": [
+        246840.0,
+        329120.0,
+        3500.0
+      ],
+      "rotation_deg": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "seconds": 31.28577449999284,
+      "frames": 900,
+      "sha256": "69b60bd72fe83e055bd04284758dd1c2d5bac796b0d1c92cb044b824ade56903",
+      "statistics": {
+        "GPUMem/LocalUsedMB": {
+          "median": 3100.6875,
+          "p95": 3100.6875,
+          "p99": 3100.6875,
+          "min": 3100.6875,
+          "max": 3100.6875
+        },
+        "FrameTime": {
+          "median": 12.0014,
+          "p95": 12.0409,
+          "p99": 13.0187,
+          "min": 8.3296,
+          "max": 208.2353
+        },
+        "PhysicalUsedMB": {
+          "median": 11203.1602,
+          "p95": 11203.168,
+          "p99": 11203.1719,
+          "min": 11200.2969,
+          "max": 11203.1719
+        },
+        "RenderThreadTime": {
+          "median": 0.0003,
+          "p95": 0.0006,
+          "p99": 0.0009,
+          "min": 0.0001,
+          "max": 0.0012
+        },
+        "GameThreadTime": {
+          "median": 5.446400000000001,
+          "p95": 6.0435,
+          "p99": 6.7219,
+          "min": 4.5975,
+          "max": 208.5295
+        },
+        "GPUTime": {
+          "median": 11.606,
+          "p95": 13.5383,
+          "p99": 14.0339,
+          "min": 9.3593,
+          "max": 188.8065
+        },
+        "GPU/RayTracingGeometry": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0006
+        },
+        "GPU/DistanceFields": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0008
+        },
+        "GPU/AllocateRendertargets": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.001
+        },
+        "GPU/VisibilityCommands": {
+          "median": 0.001,
+          "p95": 0.0015,
+          "p99": 0.0019,
+          "min": 0.0,
+          "max": 0.0022
+        },
+        "GPU/FXSystemPreRender": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.001,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/GPUSceneUpdate": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/BuildRenderingCommandsDeferred": {
+          "median": 0.0399,
+          "p95": 0.0441,
+          "p99": 0.0614,
+          "min": 0.0378,
+          "max": 0.1587
+        },
+        "GPU/Prepass": {
+          "median": 0.4372,
+          "p95": 0.4557,
+          "p99": 0.4659,
+          "min": 0.4096,
+          "max": 0.5919
+        },
+        "GPU/HZB": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.001,
+          "min": 0.0,
+          "max": 0.002
+        },
+        "GPU/BeginOcclusionTests": {
+          "median": 0.0635,
+          "p95": 0.0696,
+          "p99": 0.0697,
+          "min": 0.0614,
+          "max": 0.0717
+        },
+        "GPU/LightGrid": {
+          "median": 0.0235,
+          "p95": 0.0246,
+          "p99": 0.0287,
+          "min": 0.0225,
+          "max": 0.0307
+        },
+        "GPU/LightFunctionAtlasGeneration": {
+          "median": 0.0,
+          "p95": 0.001,
+          "p99": 0.0011,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/SkyAtmosphereLUTs": {
+          "median": 0.0359,
+          "p95": 0.0369,
+          "p99": 0.0379,
+          "min": 0.0348,
+          "max": 0.0379
+        },
+        "GPU/ShadowDepths": {
+          "median": 4.9285,
+          "p95": 4.9961,
+          "p99": 5.0053,
+          "min": 4.8896,
+          "max": 5.8624
+        },
+        "GPU/ShadowProjection": {
+          "median": 0.0809,
+          "p95": 0.0829,
+          "p99": 0.1126,
+          "min": 0.0788,
+          "max": 0.1177
+        },
+        "GPU/Basepass": {
+          "median": 1.664,
+          "p95": 1.6988,
+          "p99": 1.71,
+          "min": 1.6179,
+          "max": 1.7213
+        },
+        "GPU/RenderVelocities": {
+          "median": 0.0,
+          "p95": 0.0011,
+          "p99": 0.0011,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/PostRenderOpsFX": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.001,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/FXSystemPostRenderOpaque": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/Translucency": {
+          "median": 0.5315,
+          "p95": 0.5417,
+          "p99": 0.6267,
+          "min": 0.5232,
+          "max": 0.6431
+        },
+        "GPU/Distortion": {
+          "median": 0.2786,
+          "p95": 0.2847,
+          "p99": 0.3072,
+          "min": 0.2754,
+          "max": 0.3143
+        },
+        "GPU/PostProcessing": {
+          "median": 0.1075,
+          "p95": 0.1095,
+          "p99": 0.1331,
+          "min": 0.1054,
+          "max": 0.1383
+        },
+        "GPU/VirtualTextureUpdate": {
+          "median": 0.0225,
+          "p95": 0.0256,
+          "p99": 0.0317,
+          "min": 0.0205,
+          "max": 0.0328
+        },
+        "GPU/SlateUI": {
+          "median": 0.5263,
+          "p95": 0.5386,
+          "p99": 0.5611,
+          "min": 0.5058,
+          "max": 0.7445
+        },
+        "GPU/Unaccounted": {
+          "median": 2.8427499999999997,
+          "p95": 4.7566,
+          "p99": 5.2631,
+          "min": 0.6751,
+          "max": 179.9754
+        },
+        "RHI/DrawCalls": {
+          "median": 666.0,
+          "p95": 668.0,
+          "p99": 668.0,
+          "min": 666.0,
+          "max": 669.0
+        }
+      },
+      "metadata": [
+        "[HasHeaderRowAtEnd]",
+        "1",
+        "[EventTimestamps]",
+        "1",
+        "[platform]",
+        "Windows",
+        "[config]",
+        "Development",
+        "[buildversion]",
+        "++UE5+Release-5.8-CL-56702186",
+        "[engineversion]",
+        "5.8.2-56702186+++UE5+Release-5.8",
+        "[enginereleaseversion]",
+        "5.8.2",
+        "[os]",
+        "Windows 10 (22H2) [10.0.19045.6466] ",
+        "[cpu]",
+        "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+        "[pgoenabled]",
+        "0",
+        "[pgoprofilingenabled]",
+        "0",
+        "[ltoenabled]",
+        "0",
+        "[asan]",
+        "0",
+        "[mergedmodules]",
+        "0",
+        "[compacttset]",
+        "0",
+        "[loginid]",
+        "f9c6591d46504bec2cccb4b075c4b533",
+        "[llm]",
+        "0",
+        "[zenstreaming]",
+        "0",
+        "[systemresolution.resx]",
+        "1920",
+        "[systemresolution.resy]",
+        "1080",
+        "[extradevelopmentmemorymb]",
+        "0",
+        "[verbatimrhiname]",
+        "D3D11",
+        "[rhiname]",
+        "D3D11",
+        "[rhifeaturelevel]",
+        "SM5",
+        "[shaderplatform]",
+        "PCD3D_SM5",
+        "[gpu]",
+        "NVIDIA GeForce RTX 3070",
+        "[gpudriver]",
+        "560.94",
+        "[deviceprofile]",
+        "WindowsEditor",
+        "[largeworldcoordinates]",
+        "1",
+        "[raytracing]",
+        "0",
+        "[streamingpoolsizemb]",
+        "1000",
+        "[csvid]",
+        "EA5BAEAB402C85235D28DCBE18731299",
+        "[targetframerate]",
+        "60",
+        "[starttimestamp]",
+        "1790156849",
+        "[namedevents]",
+        "0",
+        "[hasgtstalls]",
+        "0",
+        "[vsyncenabled]",
+        "0",
+        "[endtimestamp]",
+        "1790156860",
+        "[captureduration]",
+        "10.680372",
+        "[csvmaxfilebytesreached]",
+        "0",
+        "[commandline]",
+        " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\aaa176-beach-delivery-native-1\\editor.log -nohmd -flat"
+      ]
+    },
+    {
+      "index": 3,
+      "view": "bank_overhead",
+      "material": "original",
+      "file": "aaa176-long-overhead-cost-3.csv",
+      "position_cm": [
+        246840.0,
+        329120.0,
+        3500.0
+      ],
+      "rotation_deg": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "seconds": 47.10790940001607,
+      "frames": 900,
+      "sha256": "d0d1214a0c7583cada124657972880b077a87fb9336a6326d723e8b7a09641d6",
+      "statistics": {
+        "GPUMem/LocalUsedMB": {
+          "median": 3100.6875,
+          "p95": 3100.6875,
+          "p99": 3100.6875,
+          "min": 3100.6875,
+          "max": 3100.6875
+        },
+        "FrameTime": {
+          "median": 12.00395,
+          "p95": 12.9967,
+          "p99": 13.0267,
+          "min": 8.3302,
+          "max": 25.4068
+        },
+        "PhysicalUsedMB": {
+          "median": 11198.4648,
+          "p95": 11200.582,
+          "p99": 11200.582,
+          "min": 11198.4531,
+          "max": 11200.582
+        },
+        "RenderThreadTime": {
+          "median": 0.0003,
+          "p95": 0.0005,
+          "p99": 0.0008,
+          "min": 0.0001,
+          "max": 0.0012
+        },
+        "GameThreadTime": {
+          "median": 5.413349999999999,
+          "p95": 6.0238,
+          "p99": 6.7045,
+          "min": 4.4883,
+          "max": 19.0124
+        },
+        "GPUTime": {
+          "median": 11.6373,
+          "p95": 13.687,
+          "p99": 14.1883,
+          "min": 9.342,
+          "max": 14.8009
+        },
+        "GPU/RayTracingGeometry": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.001
+        },
+        "GPU/DistanceFields": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0006,
+          "min": 0.0,
+          "max": 0.001
+        },
+        "GPU/AllocateRendertargets": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0006
+        },
+        "GPU/VisibilityCommands": {
+          "median": 0.001,
+          "p95": 0.0015,
+          "p99": 0.0017,
+          "min": 0.0,
+          "max": 0.0023
+        },
+        "GPU/FXSystemPreRender": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.001,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/GPUSceneUpdate": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.001
+        },
+        "GPU/BuildRenderingCommandsDeferred": {
+          "median": 0.0399,
+          "p95": 0.044,
+          "p99": 0.0501,
+          "min": 0.0378,
+          "max": 0.2181
+        },
+        "GPU/Prepass": {
+          "median": 0.4239,
+          "p95": 0.4546,
+          "p99": 0.4639,
+          "min": 0.4106,
+          "max": 0.4915
+        },
+        "GPU/HZB": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.001,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/BeginOcclusionTests": {
+          "median": 0.0635,
+          "p95": 0.0696,
+          "p99": 0.0707,
+          "min": 0.0614,
+          "max": 0.0901
+        },
+        "GPU/LightGrid": {
+          "median": 0.0235,
+          "p95": 0.0256,
+          "p99": 0.0267,
+          "min": 0.0225,
+          "max": 0.0277
+        },
+        "GPU/LightFunctionAtlasGeneration": {
+          "median": 0.0,
+          "p95": 0.001,
+          "p99": 0.0011,
+          "min": 0.0,
+          "max": 0.0021
+        },
+        "GPU/SkyAtmosphereLUTs": {
+          "median": 0.0359,
+          "p95": 0.0369,
+          "p99": 0.0379,
+          "min": 0.0348,
+          "max": 0.0389
+        },
+        "GPU/ShadowDepths": {
+          "median": 4.9357,
+          "p95": 4.9981,
+          "p99": 5.0053,
+          "min": 4.8906,
+          "max": 5.2418
+        },
+        "GPU/ShadowProjection": {
+          "median": 0.0809,
+          "p95": 0.0829,
+          "p99": 0.1127,
+          "min": 0.0788,
+          "max": 0.1158
+        },
+        "GPU/Basepass": {
+          "median": 1.665,
+          "p95": 1.6988,
+          "p99": 1.7101,
+          "min": 1.6148,
+          "max": 1.7736
+        },
+        "GPU/RenderVelocities": {
+          "median": 0.0,
+          "p95": 0.0011,
+          "p99": 0.0011,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/PostRenderOpsFX": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.001,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/FXSystemPostRenderOpaque": {
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.001,
+          "min": 0.0,
+          "max": 0.0011
+        },
+        "GPU/Translucency": {
+          "median": 0.5324,
+          "p95": 0.5428,
+          "p99": 0.6195,
+          "min": 0.5233,
+          "max": 0.6452
+        },
+        "GPU/Distortion": {
+          "median": 0.2795,
+          "p95": 0.2847,
+          "p99": 0.3072,
+          "min": 0.2754,
+          "max": 0.3144
+        },
+        "GPU/PostProcessing": {
+          "median": 0.1075,
+          "p95": 0.1095,
+          "p99": 0.1321,
+          "min": 0.1054,
+          "max": 0.1362
+        },
+        "GPU/VirtualTextureUpdate": {
+          "median": 0.0225,
+          "p95": 0.0256,
+          "p99": 0.0317,
+          "min": 0.0205,
+          "max": 0.0328
+        },
+        "GPU/SlateUI": {
+          "median": 0.5264,
+          "p95": 0.5407,
+          "p99": 0.557,
+          "min": 0.5039,
+          "max": 0.7517
+        },
+        "GPU/Unaccounted": {
+          "median": 2.8876,
+          "p95": 4.9349,
+          "p99": 5.4129,
+          "min": 0.6788,
+          "max": 6.1306
+        },
+        "RHI/DrawCalls": {
+          "median": 666.0,
+          "p95": 668.0,
+          "p99": 668.0,
+          "min": 666.0,
+          "max": 669.0
+        }
+      },
+      "metadata": [
+        "[HasHeaderRowAtEnd]",
+        "1",
+        "[EventTimestamps]",
+        "1",
+        "[platform]",
+        "Windows",
+        "[config]",
+        "Development",
+        "[buildversion]",
+        "++UE5+Release-5.8-CL-56702186",
+        "[engineversion]",
+        "5.8.2-56702186+++UE5+Release-5.8",
+        "[enginereleaseversion]",
+        "5.8.2",
+        "[os]",
+        "Windows 10 (22H2) [10.0.19045.6466] ",
+        "[cpu]",
+        "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+        "[pgoenabled]",
+        "0",
+        "[pgoprofilingenabled]",
+        "0",
+        "[ltoenabled]",
+        "0",
+        "[asan]",
+        "0",
+        "[mergedmodules]",
+        "0",
+        "[compacttset]",
+        "0",
+        "[loginid]",
+        "f9c6591d46504bec2cccb4b075c4b533",
+        "[llm]",
+        "0",
+        "[zenstreaming]",
+        "0",
+        "[systemresolution.resx]",
+        "1920",
+        "[systemresolution.resy]",
+        "1080",
+        "[extradevelopmentmemorymb]",
+        "0",
+        "[verbatimrhiname]",
+        "D3D11",
+        "[rhiname]",
+        "D3D11",
+        "[rhifeaturelevel]",
+        "SM5",
+        "[shaderplatform]",
+        "PCD3D_SM5",
+        "[gpu]",
+        "NVIDIA GeForce RTX 3070",
+        "[gpudriver]",
+        "560.94",
+        "[deviceprofile]",
+        "WindowsEditor",
+        "[largeworldcoordinates]",
+        "1",
+        "[raytracing]",
+        "0",
+        "[streamingpoolsizemb]",
+        "1000",
+        "[csvid]",
+        "ECC68EB84B35DF134BF5FFB20F771B01",
+        "[targetframerate]",
+        "60",
+        "[starttimestamp]",
+        "1790156865",
+        "[namedevents]",
+        "0",
+        "[hasgtstalls]",
+        "0",
+        "[vsyncenabled]",
+        "0",
+        "[endtimestamp]",
+        "1790156875",
+        "[captureduration]",
+        "10.557249",
+        "[csvmaxfilebytesreached]",
+        "0",
+        "[commandline]",
+        " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\aaa176-beach-delivery-native-1\\editor.log -nohmd -flat"
+      ]
+    }
+  ],
+  "scope": "Native monoscopic D3D11SM5 editor ABBA per camera; no screenshots during profiles. Not packaged or headset timing.",
+  "limitations": "All900 rows/stage retained. Camera held by native callback, no per-row pose columns. Animation phases differ. Editor monoscopic timing, not 90Hz/stereo proof."
+}

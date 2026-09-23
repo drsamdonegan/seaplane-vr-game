@@ -12,34 +12,39 @@ Headset handling remains for physical playtest. All owners released.
 
 Updated 2026-09-23. **NI-AAA priority: flowing cliff light delivered; current preview and beach review recorded.**
 
-**AAA175 - shallow beach colour blend improved; GPU tail needs follow-up.**
-H175=artifacts/islands/island_02/beach-output-v001; parentd31b6be7. PROGRESS.
-Read REVIEW.md. Explicit unlit base-colour control retains the shoreline band;
-constant-colour lit control removes it. Ambient control confirms30..180cm fade.
-ShallowBlend01 changes ONLY Custom3/18 submerged irradiance within beach ellipse,
-smoothly1.0atwaterline to existing.38at180cm. Dry output/deep tint450/absorption/
-normals/roughness/textures/water/cliff light/geometry/jetty unchanged.
-Graph ba7b1487a139c3fb4264bd3776f3cfa9bfcde1f5b0dc6b3c8a099d0f69c2a6ec. Four parent graphs compile0errors; eightpackages saved.
-ShallowBlend01 is preferred visually, UNASSIGNED. Other three materials are controls;
-never ship them. H174ShoreWash01 remains rejected. No production save/cook.
-23native2038x788finals opened;92actualposes/FOV checked. Three matched normal-water
-views show softer shallow stripe. Fresh nine camera samples over12m retain benefit;
-sparse samples, not continuous/stereo/played proof. Deeper diagonal bank edge remains.
-Pixel instructions2671->2693; vertex357/samplers10 unchanged. Native1920row ABBA:
-median GPU deltas-.0088ms shore/-.0074ms overhead, effectively unchanged. Overhead
-GPU p95 candidate13.51/13.46 vs original12.27/12.32ms; tail unexplained. Basepass
-mean median delta only+.0059ms. All rows/pass distributions retained; no pacing90Hz claim.
-Native15328/6956/15032/15920 restored625world and exitednormally; noowners/listeners.
-Partial BaseOnly MI recovered after inspecting inherited Unlit override-field change;
-all parameters exact.325rawfiles zipped/rehashed;8CSVfiles separately retained.
-69pins/19unrelated/31external/2selectors/30packages/source/all51payloadfiles exact.
-Three native folders moved byte-identically to D junctions; storage-offload.json.
-H173 manifest/world/map278cd523/package6d06d132 and coherent-volume-1 remain current.
-NEXT one longer overhead-only comparison to resolve GPU-tail finding before delivery.
-Retain exact candidate; no speculative shader or wet/cavity/AO sweeps. Then integrate
-ONLY terrain slots1/3 with rollback/save/reopen/fresh/package and beach/home review.
-Preserve H173 water/light and H143 depth balance. Existing runtime hitch, user review,
-deep-bank appearance, played route and stereo remain open. Full NI-AAA ACTIVE.
+**AAA176 - softer shallow beach blend delivered in the playable build.**
+H176=artifacts/islands/island_02/beach-delivery-v001; parent48615b2a. PROGRESS.
+H176production-manifest.json / production-world.json.gz own current authority.
+Mape7c640e1abe1941eeec0f031665d9753bcd20ed21cbacc0dd1b6b2977a191156; BuiltData148e438f/H168source9d67657d exact.
+Exact AAA175 ShallowBlend01 graphba7b1487 promoted ONLY terrain slots1/3. Softer
+submerged strip at beach waterline; local irradiance1.0to.38 over180cm. Dry beach,
+450cmdeep tint, normals/roughness/textures, water/light/geometry/collision unchanged.
+Independent full625world comparison proves only effective/override slots1/3 changed.
+Native7408 saved/reopened; fresh23756 verified fullgraph/parameters/baseoverrides/
+explicit textures and625world. Four2038x788captures pose/FOV checked, final opened.
+Longer native7060overhead ABBA retains3600rows: originalmedian11.570/11.637ms vs
+candidate11.561/11.606; originalp95 13.506/13.687 vs candidate12.254/13.538. Prior
+AAA175p95 difference not reproduced consistently. Candidate stage2row571GPU188.81ms
+remains unexplained, basepass1.642ms; no shader-cause or pacing/90Hz acceptance.
+All three editors exitednormally; client termination warnings followed successfulQUIT.
+Development new-island-shallow-blend-1 built exit0,0errors6warnings,384.34sBuildCookRun.
+All659required dependencies verified. Runtime four1600x900originals opened;
+all2400CSVposes verified, player/aircraft/gangway/rival startup passed, normal exit.
+GPUmedians: shore_float 6.93ms; bank_left 10.91ms; bank_overhead 9.68ms; home_water 12.64ms. Full distributions/maxima in runtime-metrics.json;
+timing limitations in runtime-visual-review.json. No flown/taxied/stereo/90Hz claim.
+Both launchers now select D:\SeaplaneVR-Builds\new-island-shallow-blend-1\archive\Windows.
+Receipt91fbe53fbdbecb6e67ac7944402d7e7e35ec958aa589af9f696e8335fd2425ca. Current source/cook/archive reverified; prior51payload
+files retained,69pins(exceptintentionalmap)/19unrelated/31external exact.31selected
+packages exact. Rollback preserves prior H173map278cd523. Six asset folders moved
+byte-identically to D junctions; storage-offload.json. All90raw evidence members
+archived/rehashed. No editor/build/runtime owner remains. Read REVIEW.md/STATE.json.
+Deeper diagonal bank silhouette remains separate; AAA175three output controls NEVER
+ship. H174ShoreWash01 rejected. Preserve delivered H173water/light and H143depthbalance.
+NEXT moving current-package beach/taxi-height review for integrated shoreline/jetty/
+cliff-light appearance, then address the largest visible defect from evidence/user
+feedback. Do not repeat wet/cavity/AO or closed fairing/foam/terrace sweeps. PriorH173
+runtime hitch and neweditor outlier remain unresolved; do not conflate CSV-init stalls.
+Full NI-AAA ACTIVE; user visual review, actual arrival/taxi/berth/escape and stereo open.
 
 
 **AAA164 - arch-foot shape rebuilt; coarse material continuity NEXT.**

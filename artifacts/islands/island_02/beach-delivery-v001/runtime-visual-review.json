@@ -1,0 +1,38 @@
+{
+  "result": "PACKAGED_INTEGRATED_VISUALLY_REVIEWED",
+  "views": [
+    {
+      "view": "shore_float",
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-shallow-blend-review-1\\shore_float.png",
+      "sha256": "9868ce584958237982a28507bedca6be2ba9fbc40c3bc65d61e894d7082ad3de",
+      "observation": "Opened full1600x900 original: pale dry sand grades into translucent sandy shallows with visible stones and caustics. The narrow waterline transition is softened; camp, wooded cliff edge and barrel jetty remain. Deeper diagonal bank shape still reads on the left and is not claimed fixed."
+    },
+    {
+      "view": "bank_left",
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-shallow-blend-review-1\\bank_left.png",
+      "sha256": "c5c09b8698b217769339fbda38390392aaeba96b6753beef4ce269ee5adff202",
+      "observation": "Opened full1600x900 original: textured shoreline, rickety plank ends, barrels and fenders remain. Strong reflected caustic pattern remains on enclosing cliffs and the arch exit is visible. Beach slope/deeper green boundary persists. A still cannot prove animation or route clearance."
+    },
+    {
+      "view": "bank_overhead",
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-shallow-blend-review-1\\bank_overhead.png",
+      "sha256": "58e764cf816f2a5310967376c3b8b1ab522a1bf955d4dd9f83e4c0da7a77c965",
+      "observation": "Opened full1600x900 original: shallow sand-to-teal colour graduation, irregular crescent and short jetty are intact. Dark central pool and jagged dark underwater formations remain conspicuous; this is not complete reference parity or a fix to deeper bank form."
+    },
+    {
+      "view": "home_water",
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-shallow-blend-review-1\\home_water.png",
+      "sha256": "1150d59ccb3407b5897fab632e9a392e364f41e278fa7f477a76a18903c7207a",
+      "observation": "Opened full1600x900 original: home aircraft, pier, shoreline grass, foreground leafy branch and water remain present. Exact world comparison proves no home-scene assignment changed; this still is not an actual flight/control test."
+    }
+  ],
+  "package_sha256": "91fbe53fbdbecb6e67ac7944402d7e7e35ec958aa589af9f696e8335fd2425ca",
+  "decision": "Accept the scoped shallow-waterline blend into current delivery; broader NI-AAA remains incomplete.",
+  "timing": "All2400CSVrows retained and camera-verified. GPUmedians6.9304/10.9076/9.6778/12.6444ms; maximumframes8.0677/12.5095/10.7583/15.1388ms in four stationary samples. No long hitch in these samples does not resolve priorH173runtime hitch or current editor188.81ms outlier. No stereo/90Hz acceptance.",
+  "limitations": [
+    "Stationary monoscopic images, not continuous motion or actual flight/taxi/berth.",
+    "Deeper bank/pool appearance remains for integrated review.",
+    "Final user visual approval remains open."
+  ],
+  "whole_goal_accepted": false
+}
