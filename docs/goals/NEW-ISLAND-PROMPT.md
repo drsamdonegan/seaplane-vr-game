@@ -1,31 +1,33 @@
 # Resume NI-AAA
 Read CLAUDE.md, goal and GAME-STATE.
 
-**AAA163 - shore edge causes isolated; explicit submerged junction reconstruction NEXT.**
-H163=artifacts/islands/island_02/shore-edge-diagnosis-v001; parent897cec30.
-PROGRESS: fresh canonical625world/WaterFacet01 inspected. Twelve native2038x788
-comparisons opened: arch mouth/passage/beach with Original, NoLocalRadiance01,
-NoRefraction01 and WaterHidden. All48warmup/final actual poses/rotations/FOV verified.
-Refraction neutralization retains edges; removing local reflection/direct sunlight
-changes brightness but retains steep banks. Water-hidden views expose vertical
-arch cuts/folded-looking basal geometry. Terrain depth colour/caustics remain active,
-so this is not neutral shape proof. Read REVIEW.md before any new candidate.
-Two diagnostic materials/four packages compile0errors, saved UNASSIGNED. Never
-promote these controls. No production material/geometry/save/cook change. Native
-10292 restored/reloaded complete625world, exited normally; noowners/8000/9876.
-Client session-termination warning followed successful close; actual exit verified.
-All142raw evidence files archived/member-rehashed. Map1a1251f9/BuiltData148e438f/
-sourcebbca346d/24productionpackages/19unrelated/31external/2selectors/51payload
-files exact. H160canonical and current water-facet-1 remain selected.
-Coarse15newboundary edges are ALL from five removed zero-area study triangles;
-not proof of holes in production. Do not treat old coarse topology as full-source
-findings. Existing overhead timing localized: RenderThread/EventWait90.0105ms row255,
-GPU/basepass spike256; GameThread/EventWait93.0835ms256. Pending texture data/level
-loads0, loaded100percent. Waited task/cause still unknown; no pacing/VR90 claim.
-NEXT one new continuous submerged arch-foot patch built from explicit wall/bed
-boundary curves through Blender MCP. Inspect current cross-sections first; do not
-repeat fairing/radial erosion/cover rocks/terraces. Preserve dry>=-.25m, whole faces
-touching22.6m corridor and external crop boundary. Prove joins/orientation/no folds,
-then neutral shape and matched water-on views BEFORE dense terrain/atlas/LOD work.
-Keep beach-bank issue separate and closed AAA133/147/149/152 lessons intact.
-User visual approval, played route/berth/escape and stereo remain open. NI-AAA ACTIVE.
+**AAA164 - arch-foot shape rebuilt; coarse material continuity NEXT.**
+H164=artifacts/islands/island_02/arch-junction-rebuild-v001; parent6e288a7a.
+PROGRESS: current full ShoreGrade01 inspected via Blender MCP. New ArchJunction01
+(ded4049f) retains coarse control and reconstructs right submerged foot from119fixed
+boundary vertices,737newpoints/1591newfaces replacing1343faces. Thin-plate boundary
+interpolation plus constrained triangulation, not old fairing/radial erosion. Dry
+wholefaces z>=-.25m, wholefaces touching22.6m corridor and all outside faces exact;
+no new boundary/nonmanifold edges. Valid chart, no nonadjacent BVH overlap candidates;
+shared-vertex pairs skipped, no universal solid/collision claim. Four neutral views
+opened; new shape rounds old ridge. Masterbbca346d and prior coarse source unchanged.
+Two meshes+five importer materials explicitly saved UNASSIGNED. Native oriented
+triangle/semantic sections pass .01cm;22,213/22,461faces. Six2038x788water-on views
+opened. New ordinary material view has serrated bright boundary. Two further matched
+uniform-rock diagnostics remove that edge and show rounder geometry than control.
+All32warmup/final poses/rotations/FOV verified. Read REVIEW.md. Uniform override is
+only diagnostic, never promote. Candidate nearest-face material transfer creates
+66internal material edges; UVs transferred, vertex colours NOT copied. Actual shader/
+attribute contribution needs inspection. Cropped terrain/reflection artifacts limit
+whole-scene judgment; moving water/caustic phase notlocked. Not fullsource acceptance.
+Native25720/4916 restored/reloaded625world and exited normally; Blender4676closed.
+Both client warnings followed successfulQUIT; actual absence/cleanlogs verified.
+Raw native+source evidence archived/member-rehashed; production map1a1251f9,
+BuiltData148e438f,sourcebbca346d,24packages,19unrelated/31external/2selectors/51payload
+files exact. H160/current water-facet-1 remains selected. No production change/cook.
+NEXT inspect rock/seabed shader inputs and source attributes; one localized continuous
+material blend for this coarse junction, preserving dry appearance and currentwater.
+Recheckdown/inside only after correction; no geometry/fairing/foam/cover-rock sweep.
+Qualify coarse material continuity BEFORE dense terrain/atlas/LOD/collision work.
+Keep beach issue separate and closedAAA133/147/149/152 lessons. User approval,played
+route/berth/escape and stereo/performance remain open; full NI-AAA ACTIVE.
