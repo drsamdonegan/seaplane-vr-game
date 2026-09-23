@@ -1,0 +1,497 @@
+{
+  "result": "PACKAGED_FIXED_CAMERA_METRICS_VERIFIED",
+  "run": "runtime-water-facet-review-1",
+  "map_sha256": "1a1251f9719b23b47f6a6419921d188e6b9ad18be2e659994c28f80930a2551f",
+  "package_sha256": "580d65a72013228646a92e5e7827edf545c035d7b4676ae93e54c23bff49abe4",
+  "views": [
+    {
+      "view": {
+        "name": "sun_patch",
+        "local": {
+          "position": [
+            14,
+            163,
+            2.4
+          ],
+          "target": [
+            11.860749133416528,
+            163.3056072666548,
+            0
+          ]
+        },
+        "position_cm": [
+          244900.0,
+          324200.0,
+          240.0
+        ],
+        "rotation_deg": [
+          -48.000000000002466,
+          135.00000000000546,
+          0
+        ],
+        "camera_command": "ke DebugCameraController SetInitialLocationAndRotation (X=244900.000000,Y=324200.000000,Z=240.000000) (Pitch=-48.000000,Yaw=135.000000,Roll=0)",
+        "warmup_frames": 280,
+        "csv_frames": 600
+      },
+      "effective_rotation_deg": [
+        -48.000000000002466,
+        135.00000000000546,
+        0
+      ],
+      "frames": 600,
+      "csv_sha256": "db87c14616bb33409d08c4e1828683b9d9daf995e26ff3fcb5829a4291abedbb",
+      "statistics": {
+        "FrameTime": {
+          "median": 4.9547,
+          "p95": 8.7202,
+          "maximum": 9.6284
+        },
+        "GameThreadTime": {
+          "median": 2.17785,
+          "p95": 2.4408,
+          "maximum": 3.5126
+        },
+        "RenderThreadTime": {
+          "median": 1.4162,
+          "p95": 6.4204,
+          "maximum": 9.954
+        },
+        "GPUTime": {
+          "median": 4.7422,
+          "p95": 4.82,
+          "maximum": 5.0811
+        },
+        "GPU/Basepass": {
+          "median": 1.2606,
+          "p95": 1.2862,
+          "maximum": 1.6107
+        },
+        "GPU/ShadowDepths": {
+          "median": 1.2503,
+          "p95": 1.2718,
+          "maximum": 1.5985
+        },
+        "GPU/ShadowProjection": {
+          "median": 0.0931,
+          "p95": 0.1229,
+          "maximum": 0.128
+        },
+        "GPU/Translucency": {
+          "median": 0.7741,
+          "p95": 0.7936,
+          "maximum": 0.811
+        },
+        "GPU/Postprocessing": {
+          "median": 0.1178,
+          "p95": 0.1249,
+          "maximum": 0.4167
+        },
+        "RHI/DrawCalls": {
+          "median": 154.0,
+          "p95": 154.0,
+          "maximum": 154.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 2365.4453,
+          "p95": 2365.4453,
+          "maximum": 2365.4453
+        },
+        "TextureStreaming/DesiredDataLoadedPercent": {
+          "median": 100.0,
+          "p95": 100.0,
+          "maximum": 100.0
+        },
+        "PhysicalUsedMB": {
+          "median": 2830.9258,
+          "p95": 2833.9531,
+          "maximum": 2834.3945
+        }
+      },
+      "shots": {
+        "sun_patch.png": {
+          "sha256": "b05668d2a8aca8232d9bb40743b037b04bd272f58415059c546f576e21643006",
+          "size": [
+            1600,
+            900
+          ]
+        },
+        "sun_patch-camera-proof.png": {
+          "sha256": "c8dd58da0ee8a39a973686a68507288c69120c1b0109452112e38c58ed57076b",
+          "size": [
+            1600,
+            900
+          ]
+        }
+      }
+    },
+    {
+      "view": {
+        "name": "float_water",
+        "local": {
+          "position": [
+            0,
+            143,
+            2.4
+          ],
+          "target": [
+            0,
+            230,
+            5
+          ]
+        },
+        "position_cm": [
+          242580.0,
+          323440.0,
+          240.0
+        ],
+        "rotation_deg": [
+          1.7117781790525946,
+          53.13010235415598,
+          0
+        ],
+        "camera_command": "ke DebugCameraController SetInitialLocationAndRotation (X=242580.000000,Y=323440.000000,Z=240.000000) (Pitch=1.711778,Yaw=53.130102,Roll=0)",
+        "warmup_frames": 280,
+        "csv_frames": 600
+      },
+      "effective_rotation_deg": [
+        1.7117781790525946,
+        53.13010235415598,
+        0
+      ],
+      "frames": 600,
+      "csv_sha256": "32a27085a5c9006076f174d411e611b964df2e8034129610a8b7f8c58da65eed",
+      "statistics": {
+        "FrameTime": {
+          "median": 9.737549999999999,
+          "p95": 10.1341,
+          "maximum": 11.3433
+        },
+        "GameThreadTime": {
+          "median": 1.656,
+          "p95": 1.892,
+          "maximum": 2.1696
+        },
+        "RenderThreadTime": {
+          "median": 2.30375,
+          "p95": 2.6428,
+          "maximum": 3.27
+        },
+        "GPUTime": {
+          "median": 9.722349999999999,
+          "p95": 9.8345,
+          "maximum": 11.1514
+        },
+        "GPU/Basepass": {
+          "median": 5.6284,
+          "p95": 5.6955,
+          "maximum": 5.9842
+        },
+        "GPU/ShadowDepths": {
+          "median": 1.791,
+          "p95": 1.8104,
+          "maximum": 2.5938
+        },
+        "GPU/ShadowProjection": {
+          "median": 0.0993,
+          "p95": 0.1024,
+          "maximum": 0.1341
+        },
+        "GPU/Translucency": {
+          "median": 0.4219,
+          "p95": 0.4648,
+          "maximum": 0.4711
+        },
+        "GPU/Postprocessing": {
+          "median": 0.14245,
+          "p95": 0.1517,
+          "maximum": 0.1588
+        },
+        "RHI/DrawCalls": {
+          "median": 467.0,
+          "p95": 470.0,
+          "maximum": 472.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 2366.6328,
+          "p95": 2366.6328,
+          "maximum": 2366.6328
+        },
+        "TextureStreaming/DesiredDataLoadedPercent": {
+          "median": 100.0,
+          "p95": 100.0,
+          "maximum": 100.0
+        },
+        "PhysicalUsedMB": {
+          "median": 2814.2109,
+          "p95": 2822.0078,
+          "maximum": 2824.8906
+        }
+      },
+      "shots": {
+        "float_water.png": {
+          "sha256": "cebe88f51591cdad419076ef362590a6be49776ba3659760cc7979a037c0fe09",
+          "size": [
+            1600,
+            900
+          ]
+        },
+        "float_water-camera-proof.png": {
+          "sha256": "88e080b3a64ff2cb41373746ff8f610ec8dcb15252f930fdcee915963c2e0199",
+          "size": [
+            1600,
+            900
+          ]
+        }
+      }
+    },
+    {
+      "view": {
+        "name": "arch_passage",
+        "local": {
+          "position": [
+            0,
+            71,
+            2.6
+          ],
+          "target": [
+            0,
+            185,
+            12
+          ]
+        },
+        "position_cm": [
+          238260.0,
+          317680.0,
+          260.0
+        ],
+        "rotation_deg": [
+          4.713725240878142,
+          53.13010235415598,
+          0
+        ],
+        "camera_command": "ke DebugCameraController SetInitialLocationAndRotation (X=238260.000000,Y=317680.000000,Z=260.000000) (Pitch=4.713725,Yaw=53.130102,Roll=0)",
+        "warmup_frames": 280,
+        "csv_frames": 600
+      },
+      "effective_rotation_deg": [
+        4.713725240878142,
+        53.13010235415598,
+        0
+      ],
+      "frames": 600,
+      "csv_sha256": "b11dd8b4f76b3069bba7b3ec6017d41eaf144c018f5b786ec130df3f631ddefa",
+      "statistics": {
+        "FrameTime": {
+          "median": 10.72865,
+          "p95": 11.0435,
+          "maximum": 11.9341
+        },
+        "GameThreadTime": {
+          "median": 1.2559,
+          "p95": 1.7311,
+          "maximum": 2.2258
+        },
+        "RenderThreadTime": {
+          "median": 2.6018,
+          "p95": 3.48,
+          "maximum": 8.2749
+        },
+        "GPUTime": {
+          "median": 10.7244,
+          "p95": 10.8267,
+          "maximum": 11.1042
+        },
+        "GPU/Basepass": {
+          "median": 5.41955,
+          "p95": 5.4907,
+          "maximum": 5.8194
+        },
+        "GPU/ShadowDepths": {
+          "median": 2.6624,
+          "p95": 2.6932,
+          "maximum": 3.1509
+        },
+        "GPU/ShadowProjection": {
+          "median": 0.0901,
+          "p95": 0.0932,
+          "maximum": 0.0973
+        },
+        "GPU/Translucency": {
+          "median": 0.37205,
+          "p95": 0.4015,
+          "maximum": 0.4076
+        },
+        "GPU/Postprocessing": {
+          "median": 0.1208,
+          "p95": 0.1259,
+          "maximum": 0.132
+        },
+        "RHI/DrawCalls": {
+          "median": 542.0,
+          "p95": 545.0,
+          "maximum": 546.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 2366.6328,
+          "p95": 2366.6328,
+          "maximum": 2366.6328
+        },
+        "TextureStreaming/DesiredDataLoadedPercent": {
+          "median": 100.0,
+          "p95": 100.0,
+          "maximum": 100.0
+        },
+        "PhysicalUsedMB": {
+          "median": 2867.0742,
+          "p95": 2867.6406,
+          "maximum": 2867.6602
+        }
+      },
+      "shots": {
+        "arch_passage.png": {
+          "sha256": "733506c1348a2b3729a801e53b47605fc1dded4c4f20338b13e7548d131762af",
+          "size": [
+            1600,
+            900
+          ]
+        },
+        "arch_passage-camera-proof.png": {
+          "sha256": "24b214f72b8351e74798a3a13230a5d2cb8cd2946dcb31f40056f2a7f6fc47d2",
+          "size": [
+            1600,
+            900
+          ]
+        }
+      }
+    },
+    {
+      "view": {
+        "name": "home_water",
+        "local": {
+          "position": [
+            141.0,
+            -3988.0,
+            2.9
+          ],
+          "target": [
+            52.30716231896891,
+            -4006.641850565837,
+            -39.36182617406995
+          ]
+        },
+        "position_cm": [
+          6000,
+          -15500,
+          290
+        ],
+        "rotation_deg": [
+          -25,
+          155,
+          0
+        ],
+        "camera_command": "ke DebugCameraController SetInitialLocationAndRotation (X=6000.000000,Y=-15500.000000,Z=290.000000) (Pitch=-25.000000,Yaw=155.000000,Roll=0)",
+        "warmup_frames": 280,
+        "csv_frames": 600
+      },
+      "effective_rotation_deg": [
+        -25,
+        155,
+        0
+      ],
+      "frames": 600,
+      "csv_sha256": "5b314a60650c435a4e75f750ac6f9e18dfb261ae0fddd8c848ce00e94a269a28",
+      "statistics": {
+        "FrameTime": {
+          "median": 12.6098,
+          "p95": 13.8616,
+          "maximum": 14.8092
+        },
+        "GameThreadTime": {
+          "median": 1.0991,
+          "p95": 1.6513,
+          "maximum": 2.0878
+        },
+        "RenderThreadTime": {
+          "median": 2.71265,
+          "p95": 3.9414,
+          "maximum": 5.0638
+        },
+        "GPUTime": {
+          "median": 12.5726,
+          "p95": 13.8045,
+          "maximum": 14.9842
+        },
+        "GPU/Basepass": {
+          "median": 6.0068,
+          "p95": 6.0559,
+          "maximum": 7.2182
+        },
+        "GPU/ShadowDepths": {
+          "median": 3.1641,
+          "p95": 4.4493,
+          "maximum": 5.6146
+        },
+        "GPU/ShadowProjection": {
+          "median": 0.0963,
+          "p95": 0.0983,
+          "maximum": 0.1055
+        },
+        "GPU/Translucency": {
+          "median": 0.1607,
+          "p95": 0.1629,
+          "maximum": 0.1658
+        },
+        "GPU/Postprocessing": {
+          "median": 0.126,
+          "p95": 0.128,
+          "maximum": 0.1311
+        },
+        "RHI/DrawCalls": {
+          "median": 968.0,
+          "p95": 970.0,
+          "maximum": 972.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 2485.1328,
+          "p95": 2485.1328,
+          "maximum": 2485.1328
+        },
+        "TextureStreaming/DesiredDataLoadedPercent": {
+          "median": 100.0,
+          "p95": 100.0,
+          "maximum": 100.0
+        },
+        "PhysicalUsedMB": {
+          "median": 2635.6406,
+          "p95": 2871.6875,
+          "maximum": 2871.7773
+        }
+      },
+      "shots": {
+        "home_water.png": {
+          "sha256": "e531caee3602125b152d53fa4bb587e8ca96e96e144a6ce526aec25949bb8e1f",
+          "size": [
+            1600,
+            900
+          ]
+        },
+        "home_water-camera-proof.png": {
+          "sha256": "19b35b7871e52e3ead5e2d2b936da794c6508ae34e7606b960b3defa0de27b84",
+          "size": [
+            1600,
+            900
+          ]
+        }
+      }
+    }
+  ],
+  "scope": "600 frames per stationary diagnostic camera, 1600x900 monoscopic D3D11/SM5 on RTX3070. Native CSV confirms actual view pose. Deferred commands/logging may affect frame/CPU times; no input/flight/VR/90Hz acceptance.",
+  "whole_goal_accepted": false,
+  "camera_limits": {
+    "source": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Engine\\Private\\PlayerCameraManager.cpp",
+    "sha256": "ae94342b186f6c78f7bcff3f25f6cf1d1e243f700d049110ca2712e4dfec9911",
+    "pitch_min": -89.9,
+    "pitch_max": 89.9,
+    "scope": "Engine debug-camera pitch clamp; requested pose is retained separately. All600actual forward vectors must match effective pose within original .001 tolerance."
+  }
+}
