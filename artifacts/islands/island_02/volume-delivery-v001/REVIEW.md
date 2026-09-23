@@ -1,0 +1,15 @@
+# AAA173: deliver coherent entrance water
+
+The qualified H172 CoherentVolume01 material is saved in the production map. An independent full-world comparison found exactly two changed properties: GEN_Sea slot0 effective material and its override. All625 actors otherwise match H170, including cliffs, flowing caustics, geometry, collision, vegetation and jetty. BuiltData is unchanged. The previous map is retained as a rollback.
+
+Both native editors verified the full graph3fd9bf25, instance parameters and all11 explicit texture fields. The promoted map saved and reopened exactly, and fresh editor12952 verified the new canonical world. Four native captures checked actual pose and FOV; the final original2038x788 image was opened. The submerged arch support and branching light remain visible through the water, with a continuous rounded join. Both editors exited normally. Client session-termination warnings followed successful native QUIT and were checked against actual process exits.
+
+The material uses the same entrance-local measured refracted depth for volume colour, scattering and illumination weighting. Original opacity/reflection/refraction/normals and all textures remain unchanged; outside the entrance mask the original outputs remain exact. H172 retains controls,25 stationary images,40 sparse motion captures and12 ABBA profiles. Its two multi-second CSV-start stalls remain recorded and localized to capture initialization; no continuous motion or90Hz claim.
+
+The native Development build completed with exit0. All659 selected scene/graph dependencies were found in the cook and IoStore response. Native warnings are preserved in build-warning-review.json. Full source/cook/stage/archive inventories were reverified after the packaged run.
+
+Four actual1600x900 packaged originals were opened (inside, down, entrance_taxi, home_water). Detailed observations are in runtime-visual-review.json. The straight water rectangle is absent in these views, while submerged rock, caustic light and the home setting remain visible. All2400 CSV rows matched the requested camera positions/directions. GPU medians: inside 9.49ms; down 13.48ms; entrance_taxi 9.88ms; home_water 12.64ms. These stationary monoscopicD3D11 checks do not establish90Hz or headset performance. Down-view row525 contains a595.09ms frame (583.67ms GameThread), followed by rows526/527 GPU561.63ms. Cause remains unproven; this is a non-row0 runtime hitch and cannot be attributed to the prior editor CSV-initialization finding. All rows are retained. Player/aircraft/gangway and airborne rival startup passed; flight/combat interactions were not exercised.
+
+Both launchers select D:\SeaplaneVR-Builds\new-island-coherent-volume-1\archive\Windows. The previous51payload archive is intact. All19unrelated and31external files plus prior/current/candidate asset pins were preserved. All80 raw evidence members were archived and rehashed. Both editors and build/runtime processes exited normally.
+
+The remaining beach-bank appearance, user visual review, played route and stereo verification stay open under NI-AAA. The accepted cliff light and compact navigable island are preserved.

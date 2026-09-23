@@ -12,30 +12,35 @@ Headset handling remains for physical playtest. All owners released.
 
 Updated 2026-09-23. **NI-AAA priority: flowing cliff light delivered; current preview and beach review recorded.**
 
-**AAA172 - coherent entrance illumination QUALIFIED; playable integration NEXT.**
-H172=artifacts/islands/island_02/arch-transmission-v001; parent44b073eb. PROGRESS.
-Read REVIEW.md/candidate-status.json. CoherentVolume01 graph3fd9bf25 saved UNASSIGNED;
-twoCustom expressions+oneMeasuredinput; exact11textures/parameters/reflection flags.
-Fresh native14788 graph/assets verified. Final compile0errors; temporary missing-input
-warning during wiring resolved. Full-opacity control retains rectangle; zero-volume
-removes it. Candidate uses coherent entrance-local measured depth for volume colour/
-scattering/weighting. Original opacity/reflection/refraction/normals/cliffs/caustics exact.
-25stationary originals opened; all100warmup/final poses/rotations/FOV passed. Rectangle
-absent; submerged foot retained. Wider entrance/overhead/beach/home checked. Existing
-beach-bank edge remains.40motioncaptures/420callbackposes verified;40sheet+3originals
-reviewed, maxsamplegap1.2252s. Not continuous video/played/stereo acceptance.
-12ABBAprofiles/all2880rows: GPUmedian deltas+.0069/-.018875/+.050175ms. Two row0
-5.55s/10.02s frame spikes localized to same-frame CSV CaptureStarting->started gaps
-5.534s/9.999s; exact initializer sub-operation unknown. No pacing/90Hz claim.
-All3editors9308/14028/14788 restored/reloaded625world and closed normally; noowners.
-All 381 rawmembers archived/rehashed. H170 map7566bdb0/BuiltData148e438f/source
-9d67657d/30packages,19unrelated/31external/2selectors/51payload exact.6newpackages
-unassigned; never promote OpaqueLocal01/NoVolumeLocal01. Source/canonical stays H170.
-Both launchers still new-island-arch-continuity-1; no map promotion/cook in this study.
-NEXT promote exactCoherentVolume01, save/reopen, package, native current-package
-inside/down/entrance/home checks, then launcher selection. Reuse established water
-delivery flow; no repeated opacity/cubemap/geometry sweep. Keep profiler limits.
-FullNI-AAA ACTIVE: playable integration, beach, user review, played route and stereo.
+**AAA173 - coherent entrance water delivered in the playable build.**
+H173=artifacts/islands/island_02/volume-delivery-v001; parent54ca09ff. PROGRESS.
+H173 production-manifest.json / production-world.json.gz own current authority.
+Map278cd52302456a5b94c515777e3463b72899e4df11f7d0459dab7e268769d0c9; BuiltData148e438f and H168source9d67657d exact.
+Native25288 changed ONLY GEN_Sea material slot0 to qualified H172 CoherentVolume01,
+saved/reopened625world. Independent full-world diff confirms only effective/override
+material fields changed; geometry/collision/cliffs/caustics/1757plants/jetty exact.
+Fresh12952 verified whole world, graph3fd9bf25, instance parameters and11texturefields.
+Four2038x788 native captures checked pose/FOV; final original opened. Both editors
+closed normally.30 selected packages; rollback retains H170map7566bdb0.
+New Development build new-island-coherent-volume-1 completed exit0; warning details
+in build-warning-review.json. All659 required dependencies included.
+Runtime-coherent-volume-review-1 exited0; inside/down/entrance_taxi/home_water originals
+opened, all2400CSVrows actual poses verified; startup player/aircraft/gangway/rival pass.
+GPUmedians: inside 9.49ms; down 13.48ms; entrance_taxi 9.88ms; home_water 12.64ms. Down row525Frame595.09ms/GameThread583.67ms; following
+rows526/527GPU561.63ms retained, cause unresolved. No played/stereo/pacing/90Hz claim.
+Arch water rectangle absent in reviewed current-package views; submerged rounded foot,
+flowing cliff light and home appearance retained. Full findings runtime-visual-review.json.
+Fullsource/cook/stage/archive reverified after runtime. Both launchers select
+D:\SeaplaneVR-Builds\new-island-coherent-volume-1\archive\Windows.
+Receipt6d06d132fc3ca075d1f75d9b8c9e8ceceabb1f204239765b85e8c2916161882b. Old51payloadfiles/source retained;19unrelated/31external
+and prior/current/candidate assets exact. Only two launcher selectors changed externally.
+All80 raw evidence members archived/rehashed. Read REVIEW.md and STATE.json.
+H17225stationary/40sparsemotion/12ABBA qualification retained; CSV-start stalls localized
+but exact initializer sub-operation unresolved. No continuous-motion/pacing acceptance.
+ShoreDistance_V1Trial moved byte-identically to D junction; storage-offload.json.
+All editor/build/runtime owners closed. Full NI-AAA ACTIVE: NEXT separate beach-bank
+appearance pass from current H173 build, preserve delivered water/cliffs/light/clearance.
+User visual review, played arrival/taxi/berth/escape and stereo remain open.
 
 
 **AAA164 - arch-foot shape rebuilt; coarse material continuity NEXT.**
