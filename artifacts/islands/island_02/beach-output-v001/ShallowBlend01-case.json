@@ -1,0 +1,7 @@
+{
+  "changes": {
+    "MaterialExpressionCustom_3": "float2 delta=P.xy-float2(234000,312000);float2 beachLocal=float2(.8*delta.x-.6*delta.y,.6*delta.x+.8*delta.y);float beachMask=1-smoothstep(0.65,1.0,length((beachLocal-float2(0,23200))/float2(7500,5500)));float shallowFade=1-smoothstep(0.0,180.0,max(-P.z,0.0));float shoreIrradiance=lerp(.38,1.0,beachMask*shallowFade);\nreturn G*shoreIrradiance*exp(-max(-P.z,0)/float3(280,850,1250));",
+    "MaterialExpressionCustom_18": "float2 delta=P.xy-float2(234000,312000);float2 beachLocal=float2(.8*delta.x-.6*delta.y,.6*delta.x+.8*delta.y);float beachMask=1-smoothstep(0.65,1.0,length((beachLocal-float2(0,23200))/float2(7500,5500)));float shallowFade=1-smoothstep(0.0,180.0,max(-P.z,0.0));float shoreIrradiance=lerp(.38,1.0,beachMask*shallowFade);\nreturn lerp(Fine*2.45*float3(1.16,1.065,.89),C,W)*shoreIrradiance*exp(-max(-P.z,0)/float3(280,850,1250));"
+  },
+  "scope": "Only submerged irradiance coefficient within soft beach ellipse; smooth depth taper to unchanged .38 at180cm. No dry node path, deep tint450cm, absorption colour, normal, water, geometry or cliff change."
+}

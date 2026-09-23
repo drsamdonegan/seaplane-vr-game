@@ -1,0 +1,15 @@
+{
+  "result": "EXPLICIT_OUTPUT_DIAGNOSTICS_VALID",
+  "images_opened": 8,
+  "conclusions": [
+    "BaseOnly01 removes directional beach shading while retaining broad shoreline darkening, so material base colour is a contributor.",
+    "NeutralLit01 retains normals/roughness/scene lighting, replaces base with0.5 and emissive0; the broad dark shoreline strip is absent.",
+    "AmbientOnly01 is black on dry sand and fades into submerged colour, consistent with its30..180cm depth mask.",
+    "These controls implicate the base-colour/depth blend; they do not establish all geometry or lighting is correct."
+  ],
+  "next_candidate": "ShallowBlend01: replace abrupt .38 shallow irradiance factor with a beach-local smooth taper to the existing factor at180cm depth.",
+  "limitations": [
+    "Water hidden; normal water-on candidate comparisons required.",
+    "No motion, native performance or final user acceptance claim."
+  ]
+}

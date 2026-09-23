@@ -12,33 +12,34 @@ Headset handling remains for physical playtest. All owners released.
 
 Updated 2026-09-23. **NI-AAA priority: flowing cliff light delivered; current preview and beach review recorded.**
 
-**AAA174 - beach-bank controls reviewed; wet-sand candidate rejected.**
-H174=artifacts/islands/island_02/beach-bank-v001; parent73115f2f. PROGRESS.
-Production remains H173 map278cd523/BuiltData148e438f/30packages,625world,
-CoherentVolume01 water and both new-island-coherent-volume-1 launchers.
-Read REVIEW.md.25native2038x788 finals opened;100warmup/final poses/FOV verified.
-WaterHidden retains broad dark shoreline strip. Three-view Original/NoWet/
-ShoreWash01 and two-view Original/NoCavity/NoContactAO do not convincingly fix it.
-ShoreWash01 changes only4wet scalars; saved UNASSIGNED, REJECTED for delivery.
-Diagnostic MIDs are transient and must never ship. No parent shader/source change.
-Beach graph34d10774 and full parameters/textures verified; source sand alpha1
-across surveyed region agrees with lack of cavity response. Read-only crop/profile
-survey is NOT new source/native geometry proof; peripheral crop hits can beunderside.
-Final supposed UnlitHidden captures still show directional lighting: INVALID unlit
-isolation. Do not infer cause or repeat console-viewmode method withoutoutputproof.
-Native21988/1588/11236/23804 restored/reloaded canonical625world, exitednormally.
-Noowners/8000/9876 remain. First fourth-session call precededserverreadiness;
-retry sameowner succeeded. Clientclosewarnings followed verifiednormalexits.
-All312rawfiles archived/member-rehashed.69pins/19unrelated/31external/2selectors/
-30packages/source9d67657d/all51payloadfiles exact. No production edit/save/cook.
-H173manifest/world and package6d06d132 remain canonical; prior-delivery-state.md
-retains its full details. No Blender launched. Full NI-AAA ACTIVE.
-NEXT verify a bounded material-output diagnostic for basecolour/emissive/normals
-at two bank views; CaptureViewport unlit command did not establish unlit output.
-Investigate submerged irradiance/ambient depth transition versus scene lighting
-before one localized correction. Preserve H143450cm depth balance, H173water,
-cliff light and dry cliffs. No repeat wet/cavity/AO sweeps or broad terrainfairing.
-Current non-row0 runtime hitch, user review, playedroute and stereo exits remainopen.
+**AAA175 - shallow beach colour blend improved; GPU tail needs follow-up.**
+H175=artifacts/islands/island_02/beach-output-v001; parentd31b6be7. PROGRESS.
+Read REVIEW.md. Explicit unlit base-colour control retains the shoreline band;
+constant-colour lit control removes it. Ambient control confirms30..180cm fade.
+ShallowBlend01 changes ONLY Custom3/18 submerged irradiance within beach ellipse,
+smoothly1.0atwaterline to existing.38at180cm. Dry output/deep tint450/absorption/
+normals/roughness/textures/water/cliff light/geometry/jetty unchanged.
+Graph ba7b1487a139c3fb4264bd3776f3cfa9bfcde1f5b0dc6b3c8a099d0f69c2a6ec. Four parent graphs compile0errors; eightpackages saved.
+ShallowBlend01 is preferred visually, UNASSIGNED. Other three materials are controls;
+never ship them. H174ShoreWash01 remains rejected. No production save/cook.
+23native2038x788finals opened;92actualposes/FOV checked. Three matched normal-water
+views show softer shallow stripe. Fresh nine camera samples over12m retain benefit;
+sparse samples, not continuous/stereo/played proof. Deeper diagonal bank edge remains.
+Pixel instructions2671->2693; vertex357/samplers10 unchanged. Native1920row ABBA:
+median GPU deltas-.0088ms shore/-.0074ms overhead, effectively unchanged. Overhead
+GPU p95 candidate13.51/13.46 vs original12.27/12.32ms; tail unexplained. Basepass
+mean median delta only+.0059ms. All rows/pass distributions retained; no pacing90Hz claim.
+Native15328/6956/15032/15920 restored625world and exitednormally; noowners/listeners.
+Partial BaseOnly MI recovered after inspecting inherited Unlit override-field change;
+all parameters exact.325rawfiles zipped/rehashed;8CSVfiles separately retained.
+69pins/19unrelated/31external/2selectors/30packages/source/all51payloadfiles exact.
+Three native folders moved byte-identically to D junctions; storage-offload.json.
+H173 manifest/world/map278cd523/package6d06d132 and coherent-volume-1 remain current.
+NEXT one longer overhead-only comparison to resolve GPU-tail finding before delivery.
+Retain exact candidate; no speculative shader or wet/cavity/AO sweeps. Then integrate
+ONLY terrain slots1/3 with rollback/save/reopen/fresh/package and beach/home review.
+Preserve H173 water/light and H143 depth balance. Existing runtime hitch, user review,
+deep-bank appearance, played route and stereo remain open. Full NI-AAA ACTIVE.
 
 
 **AAA164 - arch-foot shape rebuilt; coarse material continuity NEXT.**
