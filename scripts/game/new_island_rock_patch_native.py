@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('ARCH_JUNCTION1_'):
+    if mode.startswith('JUNCTION_MATERIAL1_'):
+        sub='arch-junction-material-v001';mode=mode.removeprefix('JUNCTION_MATERIAL1_')
+    elif mode.startswith('ARCH_JUNCTION1_'):
         sub='arch-junction-rebuild-v001';mode=mode.removeprefix('ARCH_JUNCTION1_')
     elif mode.startswith('SHORE_EDGE_DIAG1_'):
         sub='shore-edge-diagnosis-v001';mode=mode.removeprefix('SHORE_EDGE_DIAG1_')
