@@ -1,0 +1,6 @@
+{
+  "result": "PRELAUNCH_PREPARATION_FAILURE_RETAINED",
+  "run": "runtime-aaa162-approach-motion-1",
+  "cause": "Scalar interpolation variable t shadowed the world-transform dictionary. Preparation failed before any camera commands were written. Launch guard refused missing plan; no runtime started.",
+  "resolution": "Renamed interpolation phase, preserve empty first run, prepare distinct approach run2."
+}
