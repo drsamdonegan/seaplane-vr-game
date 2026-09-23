@@ -12,36 +12,36 @@ Headset handling remains for physical playtest. All owners released.
 
 Updated 2026-09-23. **NI-AAA priority: flowing cliff light delivered; current preview and beach review recorded.**
 
-**AAA169 — submerged shader simplified; visual continuity retained and native cost reduced.**
-H169=artifacts/islands/island_02/arch-shader-v001; parentb729be69. This turn PROGRESS.
-Three saved unassigned assets,graph71e2f717. H168source9d67657d/FBXf0270d68/native
-mesh997982fc unchanged;threeLODs3049728/1524864/762432,screens2/1.5/.85.
-Ten inactive dry/above-water branches bypassed via18edges; oldnodecode/properties,
-otheredges andmaterialoutputs/settings exact. Allnativevertices ofslots5/6 atall3LODs
-boundmaxZ-21.816cm,maxlocalY141.915m,noworldpositionoffset;causticrise10..65cm.
-Wetedge minimumratio1.0587,beach normalizeddistance1.6379. SpecializeONLYthese
-slots/mesh/transform; do notreuse onraised/differentgeometry. Normals include-1:
-soffit branch staysactive. No newsource/remesh/export/LOD/collisionchange.
-Allsix2038x788matched nativefinals opened,24camera/FOVchecks pass. Smoothseam,
-rockdetail andcaustics retained. Phasesnotlocked/noexactpixelclaim. Rectangular
-waterreflection andnear-waterfacets remain.40motionframes/405poses,40mcallbackpath;
-captures0..0.9966817,maxgap.476011s,contact/highres20opened. Notplayedtaxi/stereo.
-ABAB600frames/phase: basepass2.0009/1.6907/2.0163/1.6978ms, saving.3102/.3185ms;
-GPU34.4139/34.2075/34.57575/34.28605ms,saving.2064/.2897ms. All2400rowskept.
-Shadows26.7-26.9ms,not90Hzacceptance. No cross-run exactproductioncostclaim.
-Native24528 saved/closed; fresh16708 verifiedgraph+bothinstances+allparameters and
-packagehashes,closednormally.8000/9876absent. OptionalmaterialstatsAPIunavailable;
-initialreadonlyINSPECTfailedbeforemutation, then corrected. RealCSVcostauthority.
-NEXT versionedproductiondelivery ofH168mesh+H169slots5/6, preservingexisting0..4.
-Bindauthoritativesource toH168savedBlenderbundle. UseH160deliverylifecycle: fullworld
-diff,explicitmapsave/reopen,cook/dependencyclosure/startup/runtimeviews,then select
-replacement. Keepcurrentwater-facet-1untilverified. Donotrepeatcompletedremesh/LOD
-work or unchangedcollisiontests; H16864footrays/648archsweeps remain valid evidence.
-H160map1a1251f9/BuiltData148e438f/masterbbca346d,currentpackage580d65a7 unchanged.
-Rawarchived/memberrehashed;24production+35priorstudy/19unrelated/31external/
-2selectors/51payloadfiles preserved. ReadH169REVIEW,preservation andcontinuation.
-FullNI-AAA ACTIVE: deliverthisimprovement,thenreflection/beach,uservisualreview,
-playedarrival/taxi/berth/escape andstereoperformance. No newpackageclaimyet.
+**AAA170 - continuous arch-foot terrain delivered in the playable build.**
+H170=artifacts/islands/island_02/arch-delivery-v001; parent dbc32474. This turn PROGRESS.
+H170 production-manifest.json / production-world.json.gz now own authored authority:
+map 7566bdb07a3183b05fe1445edb24d241218661dfea397d7534d93ccca500caea, BuiltData148e438f unchanged.
+Native20628 saved/reopened625 actors; independent full-world comparison found only
+terrain mesh, effective materials and override-materials changed. Slots0..4 exact;
+wet slots5/6 append the qualified H169 materials. Rollback retains H160 map1a1251f9.
+Source H168 ArchContinuity01.blend9d67657d, FBXf0270d68, native997982fc,
+three LODs3049728/1524864/762432; H169 shader71e2f717.30 selected/default packages.
+Fresh15856 verified the entire scene, import metadata, LODs, graph, parameters and
+explicit texture bindings. Four native frame20 captures passed pose/FOV; final opened.
+Both editors closed normally. Existing flowing cliff light and water retained.
+Build new-island-arch-continuity-1 PASS exit0,0 cook errors/5 warnings (HMD, MCP notice,
+three slow-cache reads). Cook verification contains 659 dependencies.
+Runtime-arch-continuity-review-1 exited0; four original1600x900 images opened and
+all2400 CSV rows verified at actual poses. GPU medians: frame20 11.16 ms; inside 9.53 ms; down 13.54 ms; home_water 12.64 ms.
+Normal player/aircraft/gangway and rival initialization verified. MonoD3D11 only;
+no new played arrival/taxi/berth/escape, stereo or90Hz claim.
+Complete source/cook/stage/archive inventory reverified after runtime. Both launchers
+now select D:\SeaplaneVR-Builds\new-island-arch-continuity-1\archive\Windows.
+Package receipt SHA256 9a99724e410f9ca999d03d932c2d7518d8466284c59f595f19186933a4e26cef.
+Prior51 payload files and old sourcebbca346d preserved;19 unrelated/31 external files,
+all prior/current packages exact. Only two launcher selectors changed externally.
+All 79 raw evidence members archived/rehashed. Read REVIEW.md and STATE.json.
+All native owners closed. H168 collision/LOD/motion and H169 ABAB qualification remain
+linked evidence; no new shape/material study required. Full NI-AAA remains ACTIVE.
+NEXT compare current packaged inside/down views with the references and address the
+remaining water-reflection boundary and beach appearance in one bounded art pass.
+Preserve delivered arch continuity, accepted cliffs, home, caustics and route clearance.
+Final user review and played/stereo acceptance remain open. Heavy outputs stay on D.
 
 
 **AAA164 - arch-foot shape rebuilt; coarse material continuity NEXT.**

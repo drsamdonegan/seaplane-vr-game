@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('ARCH_SHADER1_'):
+    if mode.startswith('ARCH_DELIVERY1_'):
+        sub='arch-delivery-v001';mode=mode.removeprefix('ARCH_DELIVERY1_')
+    elif mode.startswith('ARCH_SHADER1_'):
         sub='arch-shader-v001';mode=mode.removeprefix('ARCH_SHADER1_')
     elif mode.startswith('ARCH_CONTINUITY1_'):
         sub='arch-continuity-v001';mode=mode.removeprefix('ARCH_CONTINUITY1_')

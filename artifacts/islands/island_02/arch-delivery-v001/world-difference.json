@@ -1,0 +1,49 @@
+{
+  "result": "EXACT_TERRAIN_MESH_AND_TWO_APPENDED_MATERIALS_ONLY",
+  "changes": [
+    {
+      "path": "/actors//Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380/components//Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380.StaticMeshComponent0/materials",
+      "before": [
+        "/Game/SeaplaneVR/Islands/Island02/BeachLight_V1Trial/MI_BeachLight01.MI_BeachLight01",
+        "/Game/SeaplaneVR/Islands/Island02/ShoreDepthBalance_V1Trial/MI_DepthBalance01Beach.MI_DepthBalance01Beach",
+        "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_RockyRidge.MI_Island02_RockyRidge",
+        "/Game/SeaplaneVR/Islands/Island02/ShoreDepthBalance_V1Trial/MI_DepthBalance01Beach.MI_DepthBalance01Beach",
+        "/Game/SeaplaneVR/Islands/Island02/ShoreDepthBalance_V1Trial/MI_DepthBalance01Volume.MI_DepthBalance01Volume"
+      ],
+      "after": [
+        "/Game/SeaplaneVR/Islands/Island02/BeachLight_V1Trial/MI_BeachLight01.MI_BeachLight01",
+        "/Game/SeaplaneVR/Islands/Island02/ShoreDepthBalance_V1Trial/MI_DepthBalance01Beach.MI_DepthBalance01Beach",
+        "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_RockyRidge.MI_Island02_RockyRidge",
+        "/Game/SeaplaneVR/Islands/Island02/ShoreDepthBalance_V1Trial/MI_DepthBalance01Beach.MI_DepthBalance01Beach",
+        "/Game/SeaplaneVR/Islands/Island02/ShoreDepthBalance_V1Trial/MI_DepthBalance01Volume.MI_DepthBalance01Volume",
+        "/Game/SeaplaneVR/Islands/Island02/ArchShader_V1Trial/MI_ArchShaderRock01.MI_ArchShaderRock01",
+        "/Game/SeaplaneVR/Islands/Island02/ArchShader_V1Trial/MI_ArchShaderBed01.MI_ArchShaderBed01"
+      ]
+    },
+    {
+      "path": "/actors//Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380/components//Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380.StaticMeshComponent0/mesh",
+      "before": "/Game/SeaplaneVR/Islands/Island02/ShoreDistance_V1Trial/SM_Island02_ShoreGrade01.SM_Island02_ShoreGrade01",
+      "after": "/Game/SeaplaneVR/Islands/Island02/ArchContinuity_V1Trial/SM_Island02_ArchContinuity01.SM_Island02_ArchContinuity01"
+    },
+    {
+      "path": "/actors//Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380/components//Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380.StaticMeshComponent0/override_materials",
+      "before": [
+        "/Game/SeaplaneVR/Islands/Island02/BeachLight_V1Trial/MI_BeachLight01.MI_BeachLight01",
+        "/Game/SeaplaneVR/Islands/Island02/ShoreDepthBalance_V1Trial/MI_DepthBalance01Beach.MI_DepthBalance01Beach",
+        null,
+        "/Game/SeaplaneVR/Islands/Island02/ShoreDepthBalance_V1Trial/MI_DepthBalance01Beach.MI_DepthBalance01Beach",
+        "/Game/SeaplaneVR/Islands/Island02/ShoreDepthBalance_V1Trial/MI_DepthBalance01Volume.MI_DepthBalance01Volume"
+      ],
+      "after": [
+        "/Game/SeaplaneVR/Islands/Island02/BeachLight_V1Trial/MI_BeachLight01.MI_BeachLight01",
+        "/Game/SeaplaneVR/Islands/Island02/ShoreDepthBalance_V1Trial/MI_DepthBalance01Beach.MI_DepthBalance01Beach",
+        null,
+        "/Game/SeaplaneVR/Islands/Island02/ShoreDepthBalance_V1Trial/MI_DepthBalance01Beach.MI_DepthBalance01Beach",
+        "/Game/SeaplaneVR/Islands/Island02/ShoreDepthBalance_V1Trial/MI_DepthBalance01Volume.MI_DepthBalance01Volume",
+        "/Game/SeaplaneVR/Islands/Island02/ArchShader_V1Trial/MI_ArchShaderRock01.MI_ArchShaderRock01",
+        "/Game/SeaplaneVR/Islands/Island02/ArchShader_V1Trial/MI_ArchShaderBed01.MI_ArchShaderBed01"
+      ]
+    }
+  ],
+  "actors": 625
+}
