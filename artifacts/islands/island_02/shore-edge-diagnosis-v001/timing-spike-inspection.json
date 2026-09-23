@@ -1,0 +1,116 @@
+{
+  "result": "EXISTING_TIMING_SPIKE_LOCALIZED_NOT_EXPLAINED",
+  "source": "gates\\journey-package\\runtime-aaa162-integrated-stills-1\\User\\Saved\\Profiling\\CSV\\runtime-aaa162-integrated-stills-1-lagoon_overhead.csv",
+  "source_sha256": "f00573467dd57e1152b43a313d55f6a849ec8f43047785ee61b528945bdb863b",
+  "row_indices": [
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259
+  ],
+  "values": {
+    "FrameTime": [
+      10.5631,
+      11.0497,
+      11.0116,
+      10.9532,
+      97.1314,
+      8.9197,
+      10.9308
+    ],
+    "GPUTime": [
+      10.8636,
+      10.8678,
+      10.8678,
+      95.8249,
+      10.6476,
+      10.6629,
+      10.7203
+    ],
+    "RenderThreadTime": [
+      3.6487,
+      3.7701,
+      3.8506,
+      92.9919,
+      3.3399,
+      3.7246,
+      3.5097
+    ],
+    "GPU/Basepass": [
+      4.779,
+      4.7258,
+      4.7329,
+      89.7403,
+      4.6715,
+      4.607,
+      4.7012
+    ],
+    "Exclusive/RenderThread/EventWait": [
+      0.0679,
+      0.0654,
+      90.0105,
+      0.0497,
+      0.9433,
+      0.7093,
+      0.0511
+    ],
+    "Exclusive/GameThread/EventWait": [
+      7.3959,
+      7.2376,
+      7.2957,
+      93.0835,
+      4.9621,
+      7.2801,
+      6.4748
+    ],
+    "Exclusive/GameThread/RenderAssetStreaming": [
+      0.0167,
+      0.0168,
+      0.0171,
+      0.0251,
+      0.0177,
+      0.0184,
+      0.018
+    ],
+    "TextureStreaming/PendingStreamInData": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "TextureStreaming/DesiredDataLoadedPercent": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+    ],
+    "LevelStreaming/NumLevelsLoading": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "findings": [
+    "RenderThread/EventWait 90.0105ms at row255 precedes GPU/basepass spike at256; GameThread/EventWait93.0835ms at256.",
+    "Texture streaming pending data0, desired loaded100percent, level loads0 in this window; these counters do not establish every possible I/O cause.",
+    "CSV does not identify the waited task/event or driver cause. Need a timestamped trace if pursuing pacing; neither material cost nor profiler overhead established."
+  ],
+  "source_inspection": [
+    "CsvProfiler.cpp has256-entry marker/custom-stat lists; that capacity is per marker, not evidence of a periodic256-frame stall.",
+    "D3D11Query.cpp RHIGetRenderQueryResult can flush/wait for unfinished queries. No trace links this path to the recorded event wait."
+  ],
+  "whole_goal_accepted": false
+}

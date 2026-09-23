@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('WATER_FACET_DELIVERY1_'):
+    if mode.startswith('SHORE_EDGE_DIAG1_'):
+        sub='shore-edge-diagnosis-v001';mode=mode.removeprefix('SHORE_EDGE_DIAG1_')
+    elif mode.startswith('WATER_FACET_DELIVERY1_'):
         sub='water-facet-delivery-v001';mode=mode.removeprefix('WATER_FACET_DELIVERY1_')
     elif mode.startswith('WATER_FACET_QUAL1_'):
         sub='water-facet-qualification-v001';mode=mode.removeprefix('WATER_FACET_QUAL1_')

@@ -1,30 +1,31 @@
 # Resume NI-AAA
 Read CLAUDE.md, goal and GAME-STATE.
 
-**AAA162 - integrated current-package review recorded; shore transition diagnosis NEXT.**
-H162=artifacts/islands/island_02/integrated-review-v002; parent7ae0e1cd.
-PROGRESS: six new1600x900stills/all3600CSVposes verified, two unchanged H160
-float/arch views reused by hash. Eight composition categories covered; distant
-landing proxy is NOT cockpit/played landing. Close aerial crops near coast; new
-357.025deg orbit covers whole silhouette. Approach and orbit each121native images/
-660CSVrows, all121actual poses monotonic; maxpositionerrors.015/.015661cm.
-Camera spans36.057/34.978s, maxgaps.343/.537s; 30fpscap and screenshot stalls.
-Four approach originals and two orbit originals plus both25sample sheets reviewed.
-GIFs use every image/shared palette/camera-interval timing, no interpolation.
-Camera paths are NOT actual flown/taxied gameplay, collision or continuous/stereo
-proof. Native8400/25984/23100 exited0; noGPUowner/MCP listener. No authored change.
-Read REVIEW.md. NI-AAA-SHORE-TRANSITION162 ranks hard submerged arch/nearshore edges
-above WATER-REGULARITY161. Compact wooded bowl, arch, short jetty, outer rocks and
-flowing lower-cliff caustics remain present. Preserve user-accepted exposed cliffs.
-Overhead GPU95.8249ms/basepass89.7403ms at row256; frame97.1314ms at257. Jetty
-frame159.547ms at0/GPU138.7182ms at2. All rows retained; cause unresolved, no clean
-pacing/VR90 claim. csv.Benchmark0; overhead is not a row0 artifact. Do not dismiss
-as instrumentation without evidence. 32still+251approach+251orbit rawfiles archived,
-every member rehashed. Map1a1251f9/BuiltData148e438f/24packages,19unrelated/31external/
-2selectors/all51payload files exact. H160 canonical/current water-facet-1 remains.
-NEXT diagnose geometry versus depth/reflection contributions to arch/beach edge
-using current evidence before one bounded correction with a different mechanism.
-Read closed AAA133/147/148/149/152 lessons; no repeated foam/fairing/bedrock/scatter
-sweeps. Inspect recorded overhead hitch cause before new performance claims.
-User visual approval, actual route/berth/escape and stereo remain open; full NI-AAA
-ACTIVE. No repeated physical setup or unchanged failed ordinary-PIE resume.
+**AAA163 - shore edge causes isolated; explicit submerged junction reconstruction NEXT.**
+H163=artifacts/islands/island_02/shore-edge-diagnosis-v001; parent897cec30.
+PROGRESS: fresh canonical625world/WaterFacet01 inspected. Twelve native2038x788
+comparisons opened: arch mouth/passage/beach with Original, NoLocalRadiance01,
+NoRefraction01 and WaterHidden. All48warmup/final actual poses/rotations/FOV verified.
+Refraction neutralization retains edges; removing local reflection/direct sunlight
+changes brightness but retains steep banks. Water-hidden views expose vertical
+arch cuts/folded-looking basal geometry. Terrain depth colour/caustics remain active,
+so this is not neutral shape proof. Read REVIEW.md before any new candidate.
+Two diagnostic materials/four packages compile0errors, saved UNASSIGNED. Never
+promote these controls. No production material/geometry/save/cook change. Native
+10292 restored/reloaded complete625world, exited normally; noowners/8000/9876.
+Client session-termination warning followed successful close; actual exit verified.
+All142raw evidence files archived/member-rehashed. Map1a1251f9/BuiltData148e438f/
+sourcebbca346d/24productionpackages/19unrelated/31external/2selectors/51payload
+files exact. H160canonical and current water-facet-1 remain selected.
+Coarse15newboundary edges are ALL from five removed zero-area study triangles;
+not proof of holes in production. Do not treat old coarse topology as full-source
+findings. Existing overhead timing localized: RenderThread/EventWait90.0105ms row255,
+GPU/basepass spike256; GameThread/EventWait93.0835ms256. Pending texture data/level
+loads0, loaded100percent. Waited task/cause still unknown; no pacing/VR90 claim.
+NEXT one new continuous submerged arch-foot patch built from explicit wall/bed
+boundary curves through Blender MCP. Inspect current cross-sections first; do not
+repeat fairing/radial erosion/cover rocks/terraces. Preserve dry>=-.25m, whole faces
+touching22.6m corridor and external crop boundary. Prove joins/orientation/no folds,
+then neutral shape and matched water-on views BEFORE dense terrain/atlas/LOD work.
+Keep beach-bank issue separate and closed AAA133/147/149/152 lessons intact.
+User visual approval, played route/berth/escape and stereo remain open. NI-AAA ACTIVE.
