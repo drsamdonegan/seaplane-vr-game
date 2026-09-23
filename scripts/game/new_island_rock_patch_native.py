@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('REFLECTION_DELIVERY1_'):
+    if mode.startswith('WATER_SUN1_'):
+        sub='water-sun-response-v001';mode=mode.removeprefix('WATER_SUN1_')
+    elif mode.startswith('REFLECTION_DELIVERY1_'):
         sub='reflection-delivery-v001';mode=mode.removeprefix('REFLECTION_DELIVERY1_')
     elif mode.startswith('REFLECTION_FILTER1_'):
         sub='reflection-filter-v001';mode=mode.removeprefix('REFLECTION_FILTER1_')
