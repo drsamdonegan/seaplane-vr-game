@@ -1,0 +1,14 @@
+{
+  "result": "REVIEW_CLONE_GUARD_CORRECTED",
+  "original_failure": "SAVE_REVIEW_MAP saved and reopened clone and passed exact625world comparison, then called production-only N.clean_world while clone was loaded.",
+  "correction": "Use explicit clean content/map checks on the known review map. VERIFY_REVIEW_MAP verifies exact clone world and restores production before canonical preservation checks.",
+  "additional_failure": "Initial recovery calls ran before the shell edit finished and still used the old helper; they made no scene changes. Completed shell session then fresh aaa178-verify-review-2 passed.",
+  "preserved_failures": [
+    "aaa178-save-review",
+    "aaa178-verify-review",
+    "aaa178-close"
+  ],
+  "passing_recovery": "aaa178-verify-review-2",
+  "passing_close": "aaa178-close-2",
+  "production_map_written": false
+}

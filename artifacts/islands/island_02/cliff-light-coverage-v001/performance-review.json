@@ -1,0 +1,294 @@
+{
+  "result": "ALL_ROWS_RETAINED_TYPICAL_GPU_COST_COMPARABLE",
+  "by_view": {
+    "west": {
+      "original": {
+        "median": [
+          12.107099999999999,
+          12.0945
+        ],
+        "p95": [
+          14.2756,
+          14.2059
+        ],
+        "p99": [
+          14.5337,
+          14.4136
+        ],
+        "max": [
+          815.349,
+          14.7544
+        ]
+      },
+      "candidate": {
+        "median": [
+          12.04015,
+          12.1682
+        ],
+        "p95": [
+          14.1732,
+          14.3104
+        ],
+        "p99": [
+          14.3431,
+          14.5715
+        ],
+        "max": [
+          14.6623,
+          14.9442
+        ]
+      }
+    },
+    "arch": {
+      "original": {
+        "median": [
+          13.082650000000001,
+          13.11695
+        ],
+        "p95": [
+          15.3671,
+          15.2975
+        ],
+        "p99": [
+          16.0,
+          15.5196
+        ],
+        "max": [
+          5495.9614,
+          251.093
+        ]
+      },
+      "candidate": {
+        "median": [
+          13.1338,
+          13.12195
+        ],
+        "p95": [
+          15.3549,
+          15.331
+        ],
+        "p99": [
+          15.6078,
+          15.5229
+        ],
+        "max": [
+          15.8331,
+          35.0444
+        ]
+      }
+    }
+  },
+  "outliers_above_30ms": [
+    {
+      "stage": 0,
+      "view": "west",
+      "material": "original",
+      "row": 308,
+      "metrics": {
+        "GPUTime": 11.9982,
+        "FrameTime": 104.3326,
+        "GameThreadTime": 104.6684,
+        "RenderThreadTime": 0.0003,
+        "GPU/Basepass": 4.5885
+      }
+    },
+    {
+      "stage": 0,
+      "view": "west",
+      "material": "original",
+      "row": 309,
+      "metrics": {
+        "GPUTime": 83.6847,
+        "FrameTime": 8.3298,
+        "GameThreadTime": 6.6617,
+        "RenderThreadTime": 0.0003,
+        "GPU/Basepass": 4.5671
+      }
+    },
+    {
+      "stage": 0,
+      "view": "west",
+      "material": "original",
+      "row": 310,
+      "metrics": {
+        "GPUTime": 83.6847,
+        "FrameTime": 8.3363,
+        "GameThreadTime": 5.7112,
+        "RenderThreadTime": 0.0002,
+        "GPU/Basepass": 4.568
+      }
+    },
+    {
+      "stage": 0,
+      "view": "west",
+      "material": "original",
+      "row": 415,
+      "metrics": {
+        "GPUTime": 14.2691,
+        "FrameTime": 838.7768,
+        "GameThreadTime": 4.9456,
+        "RenderThreadTime": 0.0003,
+        "GPU/Basepass": 4.6172
+      }
+    },
+    {
+      "stage": 0,
+      "view": "west",
+      "material": "original",
+      "row": 416,
+      "metrics": {
+        "GPUTime": 815.349,
+        "FrameTime": 8.33,
+        "GameThreadTime": 844.6552,
+        "RenderThreadTime": 0.0002,
+        "GPU/Basepass": 0.0
+      }
+    },
+    {
+      "stage": 4,
+      "view": "arch",
+      "material": "original",
+      "row": 582,
+      "metrics": {
+        "GPUTime": 14.8449,
+        "FrameTime": 5517.9165,
+        "GameThreadTime": 5.7317,
+        "RenderThreadTime": 0.0003,
+        "GPU/Basepass": 4.7657
+      }
+    },
+    {
+      "stage": 4,
+      "view": "arch",
+      "material": "original",
+      "row": 583,
+      "metrics": {
+        "GPUTime": 5495.9614,
+        "FrameTime": 19.3469,
+        "GameThreadTime": 5537.5293,
+        "RenderThreadTime": 0.0002,
+        "GPU/Basepass": 0.0
+      }
+    },
+    {
+      "stage": 4,
+      "view": "arch",
+      "material": "original",
+      "row": 584,
+      "metrics": {
+        "GPUTime": 5495.9614,
+        "FrameTime": 8.3294,
+        "GameThreadTime": 7.4257,
+        "RenderThreadTime": 0.0002,
+        "GPU/Basepass": 48.5766
+      }
+    },
+    {
+      "stage": 4,
+      "view": "arch",
+      "material": "original",
+      "row": 586,
+      "metrics": {
+        "GPUTime": 121.0368,
+        "FrameTime": 110.1002,
+        "GameThreadTime": 5.5748,
+        "RenderThreadTime": 0.0002,
+        "GPU/Basepass": 29.4953
+      }
+    },
+    {
+      "stage": 4,
+      "view": "arch",
+      "material": "original",
+      "row": 587,
+      "metrics": {
+        "GPUTime": 105.8816,
+        "FrameTime": 109.0766,
+        "GameThreadTime": 6.6377,
+        "RenderThreadTime": 0.0003,
+        "GPU/Basepass": 4.9828
+      }
+    },
+    {
+      "stage": 4,
+      "view": "arch",
+      "material": "original",
+      "row": 588,
+      "metrics": {
+        "GPUTime": 84.2046,
+        "FrameTime": 87.075,
+        "GameThreadTime": 6.9503,
+        "RenderThreadTime": 0.0003,
+        "GPU/Basepass": 4.9459
+      }
+    },
+    {
+      "stage": 6,
+      "view": "arch",
+      "material": "candidate",
+      "row": 577,
+      "metrics": {
+        "GPUTime": 13.1696,
+        "FrameTime": 60.0707,
+        "GameThreadTime": 60.1848,
+        "RenderThreadTime": 0.0002,
+        "GPU/Basepass": 4.8302
+      }
+    },
+    {
+      "stage": 6,
+      "view": "arch",
+      "material": "candidate",
+      "row": 579,
+      "metrics": {
+        "GPUTime": 35.0444,
+        "FrameTime": 8.3338,
+        "GameThreadTime": 5.74,
+        "RenderThreadTime": 0.0002,
+        "GPU/Basepass": 4.6766
+      }
+    },
+    {
+      "stage": 7,
+      "view": "arch",
+      "material": "original",
+      "row": 530,
+      "metrics": {
+        "GPUTime": 13.2956,
+        "FrameTime": 274.1467,
+        "GameThreadTime": 5.1303,
+        "RenderThreadTime": 0.0003,
+        "GPU/Basepass": 4.8732
+      }
+    },
+    {
+      "stage": 7,
+      "view": "arch",
+      "material": "original",
+      "row": 531,
+      "metrics": {
+        "GPUTime": 251.093,
+        "FrameTime": 8.3284,
+        "GameThreadTime": 279.9527,
+        "RenderThreadTime": 0.0003,
+        "GPU/Basepass": 0.0
+      }
+    },
+    {
+      "stage": 7,
+      "view": "arch",
+      "material": "original",
+      "row": 532,
+      "metrics": {
+        "GPUTime": 251.093,
+        "FrameTime": 8.3368,
+        "GameThreadTime": 5.8863,
+        "RenderThreadTime": 0.0003,
+        "GPU/Basepass": 4.6797
+      }
+    }
+  ],
+  "interpretation": "No consistent material-cost regression in balanced repeated median/p95 measurements. Large isolated events remain unexplained. Editor timing includes retained unattributed interruptions and is not headset or real-time route acceptance.",
+  "background": "No screenshots/encoding during this profile. Small evidence file copies/writes occurred during the run; no attribution of outliers to those operations is proven.",
+  "whole_goal_accepted": false
+}
