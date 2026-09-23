@@ -430,6 +430,7 @@ docs/audits/2026-09-08-beach-detail/*.png filter=lfs diff=lfs merge=lfs -text
 # Cliff projection inspection and GPU handoff retain executed bytes.
 scripts/game/*cliff_projection* -text whitespace=cr-at-eol
 scripts/mcp/Start-BlenderMcp.ps1 -text whitespace=cr-at-eol
+unreal/SeaplaneVR/BuildScripts/Start-UnrealMcp.ps1 -text whitespace=cr-at-eol
 docs/audits/2026-09-08-cliff-projection/** -text whitespace=cr-at-eol
 docs/audits/2026-09-08-cliff-projection/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/snapshots/*.bundle filter=lfs diff=lfs merge=lfs -text
@@ -994,16 +995,20 @@ artifacts/environment/cliff-lighting-sectors-v*/*.npz filter=lfs diff=lfs merge=
 artifacts/environment/cliff-lighting-sectors-v*/*.npy filter=lfs diff=lfs merge=lfs -text
 artifacts/environment/cliff-lighting-sectors-v*/export/*.fbx filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-09-lighting-sectors/*.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/environment/shore-rock-lightmaps-v*/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/environment/shore-rock-lightmaps-v*/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/environment/shore-rock-lightmaps-v*/export/*.fbx filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-09-shore-rock-lightmap-source/*.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/aircraft/reference-v1/** -text whitespace=cr-at-eol
 artifacts/aircraft/reference-v1/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/aircraft/reference-v1/*.npz filter=lfs diff=lfs merge=lfs -text
 scripts/game/*reference* -text whitespace=cr-at-eol
+
 docs/audits/2026-09-09-reference-aircraft/** -text whitespace=cr-at-eol
 docs/audits/2026-09-09-reference-aircraft/*.png filter=lfs diff=lfs merge=lfs -text
+
 # Reviewed connected cliff replacement and collision evidence.
 artifacts/environment/cliff-structure-v8/**/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/environment/cliff-scan-surface-v2/*.npz filter=lfs diff=lfs merge=lfs -text
@@ -1012,6 +1017,7 @@ artifacts/environment/coastal-cliff-02-source/textures/*.jpg filter=lfs diff=lfs
 docs/audits/2026-09-10-cliff-structure/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-10-cliff-structure/*.png filter=lfs diff=lfs merge=lfs -text
 scripts/game/*cliff_structure* -text whitespace=cr-at-eol
+
 # User-authorized limestone material continuation and retained review evidence.
 artifacts/environment/limestone-material-source/**/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/environment/limestone-material-source/**/*.jpg filter=lfs diff=lfs merge=lfs -text
@@ -1020,36 +1026,44 @@ docs/audits/2026-09-10-limestone-material/*.zip filter=lfs diff=lfs merge=lfs -t
 docs/audits/2026-09-10-limestone-material/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-10-compact-lagoon/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-10-compact-lagoon/*.png filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/2026-09-10-cliff-bedding/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-10-cliff-bedding/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-10-limestone-bedding-material/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-10-limestone-bedding-material/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/retired-repositories/*.zip filter=lfs diff=lfs merge=lfs -text
 legacy/Seaplanes/docs/reference/**/*.png filter=lfs diff=lfs merge=lfs -text
+
 # Jointed beach-facing cliff source and reproducible review checkpoint.
 artifacts/environment/continuous-cliff-v7/**/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/environment/namaqualand-cliff02-source/textures/*.jpg filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-10-jointed-cliff/*.zip filter=lfs diff=lfs merge=lfs -text
 scripts/game/*jointed_cliff* -text whitespace=cr-at-eol
+
 docs/audits/2026-09-10-cliff-tones-and-bounce/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/environment/continuous-cliff-v10/**/*.npz filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-11-cliff-foot/*.zip filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/2026-09-11-eastern-wall-source/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-11-eastern-scan-refinement/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-11-eastern-cliff/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/environment/cliff-mass-v14/**/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/environment/cliff-mass-v15/**/*.npz filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-11-opposite-cliff/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Accepted right-terminal waterline source and native review evidence.
 artifacts/environment/cliff-mass-v35/**/*.npz filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-11-right-waterline-native/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Accepted outer-right cliff source and native review evidence.
 artifacts/environment/cliff-mass-v38/**/*.npz filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-11-outer-right-cliff/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # New authoring and evidence live on D through workspace directory junctions.
 artifacts/environment/continuation/**/*.npz filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/**/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/**/*.png filter=lfs diff=lfs merge=lfs -text
+
 # Second-island sources and bounded review evidence.
 artifacts/islands/**/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/**/*.png filter=lfs diff=lfs merge=lfs -text
@@ -1083,6 +1097,7 @@ scripts/game/new_island_massing_geometry_v8.py -text whitespace=cr-at-eol
 scripts/game/new_island_massing_v8.json -text whitespace=cr-at-eol
 scripts/game/reproject_new_island_canopy.py -text whitespace=cr-at-eol
 scripts/game/new_island_canopy_v3.json -text whitespace=cr-at-eol
+
 # Measured inner-cliff sources: preserve authored hashes across Windows checkouts.
 scripts/game/new_island_massing_geometry_v9.py -text whitespace=cr-at-eol
 scripts/game/new_island_massing_geometry_v10.py -text whitespace=cr-at-eol
@@ -1096,6 +1111,7 @@ scripts/game/new_island_canopy_v6.json -text whitespace=cr-at-eol
 scripts/game/prepare_new_island_cliff_scan.py -text whitespace=cr-at-eol
 artifacts/islands/island_02/massing-v009/native-expectations.json filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/massing-v011/native-expectations.json filter=lfs diff=lfs merge=lfs -text
+
 # Local water reflection recipe and reproducible native helpers.
 scripts/game/new_island_water.json -text whitespace=cr-at-eol
 scripts/game/new_island_water_native.py -text whitespace=cr-at-eol
@@ -1119,6 +1135,7 @@ scripts/game/archive_new_island_retained_crown.py -text whitespace=cr-at-eol
 artifacts/islands/island_02/canopy-*/authoring-script.py -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-depth-v001/authoring-config.json -text whitespace=cr-at-eol
 scripts/game/archive_new_island_water_optics.py -text whitespace=cr-at-eol
+
 # Island-only foliage prototypes retain authored hashes and unassigned trial evidence.
 scripts/game/*new_island_tree*.py -text whitespace=cr-at-eol
 scripts/game/new_island_tree*.json -text whitespace=cr-at-eol
@@ -1134,6 +1151,7 @@ scripts/game/new_island_leaf_clusters*.json -text whitespace=cr-at-eol
 artifacts/islands/island_02/leaf-clusters-*/authoring-config.json -text whitespace=cr-at-eol
 artifacts/islands/island_02/leaf-clusters-*/authoring-script.py -text whitespace=cr-at-eol
 artifacts/islands/island_02/leaf-clusters-*/tree-authoring-script.py -text whitespace=cr-at-eol
+
 # Keep native material recipes and audited helper bytes stable across checkout.
 scripts/game/new_island_art_native.py -text whitespace=cr-at-eol
 scripts/game/new_island_surface_transition.py -text whitespace=cr-at-eol
@@ -1144,6 +1162,7 @@ scripts/game/new_island_surfaces.json -text whitespace=cr-at-eol
 scripts/game/archive_new_island_material_transitions.py -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-14-material-transitions/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-14-material-transitions/** -text whitespace=cr-at-eol
+
 # Hero-wall source revisions and native comparison retain exact audited bytes.
 scripts/game/new_island_massing_geometry_v12.py -text whitespace=cr-at-eol
 scripts/game/new_island_massing_geometry_v13.py -text whitespace=cr-at-eol
@@ -1164,6 +1183,7 @@ scripts/game/new_island_art_pipeline.json -text whitespace=cr-at-eol
 scripts/game/new_island_lagoon.json -text whitespace=cr-at-eol
 artifacts/islands/island_02/massing-v01[234]/*.json -text whitespace=cr-at-eol
 artifacts/islands/island_02/canopy-v008/reprojection.json -text whitespace=cr-at-eol
+
 # Adjoining inner-wall revision and unchanged retained plant poses.
 scripts/game/new_island_massing_geometry_v15.py -text whitespace=cr-at-eol
 scripts/game/new_island_massing_v15.json -text whitespace=cr-at-eol
@@ -1179,6 +1199,7 @@ scripts/game/archive_new_island_adjoining_geology.py -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-14-adjoining-geology/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-14-adjoining-geology/** -text whitespace=cr-at-eol
 scripts/game/Move-NewIslandSourceStorage.ps1 -text whitespace=cr-at-eol
+
 # Natural arch trials and retained V20 source preserve exact audited bytes.
 scripts/game/new_island_massing_geometry_v1[6789].py -text whitespace=cr-at-eol
 scripts/game/new_island_massing_geometry_v20.py -text whitespace=cr-at-eol
@@ -1207,6 +1228,7 @@ artifacts/islands/island_02/massing-v021/authoring-* -text whitespace=cr-at-eol
 artifacts/islands/island_02/massing-v021/*.json -text whitespace=cr-at-eol
 artifacts/islands/island_02/massing-v021/native-expectations.json filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/canopy-v011/reprojection.json -text whitespace=cr-at-eol
+
 # V24 arch-detail source and evidence: preserve exact authored bytes.
 artifacts/islands/island_02/massing-v022/*.json -text whitespace=cr-at-eol
 artifacts/islands/island_02/massing-v022/native-expectations.json filter=lfs diff=lfs merge=lfs -text whitespace=cr-at-eol
@@ -1226,12 +1248,14 @@ scripts/game/new_island_canopy_v12.json -text whitespace=cr-at-eol
 scripts/game/archive_new_island_arch_detail.py -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-14-arch-detail/*.png filter=lfs diff=lfs merge=lfs -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-14-arch-detail/raw.zip filter=lfs diff=lfs merge=lfs -text whitespace=cr-at-eol
+
 # V6 arch-soffit material source and verified evidence.
 scripts/game/new_island_soffit_surface.py -text whitespace=cr-at-eol
 scripts/game/new_island_surfaces_v[3456].json -text whitespace=cr-at-eol
 scripts/game/archive_new_island_soffit_surface.py -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-14-soffit-surface/*.png filter=lfs diff=lfs merge=lfs -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-14-soffit-surface/raw.zip filter=lfs diff=lfs merge=lfs -text whitespace=cr-at-eol
+
 # V25 offshore depth source, optical data and exact audit bytes.
 scripts/game/new_island_native.py -text whitespace=cr-at-eol
 scripts/game/new_island_massing_geometry_v25.py -text whitespace=cr-at-eol
@@ -1243,12 +1267,14 @@ scripts/game/new_island_water_edge_native.py -text whitespace=cr-at-eol
 scripts/game/new_island_canopy_v13.json -text whitespace=cr-at-eol
 scripts/game/reproject_new_island_canopy_v13.py -text whitespace=cr-at-eol
 scripts/game/archive_new_island_coast.py -text whitespace=cr-at-eol
+scripts/game/prepare_new_island_water_depth.py -text whitespace=cr-at-eol
 artifacts/islands/island_02/massing-v025/*.json -text whitespace=cr-at-eol
 artifacts/islands/island_02/massing-v025/native-expectations.json filter=lfs diff=lfs merge=lfs -text whitespace=cr-at-eol
 artifacts/islands/island_02/canopy-v013/*.json -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-depth-v002/*.json -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-14-offshore-depth/*.png filter=lfs diff=lfs merge=lfs -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-14-offshore-depth/raw.zip filter=lfs diff=lfs merge=lfs -text whitespace=cr-at-eol
+
 # Rejected actual-scan source studies: preserve executed bytes and review evidence.
 scripts/game/preview_new_island_cliff_scan.py -text whitespace=cr-at-eol
 scripts/game/author_new_island_scan_wall.py -text whitespace=cr-at-eol
@@ -1259,6 +1285,7 @@ artifacts/islands/island_02/scan-wall-v00[12]/*.py -text whitespace=cr-at-eol
 artifacts/islands/island_02/scan-wall-v00[12]/*.png filter=lfs diff=lfs merge=lfs -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-cliff-scan/*.png filter=lfs diff=lfs merge=lfs -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-cliff-scan/*.json -text whitespace=cr-at-eol
+
 # Joined scan source studies and isolated native comparison.
 artifacts/islands/island_02/rock-patch-v*/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/rock-patch-v*/*.npz filter=lfs diff=lfs merge=lfs -text
@@ -1268,16 +1295,20 @@ docs/audits/new-island/2026-09-15-rock-patch/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-rock-patch/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-rock-patch/raw.zip filter=lfs diff=lfs merge=lfs -text
 scripts/game/*rock_patch* -text whitespace=cr-at-eol
+
 docs/audits/new-island/2026-09-15-rock-transition/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-rock-transition/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-rock-transition/raw.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/hero-wall-v*/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/hero-wall-v*/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/hero-wall-v*/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/hero-wall-v*/native-expectations.json filter=lfs diff=lfs merge=lfs -text
 scripts/game/author_new_island_hero_wall.py -text whitespace=cr-at-eol
+
 docs/audits/new-island/2026-09-15-hero-wall/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-hero-wall/*.png filter=lfs diff=lfs merge=lfs -text
+
 # Complete retained V28 terrain, canopy19 and qualification checkpoints.
 artifacts/islands/island_02/massing-v028/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/massing-v028/native-expectations.json filter=lfs diff=lfs merge=lfs -text
@@ -1287,17 +1318,21 @@ docs/audits/new-island/2026-09-15-shoulder-continuity/** -text whitespace=cr-at-
 docs/audits/new-island/2026-09-15-physical-bedding/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-physical-bedding-retained/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-retained-checkpoint/** -text whitespace=cr-at-eol
+
 # Preserve executed historical helper bytes, including their original line endings.
 artifacts/islands/island_02/hero-wall-v011/native-pilot.py whitespace=-blank-at-eol,cr-at-eol
 artifacts/islands/island_02/hero-wall-v014/native-pilot.py whitespace=-blank-at-eof,cr-at-eol
+
 # Unqualified rim source recipe and exact diagnostic checkpoint.
 artifacts/islands/island_02/rim-v001/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-rim-inspection/** -text whitespace=cr-at-eol
+
 # Rim collar/resampling studies and exact source diagnostic evidence.
 artifacts/islands/island_02/rim-v00[234]/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/rim-v00[234]/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/rim-v00[234]/source-readback.json filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-rim-collar/** -text whitespace=cr-at-eol
+
 # Connected rim plate studies and native visual rejection checkpoint.
 artifacts/islands/island_02/rim-v00[5678]/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/rim-v00[5678]/*.png filter=lfs diff=lfs merge=lfs -text
@@ -1308,6 +1343,7 @@ docs/audits/new-island/2026-09-15-rim-plates/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-rim-plates/*.png filter=lfs diff=lfs merge=lfs -text
 scripts/mcp/unreal_client.py -text whitespace=cr-at-eol
 scripts/game/archive_new_island_rim_plates.py -text whitespace=cr-at-eol
+
 # Wider rim forms and the native material-role diagnosis.
 artifacts/islands/island_02/rim-v009/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/rim-v01[0123]/** -text whitespace=cr-at-eol
@@ -1321,6 +1357,7 @@ docs/audits/new-island/2026-09-15-rim-forms/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-rim-forms/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-rim-forms/raw.zip filter=lfs diff=lfs merge=lfs -text
 scripts/game/archive_new_island_rim_forms.py -text whitespace=cr-at-eol
+
 # Angular crest source, native comparison and finite movement/cost evidence.
 artifacts/islands/island_02/rim-v01[45678]/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/rim-v01[45678]/*.png filter=lfs diff=lfs merge=lfs -text
@@ -1331,6 +1368,7 @@ docs/audits/new-island/2026-09-15-angular-crest/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-angular-crest/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-angular-crest/raw.zip filter=lfs diff=lfs merge=lfs -text
 scripts/game/archive_new_island_angular_crest.py -text whitespace=cr-at-eol
+
 # Lighter angular crest and its complete retained terrain/canopy bundle.
 artifacts/islands/island_02/rim-v019/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/rim-v020/** -text whitespace=cr-at-eol
@@ -1349,6 +1387,7 @@ docs/audits/new-island/2026-09-15-angular-density-retained/** -text whitespace=c
 docs/audits/new-island/2026-09-15-angular-density-retained/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-angular-density-retained/raw.zip filter=lfs diff=lfs merge=lfs -text
 scripts/game/archive_new_island_angular_density.py -text whitespace=cr-at-eol
+
 # Restored outer-shoulder study: preserve recipe pins and keep payloads in LFS.
 artifacts/islands/island_02/rim-v02[1234]/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/rim-v02[1234]/*.png filter=lfs diff=lfs merge=lfs -text
@@ -1358,6 +1397,7 @@ docs/audits/new-island/2026-09-15-outer-shoulder-study/** -text whitespace=cr-at
 docs/audits/new-island/2026-09-15-outer-shoulder-study/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-outer-shoulder-study/raw.zip filter=lfs diff=lfs merge=lfs -text
 scripts/game/archive_new_island_outer_shoulder.py -text whitespace=cr-at-eol
+
 # Actual outcrop ground-boundary source and restored native comparison.
 artifacts/islands/island_02/ground-feather-v002/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/ground-feather-v002/*.png filter=lfs diff=lfs merge=lfs -text
@@ -1366,6 +1406,7 @@ docs/audits/new-island/2026-09-15-outcrop-boundary/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-outcrop-boundary/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-outcrop-boundary/raw.zip filter=lfs diff=lfs merge=lfs -text
 scripts/game/archive_new_island_outcrop_boundary.py -text whitespace=cr-at-eol
+
 # Qualified outer shoulders, corrected ground boundary and complete V30/c21 source.
 artifacts/islands/island_02/rim-v025/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/massing-v030/** -text whitespace=cr-at-eol
@@ -1379,6 +1420,7 @@ docs/audits/new-island/2026-09-15-outcrop-retained/*.png filter=lfs diff=lfs mer
 docs/audits/new-island/2026-09-15-outcrop-retained/raw.zip filter=lfs diff=lfs merge=lfs -text
 scripts/game/archive_new_island_outcrop_retained.py -text whitespace=cr-at-eol
 scripts/game/new_island_surfaces_v8.json -text whitespace=cr-at-eol
+
 # Unretained inner-wall studies and actual join/visual evidence.
 artifacts/islands/island_02/lagoon-wall-v00[12]/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/lagoon-wall-v00[12]/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1387,6 +1429,7 @@ artifacts/islands/island_02/lagoon-wall-v00[12]/*.png filter=lfs diff=lfs merge=
 docs/audits/new-island/2026-09-15-inner-wall-study/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-inner-wall-study/raw.zip filter=lfs diff=lfs merge=lfs -text
 scripts/game/archive_new_island_inner_wall.py -text whitespace=cr-at-eol
+
 # Corrected inner-wall continuity and restored Unreal comparison.
 artifacts/islands/island_02/lagoon-wall-v003/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/lagoon-wall-v003/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1396,6 +1439,7 @@ artifacts/islands/island_02/lagoon-wall-v003/native-expectations.json filter=lfs
 docs/audits/new-island/2026-09-15-inner-wall-native/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-inner-wall-native/raw.zip filter=lfs diff=lfs merge=lfs -text
 scripts/game/archive_new_island_inner_native.py -text whitespace=cr-at-eol
+
 # Lower cliff/beach study, actual comparisons and exact retained-world restoration.
 artifacts/islands/island_02/cliff-foot-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/cliff-foot-v001/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1406,6 +1450,7 @@ docs/audits/new-island/2026-09-15-cliff-foot-study/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-cliff-foot-study/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-cliff-foot-study/raw.zip filter=lfs diff=lfs merge=lfs -text
 scripts/game/archive_new_island_cliff_foot.py -text whitespace=cr-at-eol
+
 # Source-only bounded cliff studies; retained natural canopy is unchanged.
 artifacts/islands/island_02/cliff-foot-v00[23]/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/cliff-foot-v00[23]/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1413,6 +1458,7 @@ artifacts/islands/island_02/cliff-foot-v00[23]/*.npz filter=lfs diff=lfs merge=l
 artifacts/islands/island_02/cliff-foot-v00[23]/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-cliff-local-study/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-cliff-local-study/raw.zip filter=lfs diff=lfs merge=lfs -text
+
 # Retained island-only fine beach surface and rejected intact cliff-patch study.
 artifacts/islands/island_02/cliff-patch-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/cliff-patch-v001/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1427,6 +1473,7 @@ artifacts/islands/island_02/damp-beach-sand-source/*.png filter=lfs diff=lfs mer
 docs/audits/new-island/2026-09-15-shore-detail/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-shore-detail/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-shore-detail/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Diagnosed island-only beach/seabed material continuity and native comparisons.
 artifacts/islands/island_02/water-boundary-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-boundary-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -1434,6 +1481,7 @@ artifacts/islands/island_02/water-boundary-v001/retained-packages.json filter=lf
 docs/audits/new-island/2026-09-15-substrate-continuity/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-substrate-continuity/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-substrate-continuity/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Bounded dry-bank face-role study, source/native correspondence and actual review.
 artifacts/islands/island_02/beach-profile-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-profile-v001/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1444,6 +1492,7 @@ artifacts/islands/island_02/beach-profile-v001/source-readback.json filter=lfs d
 docs/audits/new-island/2026-09-15-rocky-shore/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-rocky-shore/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-rocky-shore/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Local low-bank closure repair and matched native qualification.
 artifacts/islands/island_02/shore-contact-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/shore-contact-v001/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1454,6 +1503,7 @@ artifacts/islands/island_02/shore-contact-v001/source-readback.json filter=lfs d
 docs/audits/new-island/2026-09-15-shore-contact/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-shore-contact/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-shore-contact/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Retained complete terrain/canopy integration of the local shore closure repair.
 artifacts/islands/island_02/massing-v031/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/canopy-v022/** -text whitespace=cr-at-eol
@@ -1470,6 +1520,7 @@ artifacts/islands/island_02/canopy-v022/source-readback.json filter=lfs diff=lfs
 docs/audits/new-island/2026-09-15-shore-integrated/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-shore-integrated/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-shore-integrated/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Source-only connected waterline study and failed bounded cap-repair diagnostics.
 artifacts/islands/island_02/shore-rock-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/shore-rock-v001/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1479,6 +1530,7 @@ artifacts/islands/island_02/shore-rock-v001/source-readback.json filter=lfs diff
 docs/audits/new-island/2026-09-16-shore-rock-study/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-shore-rock-study/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-shore-rock-study/*.png filter=lfs diff=lfs merge=lfs -text
+
 # Qualified shared cliff join, corrected optical study and exact native restoration.
 artifacts/islands/island_02/shore-cap-v00[12]/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/shore-cap-v00[12]/**/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1490,16 +1542,19 @@ artifacts/islands/island_02/shore-cap-v00[12]/source-readback.json filter=lfs di
 docs/audits/new-island/2026-09-16-shore-cap-study/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-shore-cap-study/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-shore-cap-study/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Qualified matching optical atlas and diagnosed submerged rock/sand interface.
 artifacts/islands/island_02/shore-depth-v001/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-shore-depth-study/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-shore-depth-study/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-shore-depth-study/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Qualified local submerged rock/sediment transition and native comparison evidence.
 artifacts/islands/island_02/shore-transition-v001/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-shore-transition-study/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-shore-transition-study/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-shore-transition-study/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Complete retained shoreline geometry, exact canopy and qualified optical/material assembly.
 artifacts/islands/island_02/massing-v032/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/massing-v032/**/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1514,6 +1569,7 @@ artifacts/islands/island_02/canopy-v023/source-readback.json filter=lfs diff=lfs
 docs/audits/new-island/2026-09-16-shore-retained/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-shore-retained/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-shore-retained/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Bounded inner limestone massing study with complete source and native comparison.
 artifacts/islands/island_02/inner-face-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/inner-face-v001/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1524,6 +1580,7 @@ artifacts/islands/island_02/inner-face-v001/source-readback.json filter=lfs diff
 docs/audits/new-island/2026-09-16-inner-face-study/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-inner-face-study/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-inner-face-study/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Interrupted planar limestone fragments and coherent shared closure study.
 artifacts/islands/island_02/inner-face-v002/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/inner-face-v002/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1534,6 +1591,7 @@ artifacts/islands/island_02/inner-face-v002/source-readback.json filter=lfs diff
 docs/audits/new-island/2026-09-16-inner-fragments-study/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-inner-fragments-study/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-inner-fragments-study/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Corrected cap-boundary normals and complete optical equivalence.
 artifacts/islands/island_02/inner-face-v003/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/inner-face-v003/**/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1542,6 +1600,7 @@ artifacts/islands/island_02/inner-face-v003/**/*.npz filter=lfs diff=lfs merge=l
 artifacts/islands/island_02/inner-face-v003/**/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/inner-face-v003/**/native-expectations.json filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/inner-face-v003/source-readback.json filter=lfs diff=lfs merge=lfs -text
+
 # Complete retained inner-fragment source and unchanged approved canopy.
 artifacts/islands/island_02/massing-v033/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/massing-v033/**/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1556,6 +1615,7 @@ artifacts/islands/island_02/canopy-v024/source-readback.json filter=lfs diff=lfs
 docs/audits/new-island/2026-09-16-inner-fragments-retained/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-inner-fragments-retained/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-inner-fragments-retained/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Main-lagoon mass and bedding study, including failed first root qualification.
 artifacts/islands/island_02/lagoon-composition-v00[12]/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/lagoon-composition-v00[12]/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1567,6 +1627,7 @@ artifacts/islands/island_02/lagoon-composition-v00[12]/fragment-layout.json filt
 docs/audits/new-island/2026-09-16-lagoon-composition/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-lagoon-composition/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-lagoon-composition/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Named lagoon shoulders, recesses and terminating ledges, with native shape review.
 artifacts/islands/island_02/lagoon-buttress-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/lagoon-buttress-v001/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1577,6 +1638,7 @@ artifacts/islands/island_02/lagoon-buttress-v001/source-readback.json filter=lfs
 docs/audits/new-island/2026-09-16-lagoon-buttresses/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-lagoon-buttresses/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-lagoon-buttresses/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Connected asymmetric lagoon/rim study and repaired closure-cap source.
 artifacts/islands/island_02/lagoon-shape-v00[12]/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/lagoon-shape-v00[12]/**/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1588,6 +1650,7 @@ artifacts/islands/island_02/lagoon-shape-v00[12]/source-readback.json filter=lfs
 docs/audits/new-island/2026-09-16-lagoon-shape/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-lagoon-shape/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-lagoon-shape/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Retained asymmetric lagoon, fuller approved canopy and matching bathymetry.
 artifacts/islands/island_02/massing-v034/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/canopy-v025/** -text whitespace=cr-at-eol
@@ -1618,6 +1681,7 @@ artifacts/islands/island_02/ground-feather-v003/*cost-1-result.json filter=lfs d
 docs/audits/new-island/2026-09-16-wooded-ground/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-wooded-ground/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-wooded-ground/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Connected low-shore and intimate beach candidate, complete source and evidence.
 artifacts/islands/island_02/shoreline-cove-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/shoreline-cove-v001/**/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1630,6 +1694,7 @@ artifacts/islands/island_02/shoreline-cove-v001/source-readback.json filter=lfs 
 docs/audits/new-island/2026-09-16-shoreline-cove/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-shoreline-cove/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-shoreline-cove/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Compact shore canonical V35/c26 and measured follow-up.
 artifacts/islands/island_02/massing-v035/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/massing-v035/**/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1664,6 +1729,7 @@ artifacts/islands/island_02/shoreline-cove-v002/**/source-readback.json filter=l
 docs/audits/new-island/2026-09-16-shoreline-retained/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-shoreline-retained/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-shoreline-retained/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Reference-led cliff relief trials, including the rejected source.
 artifacts/islands/island_02/cliff-relief-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/cliff-relief-v001/**/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1751,12 +1817,14 @@ artifacts/islands/island_02/cliff-relief-v010/**/source-readback.json filter=lfs
 docs/audits/new-island/2026-09-16-current-review-package/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-current-review-package/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-current-review-package/*.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/cliff-closure-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/cliff-closure-v001/**/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-closure-v001/**/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-closure-v001/**/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-closure-v001/**/source-before.json filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-closure-v001/**/source-readback.json filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/cliff-relief-v011/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/cliff-relief-v011/**/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-relief-v011/**/*.npz filter=lfs diff=lfs merge=lfs -text
@@ -1765,10 +1833,12 @@ artifacts/islands/island_02/cliff-relief-v011/**/*.zip filter=lfs diff=lfs merge
 artifacts/islands/island_02/cliff-relief-v011/**/native-expectations.json filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-relief-v011/**/source-before.json filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-relief-v011/**/source-readback.json filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/cliff-relief-v011/native-packages/*.uasset filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-joined-cliff-review/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-joined-cliff-review/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-joined-cliff-review/*.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/cliff-relief-v012/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/cliff-relief-v012/**/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-relief-v012/**/*.fbx filter=lfs diff=lfs merge=lfs -text
@@ -1781,6 +1851,7 @@ artifacts/islands/island_02/cliff-relief-v012/**/source-readback.json filter=lfs
 docs/audits/new-island/2026-09-16-angular-cliff-review/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-angular-cliff-review/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-angular-cliff-review/*.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/cliff-relief-v013/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/cliff-relief-v013/**/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-relief-v013/**/*.fbx filter=lfs diff=lfs merge=lfs -text
@@ -1792,6 +1863,7 @@ artifacts/islands/island_02/cliff-relief-v013/**/native-expectations.json filter
 artifacts/islands/island_02/cliff-relief-v013/**/source-before.json filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-relief-v013/**/source-readback.json filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-relief-v013/**/profile-review.json filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/cliff-relief-v014/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/cliff-relief-v014/**/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-relief-v014/**/*.fbx filter=lfs diff=lfs merge=lfs -text
@@ -1806,6 +1878,7 @@ artifacts/islands/island_02/cliff-relief-v014/**/profile-review.json filter=lfs 
 docs/audits/new-island/2026-09-16-physical-cliff-review/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-physical-cliff-review/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-physical-cliff-review/*.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/cliff-relief-v015/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/cliff-relief-v015/**/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-relief-v015/**/*.fbx filter=lfs diff=lfs merge=lfs -text
@@ -1820,6 +1893,7 @@ artifacts/islands/island_02/cliff-relief-v015/**/profile-review.json filter=lfs 
 docs/audits/new-island/2026-09-16-finite-ledge-review/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-finite-ledge-review/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-finite-ledge-review/*.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/cliff-cage-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/cliff-cage-v001/**/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-cage-v001/**/*.npz filter=lfs diff=lfs merge=lfs -text
@@ -1847,6 +1921,7 @@ artifacts/islands/island_02/cliff-cage-v003/**/source-scope-root-review.json fil
 docs/audits/new-island/2026-09-16-connected-cliff-cage/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-connected-cliff-cage/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-connected-cliff-cage/*.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/cliff-cage-v004/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/cliff-cage-v004/**/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-cage-v004/**/*.fbx filter=lfs diff=lfs merge=lfs -text
@@ -1868,6 +1943,7 @@ artifacts/islands/island_02/cliff-cage-v005/**/native-expectations.json filter=l
 docs/audits/new-island/2026-09-16-conditioned-cage-native/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-conditioned-cage-native/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-conditioned-cage-native/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Arrival camp source, local surfaces and real native review evidence.
 artifacts/islands/island_02/arrival-camp-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/arrival-camp-v001/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1879,6 +1955,7 @@ docs/audits/new-island/2026-09-19-arrival-camp/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-arrival-camp/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-arrival-camp/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-arrival-camp/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Integrated wooded rim, local cove light and native review evidence.
 artifacts/islands/island_02/cove-integration-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/cove-integration-v001/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1887,6 +1964,7 @@ docs/audits/new-island/2026-09-19-cove-integration/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-cove-integration/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-cove-integration/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-cove-integration/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Current island production promotion and packaged review evidence.
 artifacts/islands/island_02/playable-delivery-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/playable-delivery-v001/*.json.gz filter=lfs diff=lfs merge=lfs -text
@@ -1894,6 +1972,7 @@ artifacts/islands/island_02/playable-delivery-v001/*.rollback filter=lfs diff=lf
 docs/audits/new-island/2026-09-19-playable-delivery/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-playable-delivery/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-playable-delivery/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Local lagoon-water treatment and actual native review evidence.
 artifacts/islands/island_02/water-polish-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-polish-v001/*.json.gz filter=lfs diff=lfs merge=lfs -text
@@ -1902,6 +1981,7 @@ docs/audits/new-island/2026-09-19-water-polish/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-water-polish/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-water-polish/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-water-polish/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Beach-only normal revision, reproducible source and native review evidence.
 artifacts/islands/island_02/beach-polish-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-polish-v001/*.npz filter=lfs diff=lfs merge=lfs -text
@@ -1911,6 +1991,7 @@ artifacts/islands/island_02/beach-polish-v001/*.png filter=lfs diff=lfs merge=lf
 docs/audits/new-island/2026-09-19-beach-polish/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-beach-polish/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-beach-polish/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Local beach shelf and coherent numerical depth atlas.
 artifacts/islands/island_02/beach-profile-v002/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-profile-v002/*.npz filter=lfs diff=lfs merge=lfs -text
@@ -1920,6 +2001,7 @@ artifacts/islands/island_02/beach-profile-v002/*.png filter=lfs diff=lfs merge=l
 docs/audits/new-island/2026-09-19-beach-profile/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-beach-profile/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-beach-profile/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Saved shoreline face/material correction and native delivery evidence.
 artifacts/islands/island_02/shore-finish-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/shore-finish-v001/*.npz filter=lfs diff=lfs merge=lfs -text
@@ -1928,6 +2010,7 @@ artifacts/islands/island_02/shore-finish-v001/*.rollback filter=lfs diff=lfs mer
 docs/audits/new-island/2026-09-19-shore-finish/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-shore-finish/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-shore-finish/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Bounded reflection diagnostics, rejected trials and restoration evidence.
 artifacts/islands/island_02/water-reflection-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-reflection-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -1935,6 +2018,7 @@ artifacts/islands/island_02/water-reflection-v001/*.rollback filter=lfs diff=lfs
 docs/audits/new-island/2026-09-19-water-reflection/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-water-reflection/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-water-reflection/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Island-specific alpha-coverage foliage polish and actual native review evidence.
 artifacts/islands/island_02/leaf-polish-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/leaf-polish-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -1944,6 +2028,7 @@ docs/audits/new-island/2026-09-19-leaf-polish/*.png filter=lfs diff=lfs merge=lf
 docs/audits/new-island/2026-09-19-leaf-polish/*.jpg filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-leaf-polish/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-leaf-polish/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Source-derived distant crown LODs and native verification evidence.
 artifacts/islands/island_02/crown-lod-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/crown-lod-v001/**/*.npz filter=lfs diff=lfs merge=lfs -text
@@ -1953,6 +2038,7 @@ docs/audits/new-island/2026-09-19-crown-lod/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-crown-lod/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-crown-lod/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-crown-lod/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Water-field and reflection attribution diagnostics, no production binding change.
 artifacts/islands/island_02/water-fields-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-fields-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -1960,12 +2046,14 @@ artifacts/islands/island_02/water-fields-v001/*.rollback filter=lfs diff=lfs mer
 docs/audits/new-island/2026-09-19-water-fields/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-water-fields/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-water-fields/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Bounded planar reflection pilot and native cost/locality evidence.
 artifacts/islands/island_02/water-planar-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-planar-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-water-planar/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-water-planar/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-water-planar/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Static local water reflection, current playable delivery and original native evidence.
 artifacts/islands/island_02/water-bake-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-bake-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -1974,6 +2062,7 @@ docs/audits/new-island/2026-09-19-water-bake/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-water-bake/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-water-bake/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-water-bake/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Source-derived bough occlusion and refreshed lagoon reflection delivery.
 artifacts/islands/island_02/leaf-shade-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/leaf-shade-v001/**/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1986,6 +2075,7 @@ docs/audits/new-island/2026-09-19-leaf-shade/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-leaf-shade/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-leaf-shade/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-leaf-shade/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Source-derived jetty surface normals and native review evidence.
 artifacts/islands/island_02/jetty-finish-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/jetty-finish-v001/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -1999,6 +2089,7 @@ docs/audits/new-island/2026-09-19-jetty-finish/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-jetty-finish/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-jetty-finish/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-jetty-finish/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Source-authored graded beach scatter and native review evidence.
 artifacts/islands/island_02/beach-scatter-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-scatter-v001/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -2010,6 +2101,7 @@ docs/audits/new-island/2026-09-19-beach-scatter/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-beach-scatter/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-beach-scatter/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-beach-scatter/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Source-authored beach contact feather and native review evidence.
 artifacts/islands/island_02/beach-foot-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-foot-v001/**/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -2021,6 +2113,7 @@ docs/audits/new-island/2026-09-19-beach-foot/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-beach-foot/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-beach-foot/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-beach-foot/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Beach grass source proportions and actual native/package evidence.
 artifacts/islands/island_02/beach-grass-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-grass-v001/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -2034,6 +2127,7 @@ docs/audits/new-island/2026-09-19-beach-grass/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-beach-grass/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-beach-grass/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-beach-grass/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Beach-only native grass coverage recipe and review evidence.
 artifacts/islands/island_02/grass-coverage-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/grass-coverage-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2042,6 +2136,7 @@ docs/audits/new-island/2026-09-19-grass-coverage/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-grass-coverage/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-grass-coverage/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-grass-coverage/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Canopy pigment and lagoon clarity recipe with actual native/package evidence.
 artifacts/islands/island_02/look-integration-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/look-integration-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2050,6 +2145,7 @@ docs/audits/new-island/2026-09-19-look-integration/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-look-integration/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-look-integration/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-look-integration/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Submerged limestone shelf source and actual native/package evidence.
 artifacts/islands/island_02/reef-shelf-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/reef-shelf-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2058,6 +2154,7 @@ docs/audits/new-island/2026-09-19-reef-shelf/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-reef-shelf/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-reef-shelf/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-reef-shelf/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Local water wave recipe and actual native/package evidence.
 artifacts/islands/island_02/water-filter-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-filter-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2066,6 +2163,7 @@ docs/audits/new-island/2026-09-19-crest-waves/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-crest-waves/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-crest-waves/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-crest-waves/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Instance-local crown shading and actual native/package evidence.
 artifacts/islands/island_02/canopy-volume-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/canopy-volume-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2079,6 +2177,7 @@ artifacts/islands/island_02/shore-pattern-v001/*.rollback filter=lfs diff=lfs me
 docs/audits/new-island/2026-09-19-shore-pattern/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-shore-pattern/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-shore-pattern/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Fractured submerged limestone source and native/package evidence.
 artifacts/islands/island_02/reef-clusters-v001/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-reef-clusters/** -text whitespace=cr-at-eol
@@ -2089,6 +2188,7 @@ artifacts/islands/island_02/reef-clusters-v001/*.rollback filter=lfs diff=lfs me
 docs/audits/new-island/2026-09-19-reef-clusters/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-reef-clusters/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-reef-clusters/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Crown ellipsoid normals and native/package review.
 artifacts/islands/island_02/foliage-normals-v001/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-foliage-normals/** -text whitespace=cr-at-eol
@@ -2097,6 +2197,7 @@ artifacts/islands/island_02/foliage-normals-v001/*.rollback filter=lfs diff=lfs 
 docs/audits/new-island/2026-09-19-foliage-normals/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-foliage-normals/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-foliage-normals/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Submerged stone depth treatment and native/package review.
 artifacts/islands/island_02/shore-integration-v001/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-19-shore-integration/** -text whitespace=cr-at-eol
@@ -2105,6 +2206,7 @@ artifacts/islands/island_02/shore-integration-v001/*.rollback filter=lfs diff=lf
 docs/audits/new-island/2026-09-19-shore-integration/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-shore-integration/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-shore-integration/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Bounded shelf fairing source and native/package review.
 artifacts/islands/island_02/shelf-transition-v001/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-shelf-transition/** -text whitespace=cr-at-eol
@@ -2117,6 +2219,7 @@ artifacts/islands/island_02/shelf-transition-v001/*.rollback filter=lfs diff=lfs
 docs/audits/new-island/2026-09-20-shelf-transition/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-shelf-transition/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-shelf-transition/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Source-derived twig continuity and its native/package evidence.
 artifacts/islands/island_02/twig-continuity-v001/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-twig-continuity/** -text whitespace=cr-at-eol
@@ -2129,12 +2232,14 @@ artifacts/islands/island_02/twig-continuity-v001/**/*.rollback filter=lfs diff=l
 docs/audits/new-island/2026-09-20-twig-continuity/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-twig-continuity/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-twig-continuity/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Unpromoted water continuity study and exact restoration evidence.
 artifacts/islands/island_02/water-continuity-v001/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-water-continuity/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-continuity-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-water-continuity/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-water-continuity/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Source-derived shoreline stone abrasion and native comparison evidence.
 artifacts/islands/island_02/weathered-stones-v001/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-weathered-stones/** -text whitespace=cr-at-eol
@@ -2149,6 +2254,7 @@ artifacts/islands/island_02/sediment-mosaic-v001/*.gz filter=lfs diff=lfs merge=
 artifacts/islands/island_02/sediment-mosaic-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-sediment-mosaic/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-sediment-mosaic/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Unassigned foliage transition pilots, source geometry and native evidence.
 artifacts/islands/island_02/foliage-transition-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/foliage-transition-v001/**/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -2158,6 +2264,7 @@ artifacts/islands/island_02/foliage-transition-v001/*.gz filter=lfs diff=lfs mer
 docs/audits/new-island/2026-09-20-foliage-transition/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-foliage-transition/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-foliage-transition/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Destination tree breeze source helpers, rollback and visual evidence.
 # Destination dry beach stone source, rollback and visual evidence.
 artifacts/islands/island_02/shore-contact-v002/** -text whitespace=cr-at-eol
@@ -2167,12 +2274,14 @@ artifacts/islands/island_02/shore-contact-v002/*.npz filter=lfs diff=lfs merge=l
 docs/audits/new-island/2026-09-20-beach-stones/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-beach-stones/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-beach-stones/*.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/tree-breeze-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/tree-breeze-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/tree-breeze-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-tree-breeze/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-tree-breeze/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-tree-breeze/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Destination beach contact source, rollback and inspected native evidence.
 artifacts/islands/island_02/beach-occlusion-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-occlusion-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2182,6 +2291,7 @@ artifacts/islands/island_02/beach-occlusion-v001/*.png filter=lfs diff=lfs merge
 docs/audits/new-island/2026-09-20-beach-occlusion/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-beach-occlusion/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-beach-occlusion/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Rejected water radiance controls and retained source-derived beach tufts.
 artifacts/islands/island_02/water-radiance-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-radiance-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2197,6 +2307,7 @@ docs/audits/new-island/2026-09-20-water-radiance/*.zip filter=lfs diff=lfs merge
 docs/audits/new-island/2026-09-20-beach-tufts/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-beach-tufts/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-beach-tufts/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # Destination water-column opacity correction and inspected native evidence.
 artifacts/islands/island_02/lagoon-readability-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/lagoon-readability-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2204,6 +2315,7 @@ artifacts/islands/island_02/lagoon-readability-v001/*.rollback filter=lfs diff=l
 docs/audits/new-island/2026-09-20-lagoon-readability/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-lagoon-readability/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-lagoon-readability/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA45 underwater ambient fill evidence
 artifacts/islands/island_02/lagoon-volume-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/lagoon-volume-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2211,6 +2323,7 @@ artifacts/islands/island_02/lagoon-volume-v001/*.rollback filter=lfs diff=lfs me
 docs/audits/new-island/2026-09-20-lagoon-volume/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-lagoon-volume/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-lagoon-volume/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA46 rejected seabed source and native evidence
 artifacts/islands/island_02/reef-bed-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/reef-bed-v001/existing-reef.json filter=lfs diff=lfs merge=lfs -text
@@ -2223,6 +2336,7 @@ docs/audits/new-island/2026-09-20-reef-bed/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-reef-bed/source-recovery.json filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-reef-bed/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-reef-bed/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA47 rejected fractured-bed pilot and verified evidence
 artifacts/islands/island_02/reef-bed-v002/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/reef-bed-v002/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2236,6 +2350,7 @@ docs/audits/new-island/2026-09-20-reef-bed-02/*.gz filter=lfs diff=lfs merge=lfs
 docs/audits/new-island/2026-09-20-reef-bed-02/*.npz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-reef-bed-02/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-reef-bed-02/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA48 regional photographic sky and delivery evidence
 artifacts/islands/island_02/sky-composition-v001/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-sky-composition/** -text whitespace=cr-at-eol
@@ -2244,6 +2359,7 @@ artifacts/islands/island_02/sky-composition-v001/*.rollback filter=lfs diff=lfs 
 artifacts/islands/island_02/sky-composition-v001/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-sky-composition/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-sky-composition/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA49 rejected reflection refresh and matched-time evidence
 artifacts/islands/island_02/water-sky-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-sky-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2253,6 +2369,7 @@ docs/audits/new-island/2026-09-20-water-sky/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-water-sky/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-water-sky/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-water-sky/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA50 rounded beach sediment and verified delivery evidence
 artifacts/islands/island_02/beach-edge-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-edge-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2262,6 +2379,7 @@ artifacts/islands/island_02/beach-edge-v001/**/*.png filter=lfs diff=lfs merge=l
 docs/audits/new-island/2026-09-20-beach-edge/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-beach-edge/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-beach-edge/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA51 authored shoreline form and verified delivery evidence
 artifacts/islands/island_02/shoreline-form-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/shoreline-form-v001/*.npz filter=lfs diff=lfs merge=lfs -text
@@ -2273,6 +2391,7 @@ artifacts/islands/island_02/shoreline-form-v001/*.png filter=lfs diff=lfs merge=
 docs/audits/new-island/2026-09-20-shoreline-form/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-shoreline-form/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-shoreline-form/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA52 canopy surface and verified delivery evidence
 artifacts/islands/island_02/canopy-finish-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/canopy-finish-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2280,6 +2399,7 @@ artifacts/islands/island_02/canopy-finish-v001/*.rollback filter=lfs diff=lfs me
 docs/audits/new-island/2026-09-20-canopy-surface/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-canopy-surface/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-canopy-surface/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA53 jetty surface and verified delivery evidence
 artifacts/islands/island_02/jetty-surface-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/jetty-surface-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2288,6 +2408,7 @@ artifacts/islands/island_02/jetty-surface-v001/rust-source/*.png filter=lfs diff
 docs/audits/new-island/2026-09-20-jetty-surface/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-jetty-surface/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-jetty-surface/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA54 short rickety jetty source/evidence
 artifacts/islands/island_02/jetty-shape-v002/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/jetty-shape-v002/*.fbx filter=lfs diff=lfs merge=lfs -text
@@ -2296,6 +2417,7 @@ artifacts/islands/island_02/jetty-shape-v002/*.gz filter=lfs diff=lfs merge=lfs 
 artifacts/islands/island_02/jetty-shape-v002/*.rollback filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-rickety-jetty/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-rickety-jetty/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA55 camp cloth and verification evidence
 artifacts/islands/island_02/camp-finish-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/camp-finish-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2305,24 +2427,28 @@ docs/audits/new-island/2026-09-20-camp-cloth/*.png filter=lfs diff=lfs merge=lfs
 docs/audits/new-island/2026-09-20-camp-cloth/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/camp-finish-v001/components.json filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/camp-finish-v001/hem-ground-check.json filter=lfs diff=lfs merge=lfs -text
+
 # AAA56 integrated moving review evidence
 artifacts/islands/island_02/arrival-review-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/arrival-review-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-arrival-review/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-arrival-review/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-arrival-review/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA57 exterior-water diagnostics and unassigned prototype evidence
 artifacts/islands/island_02/water-band-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-band-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-water-band/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-water-band/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-water-band/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA58 saved exterior-water delivery and review evidence
 artifacts/islands/island_02/water-delivery-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-water-delivery/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-water-delivery/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-water-delivery/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA59 unassigned exit-water diagnostic controls and evidence
 artifacts/islands/island_02/water-exit-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-exit-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2330,12 +2456,14 @@ artifacts/islands/island_02/water-exit-v001/*.png filter=lfs diff=lfs merge=lfs 
 docs/audits/new-island/2026-09-20-water-exit/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-water-exit/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-water-exit/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA60 local water optics prototypes and evidence
 artifacts/islands/island_02/water-exit-v002/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-exit-v002/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-water-optics/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-water-optics/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-water-optics/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA61 submerged entrance trial and measured evidence
 artifacts/islands/island_02/bed-apron-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/bed-apron-v001/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -2346,36 +2474,42 @@ artifacts/islands/island_02/bed-apron-v001/*.png filter=lfs diff=lfs merge=lfs -
 docs/audits/new-island/2026-09-21-bed-apron/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-bed-apron/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-bed-apron/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA62 water-mouth blend trials and comparisons
 artifacts/islands/island_02/water-mouth-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-mouth-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-water-mouth/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-water-mouth/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-water-mouth/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA63 saved entrance-water delivery
 artifacts/islands/island_02/entrance-delivery-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/entrance-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-entrance-delivery/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-entrance-delivery/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-entrance-delivery/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA64 canopy fill source, trial evidence and provenance
 artifacts/islands/island_02/canopy-fill-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/canopy-fill-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-canopy-fill/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-canopy-fill/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-canopy-fill/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA65 foliage transition trial and native review evidence
 artifacts/islands/island_02/foliage-edge-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/foliage-edge-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-foliage-edge/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-foliage-edge/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-foliage-edge/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA66 rooted canopy delivery and packaged comparisons
 artifacts/islands/island_02/canopy-delivery-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/canopy-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-canopy-delivery/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-canopy-delivery/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-canopy-delivery/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA67 connected outer coast shelf source and rejected optical trials
 artifacts/islands/island_02/coast-shelf-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/coast-shelf-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2386,18 +2520,21 @@ artifacts/islands/island_02/coast-shelf-v001/*.png filter=lfs diff=lfs merge=lfs
 docs/audits/new-island/2026-09-21-coast-shelf/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-coast-shelf/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coast-shelf/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA68 coast optics diagnostics, retained unassigned
 artifacts/islands/island_02/coast-optics-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/coast-optics-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coast-optics/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-coast-optics/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coast-optics/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA69 coast depth candidate retained unassigned
 artifacts/islands/island_02/coast-depth-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/coast-depth-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coast-depth/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-coast-depth/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coast-depth/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA70 shallower coastal rock shelf and water trials
 artifacts/islands/island_02/coast-transition-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/coast-transition-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2407,6 +2544,7 @@ artifacts/islands/island_02/coast-transition-v001/*.npz filter=lfs diff=lfs merg
 docs/audits/new-island/2026-09-21-coast-transition/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-coast-transition/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coast-transition/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA71 fractured submerged limestone source and actual native review
 artifacts/islands/island_02/coast-fracture-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/coast-fracture-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2416,6 +2554,7 @@ artifacts/islands/island_02/coast-fracture-v001/*.npz filter=lfs diff=lfs merge=
 docs/audits/new-island/2026-09-21-coast-fracture/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-coast-fracture/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coast-fracture/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA72 measured shelf bathymetry and integrated working coast scene
 artifacts/islands/island_02/coast-column-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/coast-column-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2424,18 +2563,21 @@ artifacts/islands/island_02/coast-column-v001/*.png filter=lfs diff=lfs merge=lf
 docs/audits/new-island/2026-09-21-coast-column/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-coast-column/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coast-column/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA73 integrated beach detail and native working scene review
 artifacts/islands/island_02/beach-integration-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-integration-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-beach-integration/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-beach-integration/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-beach-integration/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA74 leaf silhouette coverage and native review
 artifacts/islands/island_02/leaf-silhouette-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/leaf-silhouette-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-leaf-silhouette/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-leaf-silhouette/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-leaf-silhouette/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA75 integrated production delivery and actual packaged review
 artifacts/islands/island_02/coast-finish-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/coast-finish-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2443,36 +2585,44 @@ artifacts/islands/island_02/coast-finish-v001/*.rollback filter=lfs diff=lfs mer
 docs/audits/new-island/2026-09-21-integrated-delivery/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-integrated-delivery/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-integrated-delivery/*.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/coast-diagnostic-v001/*.csv filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coast-diagnostic/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coast-diagnostic/*.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/coast-substrate-v001/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/coast-substrate-v001/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coast-substrate/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coast-substrate/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA78 rejected arch recess source and native evidence
 artifacts/islands/island_02/arch-recess-v001/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-recess-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-recess-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-arch-recess/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-arch-recess/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA79 native optical-path review
 artifacts/islands/island_02/coast-boundary-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/coast-boundary-v001/*.csv filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coast-boundary/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coast-boundary/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA80 coherent shallow-water review
 artifacts/islands/island_02/shallow-transmission-v001/*.csv filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-shallow-transmission/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-shallow-transmission/*.zip filter=lfs diff=lfs merge=lfs -text
+
 # AAA81 integrated water delivery
 artifacts/islands/island_02/coherent-water-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/coherent-water-delivery-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coherent-water-delivery/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coherent-water-delivery/*.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/coherent-offshore-v001/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coherent-offshore/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coherent-offshore/*.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/coastal-envelope-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/coast-continuity-v001/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/coast-seam-v001/*.blend filter=lfs diff=lfs merge=lfs -text
@@ -2490,68 +2640,128 @@ docs/audits/new-island/2026-09-21-coastal-boulders/*.png filter=lfs diff=lfs mer
 artifacts/islands/island_02/coastal-envelope-delivery-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coastal-envelope-delivery/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-coastal-envelope-delivery/*.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/passage-slope-native-v001/*.npz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/passage-slope-native-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/new-island/2026-09-21-passage-slope-native/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/substrate-light-v001/*.npz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/substrate-light-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/new-island/2026-09-21-substrate-light/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/camp-geometry-v002/*.fbx filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/camp-geometry-v002/*.gz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/camp-geometry-v002/*.npz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/camp-geometry-v002/*.blend filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/new-island/2026-09-21-camp-geometry/*.png filter=lfs diff=lfs merge=lfs -text
+
 # Preserve the byte-exact Blender crash receipt as raw diagnostic data.
 artifacts/islands/island_02/camp-geometry-v002/scene-library-write-crash.txt -text -diff
+
 artifacts/islands/island_02/camp-review-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/camp-review-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/camp-review-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/new-island/2026-09-21-camp-review/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/woodland-review-v001/*.blend filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/woodland-review-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/woodland-review-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/new-island/2026-09-21-woodland-review/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/woodland-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/woodland-delivery-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-woodland-delivery/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/lagoon-surface-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/lagoon-surface-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/new-island/2026-09-21-lagoon-surface/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/lagoon-load-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/lagoon-load-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/new-island/2026-09-21-lagoon-load/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/reflected-caustics-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/reflected-caustics-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/reflected-caustics-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/new-island/2026-09-21-reflected-caustics/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/lagoon-sunlight-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/lagoon-sunlight-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/new-island/2026-09-22-lagoon-sunlight/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/sunlight-delivery-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/sunlight-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/sunlight-delivery-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/new-island/2026-09-22-sunlight-delivery/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-surface-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-surface-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/new-island/2026-09-22-beach-light/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-light-delivery-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-light-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-light-delivery-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/new-island/2026-09-22-beach-light-delivery/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-limestone-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-limestone-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-limestone-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-limestone-v001/*.npz filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/new-island/2026-09-22-beach-limestone/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-stone-delivery-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-stone-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/new-island/2026-09-22-beach-stone-delivery/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/composition-review-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/composition-review-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/new-island/2026-09-22-cliffside-growth/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/cliffside-growth-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/cliffside-growth-delivery-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/new-island/2026-09-22-cliffside-delivery/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/shrub-detail-review-v001/**/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shrub-detail-review-v001/*.csv filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-22-shrub-detail/*.png filter=lfs diff=lfs merge=lfs -text
@@ -2561,10 +2771,12 @@ artifacts/islands/island_02/shrub-detail-delivery-v001/*.csv filter=lfs diff=lfs
 docs/audits/new-island/2026-09-22-shrub-delivery/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/ledge-grouping-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-22-ledge-grouping/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/compact-shrub-v001/**/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/compact-shrub-v001/*.csv filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/compact-shrub-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-22-compact-shrub/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/compact-shrub-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/compact-shrub-delivery-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-22-compact-delivery/*.png filter=lfs diff=lfs merge=lfs -text
@@ -2574,22 +2786,27 @@ docs/audits/new-island/2026-09-22-arch-relief/*.png filter=lfs diff=lfs merge=lf
 docs/audits/new-island/2026-09-22-startup-readiness/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-22-horizon-water/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/horizon-water-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/arch-footing-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/arch-footing-v001/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-footing-v001/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-footing-v001/*.fbx filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-footing-v001/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-22-arch-footing/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/journey-review-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/journey-review-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/arch-corner-study-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/arch-corner-study-v001/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-corner-study-v001/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-corner-study-v001/*.fbx filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-corner-study-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-corner-study-v001/*.bin filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/arch-shading-study-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/arch-shading-study-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/arch-normal-study-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/arch-normal-study-v001/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-normal-study-v001/*.fbx filter=lfs diff=lfs merge=lfs -text
@@ -2601,75 +2818,94 @@ artifacts/islands/island_02/camp-detail-v003/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/camp-detail-v003/*.rollback filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/camp-detail-v003/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/camp-detail-v003/*.gz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-transition-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-transition-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-grading-v002/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-grading-v002/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-grading-v002/*.fbx filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-grading-v002/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-grading-v002/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-grading-v002/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-integration-v002/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-integration-v002/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-integration-v002/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-integration-v002/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-apron-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-apron-v001/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-apron-v001/*.fbx filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-apron-v001/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-apron-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-apron-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-continuity-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-continuity-v001/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-continuity-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-remesh-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-remesh-v001/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-remesh-v001/*.fbx filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-remesh-v001/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-remesh-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-remesh-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-remesh-integration-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-remesh-integration-v001/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-remesh-integration-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-remesh-integration-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-remesh-integration-v001/*.gif filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-remesh-integration-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/lagoon-palette-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/lagoon-palette-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/ocean-wave-detail-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/ocean-wave-detail-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/ocean-wave-detail-v001/*.gif filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/ocean-wave-detail-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/ocean-wave-detail-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/shallow-colour-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/shallow-colour-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shallow-colour-v001/*.gif filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shallow-colour-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shallow-colour-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/shore-arrival-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/shore-arrival-v001/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-arrival-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/aerial-cost-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/aerial-cost-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/terrain-distance-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/terrain-distance-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/terrain-distance-delivery-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/terrain-distance-delivery-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/terrain-distance-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/terrain-distance-delivery-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/canopy-distance-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/canopy-distance-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/canopy-distance-delivery-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/canopy-distance-delivery-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/canopy-distance-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/canopy-distance-delivery-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
 # Retain the engine's raw log bytes, including its trailing spaces.
 artifacts/islands/island_02/canopy-distance-delivery-v001/*.log -text -whitespace
+
 artifacts/islands/island_02/final-review-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/final-review-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/shore-boundary-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/shore-boundary-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-boundary-v001/*.log -text -whitespace
+
 artifacts/islands/island_02/shore-grade-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/shore-grade-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-grade-v001/*.npz filter=lfs diff=lfs merge=lfs -text
@@ -2677,28 +2913,34 @@ artifacts/islands/island_02/shore-grade-v001/*.blend filter=lfs diff=lfs merge=l
 artifacts/islands/island_02/shore-grade-v001/*.fbx filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-grade-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-grade-v001/*.log -text -whitespace
+
 artifacts/islands/island_02/shore-grade-native-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/shore-grade-native-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-grade-native-v001/*.bin filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-grade-native-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-grade-native-v001/*.log -text -whitespace
+
 artifacts/islands/island_02/shore-edge-analysis-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/shore-edge-analysis-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-edge-analysis-v001/*.bin filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-edge-analysis-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-edge-analysis-v001/*.log -text -whitespace
+
 artifacts/islands/island_02/shore-delivery-v002/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/shore-delivery-v002/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-delivery-v002/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-delivery-v002/*.log -text -whitespace
+
 artifacts/islands/island_02/shore-release-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/shore-release-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-release-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-release-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-release-v001/*.log -text -whitespace
+
 artifacts/islands/island_02/waterline-capture-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/waterline-capture-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/waterline-capture-v001/*.log -text -whitespace
+
 artifacts/islands/island_02/arch-bed-fairing-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/arch-bed-fairing-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-bed-fairing-v001/*.npz filter=lfs diff=lfs merge=lfs -text
@@ -2706,8 +2948,10 @@ artifacts/islands/island_02/arch-bed-fairing-v001/*.blend filter=lfs diff=lfs me
 artifacts/islands/island_02/arch-bed-fairing-v001/*.fbx filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-bed-fairing-v001/*.bin filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-bed-fairing-v001/*.log -text -whitespace
+
 artifacts/islands/island_02/seabed-visibility-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/seabed-visibility-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/bedrock-surface-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/bedrock-surface-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/bedrock-surface-v001/*.npz filter=lfs diff=lfs merge=lfs -text
@@ -2716,9 +2960,11 @@ artifacts/islands/island_02/bedrock-surface-v001/*.blend filter=lfs diff=lfs mer
 artifacts/islands/island_02/bedrock-surface-v001/*.fbx filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/bedrock-surface-v001/*.bin filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/bedrock-surface-v001/*.log -text -whitespace
+
 artifacts/islands/island_02/lagoon-light-review-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/lagoon-light-review-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/lagoon-light-review-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/lagoon-light-delivery-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/lagoon-light-delivery-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/lagoon-light-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2726,21 +2972,25 @@ artifacts/islands/island_02/lagoon-light-delivery-v001/*.zip filter=lfs diff=lfs
 artifacts/islands/island_02/lagoon-light-delivery-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/lagoon-light-delivery-v001/*.csv filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/lagoon-light-delivery-v001/*.log -text -whitespace
+
 artifacts/islands/island_02/integrated-view-audit-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/integrated-view-audit-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/integrated-view-audit-v001/*.npy filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/integrated-view-audit-v001/*.csv filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/integrated-view-audit-v001/*.log -text -whitespace
+
 artifacts/islands/island_02/moving-environment-review-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/moving-environment-review-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/moving-environment-review-v001/*.gif filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/moving-environment-review-v001/*.jpg filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/reflection-filter-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/reflection-filter-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/reflection-filter-v001/*.gif filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/reflection-filter-v001/*.jpg filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/reflection-filter-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/reflection-filter-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/reflection-delivery-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/reflection-delivery-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/reflection-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
@@ -2748,42 +2998,51 @@ artifacts/islands/island_02/reflection-delivery-v001/*.zip filter=lfs diff=lfs m
 artifacts/islands/island_02/reflection-delivery-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/reflection-delivery-v001/*.csv filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/reflection-delivery-v001/**/*.log -text -whitespace
+
 artifacts/islands/island_02/reflection-motion-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/reflection-motion-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/reflection-motion-v001/*.gif filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/reflection-motion-v001/*.jpg filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/water-sun-response-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-sun-response-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/water-sun-response-v001/*.png filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/water-normal-diagnosis-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-normal-diagnosis-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/water-normal-diagnosis-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/water-normal-diagnosis-v001/*.gif filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/water-normal-diagnosis-v001/*.jpg filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/water-facet-qualification-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-facet-qualification-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/water-facet-qualification-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/water-facet-qualification-v001/*.jpg filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/water-facet-qualification-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/water-facet-delivery-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-facet-delivery-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/water-facet-delivery-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/water-facet-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/water-facet-delivery-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/water-facet-delivery-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/water-facet-motion-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/water-facet-motion-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/water-facet-motion-v001/*.gif filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/water-facet-motion-v001/*.jpg filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/integrated-review-v002/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/integrated-review-v002/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/integrated-review-v002/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/integrated-review-v002/*.gif filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/integrated-review-v002/*.jpg filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/integrated-review-v002/*.csv filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/shore-edge-diagnosis-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/shore-edge-diagnosis-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/shore-edge-diagnosis-v001/*.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/arch-junction-rebuild-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/arch-junction-rebuild-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-junction-rebuild-v001/*.zip filter=lfs diff=lfs merge=lfs -text
@@ -2791,16 +3050,19 @@ artifacts/islands/island_02/arch-junction-rebuild-v001/*.blend filter=lfs diff=l
 artifacts/islands/island_02/arch-junction-rebuild-v001/*.fbx filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-junction-rebuild-v001/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-junction-rebuild-v001/*.bin filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/arch-junction-material-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/arch-junction-material-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-junction-material-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-junction-material-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/arch-junction-dense-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/arch-junction-dense-v001/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-junction-dense-v001/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-junction-dense-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-junction-dense-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-junction-dense-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/arch-junction-local-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/arch-junction-local-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-junction-local-v001/*.zip filter=lfs diff=lfs merge=lfs -text
@@ -2809,6 +3071,7 @@ artifacts/islands/island_02/arch-junction-local-v001/*.fbx filter=lfs diff=lfs m
 artifacts/islands/island_02/arch-junction-local-v001/*.npz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-junction-local-v001/*.bin filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-junction-local-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/arch-continuity-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/arch-continuity-v001/*.blend filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-continuity-v001/*.fbx filter=lfs diff=lfs merge=lfs -text
@@ -2817,49 +3080,59 @@ artifacts/islands/island_02/arch-continuity-v001/*.png filter=lfs diff=lfs merge
 artifacts/islands/island_02/arch-continuity-v001/*.gif filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-continuity-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-continuity-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/arch-shader-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/arch-shader-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-shader-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-shader-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/arch-delivery-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/arch-delivery-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-delivery-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-delivery-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/reflection-parallax-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/reflection-parallax-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/reflection-parallax-v001/*.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/arch-transmission-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/arch-transmission-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-transmission-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-transmission-v001/*.gif filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-transmission-v001/*.jpg filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/arch-transmission-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/volume-delivery-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/volume-delivery-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/volume-delivery-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/volume-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/volume-delivery-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-bank-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-bank-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-bank-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-bank-v001/*.npz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-output-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-output-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-output-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-output-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-delivery-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-delivery-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-delivery-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-delivery-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-delivery-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/beach-motion-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/beach-motion-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-motion-v001/*.jpg filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-motion-v001/*.mp4 filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-motion-v001/*.mkv filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/beach-motion-v001/*.zip filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/cliff-light-coverage-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/cliff-light-coverage-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-light-coverage-v001/*.jpg filter=lfs diff=lfs merge=lfs -text
@@ -2868,6 +3141,7 @@ artifacts/islands/island_02/cliff-light-coverage-v001/*.mkv filter=lfs diff=lfs 
 artifacts/islands/island_02/cliff-light-coverage-v001/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-light-coverage-v001/*.csv filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-light-coverage-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+
 artifacts/islands/island_02/cliff-light-delivery-v001/** -text whitespace=cr-at-eol
 artifacts/islands/island_02/cliff-light-delivery-v001/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-light-delivery-v001/*.jpg filter=lfs diff=lfs merge=lfs -text
@@ -2877,5 +3151,6 @@ artifacts/islands/island_02/cliff-light-delivery-v001/*.zip filter=lfs diff=lfs 
 artifacts/islands/island_02/cliff-light-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-light-delivery-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-light-delivery-v001/*.csv filter=lfs diff=lfs merge=lfs -text
+
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text
