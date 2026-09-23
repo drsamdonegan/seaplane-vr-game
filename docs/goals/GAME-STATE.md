@@ -12,36 +12,36 @@ Headset handling remains for physical playtest. All owners released.
 
 Updated 2026-09-23. **NI-AAA priority: flowing cliff light delivered; current preview and beach review recorded.**
 
-**AAA168 — visible submerged saw-tooth strip removed; source/native/LOD qualification saved.**
-H168=artifacts/islands/island_02/arch-continuity-v001; parent5faf217b. This turn PROGRESS.
-Source9d67657d / FBXf0270d68 / final3LODmesh997982fc / graph8b80f887.
-UV1.y shared field replaces discontinuous section selector across16645wetfaces;
-551outeredges exact,2inherited boundary fans still discontinuous. Geometry,UV0,UV1.x,
-colours,normals,assignments and8508otherobjects exact vsH167. Native3049728triangles
-pass positions/orientation/UV0/UV1.x; UV1.y compatibility error2.98e-8, normals.3891deg.
-Six matched native finals opened; serrated strip removed. Separate rectangular water
-reflection persists in both controls. PreLOD42frames/398poses and postLOD41frames/
-415poses each cover40m; both contact sheets and highres20opened. Sampled editorcamera,
-not continuous video or actual taxi. SixforcedLODfinals opened, seam smooth atall3;
-whole_island view is cropped aerialcove. Automatic selectedLODindices notrecorded.
-ThreeLODs3049728/1524864/762432, screens2/1.5/.85, productionbuild/collisionLOD0.
-LODbuild completed/saved after14min despiteHTTPobservationtimeout. ExhaustiveLOD0
-position/index/normal/UV0 arrays byte-exact afterbuild. Freshprocess24216 reopens all11
-packages/graph/LODs/importmetadata.64newfootrays pass,maxerror.0002181cm;648static
-arch aircraft-envelope sweeps clear. Not playedarrival/taxi/berth/escape/waves/stereo.
-Fullterrain ABAB600frames/phase: GPU33.7684/34.6660/33.7106/34.6399ms;
-candidate+.8976/+.9293ms,basepass+.8131/+.8141ms. Allrows retained incl955.5msGPU
-candidatehitch and1393.1msbaselineframetime. Shadows26.6-26.8ms. No90Hzclaim.
-NEXT inspect and simplify redundant localized-blend shader work using H168 visuals
-as baseline, qualify cost, then versioned source/native promotion/cook. Do not reopen
-geometry/fairing study or rebuild alreadyverifiedLODs without a substantive change.
-H160map/master/current water-facet-1/caustics unchanged; H168 UNASSIGNED,no cook.
-Blender5676 and editors25044/24216 exitednormally;8000/9876absent. InitialCLOSEguard
-rejected still-selectedcandidate; explicitRESTORE thenCLOSE succeeded. Allownerfree.
-Raw evidence archived/memberrehashed;24production+24priorstudy/19unrelated/31external/
-2selectors/51payloadfiles preserved. Read REVIEW.md,preservation.json,continuation.json.
-Full NI-AAA ACTIVE; beach/reflection, finalcost, uservisualapproval, playedroute and
-stereo remain open. This is progress, not overallacceptance or a new deliveredpackage.
+**AAA169 — submerged shader simplified; visual continuity retained and native cost reduced.**
+H169=artifacts/islands/island_02/arch-shader-v001; parentb729be69. This turn PROGRESS.
+Three saved unassigned assets,graph71e2f717. H168source9d67657d/FBXf0270d68/native
+mesh997982fc unchanged;threeLODs3049728/1524864/762432,screens2/1.5/.85.
+Ten inactive dry/above-water branches bypassed via18edges; oldnodecode/properties,
+otheredges andmaterialoutputs/settings exact. Allnativevertices ofslots5/6 atall3LODs
+boundmaxZ-21.816cm,maxlocalY141.915m,noworldpositionoffset;causticrise10..65cm.
+Wetedge minimumratio1.0587,beach normalizeddistance1.6379. SpecializeONLYthese
+slots/mesh/transform; do notreuse onraised/differentgeometry. Normals include-1:
+soffit branch staysactive. No newsource/remesh/export/LOD/collisionchange.
+Allsix2038x788matched nativefinals opened,24camera/FOVchecks pass. Smoothseam,
+rockdetail andcaustics retained. Phasesnotlocked/noexactpixelclaim. Rectangular
+waterreflection andnear-waterfacets remain.40motionframes/405poses,40mcallbackpath;
+captures0..0.9966817,maxgap.476011s,contact/highres20opened. Notplayedtaxi/stereo.
+ABAB600frames/phase: basepass2.0009/1.6907/2.0163/1.6978ms, saving.3102/.3185ms;
+GPU34.4139/34.2075/34.57575/34.28605ms,saving.2064/.2897ms. All2400rowskept.
+Shadows26.7-26.9ms,not90Hzacceptance. No cross-run exactproductioncostclaim.
+Native24528 saved/closed; fresh16708 verifiedgraph+bothinstances+allparameters and
+packagehashes,closednormally.8000/9876absent. OptionalmaterialstatsAPIunavailable;
+initialreadonlyINSPECTfailedbeforemutation, then corrected. RealCSVcostauthority.
+NEXT versionedproductiondelivery ofH168mesh+H169slots5/6, preservingexisting0..4.
+Bindauthoritativesource toH168savedBlenderbundle. UseH160deliverylifecycle: fullworld
+diff,explicitmapsave/reopen,cook/dependencyclosure/startup/runtimeviews,then select
+replacement. Keepcurrentwater-facet-1untilverified. Donotrepeatcompletedremesh/LOD
+work or unchangedcollisiontests; H16864footrays/648archsweeps remain valid evidence.
+H160map1a1251f9/BuiltData148e438f/masterbbca346d,currentpackage580d65a7 unchanged.
+Rawarchived/memberrehashed;24production+35priorstudy/19unrelated/31external/
+2selectors/51payloadfiles preserved. ReadH169REVIEW,preservation andcontinuation.
+FullNI-AAA ACTIVE: deliverthisimprovement,thenreflection/beach,uservisualreview,
+playedarrival/taxi/berth/escape andstereoperformance. No newpackageclaimyet.
 
 
 **AAA164 - arch-foot shape rebuilt; coarse material continuity NEXT.**

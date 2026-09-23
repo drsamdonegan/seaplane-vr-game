@@ -1,0 +1,95 @@
+{
+  "result": "SPECIALIZATION_DOMAIN_AND_GRAPH_PASS",
+  "before_nodes": 377,
+  "after_nodes": 383,
+  "changed_edges": 18,
+  "old_node_code_and_properties_exact": true,
+  "material_outputs_settings_exact": true,
+  "bounds": [
+    {
+      "lod": 0,
+      "section": 5,
+      "max_shader_y_cm": 14160.44643834498,
+      "max_world_z_cm": -25.98622703552246
+    },
+    {
+      "lod": 0,
+      "section": 6,
+      "max_shader_y_cm": 14191.547024235737,
+      "max_world_z_cm": -26.55405616760254
+    },
+    {
+      "lod": 1,
+      "section": 5,
+      "max_shader_y_cm": 14160.446438348523,
+      "max_world_z_cm": -25.98622703552246
+    },
+    {
+      "lod": 1,
+      "section": 6,
+      "max_shader_y_cm": 14191.547024235737,
+      "max_world_z_cm": -26.55405616760254
+    },
+    {
+      "lod": 2,
+      "section": 5,
+      "max_shader_y_cm": 14160.446438348523,
+      "max_world_z_cm": -27.342819213867188
+    },
+    {
+      "lod": 2,
+      "section": 6,
+      "max_shader_y_cm": 14191.547024309699,
+      "max_world_z_cm": -21.816076278686523
+    }
+  ],
+  "wet_edge_minimum_ratio": 1.0587088658259465,
+  "beach_nearest_normalized_y_distance": 1.6379005410346001,
+  "caustic_rise_cm": [
+    10.0,
+    65.0
+  ],
+  "rules": {
+    "98": {
+      "kind": "input",
+      "value": "C"
+    },
+    "99": {
+      "kind": "constant",
+      "value": 0
+    },
+    "100": {
+      "kind": "input",
+      "value": "Old"
+    },
+    "115": {
+      "kind": "input",
+      "value": "C"
+    },
+    "116": {
+      "kind": "constant",
+      "value": 0
+    },
+    "117": {
+      "kind": "input",
+      "value": "A"
+    },
+    "118": {
+      "kind": "normalize",
+      "value": "A"
+    },
+    "121": {
+      "kind": "constant",
+      "value": 1
+    },
+    "131": {
+      "kind": "constant",
+      "value": 1
+    },
+    "132": {
+      "kind": "constant",
+      "value": 0
+    }
+  },
+  "scope": "Unchanged transform, all triangle positions bounded at all3LODs, no WPO. Ten replacements have exact saturated/bypass formulas over this spatial domain; original node code/properties and all non-replaced graph edges exact. Not proof of pixel identity, compiler arithmetic, VR, or suitability on other geometry."
+}
