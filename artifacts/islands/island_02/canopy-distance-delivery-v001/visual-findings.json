@@ -1,0 +1,19 @@
+{
+  "all_views_opened": true,
+  "decision": "retain_working_revision",
+  "findings": [
+    "All eight actual packaged PNGs opened: shore_float, lagoon_overhead, entrance_taxi, whole_island, waterline, home_water, cliff_crown_transition and canopy_pilot_close.",
+    "Overhead compared with AAA136 packaged overhead: wooded perimeter density, irregular crown silhouettes, beach, short jetty, enclosed lagoon, arch and coastal rocks remain consistent. No new canopy gaps or obvious held-distance trunk degradation seen.",
+    "Crown view compared with AAA137 original native crown: branching trunks, leaf clusters, cliff vegetation and shadows retained. Native and packaged aspect ratios differ; this is a visual comparison, not pixel equality.",
+    "Close canopy shows preserved individual leaves, fine branches and dark understorey. Dense overlapping leaf cards remain visually apparent at this unusually close camera; this pass does not claim to improve that existing limitation.",
+    "Shore and waterline retain clear turquoise water, seabed caustics, beach stones and the small tent. Bright reflected ripple bands remain visible on lower lagoon cliffs and under the arch-side crown.",
+    "Arch approach remains open; exterior rock and canopy silhouettes remain coherent. Home water view shows the original aircraft, pier, vegetation and shoreline.",
+    "Each view has 600 verified actual camera-pose timing frames. New-island median GPU times are lower than the six-view prior package where comparable; this is a separate-run comparison, not a controlled attribution. Prior AAA137 ABA/BAB evidence remains independently scoped."
+  ],
+  "open_items": [
+    "The newly measured close canopy camera costs 19.9659ms median GPU / 20.2374ms p95 in this mono1600x900 run. No prior matched packaged baseline exists for this added view; do not label it a new regression or stereo90Hz pass.",
+    "Home view remains approximately12.65ms GPU median; its scene and behavior were not changed by this pass.",
+    "Stationary frames cannot establish transition quality throughout flight. Prior AAA137 motion review remains limited and includes existing transient near-transition dotted foliage patches.",
+    "Actual offshore landing, arch taxi and berth sequence, physical headset performance and final user AAA visual acceptance remain open."
+  ]
+}

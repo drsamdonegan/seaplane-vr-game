@@ -1,0 +1,32 @@
+{
+  "status": "ACCEPT_BOUNDED_GEOMETRY_COST",
+  "scope": "Only SM_NAV_InteriorCliff_01, retain 13,499 original triangles across seven LOD0 render sections; no unrelated LOD changes.",
+  "maximum_paired_GPU_increase_ms": 0.02359999999999829,
+  "draw_call_delta_range": [
+    18.0,
+    20.0
+  ],
+  "reason": "All native original geometry, winding, shading basis, UV0/UV1 and colors are exact. Keeping this small original surface avoids independently simplified section boundaries and lower-LOD UV density loss. Measured incremental geometry cost is small in both held mono views. The whole scene is not accepted for PSVR2; candidate full-scene aerial GPU medians remain about17ms mono.",
+  "allocation_scenario": {
+    "resolutions": [
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "nominal_grid_texels": 7340032,
+    "one_coefficient_pair_full_mips_MiB": {
+      "8_byte_4x4_blocks": 9.333457946777344,
+      "16_byte_4x4_blocks": 18.666915893554688
+    }
+  },
+  "memory_limitations": "Scenario only: no measured baked atlas, shadow/AO layers, VLM or headset residency; all remain required.",
+  "native_readback": "artifacts/environment/cliff01-lighting-v1/native-verification.json",
+  "measurements": [
+    "gates/lightmap-allocation/cliff01-lm-cost-beach-1-performance.json",
+    "gates/lightmap-allocation/cliff01-lm-cost-aerial-1-performance.json"
+  ]
+}

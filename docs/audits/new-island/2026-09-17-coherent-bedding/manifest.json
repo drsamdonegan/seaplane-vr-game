@@ -1,0 +1,1248 @@
+{
+  "result": "COHERENT_BEDDING_CHECKPOINT",
+  "decision": {
+    "result": "MACRO_LOCAL_PARTITION_SAVED_FOR_FITTED_NATIVE_MATERIAL_PILOT",
+    "latest_source": {
+      "version": 23,
+      "source": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\cliff-cage-v023\\IrregularBedControl.blend",
+      "sha256": "a064af25dc65ba77ff6ae6e25264d8ba1c71e39c17f50161e897347a59fa0e89",
+      "vertices": 49248,
+      "triangles": 97895,
+      "serialized_geometry_exact": true,
+      "zero_area_faces": 0,
+      "faces_below_1e_minus_10_m2": 0,
+      "minimum_area_m2": 1.3047366403355625e-10,
+      "maximum_float32_front_plane_residual_m": 1.2117566370761779e-05,
+      "oriented_disk_topology": true,
+      "all_projected_faces_negative_x": true,
+      "full_wall_qualified": false
+    },
+    "studies": {
+      "20": "Shallower intermittent outlines and thinner varied beds improve continuity, but broad clean slabs remain.",
+      "21": "Shared stratified erosion adds texture without fixing dominant facets; do not assume the 973220-triangle open study is suitable runtime geometry.",
+      "22": "Pointwise macro composition introduces conspicuous diagonal ridges where triangles cross macro breakpoints; rejected unchanged fitting.",
+      "23": "Exact shared partition removes the conspicuous diagonal ridges. Broad macro faces and some long seams remain regular and unfinished; retain as a source foundation for a matched fitted native-material pilot, not final art."
+    },
+    "coverage": {
+      "result": "FINITE_CONTROL_COVERAGE_PHASED_BLEND",
+      "scope": "All inner source vertices, face centres and edge midpoints; not a continuous coverage theorem or fitted geometry acceptance.",
+      "records": [
+        {
+          "name": "SM_Island02_Sector_04",
+          "samples": 111553,
+          "active_samples": 94979,
+          "missing_control_samples": 0,
+          "missing_coordinates": [],
+          "active_u_range_m": [
+            -19.28588823453739,
+            3.1197760379398938
+          ],
+          "active_z_range_m": [
+            3.0000226497650146,
+            40.48747253417969
+          ],
+          "maximum_displacement_m": 2.222959327999138,
+          "below_shore_weight_zero": true
+        },
+        {
+          "name": "SM_Island02_Sector_05",
+          "samples": 111585,
+          "active_samples": 95859,
+          "missing_control_samples": 0,
+          "missing_coordinates": [],
+          "active_u_range_m": [
+            3.119776037939829,
+            25.525440310417096
+          ],
+          "active_z_range_m": [
+            3.0008084774017334,
+            37.81037521362305
+          ],
+          "maximum_displacement_m": 3.2763400003448044,
+          "below_shore_weight_zero": true
+        }
+      ]
+    },
+    "full_AAA_complete": false,
+    "native_imported": false,
+    "production_retained": false
+  },
+  "raw_sha256": "f59a931ca067d8d2dd6195c99277e5915f4503d9681f81a40d60388c290dab84",
+  "raw_files": [
+    {
+      "path": "blender-mcp-process.json",
+      "bytes": 199,
+      "sha256": "11bbd85b6e06bcc1f70a040035635bc224acc40801cd2641be676dfd71c62762"
+    },
+    {
+      "path": "blender-mcp.pid",
+      "bytes": 7,
+      "sha256": "80811429b282dda4e7730bbf6802deb55459fd94821f0500f63e091523d7a359"
+    },
+    {
+      "path": "blender-mcp.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "blender-mcp.stdout.log",
+      "bytes": 125,
+      "sha256": "a2bc7c7619fd74c075ab645e9bad9fba737977cc2783afea57065320365e1f47"
+    },
+    {
+      "path": "build20-client.log",
+      "bytes": 2954,
+      "sha256": "1ae39e1329c83c04c6621a759d11cf2073d19a1446fd1713c4cfb764576039a2"
+    },
+    {
+      "path": "build20-input.json",
+      "bytes": 321,
+      "sha256": "33d1d30057d92efeba488b45f61c132557ab6634c4f63ea2f0bd881fd32ff0be"
+    },
+    {
+      "path": "build20-request.json",
+      "bytes": 323,
+      "sha256": "63cacd6e48a3987981699796c354ec53276dae59aeb9fb814a214c0376fb2076"
+    },
+    {
+      "path": "build20-result.json",
+      "bytes": 2178,
+      "sha256": "b87e690332bd9221b9347b24cf9f94113be01b7a4e0ee4c70d24eb803c94197b"
+    },
+    {
+      "path": "build21-client.log",
+      "bytes": 2206,
+      "sha256": "81ec42875c208b522e810104ea806a9632549c736133799f5a213f1852e7d6c5"
+    },
+    {
+      "path": "build21-input.json",
+      "bytes": 321,
+      "sha256": "12d5a0097e927df277300672f9e931f6ee43a5c35a3a84762ffb2ca01c6c6870"
+    },
+    {
+      "path": "build21-request.json",
+      "bytes": 323,
+      "sha256": "2df65d6c8d282363e613c32c1a2c695e0e0f2d2db4b07b9fa5d39a11bad8c3b0"
+    },
+    {
+      "path": "build21-result.json",
+      "bytes": 1430,
+      "sha256": "b4fda1419f3e1d0f2f53edd66d640909022e7aa15f4ed6ec671cf6353e89d73b"
+    },
+    {
+      "path": "build21b-client.log",
+      "bytes": 9797,
+      "sha256": "ca77bc387eef476bb81f63c521befd0b0295b4f8b99f2042c8b1b25b57c5103d"
+    },
+    {
+      "path": "build21b-input.json",
+      "bytes": 321,
+      "sha256": "12d5a0097e927df277300672f9e931f6ee43a5c35a3a84762ffb2ca01c6c6870"
+    },
+    {
+      "path": "build21b-request.json",
+      "bytes": 323,
+      "sha256": "2df65d6c8d282363e613c32c1a2c695e0e0f2d2db4b07b9fa5d39a11bad8c3b0"
+    },
+    {
+      "path": "build21b-result.json",
+      "bytes": 9021,
+      "sha256": "51ec57bc738bf66655dc54d2edeb05bb055fb5a653372ae4ba53acb2e6d366e5"
+    },
+    {
+      "path": "build21diag-client.log",
+      "bytes": 2206,
+      "sha256": "4e87122137c1d1e703150d6f01cf4d84b05989240165a50502a5e2a7090a811a"
+    },
+    {
+      "path": "build21diag-input.json",
+      "bytes": 321,
+      "sha256": "12d5a0097e927df277300672f9e931f6ee43a5c35a3a84762ffb2ca01c6c6870"
+    },
+    {
+      "path": "build21diag-request.json",
+      "bytes": 323,
+      "sha256": "2df65d6c8d282363e613c32c1a2c695e0e0f2d2db4b07b9fa5d39a11bad8c3b0"
+    },
+    {
+      "path": "build21diag-result.json",
+      "bytes": 1430,
+      "sha256": "bdca826ee350d35317d6b34bfb492b26752685e8df6553782301754c5ea98ffb"
+    },
+    {
+      "path": "build22-client.log",
+      "bytes": 3142,
+      "sha256": "d6c0a31d847df13736cb70a68b44e47dc9bd8fc58aa0d89ed0f70b35c947652e"
+    },
+    {
+      "path": "build22-input.json",
+      "bytes": 321,
+      "sha256": "6273efb5782b9a9a58ff8be4f663cf76389a278dc93adba6aa03662f7ceff894"
+    },
+    {
+      "path": "build22-request.json",
+      "bytes": 323,
+      "sha256": "bec2ff625882a9415a63c6b00f149304fdef951475c9e380781d36e0c55b3860"
+    },
+    {
+      "path": "build22-result.json",
+      "bytes": 2366,
+      "sha256": "8b6fc48db45fca6b925e87844c001332843cdb2589c4b749d773644330f6707a"
+    },
+    {
+      "path": "build23-client.log",
+      "bytes": 2848,
+      "sha256": "6f7dac9eb4653b45258a48b03ee9b77eadafae9527083b0be05f159197a60edc"
+    },
+    {
+      "path": "build23-input.json",
+      "bytes": 321,
+      "sha256": "32384e4772885be4baccf91a630d98cb768a137feea4753aeac120fb7e52f412"
+    },
+    {
+      "path": "build23-request.json",
+      "bytes": 323,
+      "sha256": "1f2fbcb6935efa652d2865c9b7baa4b4e83a7f882da4f4334daf6d8a4b5570dd"
+    },
+    {
+      "path": "build23-result.json",
+      "bytes": 2072,
+      "sha256": "187b93349995ffb56a3e13b4157ca2bac61e5c375b6dec32ff5f205632df3de7"
+    },
+    {
+      "path": "build23b-client.log",
+      "bytes": 3474,
+      "sha256": "7ada4eb587fd5d6e256ad50da6df7d70b7fd5c2846a32dfd4a9f3ae34e9ac970"
+    },
+    {
+      "path": "build23b-input.json",
+      "bytes": 321,
+      "sha256": "32384e4772885be4baccf91a630d98cb768a137feea4753aeac120fb7e52f412"
+    },
+    {
+      "path": "build23b-request.json",
+      "bytes": 323,
+      "sha256": "1f2fbcb6935efa652d2865c9b7baa4b4e83a7f882da4f4334daf6d8a4b5570dd"
+    },
+    {
+      "path": "build23b-result.json",
+      "bytes": 2698,
+      "sha256": "019ea4ba4b6ce8a3c00d8cdac2f824acb1233ca69a7a5f1300303a2fc134d7e8"
+    },
+    {
+      "path": "build23c-client.log",
+      "bytes": 2403,
+      "sha256": "3047deacb233042452bdcd6a5eea92536871b10a327daa5ab1c63c9ca5265620"
+    },
+    {
+      "path": "build23c-input.json",
+      "bytes": 321,
+      "sha256": "32384e4772885be4baccf91a630d98cb768a137feea4753aeac120fb7e52f412"
+    },
+    {
+      "path": "build23c-request.json",
+      "bytes": 323,
+      "sha256": "1f2fbcb6935efa652d2865c9b7baa4b4e83a7f882da4f4334daf6d8a4b5570dd"
+    },
+    {
+      "path": "build23c-result.json",
+      "bytes": 1627,
+      "sha256": "d3c373c9a4d0001716b8cf04116ab112435742f6ca613936f4de2f0ada12a3cd"
+    },
+    {
+      "path": "close-client.log",
+      "bytes": 1521,
+      "sha256": "31388c545f2c2acaeec9ee1f705466c8ea345c739c07052324fee6ef60e96bcd"
+    },
+    {
+      "path": "close-input.json",
+      "bytes": 719,
+      "sha256": "1f4f18dbf0abdc1a729b4344e567130cf8e34e6858c3b9d737d4271bba85ef3e"
+    },
+    {
+      "path": "close-request.json",
+      "bytes": 721,
+      "sha256": "6bc5188ec20fcf46df137a52da7776388c9a2a125613f711eda535a57388d44c"
+    },
+    {
+      "path": "close-result.json",
+      "bytes": 745,
+      "sha256": "1336abab80ec2565cfeb850e481f0a381cabd2f10bcf2a0af7a68ce09c926f35"
+    },
+    {
+      "path": "coverage23-client.log",
+      "bytes": 3573,
+      "sha256": "6f970524e3f2c98427b987d2fbcaf223cd0ee96856d9d214028f602f397413b6"
+    },
+    {
+      "path": "coverage23-input.json",
+      "bytes": 247,
+      "sha256": "2181bf8eabe2cd6acc46efedea8a190688f7bfa6d1104b2710b081cdae543865"
+    },
+    {
+      "path": "coverage23-request.json",
+      "bytes": 249,
+      "sha256": "89d142421d7fb996cbfebbc9983623737a5127494db8327bd1bbeabcb339aec3"
+    },
+    {
+      "path": "coverage23-result.json",
+      "bytes": 2797,
+      "sha256": "a4f797568e9dff397643a9862d3c5b88251fcdc398f47cbd6de2b51abb65c85b"
+    },
+    {
+      "path": "detail20-client.log",
+      "bytes": 3031,
+      "sha256": "461a7dda71f3b15620d8a80922fc406b41570a68d03286530c386b27854e9f85"
+    },
+    {
+      "path": "detail20-input.json",
+      "bytes": 264,
+      "sha256": "cdea04937e6a575cf8035b2740e954a22a9fa9e8d8e76815f8caa7c0134d2349"
+    },
+    {
+      "path": "detail20-request.json",
+      "bytes": 266,
+      "sha256": "2bb8297113e3056e352584fcc0ba9d8a3ab586234f2c953ace3f8315301faa16"
+    },
+    {
+      "path": "detail20-result.json",
+      "bytes": 2255,
+      "sha256": "c461860eefe8e252ece02508e413c57f315c56a4672ed46b46c57217b5db4880"
+    },
+    {
+      "path": "detail21-client.log",
+      "bytes": 3033,
+      "sha256": "31fb45c6e59f1da3051b93bb87ff67ed8e9504984c8902a0ab34fb1cfbcadae2"
+    },
+    {
+      "path": "detail21-input.json",
+      "bytes": 264,
+      "sha256": "82e7445008be7810818ca3b4fd6015e9e43d83d16056439347893edeed2560f7"
+    },
+    {
+      "path": "detail21-request.json",
+      "bytes": 266,
+      "sha256": "34cf2b76dd19ac25804e1eaf3b2487d43aeb8159c176331dd8341773b861e73d"
+    },
+    {
+      "path": "detail21-result.json",
+      "bytes": 2257,
+      "sha256": "bfeef399f28b7e8d6a37a0e213c73192693219e80e2426de6f26247656c65229"
+    },
+    {
+      "path": "detail22-client.log",
+      "bytes": 3031,
+      "sha256": "8b625d28c72b6fdb420f329ad47d73c02f2e24a62dd0c9a8df5fce9fe58ea0bd"
+    },
+    {
+      "path": "detail22-input.json",
+      "bytes": 264,
+      "sha256": "f050c10a9127cad616c2ad3d581cebe40830f3617acb59e783a7d1a233522d4e"
+    },
+    {
+      "path": "detail22-request.json",
+      "bytes": 266,
+      "sha256": "35f7a01b997f3b9195da6d6608c37c5689e4cd49e86fc2fa130f86397cc609df"
+    },
+    {
+      "path": "detail22-result.json",
+      "bytes": 2255,
+      "sha256": "7568bba81e355217e9fb6336b214e67a21f67655ffc7d1aed2f69a26fab59300"
+    },
+    {
+      "path": "detail23-client.log",
+      "bytes": 3031,
+      "sha256": "7d6fa799d4187e41a7fb5885cd29260a705a75783489957bdb884a43ad937ffc"
+    },
+    {
+      "path": "detail23-input.json",
+      "bytes": 264,
+      "sha256": "6b0e07e123533e8fa6fc6e61a6768eec10389e58ccee7be00daf644ef9a8a53c"
+    },
+    {
+      "path": "detail23-request.json",
+      "bytes": 266,
+      "sha256": "c7a0a24ec6296aee980bd3eccf7468cd02fe2999817ad0c77cc3b6a93385b523"
+    },
+    {
+      "path": "detail23-result.json",
+      "bytes": 2255,
+      "sha256": "ae2bdd12932f4e51e417f245441388f0bbd58e6ed0835b95cf237c917895a8fc"
+    },
+    {
+      "path": "finish-checkpoint.py",
+      "bytes": 11982,
+      "sha256": "7074ba361ffc503c51238a98abf8572081d61ac392be7f1637ec8db55c53b111"
+    },
+    {
+      "path": "inspect-client.log",
+      "bytes": 1173,
+      "sha256": "dc26fc902a9bb25287398c11d46ebfa872556f580bf79be8305a2c8ec2f55f9c"
+    },
+    {
+      "path": "inspect-input.json",
+      "bytes": 176,
+      "sha256": "8689fe64f1eee21a0a281d9eb500cfbdcbac161e9d05682cfa40731c686e4d30"
+    },
+    {
+      "path": "inspect-request.json",
+      "bytes": 200,
+      "sha256": "5aacb5e03883ea5bcf82c762e47f79935b3d6d5019e998d2a39d810a13d47cb4"
+    },
+    {
+      "path": "inspect-result.json",
+      "bytes": 397,
+      "sha256": "d23040829754468f2c674b46c3262a6d33e2172d9f974c057b1d5cc376587fe5"
+    },
+    {
+      "path": "inspect23-client.log",
+      "bytes": 8421,
+      "sha256": "99552da264128a2e0985eba1e5dcd54a8e5ccc038ea68dea4a7dc1742826452f"
+    },
+    {
+      "path": "inspect23-input.json",
+      "bytes": 253,
+      "sha256": "5940caf960758287e0fb1e4957d32d4fca8be1b196d8dab1f8deadd17fb6c1fe"
+    },
+    {
+      "path": "inspect23-request.json",
+      "bytes": 255,
+      "sha256": "e577063c04dff19e49e78021186aa864ec1ff3f0035b7b98d826682ccda2b322"
+    },
+    {
+      "path": "inspect23-result.json",
+      "bytes": 7645,
+      "sha256": "3ee34d964710c2f981ab02eef91af3b105fb347fe8f47fb7b6f8c68316dd11ab"
+    },
+    {
+      "path": "invoke.py",
+      "bytes": 1274,
+      "sha256": "0367744561e5e6a47817406137c485f22b0ed56b639485254bbfad7fc60fd543"
+    },
+    {
+      "path": "launch.ps1",
+      "bytes": 2042,
+      "sha256": "4a719e1e3f2bdb6892fbf90fd58c9cb7eda642b1da2f3289245245a21dffdc59"
+    },
+    {
+      "path": "open-client.log",
+      "bytes": 1381,
+      "sha256": "e6cadaad38ca24a7ef5c3a512e51b9a76c25561b744415ccb5e0ed9f2082551a"
+    },
+    {
+      "path": "open-input.json",
+      "bytes": 579,
+      "sha256": "42da3a88fc42507265ffdfb6f997405a51c16f944862e083241dbda2cf2b9467"
+    },
+    {
+      "path": "open-request.json",
+      "bytes": 579,
+      "sha256": "42da3a88fc42507265ffdfb6f997405a51c16f944862e083241dbda2cf2b9467"
+    },
+    {
+      "path": "open-result.json",
+      "bytes": 605,
+      "sha256": "939fa3b2733404896d9f0ab0fb2b87fa57d4d619461428a970035d7df4c682fa"
+    },
+    {
+      "path": "owners-final-2.json",
+      "bytes": 95,
+      "sha256": "43548e76182c10eeb9251d6ecb37102977705263feec5d2cb332a42bd106b221"
+    },
+    {
+      "path": "owners-final.json",
+      "bytes": 340,
+      "sha256": "946a1425cde9efc139932006c796024acb1ebff700feb4ced1496948334bbea7"
+    },
+    {
+      "path": "prepare20.py",
+      "bytes": 3060,
+      "sha256": "6bd9524589f01eea0d45bc885aa18c1f7b5bcd52f89921ba716abc69afa9715b"
+    },
+    {
+      "path": "prepare21.py",
+      "bytes": 1338,
+      "sha256": "d6c153fa8396d64ba90a8555c353ee893a5b7d3a55eeefb7e348950e317691ed"
+    },
+    {
+      "path": "prepare22.py",
+      "bytes": 3356,
+      "sha256": "d1f816fb5135779167851f9a60614a40dc37d0f3ce07d50989a07afb532cc43a"
+    },
+    {
+      "path": "prepare23.py",
+      "bytes": 1261,
+      "sha256": "874b98798ac5d2e910670a1e61abd9619cd2153da0d703661b41140e80641273"
+    },
+    {
+      "path": "preservation.json",
+      "bytes": 2013,
+      "sha256": "eeae191616769beee94f8a2b61560d92f197b9f343b6fbf030a1d17a4f5959e2"
+    },
+    {
+      "path": "review-batch.py",
+      "bytes": 297,
+      "sha256": "89e3b46dcd1118dca5619b5272dbe28d262ddd3fb8d1d755c137cc79882a835d"
+    },
+    {
+      "path": "saved-control20-readback.json",
+      "bytes": 904,
+      "sha256": "796027a8455571d5a505e320e4e8de0b6cf1214d7b26c6f628da0468c2b8c251"
+    },
+    {
+      "path": "saved-control21-readback.json",
+      "bytes": 906,
+      "sha256": "c5eecbe9958c48c38b28e7eb4d5bd397404d6716fee30f9d3ef07103aafa6b64"
+    },
+    {
+      "path": "saved-control22-readback.json",
+      "bytes": 903,
+      "sha256": "f11a15163cce7032c8f9b325e6097c880c0fb0710f07c0a72e7e2450e3a770e8"
+    },
+    {
+      "path": "saved-control23-readback.json",
+      "bytes": 905,
+      "sha256": "be23b697b6b3b9b9b6178cf3eb41dbe6a09844cd38c9c107a68e850c6be4a0d1"
+    },
+    {
+      "path": "tools-client.log",
+      "bytes": 27954,
+      "sha256": "400d6c21ae9bf32fceb9fe5c9f87e8993413e5e8e9c5058e08a4c1107b92806c"
+    },
+    {
+      "path": "tools-result.json",
+      "bytes": 27340,
+      "sha256": "fc940be5b9bf55386020fe906d7733c09d2518b15af93ad6677ab19e0c0634c3"
+    },
+    {
+      "path": "verify-checkpoint.py",
+      "bytes": 2871,
+      "sha256": "103c9b11d35d53c92c8427f35af5f020f581c77c36c529418019fdd4f94d9906"
+    },
+    {
+      "path": "verify-saved20.py",
+      "bytes": 3123,
+      "sha256": "f7c2a2d5865e06e7fdb6cb9c4c5c7688f941c644903c535d966e58c7ce97ab12"
+    },
+    {
+      "path": "verify-saved21.py",
+      "bytes": 3123,
+      "sha256": "b361e36277b907cbf1b2289912b832c510b8369742888a58df82b78ab32cd454"
+    },
+    {
+      "path": "verify-saved22.py",
+      "bytes": 3123,
+      "sha256": "7eb258a450fe32e67fd3755d8b98d946efd20301588214bbc1bd9fe1ea610893"
+    },
+    {
+      "path": "verify-saved23.py",
+      "bytes": 3123,
+      "sha256": "c14a454c65d562577f4191449e2bd9ad14f6ef46ab197113819cb3fa4c8261ff"
+    },
+    {
+      "path": "verify20-client.log",
+      "bytes": 2979,
+      "sha256": "2c0c2031d822ef57ad4ad7bf90f2001584729530e9ffbd98571f1da824fa5909"
+    },
+    {
+      "path": "verify20-input.json",
+      "bytes": 243,
+      "sha256": "3c114547a63f1f2fb04043adaf2a41dad444b6381adb409c1691c8500d1b8a5e"
+    },
+    {
+      "path": "verify20-request.json",
+      "bytes": 245,
+      "sha256": "634a2133c950044100de8c30cbb30554752bd8dca4c393b3d2f0ff8c0a4b99cb"
+    },
+    {
+      "path": "verify20-result.json",
+      "bytes": 2203,
+      "sha256": "ebfee6587e5f8600767fc2c0546c21ea4088ca82329427e10dd0b7311c422b80"
+    },
+    {
+      "path": "verify21-client.log",
+      "bytes": 2984,
+      "sha256": "d02d211f1394638b2ec33f2f459f54e0336230f460da5e289e42960e42043dee"
+    },
+    {
+      "path": "verify21-input.json",
+      "bytes": 243,
+      "sha256": "a871bacb39e50ca5215246cc9e5fc87e2503c55ff61d804aec4eb55515e04963"
+    },
+    {
+      "path": "verify21-request.json",
+      "bytes": 245,
+      "sha256": "13acd2be05280cb8b6db4d56a2bf6b6dba8f925a8b29e47303afde24ff503f54"
+    },
+    {
+      "path": "verify21-result.json",
+      "bytes": 2208,
+      "sha256": "2634cf081213a0936af6f2e314d6d559929531b36203578a664035c22d2e5651"
+    },
+    {
+      "path": "verify22-client.log",
+      "bytes": 2978,
+      "sha256": "091bb85f3a5011e28bf9e7c85fede99e6b703e41fc5984f7843ababbbf225b4a"
+    },
+    {
+      "path": "verify22-input.json",
+      "bytes": 243,
+      "sha256": "6144816e80bf900c2a1b1c2560cb7997c12baca0defcdedffab078cc319f1697"
+    },
+    {
+      "path": "verify22-request.json",
+      "bytes": 245,
+      "sha256": "5fb93803f5894e1e66267901faad04330eb5f703575d0039efd678fb9e482624"
+    },
+    {
+      "path": "verify22-result.json",
+      "bytes": 2202,
+      "sha256": "ee5ca61e1363ffe381676f162ffa93f0eb0a3fdf3ac057a0081e5b0c933722aa"
+    },
+    {
+      "path": "verify23-client.log",
+      "bytes": 2984,
+      "sha256": "11880d5ed5ad0c40662bd40f01f7b5791571f10627fa48c4996cfa5140747f76"
+    },
+    {
+      "path": "verify23-input.json",
+      "bytes": 243,
+      "sha256": "21e2efe840fd875058874f879924c56ec2e09cb51de2908011dbf1085234ce92"
+    },
+    {
+      "path": "verify23-request.json",
+      "bytes": 245,
+      "sha256": "e331cd052f665b89fff11828dec2e87fd84509f26dcf7745840a5e3672fe0838"
+    },
+    {
+      "path": "verify23-result.json",
+      "bytes": 2208,
+      "sha256": "4071ac073a4d603a8249d839f921ae6c379bc1fa0df5908c9eebf963c0d3d02e"
+    },
+    {
+      "path": "visual-review.json",
+      "bytes": 2871,
+      "sha256": "6db2a9eb6eca24ba930fca7891ffde47736522974eec0e92ba56ff21815de4b1"
+    },
+    {
+      "path": "wide20-client.log",
+      "bytes": 3023,
+      "sha256": "a1e99e32e2cacf166c5e0c94c3e5ff218f792c83f48f18da4a728736c754d1c2"
+    },
+    {
+      "path": "wide20-input.json",
+      "bytes": 262,
+      "sha256": "72bd5c43f2c02a2faa5088328c1d2f84a9a0d218b93cc98db0687e20873f91dc"
+    },
+    {
+      "path": "wide20-request.json",
+      "bytes": 264,
+      "sha256": "010cdf61995f4e2ca8375ec69a6b0a06e56f76dbefccef02cb06df9d477ebc5f"
+    },
+    {
+      "path": "wide20-result.json",
+      "bytes": 2247,
+      "sha256": "4758f03e179270cc3012c09c3548a4878f5dae40e5062f4bbf055fc42de11645"
+    },
+    {
+      "path": "wide21-client.log",
+      "bytes": 3025,
+      "sha256": "f5511d3ceb50093dc5ad3f347d4d0aa42b24cdbd4f81074edec3fad04793a309"
+    },
+    {
+      "path": "wide21-input.json",
+      "bytes": 262,
+      "sha256": "de3fdd4f4219793e3a454a8fdab017ec1e9af4ca0daee17b43a27cbb16d5e67e"
+    },
+    {
+      "path": "wide21-request.json",
+      "bytes": 264,
+      "sha256": "d736a32084adb5f9a67cddd7562d02dcb53004544d027392341b5e6c8d377526"
+    },
+    {
+      "path": "wide21-result.json",
+      "bytes": 2249,
+      "sha256": "78a221f3e0c007deda6d37641d456d0359f38b2781958cd61767bf18739713b2"
+    },
+    {
+      "path": "wide22-client.log",
+      "bytes": 3023,
+      "sha256": "a1ab065efe8a0b9b6593c9fa88711ad534bd6bf1a06fcbd35e3a5983a749fced"
+    },
+    {
+      "path": "wide22-input.json",
+      "bytes": 262,
+      "sha256": "f5ac3eae6abc898eaf0de619d70db2d8e570315d87335e2c5c4badacc42a642d"
+    },
+    {
+      "path": "wide22-request.json",
+      "bytes": 264,
+      "sha256": "5828b6cfb98276b0ebbfd282e2afaccf2f4c19231e0c874d339f057f44d2ff05"
+    },
+    {
+      "path": "wide22-result.json",
+      "bytes": 2247,
+      "sha256": "e1da176c60b71abc14b01796cd7aae98415733cafe786d4e86bb9296325ed7ca"
+    },
+    {
+      "path": "wide23-client.log",
+      "bytes": 3023,
+      "sha256": "d082ea7eccb2f09aa923afd410d70f760687de741dd24644666beb948490963c"
+    },
+    {
+      "path": "wide23-input.json",
+      "bytes": 262,
+      "sha256": "e3e76a8a62d7b44b2a910b473468a4ecb40affa1ad1eaf1694b5d6c5ce62f6c5"
+    },
+    {
+      "path": "wide23-request.json",
+      "bytes": 264,
+      "sha256": "798e5db7a79aa1a999fe94b799adb42af87e33971befb6081dbc2f3bd43d0e67"
+    },
+    {
+      "path": "wide23-result.json",
+      "bytes": 2247,
+      "sha256": "e37c8088e0adea0d1c16dfac34e9c85b4fcf878ab3a723b36bd05a6d7f56f85b"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v020/.gitattributes",
+      "bytes": 113,
+      "sha256": "0a48189544fe4f35d26d539620f4941c73287303b24c3b4966ba0e862041a873"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v020/build-prototype.py",
+      "bytes": 18059,
+      "sha256": "f676484c81b541bc757f48876fa014107fb31eaa5369646431f129c2846012d9"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v020/candidate-status.json",
+      "bytes": 373,
+      "sha256": "befe2db5d671c4e30c6a509ec54aee88e249d4291f84e07822d640a0a6d16ba3"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v020/config.json",
+      "bytes": 1620,
+      "sha256": "f33adec30a8a9e858ce0b4951f928ba1dd36ee34d450839f1ad0b7d542fedee6"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v020/control-detail-review.json",
+      "bytes": 936,
+      "sha256": "66b9c0696af1e8fa45d79127caa52a181efb057b487b8b6954a183f144cb3a95"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v020/control-detail.png",
+      "bytes": 1042524,
+      "sha256": "7b14ca8e55b108260d36aaa40c2e3450e5e4ffe22933a810fb3f38ffc984061f"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v020/control-wide-review.json",
+      "bytes": 932,
+      "sha256": "1bfe40330febb7742b45e2a1768dab3efad1835acf9474aea5cd5c0b54a40f36"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v020/control-wide.png",
+      "bytes": 1169096,
+      "sha256": "314e0a2803b15f7b32f0c53862c95c66437beceff0e4472e0ea7a23f1882e1d5"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v020/evaluator.py",
+      "bytes": 2908,
+      "sha256": "335dfcb45d3d4241352ffdc8d22e2a5e321aa76d875c31706b56baa7148a96b1"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v020/face-cage.npz",
+      "bytes": 1569347,
+      "sha256": "f43785afb8e0a80accae861856b2200a633815d8c2cd1f305972218456f4e42c"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v020/IrregularBedControl.blend",
+      "bytes": 1585738,
+      "sha256": "718a5a85934b947d4f24eb21e2b06814e64f7dbf7e7a924d44b000d9da16508c"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v020/preview.py",
+      "bytes": 5953,
+      "sha256": "4708f5c73d154b8e15f019ff73929cd25ebca9c6bf581bf7019e967cefcc24b1"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v020/prototype-build.json",
+      "bytes": 906,
+      "sha256": "45aaceb087ed95b3ce07d81e578289da81c64eb46de2ce538ad3219869784647"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v020/README.md",
+      "bytes": 893,
+      "sha256": "8b87139b992528c2ebd9cad493b87f7f28e56ca38735bd60b6e335b6be6a3313"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v020/saved-readback.json",
+      "bytes": 904,
+      "sha256": "796027a8455571d5a505e320e4e8de0b6cf1214d7b26c6f628da0468c2b8c251"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/.gitattributes",
+      "bytes": 113,
+      "sha256": "0a48189544fe4f35d26d539620f4941c73287303b24c3b4966ba0e862041a873"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/attempt-1/build-prototype.py",
+      "bytes": 5878,
+      "sha256": "338e545d3b21a1e5bc10aed992b6c645a0d70baaf872f877b4dc154cfbf36382"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/attempt-1/build-result.json",
+      "bytes": 1430,
+      "sha256": "b4fda1419f3e1d0f2f53edd66d640909022e7aa15f4ed6ec671cf6353e89d73b"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/attempt-1/config.json",
+      "bytes": 1913,
+      "sha256": "d11fb8a7a0c1d07a684060021b286a17678fde7ef8229de4e4853747913ae422"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/attempt-1/diagnostic-build.py",
+      "bytes": 6581,
+      "sha256": "7d451ce25083d6fdecdef95cefd659783e62f421a7e762a70e9e9d18d6166b0e"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/attempt-1/diagnostic-result.json",
+      "bytes": 1430,
+      "sha256": "bdca826ee350d35317d6b34bfb492b26752685e8df6553782301754c5ea98ffb"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/attempt-1/refinement-diagnosis.json",
+      "bytes": 5446,
+      "sha256": "f72b45b88de3ad3b38615a77667081903c1348c4c80ba84010583b710e28f919"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/build-prototype.py",
+      "bytes": 7226,
+      "sha256": "3016f699cf638e704154cc04bfbe8a7c2aa0dba82d68083ce30ea3cda6ac7091"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/candidate-status.json",
+      "bytes": 413,
+      "sha256": "1841009f5c7a98879b865e112a0acfd1c886405b7aa0ee5bd143a29cc45f2cb7"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/config.json",
+      "bytes": 1946,
+      "sha256": "1adb977a319fb8e98fff3564bca0ca116fff8d149616ecff11c0cd73c622d286"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/control-detail-review.json",
+      "bytes": 937,
+      "sha256": "1b4b575ad7775b4cd376ea8e40148dd4aa12a40cdcabe47581c30c9190286ea3"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/control-detail.png",
+      "bytes": 1178744,
+      "sha256": "d389d1a85c5f8961035c77ec648b1e5c71439862888dab356ac63f20c0dec532"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/control-wide-review.json",
+      "bytes": 933,
+      "sha256": "fd158ce6e70df4f87d5a195f3091fbe188c321f8bcba8d33eeb9e20841fa8229"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/control-wide.png",
+      "bytes": 1277344,
+      "sha256": "4c4ad848bc2f8827718f4019256c2841aaeaa2a6f6bcba63fc92bdc263651435"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/evaluator.py",
+      "bytes": 2908,
+      "sha256": "335dfcb45d3d4241352ffdc8d22e2a5e321aa76d875c31706b56baa7148a96b1"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/face-cage.npz",
+      "bytes": 54955302,
+      "sha256": "4f302317580ec9d7bb194b87a71fce1b54fb0f7c3ba2914aadaa807b592948cc"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/IrregularBedControl.blend",
+      "bytes": 24868554,
+      "sha256": "8438fc932d7804d1843b5381eca619f5fa41058ecb6f8032a1f8a8acedce5a1f"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/preview.py",
+      "bytes": 5953,
+      "sha256": "4708f5c73d154b8e15f019ff73929cd25ebca9c6bf581bf7019e967cefcc24b1"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/prototype-build.json",
+      "bytes": 3860,
+      "sha256": "c38ca009fa37e502cdeb46deea9c5d4b477ecfa6d616271f00a806151e76f507"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/README.md",
+      "bytes": 931,
+      "sha256": "3114976530974138a9f39619a3c508a2b27a5f22d3aaea95798549c6deecbe70"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/refinement-diagnosis.json",
+      "bytes": 3188,
+      "sha256": "59bb03319f4531867ab71e7eb0748097314e8f5edf9914392d0b632aff3003d0"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/saved-readback.json",
+      "bytes": 906,
+      "sha256": "c5eecbe9958c48c38b28e7eb4d5bd397404d6716fee30f9d3ef07103aafa6b64"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v022/.gitattributes",
+      "bytes": 113,
+      "sha256": "0a48189544fe4f35d26d539620f4941c73287303b24c3b4966ba0e862041a873"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v022/build-prototype.py",
+      "bytes": 18883,
+      "sha256": "f023ee4f2edb12008c4b109ead2cdca22a05f25a326b35fbbc867b5daaf36853"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v022/candidate-status.json",
+      "bytes": 403,
+      "sha256": "50f89cce091ce1d6cb87443aedb6d1245bc96bf8d3a3882e7d5c7c7dac6870d3"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v022/config.json",
+      "bytes": 1649,
+      "sha256": "fe71ed2034cbf2f8f7de4a209c73ddcc6e95df3943d3333b259c855574022d39"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v022/control-detail-review.json",
+      "bytes": 936,
+      "sha256": "fdb8f81c6a149d4a0c616e06aabc5801d4870f94b4c15ba66655e43e2a3e3325"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v022/control-detail.png",
+      "bytes": 1056914,
+      "sha256": "6afb3643038794b784c78e1ef217cfbc134cba6f50e541de09fa833e539e82f8"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v022/control-wide-review.json",
+      "bytes": 932,
+      "sha256": "e6d466beb5e5f0787fdd6c87e68658bd96153cb5ab8a3f9e2b3a9a9ba58c677f"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v022/control-wide.png",
+      "bytes": 1171834,
+      "sha256": "e797e363fd9fbbcadd20ee8d7ab6af706e14904f7def45eb57ca7ad2f74c412d"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v022/evaluator.py",
+      "bytes": 2908,
+      "sha256": "335dfcb45d3d4241352ffdc8d22e2a5e321aa76d875c31706b56baa7148a96b1"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v022/face-cage.npz",
+      "bytes": 3364960,
+      "sha256": "5482ffb7b2deb97aef95e8c58a82eec0d9cb453ec85a1ff3fbc13c91a1e94b27"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v022/IrregularBedControl.blend",
+      "bytes": 1585909,
+      "sha256": "7d2ffc24a309cdef3bc9a82aa0882b75c3e33febd57ceb64d88397eb72869d29"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v022/preview.py",
+      "bytes": 5953,
+      "sha256": "4708f5c73d154b8e15f019ff73929cd25ebca9c6bf581bf7019e967cefcc24b1"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v022/prototype-build.json",
+      "bytes": 1000,
+      "sha256": "7767d487cbf0b1353cb6e54af0145e4eadf2e228390dac86a03796ef28a6bd06"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v022/README.md",
+      "bytes": 923,
+      "sha256": "ced9accbcec369bec4c24baf4ee1a3e29cb3df2a93b258a8d5242176f36af935"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v022/saved-readback.json",
+      "bytes": 903,
+      "sha256": "f11a15163cce7032c8f9b325e6097c880c0fb0710f07c0a72e7e2450e3a770e8"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/.gitattributes",
+      "bytes": 113,
+      "sha256": "0a48189544fe4f35d26d539620f4941c73287303b24c3b4966ba0e862041a873"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/attempt-1/build-prototype.py",
+      "bytes": 6827,
+      "sha256": "8c902b24aa28345ef8cad611a8352f3d0639761489f952f76e76dea23c2b1b53"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/attempt-1/build-result.json",
+      "bytes": 2072,
+      "sha256": "187b93349995ffb56a3e13b4157ca2bac61e5c375b6dec32ff5f205632df3de7"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/attempt-1/composition-diagnosis.json",
+      "bytes": 359,
+      "sha256": "203e726621c6f0970cbfd29399ca7eb9b960e9d6f0b8e34726e5ea4673ae8302"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/attempt-1/config.json",
+      "bytes": 1766,
+      "sha256": "5dc1df1d3dbe48b7726e198d93a3e5c2d1f0ae7bda68a4b81cac81d4acb8ca69"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/attempt-2/build-prototype.py",
+      "bytes": 8918,
+      "sha256": "22b9428ffc8ba30012836a8cc6c989744288d234daab5812cbf77e0fe08fcae6"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/attempt-2/build-result.json",
+      "bytes": 2698,
+      "sha256": "019ea4ba4b6ce8a3c00d8cdac2f824acb1233ca69a7a5f1300303a2fc134d7e8"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/attempt-2/composition-diagnosis.json",
+      "bytes": 930,
+      "sha256": "c879e2cb1917b07ce36ab070acbca80a0f0ada94ad464ae00ed6386089bf97c6"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/attempt-2/diagonal-repair.json",
+      "bytes": 23,
+      "sha256": "10fa64c6e9ee82da2ada4bca6298a09954586cb329a41e139abf7e38d610a664"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/build-prototype.py",
+      "bytes": 8131,
+      "sha256": "b779f6e0489c4a2634dda3706946d50111977315471f0b808b8ce802a6e9bc7f"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/candidate-status.json",
+      "bytes": 489,
+      "sha256": "f01e79091068eb5dbe96ff75df748586f1049094ad375e12b5f04029ec0d8631"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/composition-diagnosis.json",
+      "bytes": 370,
+      "sha256": "30f9cf88cb5b5343e13385157c914d2decfcd69b8e42b8e21839eb87d9c9dfc2"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/config.json",
+      "bytes": 1899,
+      "sha256": "c8da04680e888f5206f4cf896273d232bfd33d54bade137365c0f560b8bfa55a"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/control-detail-review.json",
+      "bytes": 936,
+      "sha256": "2923afea222479f4aa0d152016a9f402f58dacc15cfa4e6963ce812b1150e0e4"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/control-detail.png",
+      "bytes": 1025957,
+      "sha256": "aabd4c8b00d592fbfe15ef299d6f6517c32a03cbc507e995749ff0773ab0b090"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/control-wide-review.json",
+      "bytes": 932,
+      "sha256": "140e4ad1c5a906e6757b56a82d86c8ecf9886b0ea9159fcee3b87f2e73dbf500"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/control-wide.png",
+      "bytes": 1144316,
+      "sha256": "ef192976199ae1af3737885a68e7263dea1f7bdc7ce51daaa7d7b4586f72e0bb"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/coverage.json",
+      "bytes": 1151,
+      "sha256": "ff914c7417e00ec0e426c0a9e89abe37c6bfbe810a654f1199dbca4679551d20"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/coverage.py",
+      "bytes": 2790,
+      "sha256": "e7642d9fc3ea74c9297b5f7ff8c6135772b09cab7c245f4de3e02e424c6cfb19"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/diagonal-repair.json",
+      "bytes": 23,
+      "sha256": "10fa64c6e9ee82da2ada4bca6298a09954586cb329a41e139abf7e38d610a664"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/evaluator.py",
+      "bytes": 2908,
+      "sha256": "335dfcb45d3d4241352ffdc8d22e2a5e321aa76d875c31706b56baa7148a96b1"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/face-cage.npz",
+      "bytes": 4005220,
+      "sha256": "9c581a5a8bcf62230125e2465bda6575c1e2b8a7e8139f5405ac11e416da13b1"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/fit-config.json",
+      "bytes": 2748,
+      "sha256": "681125be5ff492be8ccedb03337a4989f651f897dabd19cc95b35203aac646bd"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/fit-evaluator.py",
+      "bytes": 2987,
+      "sha256": "cf1944d90b2a04a2e4ca10ed06b686652776df8854b2888ecd0b1e9adab5e1a6"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/inspect-source.py",
+      "bytes": 2537,
+      "sha256": "0422ba9f248a118cd97399b2e0f7f4c4e9162790e842873d0832a452060487d5"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/IrregularBedControl.blend",
+      "bytes": 2274064,
+      "sha256": "a064af25dc65ba77ff6ae6e25264d8ba1c71e39c17f50161e897347a59fa0e89"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/local-triangulation-diagnosis.json",
+      "bytes": 2290,
+      "sha256": "ca1abf81f4f05dcef2d4dd96711ec73fac6a02416c16e58ef09892b6fe5c3462"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/preview.py",
+      "bytes": 5953,
+      "sha256": "4708f5c73d154b8e15f019ff73929cd25ebca9c6bf581bf7019e967cefcc24b1"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/prototype-build.json",
+      "bytes": 646,
+      "sha256": "522694776dbcaa3232c7eb0a659325158dc46502003ba43e1662bfa64f53f631"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/README.md",
+      "bytes": 1009,
+      "sha256": "42cd536e99e2a4561220fdf8c255e38dae9caa44cf361382fba2eb0b3966bc65"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/saved-readback.json",
+      "bytes": 905,
+      "sha256": "be23b697b6b3b9b9b6178cf3eb41dbe6a09844cd38c9c107a68e850c6be4a0d1"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/source-inspection.json",
+      "bytes": 3279,
+      "sha256": "261bc3d9eec724f548e713719b306e9f880360ad58849913568db7f27170c0f8"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/stable-chart.py",
+      "bytes": 644,
+      "sha256": "10bd0c0f1daabe8c17257bf7b6e316fe3a9508b9357437c403a16df54daad754"
+    }
+  ],
+  "images": [
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v020/control-detail.png",
+      "sha256": "7b14ca8e55b108260d36aaa40c2e3450e5e4ffe22933a810fb3f38ffc984061f",
+      "actually_viewed": true,
+      "view": "detail",
+      "source_only": true
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v020/control-wide.png",
+      "sha256": "314e0a2803b15f7b32f0c53862c95c66437beceff0e4472e0ea7a23f1882e1d5",
+      "actually_viewed": true,
+      "view": "wide",
+      "source_only": true
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/control-detail.png",
+      "sha256": "d389d1a85c5f8961035c77ec648b1e5c71439862888dab356ac63f20c0dec532",
+      "actually_viewed": true,
+      "view": "detail",
+      "source_only": true
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v021/control-wide.png",
+      "sha256": "4c4ad848bc2f8827718f4019256c2841aaeaa2a6f6bcba63fc92bdc263651435",
+      "actually_viewed": true,
+      "view": "wide",
+      "source_only": true
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v022/control-detail.png",
+      "sha256": "6afb3643038794b784c78e1ef217cfbc134cba6f50e541de09fa833e539e82f8",
+      "actually_viewed": true,
+      "view": "detail",
+      "source_only": true
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v022/control-wide.png",
+      "sha256": "e797e363fd9fbbcadd20ee8d7ab6af706e14904f7def45eb57ca7ad2f74c412d",
+      "actually_viewed": true,
+      "view": "wide",
+      "source_only": true
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/control-detail.png",
+      "sha256": "aabd4c8b00d592fbfe15ef299d6f6517c32a03cbc507e995749ff0773ab0b090",
+      "actually_viewed": true,
+      "view": "detail",
+      "source_only": true
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v023/control-wide.png",
+      "sha256": "ef192976199ae1af3737885a68e7263dea1f7bdc7ce51daaa7d7b4586f72e0bb",
+      "actually_viewed": true,
+      "view": "wide",
+      "source_only": true
+    }
+  ],
+  "preservation": {
+    "result": "SOURCE_ONLY_PRESERVATION_PASS",
+    "map_sha256": "cc4247d59d88dc66250384b1c9ede7dadb7f3549a4b2ee64668ca9acf9df6ae1",
+    "canonical_c26_sha256": "6237d61d8cbe5f59bfa28ce8123664a39bc24e86b4dbf812ab35218fbe54159a",
+    "unrelated_exact": [
+      {
+        "sha256": "1807bf37b5abbf99c2198246b2e5327789f1e8bd9dd5405822438f65ba151b33",
+        "path": "scripts/game/continuous_cliff_native.json"
+      },
+      {
+        "sha256": "86f3bf254920f9fcb0f701b26ddf1bde4cbca992945dcb424700af3aaeee17e2",
+        "path": "scripts/game/lagoon_flight_review.py"
+      },
+      {
+        "sha256": "88affd3379a838e0317f1e9dbd4988b3cbdd2f34df3752fca004f6b6d4d9d6e1",
+        "path": "scripts/game/new_island_flight_review.py"
+      },
+      {
+        "sha256": "1042bf0b7b6b463eeb3abb73e344a88f7be83ae9d76e35081e37ec70d4d02565",
+        "path": "scripts/game/summarize_new_island_flight.py"
+      },
+      {
+        "sha256": "e589895e80d75c4a50821d87c46574a8c0a30bd7cfbeb6e899f997c0fad368ef",
+        "path": "scripts/game/verify_eastern_cliff_native.py"
+      },
+      {
+        "sha256": "21255ef55f1e42ce00dc38e55228e9ea2af73332a00863be913f12ffac94fdca",
+        "path": "unreal/SeaplaneVR/Build/Windows/FileOpenOrder/CookerOpenOrder.log"
+      },
+      {
+        "sha256": "5dfa6a393c784c978fec5257e878448481907f53bbefe06327a04bd6d96d8a4c",
+        "path": "unreal/SeaplaneVR/Build/Windows/FileOpenOrder/EditorOpenOrder.log"
+      }
+    ],
+    "selectors_exact": [
+      {
+        "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\tools\\psvr2\\.local\\machine.json",
+        "sha256": "1c9be4328d1857899acc49ae47199bcfbbad729d1d2e15f32d766b6034fa6513"
+      },
+      {
+        "path": "C:\\Users\\User\\Desktop\\seaplane-vr-playtest\\tools\\psvr2\\.local\\machine.json",
+        "sha256": "1c9be4328d1857899acc49ae47199bcfbbad729d1d2e15f32d766b6034fa6513"
+      }
+    ],
+    "no_unreal_session": true,
+    "no_runtime_assets_mutated": true,
+    "package_check": "Prior strict PASS remains; no runtime input changes",
+    "startup_pass": false
+  },
+  "owner": {
+    "timestamp": "2026-09-17T02:15:56.7173484+10:00",
+    "owners": [],
+    "listeners": []
+  },
+  "whole_game_acceptance": false
+}

@@ -1,0 +1,33 @@
+{
+  "result": "REJECTED_OPTIX_KERNEL_FAILURE",
+  "pid": 19988,
+  "source": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\beach-occlusion-v001\\BeachContactOcclusion01.blend",
+  "sha256": "234ab8dbecdcb6c9ceded24bfb551d162b363eedf688be9824903d802f6e4a2d",
+  "parent": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\shore-contact-v002\\DriftwoodCove_BeachStones01.blend",
+  "parent_sha256": "2669dafe3f29a142d5e083f8cc3bcefc30dbbfb0df9559f5debd1d47a5155192",
+  "texture": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\beach-occlusion-v001\\T_BeachContactOcclusion01.png",
+  "texture_sha256": "8124367de3562a9c8b3a9494c601d869b311ad6b75d8e7a81ba11ce4bed2c276",
+  "receiver_triangles": 5890,
+  "stones": 1855,
+  "maximum_receiver_height_error_m": 0,
+  "resolution": [
+    4096,
+    2048
+  ],
+  "uv_blender": "u=(localX+46)/90; v=(localY-206)/46",
+  "uv_unreal": "u=(localX+46)/90; v=(252-localY)/46",
+  "ao_distance_m": 0.3,
+  "seed": 4101,
+  "samples": 32,
+  "ao_statistics": {
+    "minimum": 0.0,
+    "mean": 0.7333619594573975,
+    "below_99": 2242602,
+    "below_50": 2235062
+  },
+  "native_visual_acceptance": false,
+  "saved_reopened": true,
+  "objects": 1856,
+  "clean": true,
+  "reason": "Native render log reports OPTIX_ERROR_INTERNAL_COMPILER_ERROR and missing optix.ptx.copysign.f32 implementation. Nominal bake return and simple min/max checks were insufficient; atlas must not be imported."
+}

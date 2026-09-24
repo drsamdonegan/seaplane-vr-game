@@ -1,0 +1,69 @@
+{
+  "stage": "VERIFIED_SCENE_LIGHTING_PREPARATION",
+  "projection_angle_degrees": 75,
+  "provisional_base_resolution": 1024,
+  "minimum_density": 4,
+  "minimum_padding_pixels": 4,
+  "assets": {
+    "SM_ShoreLedge_01": {
+      "source_sha256": "c357ab3924a54fe2144562c3dca74e80296238dbaa8135ba3b27ca13a1f33c5b",
+      "triangles": [
+        32798,
+        12540,
+        4050,
+        1156
+      ],
+      "conservative_scale": [
+        1.8,
+        1.8,
+        1.8
+      ],
+      "original_fbx_sha256": {
+        "SM_ShoreLedge_01": "7349ac3b3b24b9c58b9b67396bedec3bdb41a17ecde62ccb9d83a74865d494b2",
+        "SM_ShoreLedge_01_LOD1": "fc59b27a1c209b1fb76df34ce7e14fc431822bf39b1d95f9ab937da07dd3ee94",
+        "SM_ShoreLedge_01_LOD2": "402954cf6d9e5661fc3130ed1dfaeb7d4bf0ae49f19ecd48cd71369ace200f9e",
+        "SM_ShoreLedge_01_LOD3": "b8f7497e204e0940cf2ea68024126ff2d9d8dbaf4c092647bf2154f842fbf657"
+      },
+      "instances": 21
+    },
+    "SM_ShoreBoulder_01": {
+      "source_sha256": "a9567298e4098050a4997b868b497fa779bd3e7b41f381cd6a80b606da36601b",
+      "triangles": [
+        33060,
+        11900,
+        3636,
+        924
+      ],
+      "conservative_scale": [
+        1.6,
+        1.6,
+        1.6
+      ],
+      "original_fbx_sha256": {
+        "SM_ShoreBoulder_01": "92b47e4d73e013cf2c3dd8b04227e8c816bca12bc1ace89294a92b50262a5b0c",
+        "SM_ShoreBoulder_01_LOD1": "58e2dfed18d656a35cda6d18456035e0c734c2e5570b9e88a9231563cfa6b068",
+        "SM_ShoreBoulder_01_LOD2": "5c10161453d22a4278119428202bb4e522c72aed8a0459758182875c8b27a0aa",
+        "SM_ShoreBoulder_01_LOD3": "f953fdcd0cd2aea46e23866aff96ccab5af698834bf2607ccf1cd25f8d9d80ef"
+      },
+      "instances": 18
+    }
+  },
+  "reason": "ConformalUV1 plus bounded separation of actual overlapping faces. All source geometry and originalUV0 unchanged.1024 remains provisional until full padding/density and native collision/basis checks.",
+  "candidate_directory": "artifacts/environment/shore-rock-lightmaps-v4",
+  "unwrap_method": "ANGLE_BASED",
+  "candidate_source_sha256": {
+    "SM_ShoreLedge_01": "e4a0c55fb140fa33ae8205e5a09c358bf33d6272df1a6ab0ddd4fdbcbdbce3f4",
+    "SM_ShoreBoulder_01": "1a3d5549ca45b06899a49cbc0854f6d16a0ed09ee84499710929eadaf62a6ada"
+  },
+  "allocation_status": "Provisional1024. Current layouts fail four-pixel separation if halved; native density/collision/render checks and whole-scene memory review are required before production acceptance.",
+  "native_rejection": "gates/shore-rock-lightmaps/native-v1-rejection.json",
+  "candidate_export_directory": "export-v2",
+  "guard_channel": 2,
+  "guard_scale": 16777216,
+  "native_inspection": "gates/mcp/shore-rock-lm-guard-inspect-2",
+  "native_verification": "gates/shore-rock-lightmaps/native-v2/integration.json",
+  "native_baseline_status": "Final aircraft baseline preserved;39guarded rock bindings saved and fresh verified",
+  "native_baseline": "gates/mcp/reference-final-fresh-1",
+  "native_scene_fresh": "gates/mcp/shore-rock-lm-scene-fresh-audit-1",
+  "allocation_review": "gates/shore-rock-lightmaps/scene-review.json"
+}

@@ -1,0 +1,49 @@
+{
+  "result": "SETTLED_HOME_COMPARISON_RECORDED",
+  "sources": [
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa18-bake-home-baseline-held\\home_water.png",
+      "sha256": "da0f7af428e51a6eb68d37e9ced80f0f90cffbb8aff5b9eaf723ba2d516e538d"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa18-bake-home-candidate-held\\home_water.png",
+      "sha256": "b475fe605fd46501b6e6f104293c10074d7b3f0bd9e3445601cd8277cd45af36"
+    }
+  ],
+  "regions": {
+    "cliff": {
+      "bounds": [
+        540,
+        20,
+        1170,
+        125
+      ],
+      "mean_absolute_rgb_error_0_255": 0.11125724363819602,
+      "p95": 1.0,
+      "maximum": 1.0
+    },
+    "beach": {
+      "bounds": [
+        30,
+        495,
+        400,
+        725
+      ],
+      "mean_absolute_rgb_error_0_255": 0.1109988249118684,
+      "p95": 1.0,
+      "maximum": 1.0
+    },
+    "aircraft": {
+      "bounds": [
+        870,
+        205,
+        1150,
+        235
+      ],
+      "mean_absolute_rgb_error_0_255": 0.11757936507936508,
+      "p95": 1.0,
+      "maximum": 3.0
+    }
+  },
+  "scope": "Matched held camera after texture detail settled. Static regions look consistent on visual review. Different animation time makes water/foliage pixel differences expected. Two images are not statistical equivalence or stereo proof. Whole native world and original water formulas outside destination mask also verified."
+}

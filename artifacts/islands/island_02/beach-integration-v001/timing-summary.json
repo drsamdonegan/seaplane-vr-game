@@ -1,0 +1,170 @@
+{
+  "result": "BEACH_TALUS_ABAB_METRICS_VERIFIED",
+  "phases": [
+    {
+      "variant": "Baseline",
+      "frames": 600,
+      "statistics": {
+        "FrameTime": {
+          "median": 8.3334,
+          "p95": 8.3346,
+          "maximum": 12.4166
+        },
+        "GPUTime": {
+          "median": 8.15905,
+          "p95": 9.691199999999998,
+          "maximum": 10.4642
+        },
+        "GPU/ShadowDepths": {
+          "median": 2.7024,
+          "p95": 3.2359,
+          "maximum": 3.9926
+        },
+        "GPU/Basepass": {
+          "median": 1.7300499999999999,
+          "p95": 1.79205,
+          "maximum": 1.8401
+        },
+        "RHI/DrawCalls": {
+          "median": 448.0,
+          "p95": 449.0,
+          "maximum": 450.0
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 12376674.0,
+          "p95": 12376698.0,
+          "maximum": 12376722.0
+        }
+      },
+      "csv": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Profiling\\CSV\\aaa73-talus-timing-1-0.csv",
+      "sha256": "09330d8c2051e7708ead7353b2dbe48c2368ce821a0ee2834571939be5b51523"
+    },
+    {
+      "variant": "Candidate",
+      "frames": 600,
+      "statistics": {
+        "FrameTime": {
+          "median": 8.3334,
+          "p95": 8.3349,
+          "maximum": 8.4352
+        },
+        "GPUTime": {
+          "median": 8.1682,
+          "p95": 8.794345,
+          "maximum": 10.2052
+        },
+        "GPU/ShadowDepths": {
+          "median": 2.773,
+          "p95": 3.3029149999999996,
+          "maximum": 4.0909
+        },
+        "GPU/Basepass": {
+          "median": 1.7981,
+          "p95": 1.8617,
+          "maximum": 1.9333
+        },
+        "RHI/DrawCalls": {
+          "median": 458.0,
+          "p95": 459.0,
+          "maximum": 461.0
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 12709152.0,
+          "p95": 12709176.0,
+          "maximum": 12709224.0
+        }
+      },
+      "csv": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Profiling\\CSV\\aaa73-talus-timing-1-1.csv",
+      "sha256": "f9c31887a810fe62819950660f904a196d6cff02e602d140eb4604bca98e14a5"
+    },
+    {
+      "variant": "Baseline",
+      "frames": 600,
+      "statistics": {
+        "FrameTime": {
+          "median": 8.3335,
+          "p95": 8.3358,
+          "maximum": 10.5151
+        },
+        "GPUTime": {
+          "median": 8.177150000000001,
+          "p95": 9.470639999999998,
+          "maximum": 11.053
+        },
+        "GPU/ShadowDepths": {
+          "median": 2.8554000000000004,
+          "p95": 3.2939699999999994,
+          "maximum": 4.2127
+        },
+        "GPU/Basepass": {
+          "median": 1.7162,
+          "p95": 1.7787,
+          "maximum": 1.8187
+        },
+        "RHI/DrawCalls": {
+          "median": 448.0,
+          "p95": 449.0,
+          "maximum": 450.0
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 12376674.0,
+          "p95": 12376698.0,
+          "maximum": 12376722.0
+        }
+      },
+      "csv": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Profiling\\CSV\\aaa73-talus-timing-1-2.csv",
+      "sha256": "f1bca43facc58f2440b08912ddd53eb6395a9ad6038362322570ee81a13eaf61"
+    },
+    {
+      "variant": "Candidate",
+      "frames": 600,
+      "statistics": {
+        "FrameTime": {
+          "median": 8.3334,
+          "p95": 8.3346,
+          "maximum": 8.6995
+        },
+        "GPUTime": {
+          "median": 8.1203,
+          "p95": 8.745209999999998,
+          "maximum": 10.4948
+        },
+        "GPU/ShadowDepths": {
+          "median": 2.7075,
+          "p95": 3.287055,
+          "maximum": 3.9711
+        },
+        "GPU/Basepass": {
+          "median": 1.8053,
+          "p95": 1.87095,
+          "maximum": 1.9784
+        },
+        "RHI/DrawCalls": {
+          "median": 458.0,
+          "p95": 459.0,
+          "maximum": 460.0
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 12709152.0,
+          "p95": 12709176.0,
+          "maximum": 12709200.0
+        }
+      },
+      "csv": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Profiling\\CSV\\aaa73-talus-timing-1-3.csv",
+      "sha256": "ead00403580b528d4b89a055cbd1e39fc52505c777c0af30afa38febaedb76e5"
+    }
+  ],
+  "scope": "Mono editor fixed-camera CSV,600frames per phase. ABAB compares 12 talus actors hidden and visible. Original 595 actors and all water bindings remain unchanged. All other groups and appearance settings remain unchanged. Not VR or played acceptance.",
+  "camera": {
+    "position_cm": [
+      249720.0,
+      328460.0,
+      300.0
+    ],
+    "rotation_deg": [
+      -7.0165019035339355,
+      75.74996948242188,
+      0.0
+    ]
+  }
+}

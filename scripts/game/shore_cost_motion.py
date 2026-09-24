@@ -102,8 +102,9 @@ def start(mode, run_id, out, r, p, world, level, components, before, packages):
 
     def binding(name):
         for c in components:
-            c.set_material(0, materials[name])
-            S.require(c.get_material(0).get_path_name() == p[name+'_material'], 'Material assignment readback')
+            slot=p.get('material_slots',{}).get(c.get_path_name(),0)
+            c.set_material(slot, materials[name])
+            S.require(c.get_material(slot).get_path_name() == p[name+'_material'], 'Material assignment readback')
 
     def finish(error=None):
         if not state['active']:
@@ -152,6 +153,7 @@ def start(mode, run_id, out, r, p, world, level, components, before, packages):
         for name, value in {'r.GPUCsvStatsEnabled': '1', 'r.ScreenPercentage': '100', 'r.VSyncEditor': '0', 't.MaxFPS': '0'}.items():
             command(name+' '+value)
             S.require(U.SystemLibrary.get_console_variable_string_value(name) == value, 'CVar readback '+name)
+        if motion and p.get('motion_material'):binding(p['motion_material'])
 
         def tick(delta_seconds):
             if state['in_tick']:

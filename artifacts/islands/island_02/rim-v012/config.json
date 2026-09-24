@@ -1,0 +1,156 @@
+{
+  "feature": "NI-AAA03-RIM",
+  "revision": 12,
+  "baseline": "artifacts/islands/island_02/canopy-v019/DriftwoodCove_Canopy.blend",
+  "baseline_sha256": "2199fd6b603fe178d826dc1ec92ba9fa709888e74d224b8654b42756e81c53ab",
+  "targets": [
+    "SM_Island02_Sector_07",
+    "SM_Island02_Sector_08"
+  ],
+  "grid_columns": 145,
+  "grid_rows": 232,
+  "first_row": 126,
+  "last_row": 141,
+  "first_column": 14,
+  "last_column": 130,
+  "column_feather": 8,
+  "row_feather": 1,
+  "edge_minimum_m": 2.0,
+  "subdivision_cuts": 47,
+  "views": {
+    "aerial": {
+      "position": [
+        110,
+        40,
+        150
+      ],
+      "target": [
+        0,
+        160,
+        22
+      ]
+    },
+    "rim": {
+      "position": [
+        51,
+        210,
+        83
+      ],
+      "target": [
+        0,
+        266,
+        44
+      ]
+    },
+    "inner": {
+      "position": [
+        15,
+        143,
+        2
+      ],
+      "target": [
+        0,
+        239,
+        23
+      ]
+    }
+  },
+  "render": {
+    "width": 1280,
+    "height": 900,
+    "lens_mm": 40,
+    "single_colour": [
+      0.45,
+      0.44,
+      0.4
+    ]
+  },
+  "scope": "V6 local canopy comparison exposed oversized flat polygon plates. V7 halves fragment scale, lowers relief, increases fine weathering and bends joint contacts. Temporary source only.",
+  "method": "Coplanar collar plus bilinear interior resampling of original warped quads; auto normals only. V3 topology-only diagnosed diagonal plane striping.",
+  "surface_style": "Smaller weathered fragments with tilted tops and irregular short contacts, breaking smooth canopy openings.",
+  "intent": "Retain V10 scarps and weathering; reduce inward lip projection from0.9 to0.2m to repair three finite crossings at Sector07 columns114/115 rows131/132.",
+  "control_x_m": [
+    -60,
+    -43,
+    -35,
+    -27,
+    -20,
+    -10,
+    0,
+    9,
+    16,
+    24,
+    34,
+    43,
+    60
+  ],
+  "scarp_centres": [
+    [
+      0.24,
+      0.24,
+      0.61,
+      0.61,
+      0.35,
+      0.35,
+      0.67,
+      0.67,
+      0.26,
+      0.26,
+      0.52,
+      0.52,
+      0.32
+    ],
+    [
+      0.65,
+      0.65,
+      0.27,
+      0.27,
+      0.59,
+      0.59,
+      0.38,
+      0.38,
+      0.69,
+      0.69,
+      0.32,
+      0.32,
+      0.61
+    ],
+    [
+      0.41,
+      0.41,
+      0.69,
+      0.69,
+      0.24,
+      0.24,
+      0.54,
+      0.54,
+      0.31,
+      0.31,
+      0.63,
+      0.63,
+      0.4
+    ]
+  ],
+  "scarp_strength": 0.72,
+  "scarp_width": 0.16,
+  "inner_lip_projection_m": 0.2,
+  "outer_lip_projection_m": 0.65,
+  "scarp_strength_controls": [
+    0.28,
+    0.82,
+    0.72,
+    0.24,
+    0.9,
+    0.6,
+    0.3,
+    0.78,
+    0.93,
+    0.36,
+    0.78,
+    0.5,
+    0.3
+  ],
+  "weathering_source": "artifacts/islands/island_02/rim-v007/geometry.py",
+  "weathering_source_sha256": "5b0cf6f1810243edf24af2e638166a8506003866e81bd30cf2320abb24d98fb8",
+  "weathering_gain": 0.8
+}

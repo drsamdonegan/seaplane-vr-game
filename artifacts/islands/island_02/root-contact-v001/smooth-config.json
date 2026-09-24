@@ -1,0 +1,11 @@
+{
+  "base_height_local_m": 0.03,
+  "preserve_above_local_m": 0.65,
+  "width_factors": [1.0, 0.85, 0.7, 0.55, 0.4, 0.3],
+  "depth_world_m": [0.15, 0.3, 0.5, 0.75, 1.0, 1.5],
+  "unchanged_exposure_tolerance_m": 0.02,
+  "minimum_changed_embed_m": 0.015,
+  "selection": "Choose the lowest squared deformation score: ((1-width)*base radius)^2 + world depth^2, subject to every sampled foot being inside the local terrain. Preserve base-mesh data, poses and all positions above the local cutoff.",
+  "source_viewport": "Modifiers disabled by default only in the authoring viewport to retain shared-mesh memory use. Enable one isolated plant's modifier for inspection. Render modifiers are enabled and the saved-source render was reviewed.",
+  "native_next": "Inspect existing HISM custom-data channels and material WPO/normal graphs. Prefer an equivalent per-instance analytic deformation that preserves current mesh/LOD sharing; verify normals, shadow/culling bounds, native contact views and measured cost before retaining it. No native implementation exists yet."
+}

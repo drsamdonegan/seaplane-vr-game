@@ -1,0 +1,10 @@
+float column=max(Bed.r*Bed.r*5000,0);
+float edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));
+float weight=smoothstep(0,.12,edge)*smoothstep(650,1100,column)*(1-smoothstep(1800,3200,column));
+if(Mode<.5) return weight.xxx;
+if(Mode<1.5) return saturate(D.x/2000).xxx;
+if(Mode<2.5) return (1-exp(-max(Raw.y,0)/2000)).xxx;
+if(Mode<3.5) return saturate(A).xxx;
+if(Mode<4.5) return Light;
+if(Mode<5.5) return saturate(column/2000).xxx;
+return saturate(Reflection).xxx;

@@ -1,0 +1,7 @@
+{
+  "result": "FAIL",
+  "mode": "RECOVER_PARTIAL",
+  "pid": 26228,
+  "whole_goal_accepted": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\canopy-distance-v001\\native-pilot.py\", line 18, in main\n    try:r.update(runpy.run_path(str(H/'mesh-tools.py'))['prepare'](N,H,s['groups'],1,True));N.clean_world();N.write(out/'result.json',r);return json.dumps(r)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\canopy-distance-v001\\mesh-tools.py\", line 35, in prepare\n    bounds_correction=restore_bounds(N,candidate,before['bounds'])\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\canopy-distance-v001\\mesh-tools.py\", line 18, in restore_bounds\n    assert min(pp+nn)>=0 and max(abs(a-b) for a,b in zip(pp+nn,positive+negative))<=max(positive+negative)+.001,'Only minimal nonnegative extension correction allowed'\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Only minimal nonnegative extension correction allowed\n"
+}

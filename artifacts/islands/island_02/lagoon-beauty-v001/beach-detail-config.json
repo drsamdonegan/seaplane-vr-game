@@ -1,0 +1,6 @@
+{
+  "purpose": "Broken fine-gravel drift along the upper dry beach, using existing coastal gravel samples at their existing three-metre texture scale. No geometry, cliff material, underwater layer or new texture reads.",
+  "mask_code": "struct Field {float h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}float n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}};Field f;float shift=(f.n(P.xy/380)-.5)*60;float z=P.z+shift;float band=smoothstep(55,90,z)*(1-smoothstep(135,185,z));float patches=smoothstep(.40,.73,f.n(P.xy/165));return saturate(M*band*patches*.52);",
+  "colour_code": "return lerp(A,B*float3(1.20,1.25,1.30),M);",
+  "normal_code": "return normalize(lerp(A,B,M));"
+}

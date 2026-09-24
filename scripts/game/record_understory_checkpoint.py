@@ -3,7 +3,7 @@ from pathlib import Path
 import json, re
 
 ROOT = Path(__file__).resolve().parents[2]
-SHARED = ROOT.parent / 'Seaplanes/docs/goals'
+SHARED = ROOT / 'docs/goals'
 AUDIT = ROOT / 'docs/audits/2026-09-08-understory'
 
 

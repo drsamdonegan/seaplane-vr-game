@@ -1,0 +1,11 @@
+{
+  "status": "ACCEPT_PREPARATION_ONLY",
+  "change": "Only GEN_DeepOcean StaticMeshComponent mobility changes Static to Movable, excluding the20km-wide lit opaque surface at-45m from surface lightmaps.",
+  "inspection": "gates/mcp/deep-ocean-policy-inspect-1",
+  "apply": "gates/mcp/deep-ocean-policy-apply-1",
+  "before": "gates/lightmap-allocation/scan-fresh-views",
+  "after": "gates/lightmap-allocation/deep-ocean-policy-views",
+  "review": "Matching beach, cliff-foot and aerial images actually inspected; no visible regression. Geometry, transforms, materials, collision and all other actors/packages unchanged. Existing sea appearance and AAA art defects remain.",
+  "bake_attempted": false,
+  "AAA_accepted": false
+}

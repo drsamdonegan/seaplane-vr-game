@@ -58,6 +58,120 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode.startswith('LAGOONRIPPLE_'):
+        return module('_lagoon_ripple','scripts/game/cliff_material_finish.py').main(mode[len('LAGOONRIPPLE_'):],run_id,ROOT/'scripts/game/lagoon_ripple_balance.json')
+    if mode.startswith('LAGOONBERTH_'):
+        return module('_lagoon_berth','scripts/game/lagoon_berth_clearance.py').main(module('_lagoon_berth_controller','scripts/game/cliff_material_finish.py'),mode[len('LAGOONBERTH_'):],run_id)
+    if mode.startswith('BEACH_PROFILE_'):
+        return module('_beach_profile_native','scripts/game/beach_profile_native.py').main(module('_beach_profile_controller','scripts/game/cliff_material_finish.py'),mode[len('BEACH_PROFILE_'):],run_id)
+    if mode.startswith('SHORE_CLUSTERS_'):
+        return module('_shore_clusters','scripts/game/shore_rock_clusters.py').main(module('_shore_clusters_controller','scripts/game/cliff_material_finish.py'),mode[len('SHORE_CLUSTERS_'):],run_id)
+    if mode=='SHORE_CONTACT_INSPECT':
+        return module('_shore_contact_review','scripts/game/shore_contact_review.py').main(module('_shore_contact_controller','scripts/game/cliff_material_finish.py'),run_id)
+    if mode.startswith('COSYPLAY_'):
+        return module('_cosy_play','scripts/game/cosy_journey_play.py').main(mode[len('COSYPLAY_'):],run_id)
+    if mode.startswith('LAGOONFLIGHT_'):
+        return module('_lagoon_flight_review','scripts/game/lagoon_flight_review.py').main(mode[len('LAGOONFLIGHT_'):],run_id)
+    if mode.startswith('CLIFF_BOUNCE_'):
+        return module('_cliff_bounce_light','scripts/game/cliff_bounce_light.py').main(mode[len('CLIFF_BOUNCE_'):],run_id)
+    if mode.startswith('JOINTED_CLIFF_MOTION_'):
+        return module('_jointed_cliff_motion','scripts/game/jointed_cliff_motion.py').main(mode[len('JOINTED_CLIFF_MOTION_'):],run_id)
+    if mode.startswith('CONTINUOUS_CLIFF_'):
+        return module('_continuous_cliff_native','scripts/game/continuous_cliff_native.py').main(mode[len('CONTINUOUS_CLIFF_'):],run_id)
+    if mode.startswith('CLIFF_BEDDING_'):
+        return module('_cliff_bedding_native','scripts/game/cliff_bedding_native.py').main(mode[len('CLIFF_BEDDING_'):],run_id)
+    if mode.startswith('LAGOON_COMPACT_'):
+        return module('_lagoon_compact','scripts/game/lagoon_compact.py').main(mode[len('LAGOON_COMPACT_'):],run_id)
+    if mode.startswith('LAGOON_COSY_'):
+        return module('_lagoon_cosy','scripts/game/lagoon_compact.py').main(mode[len('LAGOON_COSY_'):],run_id,ROOT/'scripts/game/lagoon_cosy.json')
+    if mode.startswith('SHOREWASH_'):
+        return module('_shorewash','scripts/game/cliff_material_finish.py').main(mode[len('SHOREWASH_'):],run_id,ROOT/'scripts/game/shore_wash.json')
+    if mode.startswith('COSYJOURNEY_'):
+        return module('_cosyjourney','scripts/game/cosy_journey_finish.py').main(module('_cosyjourney_controller','scripts/game/cliff_material_finish.py'),mode[len('COSYJOURNEY_'):],run_id)
+    if mode.startswith('COSYBEACH_'):
+        if mode=='COSYBEACH_RECOVER_BUILD':
+            return module('_cosybeach_recovery','scripts/game/build_cosy_beach.py').recover(module('_cosybeach_controller','scripts/game/cliff_material_finish.py'),ROOT/'scripts/game/cosy_beach.json',run_id)
+        return module('_cosybeach','scripts/game/cliff_material_finish.py').main(mode[len('COSYBEACH_'):],run_id,ROOT/'scripts/game/cosy_beach.json')
+    if mode.startswith('BAKE_FALLBACK_COST_'):
+        return module('_bake_fallback_cost','scripts/game/lighting_fallback_cost.py').main(mode[len('BAKE_FALLBACK_COST_'):].lower(),run_id)
+    if mode.startswith('BAKE_FALLBACK_'):
+        return module('_bake_fallback','scripts/game/lighting_bake_fallback.py').main(mode[len('BAKE_FALLBACK_'):],run_id)
+    if mode=='POST_BAKE_INSPECT':
+        return module('_post_bake_inspect','scripts/game/inspect_baked_lighting.py').main(run_id)
+    if mode.startswith('SCAN_LM_'):
+        return module('_scan_lighting','scripts/game/scan_lighting_native.py').main(mode[len('SCAN_LM_'):],run_id)
+    if mode.startswith('DEEP_OCEAN_POLICY_'):
+        return module('_deep_ocean_policy','scripts/game/lighting_scene_policy.py').main(mode[len('DEEP_OCEAN_POLICY_'):],run_id,ROOT/'gates/mcp/scan-lm-scene-save-1','deep-ocean-policy',{'GEN_DeepOcean'})
+    if mode.startswith('SCAN_SCENE_'):
+        return module('_scan_lighting_scene','scripts/game/scan_lighting_scene.py').main(mode[len('SCAN_SCENE_'):],run_id)
+    if mode in ['READ_FINAL_PREBAKE_LIGHTING_READINESS','READ_FINAL_PREBAKE_LIGHTMAP_BUDGET']:
+        baseline='gates/mcp/deep-ocean-policy-audit-1'
+        require(read(ROOT/baseline/'result.json')['result']=='LIGHTING_POLICY_AUDIT_PASS','Saved final water policy required')
+        file='read_lighting_readiness.py' if mode.endswith('READINESS') else 'read_lightmap_budget.py'
+        return module('_final_prebake_read','scripts/game/'+file).main(run_id,baseline)
+    if mode.startswith('PLATEAU_LOD_CORRECTION_'):
+        return module('_plateau_lod_correction','scripts/game/plateau_lod_correction.py').main(mode[len('PLATEAU_LOD_CORRECTION_'):],run_id)
+    if mode in ['READ_PREBAKE_LIGHTING_READINESS','READ_PREBAKE_LIGHTMAP_BUDGET']:
+        profile=read(ROOT/'scripts/game/flat_lighting_profile.json')
+        require(profile['stage']=='VERIFIED_SCENE_LIGHTING_PREPARATION','Complete saved terrain integration before pre-bake audit')
+        file='read_lighting_readiness.py' if mode.endswith('READINESS') else 'read_lightmap_budget.py'
+        return module('_prebake_read','scripts/game/'+file).main(run_id,profile['saved_baseline'])
+    if mode.startswith('FLAT_LM_'):
+        return module('_flat_lighting','scripts/game/flat_lighting_native.py').main(mode[len('FLAT_LM_'):],run_id)
+    if mode.startswith('OUTER_NAV_LM_'):
+        return module('_outer_nav_lighting','scripts/game/outer_cliff_lighting_native.py').main('nav',mode[len('OUTER_NAV_LM_'):],run_id)
+    if mode.startswith('OUTER_REAR_L_LM_'):
+        return module('_outer_rear_lighting','scripts/game/outer_cliff_lighting_native.py').main('rear_l',mode[len('OUTER_REAR_L_LM_'):],run_id)
+    if mode.startswith('RIDGE_LM_'):
+        return module('_ridge_lighting','scripts/game/ridge_lighting_native.py').main(mode[len('RIDGE_LM_'):],run_id)
+    if mode.startswith('BEACH_LM_SCENE_'):
+        return module('_beach_lightmap_scene','scripts/game/beach_lightmap_scene.py').main(mode[len('BEACH_LM_SCENE_'):],run_id)
+    if mode.startswith('CLIFF01_LM_'):
+        if mode.startswith('CLIFF01_LM_SCENE_'):
+            return module('_cliff01_scene','scripts/game/cliff01_lighting_scene.py').main(mode[len('CLIFF01_LM_SCENE_'):],run_id)
+        return module('_cliff01_lightmap','scripts/game/cliff01_lighting_native.py').main(mode[len('CLIFF01_LM_'):],run_id)
+    if mode.startswith('COVE_LM_'):
+        if mode.startswith('COVE_LM_SCENE_'):
+            return module('_cove_lighting_scene','scripts/game/cove_lighting_scene.py').main(mode[len('COVE_LM_SCENE_'):],run_id)
+        return module('_cove_lightmap','scripts/game/cove_lighting_native.py').main(mode[len('COVE_LM_'):],run_id)
+    if mode.startswith('SHORE_ROCK_LM_'):
+        if mode.startswith('SHORE_ROCK_LM_SCENE_'):
+            return module('_shore_rock_lightmap_scene','scripts/game/shore_rock_lightmaps_scene.py').main(mode[len('SHORE_ROCK_LM_SCENE_'):],run_id)
+        return module('_shore_rock_lightmaps','scripts/game/shore_rock_lightmaps_native.py').main(mode[len('SHORE_ROCK_LM_'):],run_id)
+    if mode=='READ_SECTOR_LIGHTING_READINESS':
+        return module('_sector_lighting_readiness','scripts/game/read_lighting_readiness.py').main(run_id,'gates/mcp/lighting-sector-scene-save-1')
+    if mode.startswith('SECTOR_SCENE_'):
+        return module('_lighting_sector_scene','scripts/game/lighting_sectors_scene.py').main(mode[len('SECTOR_SCENE_'):],run_id)
+    if mode.startswith('SECTORS_'):
+        return module('_lighting_sectors','scripts/game/lighting_sectors_native.py').main(mode[len('SECTORS_'):],run_id)
+    if mode.startswith('SHARED_LODS_'):
+        return module('_lighting_shared_lods','scripts/game/lighting_shared_lods.py').main(mode[len('SHARED_LODS_'):],run_id)
+    if mode.startswith('COVERAGE_'):
+        return module('_lighting_coverage','scripts/game/lighting_coverage.py').main(mode[len('COVERAGE_'):],run_id)
+    if mode.startswith('SCENE_POLICY_'):
+        return module('_lighting_scene_policy','scripts/game/lighting_scene_policy.py').main(mode[len('SCENE_POLICY_'):],run_id)
+    if mode=='READ_CURRENT_LIGHTING_READINESS':
+        return module('_current_lighting_readiness','scripts/game/read_lighting_readiness.py').main(run_id,'gates/mcp/lighting-coverage-save-1')
+    if mode.startswith('CLIFF_MATERIAL_'):
+        return module('_cliff_material_finish','scripts/game/cliff_material_finish.py').main(mode[len('CLIFF_MATERIAL_'):],run_id)
+    if mode.startswith('SHALLOW_WATER_'):
+        return module('_shallow_water_finish','scripts/game/shallow_water_native.py').main(mode[len('SHALLOW_WATER_'):],run_id)
+    if mode.startswith('SHALLOW_SHELF_'):
+        return module('_shallow_shelf','scripts/game/shallow_shelf_native.py').main(mode[len('SHALLOW_SHELF_'):],run_id)
+    if mode.startswith('SHALLOW_BENTHOS_'):
+        return module('_shallow_benthos_finish','scripts/game/shallow_benthos_native.py').main(mode[len('SHALLOW_BENTHOS_'):],run_id)
+    if mode.startswith('CLIFF_STRUCTURE_'):
+        return module('_cliff_structure','scripts/game/cliff_structure_native.py').main(mode[len('CLIFF_STRUCTURE_'):],run_id)
+    if mode.startswith('CLIFF_CLEANUP_'):
+        return module('_cliff_cleanup','scripts/game/cliff_cleanup_native.py').main(mode[len('CLIFF_CLEANUP_'):],run_id)
+    if mode.startswith('CLIFF_NATURAL_'):
+        return module('_cliff_natural','scripts/game/cliff_natural_review.py').main(mode[len('CLIFF_NATURAL_'):],run_id)
+    if mode.startswith('PIER_WEATHER_'):
+        return module('_pier_weather','scripts/game/pier_weathering_native.py').main(mode[len('PIER_WEATHER_'):],run_id)
+    if mode.startswith('PIER_DISTANCE_'):
+        return module('_pier_distance','scripts/game/pier_distance_native.py').main(mode[len('PIER_DISTANCE_'):],run_id)
+    if mode.startswith('PIER_LM_'):
+        return module('_pier_lightmap_native','scripts/game/pier_lightmap_native.py').main(mode[len('PIER_LM_'):],run_id)
     if mode.startswith('BEACH_LM_'):
         return module('_beach_lightmap_native','scripts/game/beach_lightmap_native.py').main(mode[len('BEACH_LM_'):],run_id)
     if mode=='READ_LIGHTMAP_BUDGET':
@@ -88,7 +202,7 @@ def main(mode,run_id):
         return module('_beach_sky','scripts/game/beach_skylight_balance.py').main('BOUNCE_PREVIEW' if mode=='SKY_PREVIEW' else 'BOUNCE_RESTORE',run_id)
     if mode in ['BOUNCE_PREVIEW','BOUNCE_RESTORE','READ_UNLIT','READ_LIT']:
         return module('_beach_bounce','scripts/game/beach_lighting_bounce.py').main(mode,run_id)
-    require(mode in ['CURRENT_INSPECT','INSPECT','APPLY','SAVE','AUDIT','RESTORE'],'Fixed lighting mode required');require(re.fullmatch('[a-zA-Z0-9_-]{1,70}',run_id),'Safe fresh ID required')
+    require(mode in ['CURRENT_INSPECT','CURRENT_VIEW','INSPECT','APPLY','SAVE','AUDIT','RESTORE'],'Fixed lighting mode required');require(re.fullmatch('[a-zA-Z0-9_-]{1,70}',run_id),'Safe fresh ID required')
     out=ROOT/'gates/mcp'/run_id;require(not out.exists(),'Preserve earlier receipts');out.mkdir(parents=True)
     r={'mode':mode,'pid':os.getpid(),'result':'FAIL','AAA_accepted':False}
     try:
@@ -96,13 +210,16 @@ def main(mode,run_id):
         require(N.world(U).get_outermost().get_path_name()==MAP and not level.is_in_play_in_editor(),'Production editor without PIE required')
         require(set(O.dirty_package_names(U))<=({MAP} if mode in ['APPLY','SAVE','AUDIT','RESTORE'] else set()),'Unrelated dirty packages')
         r['world_before']=O.observe(U,N);r['before']=inspect()
-        if mode=='CURRENT_INSPECT':
+        if mode in ['CURRENT_INSPECT','CURRENT_VIEW']:
+            r['game_view_before']=bool(level.editor_get_game_view())
+            if mode=='CURRENT_VIEW':level.editor_set_game_view(True)
+            r['game_view_after']=bool(level.editor_get_game_view())
             r['after']=inspect();r['world_after']=O.observe(U,N)
             N.C.equal(r['world_before'],r['world_after'],'Read-only current lighting inspection')
             N.C.equal(r['before'],r['after'],'Read-only lighting properties')
             r['dirty_after']=O.dirty_package_names(U)
             require(not r['dirty_after'],'Inspection must leave clean packages')
-            r['result']='ENVIRONMENT_LIGHTING_CURRENT_INSPECT'
+            r['result']='ENVIRONMENT_LIGHTING_'+mode
             (out/'result.json').write_text(json.dumps(r,indent=2,default=str)+'\n')
             return json.dumps({'result':r['result'],'pid':r['pid'],'receipt':str(out/'result.json')})
         p=read(ROOT/'scripts/game/environment_lighting_finish.json');baseline_file=ROOT/p['baseline_receipt'];require(hashlib.sha256(baseline_file.read_bytes()).hexdigest()==p['baseline_sha256'],'Pinned lighting baseline changed')

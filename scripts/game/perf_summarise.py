@@ -294,7 +294,7 @@ def main():
         errors.append("missing numeric level actor-count evidence")
 
     game_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-    sibling_root = os.path.abspath(os.path.join(game_root, "..", "Seaplanes"))
+    sibling_root = os.path.abspath(os.path.join(game_root, "legacy", "Seaplanes"))
     artifacts = {
         "csv": artifact(options.source_csv),
         "map": artifact(options.map_file),

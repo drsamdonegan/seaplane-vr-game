@@ -1,0 +1,42 @@
+{
+  "stage": "VERIFIED_SCENE_PREPARATION",
+  "source": "artifacts/environment/cliff-lightmap-uv-v4/CliffLightmapUV.blend",
+  "source_sha256": "ed81d5b4ff6f31cdfe9b9823f5e87d0c4aa1a0b05c737e0aeee83d3d0521acd4",
+  "mesh": "SM_NAV_InteriorCliff_02_A",
+  "out": "artifacts/environment/cliff-lighting-sectors-v1",
+  "sectors": [
+    {
+      "name": "CliffAboveWater",
+      "rule": "z_ge_0",
+      "lightmap_resolution": 1024,
+      "area_m2": 4269.258571916204
+    },
+    {
+      "name": "CliffSubmergedWest",
+      "rule": "z_lt_0_x_lt_50",
+      "lightmap_resolution": 1024,
+      "area_m2": 8630.251625310439
+    },
+    {
+      "name": "CliffSubmergedEast",
+      "rule": "z_lt_0_x_ge_50",
+      "lightmap_resolution": 1024,
+      "area_m2": 8498.546550498113
+    }
+  ],
+  "minimum_density": 4,
+  "chart_gap_pixels": 9,
+  "outer_border_pixels": 4.5,
+  "reason": "Source-preserving lighting partition into one player-visible wall and two submerged sectors. No reshaping or art-cap reset. Repack existing validated charts; native generated LOD density/seams/cost and1024 allocation evidence required before binding.",
+  "native_candidate": {
+    "source": "artifacts/environment/cliff-lighting-sectors-v2/CliffLightingSectorsComplete.blend",
+    "source_sha256": "aa4570b010c1fc8e366aa933e6423be5ce5cadfbd3cd06b15708810e4ffb3a8f",
+    "policy": "Retain the original 75451 triangles across three LOD0-only sectors; no forced LOD on unrelated meshes. Generated LODs rejected for UV distortion.",
+    "allocation_exception": "1024 per sector: original selected geometry requires minimum 4 texels/m and 4-pixel chart separation. Current1024 layouts have minimum9.007/7.668/7.839texels/m and4.5px borders; reducing these layouts to512 breaks separation and two density minima. No texture exceeds1024.",
+    "cost_evidence": [
+      "gates/lightmap-allocation/lighting-sectors-cost-beach-1-performance.json",
+      "gates/lightmap-allocation/lighting-sectors-cost-aerial-1-performance.json"
+    ],
+    "scope": "Lighting preparation for one original cliff mesh only. Whole-scene allocation, bake quality and actual PSVR2 performance remain unproven."
+  }
+}

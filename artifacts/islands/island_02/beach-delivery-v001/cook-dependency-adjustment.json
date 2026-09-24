@@ -1,0 +1,9 @@
+{
+  "result": "REPLACED_PARENT_REQUIREMENT_CORRECTED",
+  "initial_missing_dependency": "SeaplaneVR/Content/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.uasset",
+  "reason": "Inherited dependency checker still required the old beach parent, which is no longer referenced after terrain slots1/3 select ShallowBlend01. The complete saved-world assignments and replacement parent/material/texture fields are verified instead.",
+  "old_asset_preservation": "SHA256 still verified against beach-stone-delivery-v001/candidate.json; old parent and instance are retained on disk for rollback.",
+  "new_dependencies": ["M_ShallowBlend01", "MI_ShallowBlend01", "All explicit ShallowBlend01 texture bindings"],
+  "corrected_check": "INTEGRATED_COOK_DEPENDENCIES_PASS:659",
+  "native_asset_changes_for_this_correction": false
+}

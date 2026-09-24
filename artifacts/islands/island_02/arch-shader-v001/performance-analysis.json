@@ -1,0 +1,245 @@
+{
+  "result": "ABAB_CSV_PARSED",
+  "rows": [
+    {
+      "phase": "Baseline",
+      "file": "aaa169-local-perf-start-0.csv",
+      "sha256": "5ad74f413228270ce26c94a261f9c515e69d1bb5d70ac619db650d4bdaeb2f45",
+      "samples": 600,
+      "metrics": {
+        "GPUTime": {
+          "median_ms": 34.4139,
+          "p95_ms": 35.47211,
+          "max_ms": 37.7415,
+          "max_row": 382,
+          "over_11_111_ms": 600
+        },
+        "GPU/Basepass": {
+          "median_ms": 2.0009,
+          "p95_ms": 2.0387,
+          "max_ms": 2.0766,
+          "max_row": 165,
+          "over_11_111_ms": 0
+        },
+        "GPU/ShadowDepths": {
+          "median_ms": 26.6931,
+          "p95_ms": 26.837,
+          "max_ms": 27.2394,
+          "max_row": 139,
+          "over_11_111_ms": 600
+        },
+        "GPU/Unaccounted": {
+          "median_ms": 3.31295,
+          "p95_ms": 4.5527549999999986,
+          "max_ms": 6.5679,
+          "max_row": 381,
+          "over_11_111_ms": 0
+        },
+        "FrameTime": {
+          "median_ms": 34.4333,
+          "p95_ms": 35.669515,
+          "max_ms": 41.2438,
+          "max_row": 0,
+          "over_11_111_ms": 600
+        },
+        "GameThreadTime": {
+          "median_ms": 5.04155,
+          "p95_ms": 5.806539999999999,
+          "max_ms": 10.6729,
+          "max_row": 0,
+          "over_11_111_ms": 0
+        },
+        "RenderThreadTime": {
+          "median_ms": 0.0003,
+          "p95_ms": 0.0005,
+          "max_ms": 0.0012,
+          "max_row": 30,
+          "over_11_111_ms": 0
+        }
+      }
+    },
+    {
+      "phase": "Candidate",
+      "file": "aaa169-local-perf-start-1.csv",
+      "sha256": "e753ea1e7722b1ee38b3ec3970ba31bfbe38fa9abd7b2156335fbe51ac6d8271",
+      "samples": 600,
+      "metrics": {
+        "GPUTime": {
+          "median_ms": 34.207499999999996,
+          "p95_ms": 35.391544999999994,
+          "max_ms": 37.7772,
+          "max_row": 271,
+          "over_11_111_ms": 600
+        },
+        "GPU/Basepass": {
+          "median_ms": 1.6907,
+          "p95_ms": 1.7224,
+          "max_ms": 2.0603,
+          "max_row": 181,
+          "over_11_111_ms": 0
+        },
+        "GPU/ShadowDepths": {
+          "median_ms": 26.778100000000002,
+          "p95_ms": 26.937355,
+          "max_ms": 27.3071,
+          "max_row": 591,
+          "over_11_111_ms": 600
+        },
+        "GPU/Unaccounted": {
+          "median_ms": 3.3974,
+          "p95_ms": 4.590654999999999,
+          "max_ms": 6.8558,
+          "max_row": 32,
+          "over_11_111_ms": 0
+        },
+        "FrameTime": {
+          "median_ms": 34.22775,
+          "p95_ms": 35.576969999999996,
+          "max_ms": 37.7888,
+          "max_row": 0,
+          "over_11_111_ms": 600
+        },
+        "GameThreadTime": {
+          "median_ms": 5.03965,
+          "p95_ms": 6.061474999999999,
+          "max_ms": 8.6205,
+          "max_row": 0,
+          "over_11_111_ms": 0
+        },
+        "RenderThreadTime": {
+          "median_ms": 0.0003,
+          "p95_ms": 0.0005,
+          "max_ms": 0.0014,
+          "max_row": 226,
+          "over_11_111_ms": 0
+        }
+      }
+    },
+    {
+      "phase": "Baseline",
+      "file": "aaa169-local-perf-start-2.csv",
+      "sha256": "d80b6d050b4253abd10885c55982f3730dfb4e1da16fcee7cddbfea8b577a49e",
+      "samples": 600,
+      "metrics": {
+        "GPUTime": {
+          "median_ms": 34.57575,
+          "p95_ms": 35.555704999999996,
+          "max_ms": 37.1006,
+          "max_row": 299,
+          "over_11_111_ms": 600
+        },
+        "GPU/Basepass": {
+          "median_ms": 2.0163,
+          "p95_ms": 2.0562,
+          "max_ms": 2.1002,
+          "max_row": 2,
+          "over_11_111_ms": 0
+        },
+        "GPU/ShadowDepths": {
+          "median_ms": 26.86205,
+          "p95_ms": 26.9916,
+          "max_ms": 27.3674,
+          "max_row": 208,
+          "over_11_111_ms": 600
+        },
+        "GPU/Unaccounted": {
+          "median_ms": 3.3277,
+          "p95_ms": 4.506575,
+          "max_ms": 5.8523,
+          "max_row": 218,
+          "over_11_111_ms": 0
+        },
+        "FrameTime": {
+          "median_ms": 34.5938,
+          "p95_ms": 35.850804999999994,
+          "max_ms": 39.2854,
+          "max_row": 0,
+          "over_11_111_ms": 600
+        },
+        "GameThreadTime": {
+          "median_ms": 4.95345,
+          "p95_ms": 5.4339949999999995,
+          "max_ms": 8.8308,
+          "max_row": 0,
+          "over_11_111_ms": 0
+        },
+        "RenderThreadTime": {
+          "median_ms": 0.0003,
+          "p95_ms": 0.0005,
+          "max_ms": 0.0009,
+          "max_row": 259,
+          "over_11_111_ms": 0
+        }
+      }
+    },
+    {
+      "phase": "Candidate",
+      "file": "aaa169-local-perf-start-3.csv",
+      "sha256": "dd96f359326475530b64c10aaada9dddb09f74442f45f117f7f6c888069f8158",
+      "samples": 600,
+      "metrics": {
+        "GPUTime": {
+          "median_ms": 34.28605,
+          "p95_ms": 35.24846,
+          "max_ms": 36.6666,
+          "max_row": 226,
+          "over_11_111_ms": 600
+        },
+        "GPU/Basepass": {
+          "median_ms": 1.6978,
+          "p95_ms": 1.7285,
+          "max_ms": 2.0787,
+          "max_row": 353,
+          "over_11_111_ms": 0
+        },
+        "GPU/ShadowDepths": {
+          "median_ms": 26.87285,
+          "p95_ms": 27.016350000000003,
+          "max_ms": 27.3633,
+          "max_row": 3,
+          "over_11_111_ms": 600
+        },
+        "GPU/Unaccounted": {
+          "median_ms": 3.34075,
+          "p95_ms": 4.422965,
+          "max_ms": 5.9697,
+          "max_row": 225,
+          "over_11_111_ms": 0
+        },
+        "FrameTime": {
+          "median_ms": 34.32235,
+          "p95_ms": 35.56824,
+          "max_ms": 37.3887,
+          "max_row": 0,
+          "over_11_111_ms": 600
+        },
+        "GameThreadTime": {
+          "median_ms": 5.034,
+          "p95_ms": 5.821645,
+          "max_ms": 9.8815,
+          "max_row": 0,
+          "over_11_111_ms": 0
+        },
+        "RenderThreadTime": {
+          "median_ms": 0.0003,
+          "p95_ms": 0.0005,
+          "max_ms": 0.0009,
+          "max_row": 268,
+          "over_11_111_ms": 0
+        }
+      }
+    }
+  ],
+  "paired_candidate_minus_baseline_median_ms": {
+    "GPUTime": [
+      -0.20640000000000214,
+      -0.2896999999999963
+    ],
+    "GPU/Basepass": [
+      -0.31020000000000003,
+      -0.3185000000000002
+    ]
+  },
+  "scope": "Mono editor fixed-camera CSV,600frames per phase. ABAB compares original versus localized shaders on the same full terrain geometry and seven sections. Only component material overrides in slots5/6 change. All other groups and water bindings remain unchanged. Not VR or played acceptance.",
+  "interpretation": "All rows retained, including start/hitch rows. Medians describe this editor camera only. No VR90, clean pacing or played acceptance; compare paired consistency before drawing a shader-cost conclusion."
+}

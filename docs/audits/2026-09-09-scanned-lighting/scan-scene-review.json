@@ -1,0 +1,21 @@
+{
+  "status": "ACCEPT_PREPARATION_ONLY",
+  "before": "gates/lightmap-allocation/scan-before-views",
+  "candidate": "gates/lightmap-allocation/scan-preview-views",
+  "views": [
+    "beach",
+    "toe-overview",
+    "aerial"
+  ],
+  "review": "All six matching native PNGs actually inspected. No new visible surface, shading, cliff contact or silhouette regression. Existing broad dark cliff bands, uniform terrace forms, plain pier, grazing water appearance and canopy repetition remain below the AAA target. This binds verified lightmap receivers for the global lighting review; it is not finished art.",
+  "collision": "3108 fixed simple/complex component rays preserve exact hit masks, positions and normals.",
+  "allocation_review": "gates/lightmap-allocation/scan-allocation-review.json",
+  "cost_review": "gates/lightmap-allocation/scan-cost-review.json",
+  "native_proof": "artifacts/environment/scanned-lighting-v1/native-verification.json",
+  "preserved": "Original882418LOD0 triangles and all12LOD surfaces, winding, full native shading basis, UV0 and colour absence; latest aircraft/cockpit/controls and all unrelated actors/packages.",
+  "bake_attempted": false,
+  "AAA_accepted": false,
+  "fresh_views": "gates/lightmap-allocation/scan-fresh-views",
+  "fresh_review": "Fresh22348 beach/toe/aerial PNGs actually inspected, same preparation and existing unresolved art defects; exact3108 collision rays and all asset metadata persist clean.",
+  "fresh_receipt": "gates/mcp/scan-lm-scene-fresh-audit-1"
+}

@@ -1,0 +1,52 @@
+{
+  "result": "GLOBAL_STREAMING_OBSERVATIONS",
+  "observations": [
+    {
+      "run": "runtime-startup-readiness-1",
+      "pose": "match_roof",
+      "first_csv_row": 90,
+      "last_csv_row": 649,
+      "first_pose_capture_s": 2.005510400000001,
+      "global_loaded_percent_range": [
+        0.5686,
+        100.0
+      ],
+      "pending_mib_max": 171.6953,
+      "first_sustained_global_99_9_and_zero_pending_s": 2.0993691999999986,
+      "settle_csv_row": 223,
+      "pose_residence_s": 6.926389600000006
+    },
+    {
+      "run": "runtime-startup-readiness-1",
+      "pose": "shore_float",
+      "first_csv_row": 650,
+      "last_csv_row": 1499,
+      "first_pose_capture_s": 8.931900000000006,
+      "global_loaded_percent_range": [
+        100.0,
+        100.0
+      ],
+      "pending_mib_max": 0.0,
+      "first_sustained_global_99_9_and_zero_pending_s": 0.0,
+      "settle_csv_row": 650,
+      "pose_residence_s": 6.591492999999993
+    },
+    {
+      "run": "runtime-readiness-approach-1",
+      "pose": "match_roof",
+      "first_csv_row": 5490,
+      "last_csv_row": 6119,
+      "first_pose_capture_s": 94.81112569999992,
+      "global_loaded_percent_range": [
+        100.0,
+        100.0
+      ],
+      "pending_mib_max": 0.0,
+      "first_sustained_global_99_9_and_zero_pending_s": 0.0,
+      "settle_csv_row": 5490,
+      "pose_residence_s": 11.232181199999985
+    }
+  ],
+  "interpretation": "UE DesiredDataLoadedPercent is 100*DisplayedStats.WantedMips/(RequiredPool plus NonStreamingMips when GPoolSizeVRAMPercentage is zero). PendingStreamInData is DisplayedStats.PendingRequests in MiB. Cached global statistics, not per-texture resolution or proof every visible texture is complete. PSO counters of -1 are unavailable, not zero misses. Screenshot writes/profiling/deferred-command work perturb timings; no performance acceptance.",
+  "engine_source": "Engine/Source/Runtime/Engine/Private/Streaming/StreamingManagerTexture.cpp:1988-2001"
+}

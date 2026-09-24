@@ -1,0 +1,93 @@
+{
+  "result": "EXISTING_ENGINE_DEBUG_SHADER_FAILURE_RETAINED",
+  "logs": [
+    {
+      "gate": "aaa72-coast-column-native-1",
+      "compile_failures": [
+        {
+          "line": 2280,
+          "text": "[2026.09.20-21.40.43:233][934]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2383,
+          "text": "[2026.09.20-21.41.45:046][917]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2397,
+          "text": "[2026.09.20-21.42.11:218][571]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2412,
+          "text": "[2026.09.20-21.42.39:954][513]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2464,
+          "text": "[2026.09.20-21.43.04:547][257]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2529,
+          "text": "[2026.09.20-21.45.28:883][308]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2544,
+          "text": "[2026.09.20-21.45.59:721][699]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2598,
+          "text": "[2026.09.20-21.47.27:301][697]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2610,
+          "text": "[2026.09.20-21.48.14:477][152]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2662,
+          "text": "[2026.09.20-21.49.13:338][993]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2676,
+          "text": "[2026.09.20-21.49.47:149][550]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2690,
+          "text": "[2026.09.20-21.50.21:396][163]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2706,
+          "text": "[2026.09.20-21.51.20:466][462]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2725,
+          "text": "[2026.09.20-21.51.58:242][212]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2788,
+          "text": "[2026.09.20-21.54.29:057][428]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        }
+      ],
+      "session_errors": [
+        {
+          "line": 2262,
+          "text": "[2026.09.20-21.40.09:094][306]LogModelContextProtocol: Error: Unknown session id '68ef4f684a988f3ed34c019d7762b2e0' for 'tools/call'; client should reinitialize"
+        }
+      ],
+      "fatal": []
+    },
+    {
+      "gate": "aaa72-coast-column-native-2",
+      "compile_failures": [],
+      "session_errors": [
+        {
+          "line": 2262,
+          "text": "[2026.09.20-22.02.47:744][ 90]LogModelContextProtocol: Error: Unknown session id '14660a954c55d1e8b87964a5e457f237' for 'tools/call'; client should reinitialize"
+        }
+      ],
+      "fatal": []
+    }
+  ],
+  "new_water_compile_errors": {
+    "AtlasShelf03": [],
+    "ColumnShelf03": [],
+    "RayColumn03": []
+  }
+}

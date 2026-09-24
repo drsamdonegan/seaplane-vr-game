@@ -1,0 +1,26 @@
+{
+  "revision": "lagoon-wall-v003",
+  "parent": "artifacts/islands/island_02/lagoon-wall-v002/DriftwoodCove_LagoonWall.blend",
+  "parent_sha256": "db97c12106020fc7ea3c3eb1c19e4c1b9885b755a5257d97db3d9480a5811e86",
+  "canonical_canopy": "artifacts/islands/island_02/canopy-v021/DriftwoodCove_Canopy.blend",
+  "canonical_canopy_sha256": "b2d43575d3e058c6a36f4003a7db7dcce4ce3b780ddd43e1842a4cfd8d2f7b37",
+  "repairs": [
+    {
+      "sector": 6,
+      "column": 0,
+      "coarse_sector": 5,
+      "coarse_column": 144
+    },
+    {
+      "sector": 9,
+      "column": 144,
+      "coarse_sector": 10,
+      "coarse_column": 0
+    }
+  ],
+  "centre_xy_m": [
+    0,
+    161.16
+  ],
+  "intent": "Match inserted dense boundary vertices to the adjacent coarse piecewise-linear outline; preserve shared original guides and all Z. Rebuild affected planar closures and independently measure actual join continuity."
+}

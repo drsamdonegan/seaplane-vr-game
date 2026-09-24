@@ -1,0 +1,161 @@
+{
+  "source_cycle": 8,
+  "source_cap": 9,
+  "native_cycles": 2,
+  "profile": {
+    "domain": [
+      45,
+      85,
+      2,
+      31,
+      180,
+      94
+    ],
+    "grid_step_m": 0.12,
+    "seam_blend_m": 2.5,
+    "source": "artifacts/environment/coastal-cliff-02-source/coastal_cliff_02_4k.blend",
+    "atlas_bounds_xz": [
+      -12,
+      12,
+      0.6,
+      7.6
+    ],
+    "atlas_resolution": [
+      3072,
+      896
+    ],
+    "scan_relief_scale": 0.55,
+    "max_relief_m": 1.7,
+    "reason": "Refine the measured-depth discontinuities causing saw-tooth fracture edges in native close views. A 16cm Gaussian footprint and12cm tessellation retain the same connected boundary and large profile; original mask transport is built into authoring. Native review uses existing limestone; failed scanned material remains unbound.",
+    "atlas_preparation_failure": "Initial top crop included empty sky (coverage92.18%). Preserved in cliff-scan-surface-v1; crop lowered to measured continuous surface before structural geometry work.",
+    "sharp_angle_degrees": 60,
+    "atlas": "artifacts/environment/cliff-scan-surface-v2",
+    "albedo_tint": [
+      1.45,
+      1.4,
+      1.25
+    ],
+    "normal_strength": 0.35,
+    "review": {
+      "samples": 20,
+      "resolution": [
+        1600,
+        900
+      ],
+      "sun_energy": 3,
+      "world_strength": 0.7,
+      "sun_rotation_degrees": [
+        28,
+        -30,
+        -35
+      ],
+      "clay_colour": [
+        0.4,
+        0.4,
+        0.4,
+        1
+      ],
+      "clay_roughness": 0.9,
+      "camera_lens_mm": 24,
+      "views": {
+        "beach": [
+          [
+            79.65,
+            190,
+            2.95
+          ],
+          [
+            39,
+            229,
+            16
+          ]
+        ],
+        "close": [
+          [
+            48.80409048,
+            184.66070979,
+            2.95
+          ],
+          [
+            52.18503658,
+            191.91117208,
+            16
+          ]
+        ],
+        "wide": [
+          [
+            0,
+            100,
+            8
+          ],
+          [
+            70,
+            213,
+            20
+          ]
+        ]
+      }
+    },
+    "depth_filter_sigma_world_m": 0.16,
+    "source_review_clay": true
+  },
+  "source_sha256": "ce5d3d8bb1fade00d722bfd34b61cc5261be2aaea8084495796ee2fdf3f0423a",
+  "candidate_sha256": "888a2deb9e40e06b2b07bd387450236055054cb9930344be24a4f82fb6c956d3",
+  "removed_faces": 20895,
+  "new_faces": 261227,
+  "precision_welded_vertices": 0,
+  "collapsed_precision_triangles": 0,
+  "duplicate_precision_triangles": 0,
+  "original_seam_vertices": 483,
+  "original_open_edges_preserved": true,
+  "new_nonmanifold_edges": 0,
+  "unchanged_faces": 54556,
+  "max_profile_change_m": 2.5125760808800095,
+  "verdict": "SOURCE_GEOMETRY_SELECTED_FOR_FINAL_NATIVE_REVIEW",
+  "radial_miss_chart_fallbacks": 0,
+  "max_projected_fallback_distance_m": 0,
+  "lower_lods_current": false,
+  "lightmap_uv_qualified": false,
+  "runtime_collision_accepted": false,
+  "note": "All other source objects, original boundary positions and outside triangles preserved. This revision covers the actual beach-spawn wall. Material UVs on changed faces are provisional; no native import yet.",
+  "review_views": {
+    "beach": {
+      "eye": [
+        79.65,
+        190,
+        2.95
+      ],
+      "target": [
+        39,
+        229,
+        16
+      ]
+    },
+    "close": {
+      "eye": [
+        48.80409048,
+        184.66070979,
+        2.95
+      ],
+      "target": [
+        52.18503658,
+        191.91117208,
+        16
+      ]
+    },
+    "wide": {
+      "eye": [
+        0,
+        100,
+        8
+      ],
+      "target": [
+        70,
+        213,
+        20
+      ]
+    }
+  },
+  "native_cap": 3,
+  "review": "Three neutral source views show continuous softened fracture edges without the prior saw-tooth pattern. Native comparison remains required; large masses, existing material and overall AAA fidelity remain unaccepted."
+}

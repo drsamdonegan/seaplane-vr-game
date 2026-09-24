@@ -1,0 +1,55 @@
+{
+  "pid": 24908,
+  "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380",
+  "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380.StaticMeshComponent0",
+  "old_mesh": "/Game/SeaplaneVR/Islands/Island02/BeachPolish_V1Trial/SM_Island02_BeachPolish01.SM_Island02_BeachPolish01",
+  "materials": {
+    "Island02_rock": "/Game/SeaplaneVR/Islands/Island02/LagoonShore_V1Trial/MI_LagoonShore01.MI_LagoonShore01",
+    "Island02_sand": "/Game/SeaplaneVR/Islands/Island02/CoveIntegration_V1Trial/MI_CoveBeach01.MI_CoveBeach01",
+    "Island02_ground": "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_RockyRidge.MI_Island02_RockyRidge",
+    "Island02_seabed": "/Game/SeaplaneVR/Islands/Island02/CoveIntegration_V1Trial/MI_CoveBeach01.MI_CoveBeach01"
+  },
+  "settings": {
+    "build": {
+      "recompute_normals": false,
+      "recompute_tangents": false,
+      "use_mikk_t_space": true,
+      "remove_degenerates": true,
+      "build_reversed_index_buffer": false,
+      "use_high_precision_tangent_basis": false,
+      "use_full_precision_u_vs": true,
+      "generate_lightmap_u_vs": false,
+      "build_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "distance_field_resolution_scale": 1.0
+    },
+    "body": {
+      "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>",
+      "double_sided_geometry": true
+    },
+    "lods": 1,
+    "sections": 4,
+    "slots": [
+      "Island02_rock",
+      "Island02_sand",
+      "Island02_ground",
+      "Island02_seabed"
+    ],
+    "bounds": {
+      "origin": [
+        -1057.82763671875,
+        16835.028564453125,
+        1566.3251953125
+      ],
+      "extent": [
+        12864.60400390625,
+        13298.381591796875,
+        6566.92236328125
+      ],
+      "radius": 16093.849650908398
+    }
+  }
+}

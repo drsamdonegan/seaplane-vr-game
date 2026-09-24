@@ -1,0 +1,12 @@
+{
+  "material": "/Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits",
+  "platform": "PCD3D_SM5",
+  "shader": "FDebugViewModePS / FLocalVertexFactory",
+  "error": "X8000 D3D11 Internal Compiler Error: Invalid Bytecode; r1 component 3 uninitialized, opcodes 326/366",
+  "observed_before_candidate_import": true,
+  "observed_after_apply": true,
+  "log": "gates/mcp/aaa03-cliff-topology-native-8/editor.log",
+  "capture_implementation": "new_island_native.capture_view inherits viewport render mode; sets camera and game view, requests screenshot; does not explicitly force lit mode",
+  "interpretation": "The failing asset is an engine buffer/debug visualization material. Actual baseline and candidate images show textured rock, foliage, water and shadows. This does not establish a clean shader build or packaged rendering; that validation remains open.",
+  "current_turn_reinspected": true
+}

@@ -1,0 +1,332 @@
+{
+  "result": "EDITOR_ARCH_AND_TURN_CLEAR",
+  "selected": "Candidate",
+  "sweeps": 10,
+  "blocked": [],
+  "rows": [
+    {
+      "name": "arch_in",
+      "start_m": [
+        0,
+        -90,
+        4
+      ],
+      "end_m": [
+        0,
+        135,
+        4
+      ],
+      "half_extent_m": [
+        8,
+        8,
+        4
+      ],
+      "complex": false,
+      "hit": {
+        "blocking_hit": false,
+        "hit": null
+      }
+    },
+    {
+      "name": "arch_in",
+      "start_m": [
+        0,
+        -90,
+        4
+      ],
+      "end_m": [
+        0,
+        135,
+        4
+      ],
+      "half_extent_m": [
+        8,
+        8,
+        4
+      ],
+      "complex": true,
+      "hit": {
+        "blocking_hit": false,
+        "hit": null
+      }
+    },
+    {
+      "name": "arch_out",
+      "start_m": [
+        0,
+        135,
+        4
+      ],
+      "end_m": [
+        0,
+        -90,
+        4
+      ],
+      "half_extent_m": [
+        8,
+        8,
+        4
+      ],
+      "complex": false,
+      "hit": {
+        "blocking_hit": false,
+        "hit": null
+      }
+    },
+    {
+      "name": "arch_out",
+      "start_m": [
+        0,
+        135,
+        4
+      ],
+      "end_m": [
+        0,
+        -90,
+        4
+      ],
+      "half_extent_m": [
+        8,
+        8,
+        4
+      ],
+      "complex": true,
+      "hit": {
+        "blocking_hit": false,
+        "hit": null
+      }
+    },
+    {
+      "name": "turning",
+      "start_m": [
+        0,
+        161,
+        4
+      ],
+      "end_m": [
+        0,
+        161.01,
+        4
+      ],
+      "half_extent_m": [
+        30,
+        30,
+        4
+      ],
+      "complex": false,
+      "hit": {
+        "blocking_hit": false,
+        "hit": null
+      }
+    },
+    {
+      "name": "turning",
+      "start_m": [
+        0,
+        161,
+        4
+      ],
+      "end_m": [
+        0,
+        161.01,
+        4
+      ],
+      "half_extent_m": [
+        30,
+        30,
+        4
+      ],
+      "complex": true,
+      "hit": {
+        "blocking_hit": false,
+        "hit": null
+      }
+    },
+    {
+      "name": "to_berth",
+      "start_m": [
+        0,
+        135,
+        2
+      ],
+      "end_m": [
+        0,
+        170,
+        2
+      ],
+      "half_extent_m": [
+        8,
+        8,
+        2
+      ],
+      "complex": false,
+      "hit": {
+        "blocking_hit": false,
+        "hit": null
+      }
+    },
+    {
+      "name": "to_berth",
+      "start_m": [
+        0,
+        135,
+        2
+      ],
+      "end_m": [
+        0,
+        170,
+        2
+      ],
+      "half_extent_m": [
+        8,
+        8,
+        2
+      ],
+      "complex": true,
+      "hit": {
+        "blocking_hit": false,
+        "hit": null
+      }
+    },
+    {
+      "name": "offshore",
+      "start_m": [
+        0,
+        -350,
+        3
+      ],
+      "end_m": [
+        0,
+        -90,
+        3
+      ],
+      "half_extent_m": [
+        8,
+        8,
+        3
+      ],
+      "complex": false,
+      "hit": {
+        "blocking_hit": false,
+        "hit": null
+      }
+    },
+    {
+      "name": "offshore",
+      "start_m": [
+        0,
+        -350,
+        3
+      ],
+      "end_m": [
+        0,
+        -90,
+        3
+      ],
+      "half_extent_m": [
+        8,
+        8,
+        3
+      ],
+      "complex": true,
+      "hit": {
+        "blocking_hit": false,
+        "hit": null
+      }
+    }
+  ],
+  "positive_controls": [
+    {
+      "blocking_hit": true,
+      "initial_overlap": false,
+      "time": 0.09071873873472214,
+      "distance_cm": 635.0311889648438,
+      "location_cm": [
+        233781.01870268583,
+        316708.02493691444,
+        126.49999999999999
+      ],
+      "impact_point_cm": [
+        234561.01878813302,
+        316748.0250369959,
+        -123.5
+      ],
+      "normal": [
+        -0.659235058421386,
+        -0.7460505203733916,
+        0.09390292220556071
+      ],
+      "impact_normal": [
+        -0.659235058421386,
+        -0.7460505203733916,
+        0.09390292220556071
+      ],
+      "physical_material": null,
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380.StaticMeshComponent0",
+      "hit_bone_name": "None",
+      "bone_name": "None",
+      "item": -1,
+      "element_index": 0,
+      "face_index": 300257,
+      "trace_start_cm": [
+        233400.0,
+        316200.0,
+        126.49999999999999
+      ],
+      "trace_end_cm": [
+        237600.0,
+        321800.0,
+        126.49999999999999
+      ],
+      "serialized_hit_result": "(FaceIndex=300257,Time=0.090719,Distance=635.031189,Location=(X=233781.018703,Y=316708.024937,Z=126.500000),ImpactPoint=(X=234561.018788,Y=316748.025037,Z=-123.500000),Normal=(X=-0.659235,Y=-0.746051,Z=0.093903),ImpactNormal=(X=-0.659235,Y=-0.746051,Z=0.093903),TraceStart=(X=233400.000000,Y=316200.000000,Z=126.500000),TraceEnd=(X=237600.000000,Y=321800.000000,Z=126.500000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=None,HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+    },
+    {
+      "blocking_hit": true,
+      "initial_overlap": false,
+      "time": 0.17550696432590485,
+      "distance_cm": 1228.5487060546875,
+      "location_cm": [
+        238937.1292501688,
+        313582.83900022507,
+        126.49999999999999
+      ],
+      "impact_point_cm": [
+        238757.12935431345,
+        314342.83904933574,
+        -123.5
+      ],
+      "normal": [
+        -0.30393410825959677,
+        -0.9471853800874617,
+        0.1022932724328171
+      ],
+      "impact_normal": [
+        -0.30393410825959677,
+        -0.9471853800874617,
+        0.1022932724328171
+      ],
+      "physical_material": null,
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380.StaticMeshComponent0",
+      "hit_bone_name": "None",
+      "bone_name": "None",
+      "item": -1,
+      "element_index": 0,
+      "face_index": 80310,
+      "trace_start_cm": [
+        238200.0,
+        312600.0,
+        126.49999999999999
+      ],
+      "trace_end_cm": [
+        242400.0,
+        318200.0,
+        126.49999999999999
+      ],
+      "serialized_hit_result": "(FaceIndex=80310,Time=0.175507,Distance=1228.548706,Location=(X=238937.129250,Y=313582.839000,Z=126.500000),ImpactPoint=(X=238757.129354,Y=314342.839049,Z=-123.500000),Normal=(X=-0.303934,Y=-0.947185,Z=0.102293),ImpactNormal=(X=-0.303934,Y=-0.947185,Z=0.102293),TraceStart=(X=238200.000000,Y=312600.000000,Z=126.500000),TraceEnd=(X=242400.000000,Y=318200.000000,Z=126.500000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=None,HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+    }
+  ],
+  "scope": "Static editor boxes:16m wide/8m high arch both ways,60m turning square,berth approach and offshore lane. Sampled margins only; no actual taxi/flight, dynamic jetty or headset acceptance.",
+  "whole_goal_accepted": false
+}

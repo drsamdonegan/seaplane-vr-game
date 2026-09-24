@@ -1,0 +1,45 @@
+{
+  "parent_source": "cliff-topology-v007/DriftwoodCove_CliffTopology.blend",
+  "parent_sha256": "512779f77c55f3f3cf27749a6ccca37d7b07ee589ed1d22bee8585b1f278fa42",
+  "object": "SM_Island02_Continuous69",
+  "source_name": "DriftwoodCove_CliffTopology.blend",
+  "center_native_m": [
+    0,
+    161.16
+  ],
+  "normal_clamp_degrees": 8,
+  "seam_blend_m": 3.0,
+  "point_spacing_m": 0.12,
+  "base_filter_m": [
+    2.2,
+    3.3
+  ],
+  "uv_tile_m": 4,
+  "scan": {
+    "displacement_file": "artifacts/environment/limestone-material-source/cliff_side/cliff_side_disp_4k.exr",
+    "displacement_sha256": "5862340f3ac119c715e857ad858aaf2cdc10b7a8c4573c62ccb127c0e84a10d4",
+    "scan_width_m": 18.3,
+    "scan_height_m": 18.3,
+    "scan_relief_m": 4.0,
+    "displacement_filter_m": 0.035,
+    "provenance": "Previously archived CC0 Poly Haven cliff_side displacement. Direct mapping at archived18.3m square scale and aspect ratio; no stochastic averaging of different face shapes. Relief geometry only, no colour/material substitution."
+  },
+  "intent": "Replace the conspicuous smooth column above the ledge tree with continuous fractured limestone, preserving its actual support as a finite local island. Retain all other reference-led work and navigability.",
+  "angle_degrees": [
+    197,
+    215
+  ],
+  "height_m": [
+    11,
+    60
+  ],
+  "selection_style": "irregular_outer_boundary; first radial contact sheet within5m, protected nonrock fans excluded",
+  "scan_variation": "Retain source6 phase near the join; add continuous bounded flank phase/shear over172..200degrees. Direct sample only, no blended unrelated scan faces.",
+  "preserved_actual_root_support": "Inspect all 338601 actual base samples on source7. Preserve all support-face vertices; require zero sample change and zero new exposure.",
+  "root_boundary_columns": "Plant456: finite expanded chart rectangle around actual selected support faces. Other selected rim supports: existing upper-column exclusions.",
+  "rim_guard_m": 2.0,
+  "preserve_below_m": 3.02,
+  "chart_angles": "0..360 degree chart to keep the western180degree crossing continuous",
+  "local_support_plant": 456,
+  "local_support_margin_m": 1.5
+}

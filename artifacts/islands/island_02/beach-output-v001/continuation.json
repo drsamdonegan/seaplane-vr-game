@@ -1,0 +1,35 @@
+{
+  "result": "SHALLOW_BLEND_VISUAL_CANDIDATE_RETAINED_PERFORMANCE_TAIL_OPEN",
+  "goal_status": "active",
+  "prior_turn": "AAA174 PROGRESS",
+  "parent": "d31b6be74533a5513dc03fb2060bb13267ab4178",
+  "candidate": "/Game/SeaplaneVR/Islands/Island02/BeachOutput_V1Trial/MI_ShallowBlend01.MI_ShallowBlend01",
+  "candidate_signature": "ba7b1487a139c3fb4264bd3776f3cfa9bfcde1f5b0dc6b3c8a099d0f69c2a6ec",
+  "candidate_packages": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/BeachOutput_V1Trial/M_ShallowBlend01.uasset": "e48e69baf232667fccf9c4a82ed4bf58ba78d987f3ecdf74cd8bea0b244db976",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/BeachOutput_V1Trial/MI_ShallowBlend01.uasset": "30f8dcd6f13efec0e4d0f6bc60b807fb633a88957d48ba32069dbead15dd96bd"
+  },
+  "production_manifest": "artifacts/islands/island_02/volume-delivery-v001/production-manifest.json",
+  "production_unchanged": true,
+  "all_owners_closed": true,
+  "editors": [
+    15328,
+    6956,
+    15032,
+    15920
+  ],
+  "finals_opened": 23,
+  "camera_checks": 92,
+  "profile_rows": 1920,
+  "native_evidence_members": 325,
+  "native_evidence_sha256": "96cf696af9000a5ecb4c435520c31912cb99f2caffca47cdece08f826fe26e5f",
+  "next": "One longer overhead-only ABBA to resolve GPU tail; retain exact candidate, then integrate only slots1/3 with rollback and verified playable delivery.",
+  "limitations": [
+    "Unexplained overhead total GPU p95 difference.",
+    "Sparse camera samples; no continuous or stereo proof.",
+    "Deeper diagonal bank edge remains.",
+    "Existing H173 non-row0 packaged hitch unresolved.",
+    "User visual approval and played route remain open."
+  ],
+  "whole_goal_accepted": false
+}

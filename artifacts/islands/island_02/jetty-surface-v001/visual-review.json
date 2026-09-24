@@ -1,0 +1,685 @@
+{
+  "decision": "retain_working_revision",
+  "revision": "JettySurface03 barrels and JettySurface01 wood",
+  "source_cycles": 0,
+  "native_cycles": 3,
+  "reason": "Photographed corrosion breaks up flat procedural rust edges; subtle paint roughness/relief and grain-driven wood reflectance. Third candidate derivative basis removes the horizontal shading band visible in Surface02 moving controls.",
+  "rejected": {
+    "Surface01": "Excess orange rust covers much of original paint; rejected.",
+    "Surface02": "Colour improvement but imported-tangent normal basis adds a shading band absent in original; rejected."
+  },
+  "motion": {
+    "Original": 44,
+    "Surface02": 44,
+    "Surface03": 45,
+    "viewed_in_each": [
+      "003",
+      "022",
+      "041"
+    ],
+    "full_clip_or_stereo_approval": false
+  },
+  "timing": {
+    "result": "NATIVE_CANOPY_SURFACE_TIMINGS_VERIFIED",
+    "camera": {
+      "position_cm": [
+        247360.0,
+        329380.0,
+        95.0
+      ],
+      "rotation_deg": [
+        -23.517427444458008,
+        163.01527404785156,
+        0.0
+      ]
+    },
+    "phases": [
+      {
+        "phase": {
+          "name": "aaa53-surface03-timing-1-0",
+          "bake": false,
+          "frames": 600,
+          "started_seconds": 4.004249299992807,
+          "camera": {
+            "position_cm": [
+              247360.0,
+              329380.0,
+              95.0
+            ],
+            "rotation_deg": [
+              -23.517427444458008,
+              163.01527404785156,
+              0.0
+            ]
+          },
+          "csv": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Profiling\\CSV\\aaa53-surface03-timing-1-0.csv"
+        },
+        "statistics": {
+          "FrameTime": {
+            "median": 8.3334,
+            "p95": 8.3349,
+            "maximum": 9.1486
+          },
+          "GameThreadTime": {
+            "median": 4.5511,
+            "p95": 5.0319,
+            "maximum": 9.3776
+          },
+          "RenderThreadTime": {
+            "median": 0.0003,
+            "p95": 0.0005,
+            "maximum": 0.002
+          },
+          "GPUTime": {
+            "median": 6.992900000000001,
+            "p95": 8.403,
+            "maximum": 8.7255
+          },
+          "GPU/Basepass": {
+            "median": 0.9482,
+            "p95": 0.9698,
+            "maximum": 0.9912
+          },
+          "GPU/ShadowDepths": {
+            "median": 1.4029,
+            "p95": 1.62,
+            "maximum": 2.1648
+          },
+          "GPU/Translucency": {
+            "median": 0.3297,
+            "p95": 0.3329,
+            "maximum": 0.426
+          },
+          "RHI/DrawCalls": {
+            "median": 411.0,
+            "p95": 411.0,
+            "maximum": 411.0
+          },
+          "RHI/PrimitivesDrawn": {
+            "median": 12109940.0,
+            "p95": 12109940.0,
+            "maximum": 12109940.0
+          }
+        },
+        "csv_sha256": "9f3b9a2f1b052ab4aeffc72d3a66556c8bc226ac5cfdda6bc509b9a057ec11b5",
+        "metadata": [
+          "[HasHeaderRowAtEnd]",
+          "1",
+          "[EventTimestamps]",
+          "1",
+          "[platform]",
+          "Windows",
+          "[config]",
+          "Development",
+          "[buildversion]",
+          "++UE5+Release-5.8-CL-56702186",
+          "[engineversion]",
+          "5.8.2-56702186+++UE5+Release-5.8",
+          "[enginereleaseversion]",
+          "5.8.2",
+          "[os]",
+          "Windows 10 (22H2) [10.0.19045.6466] ",
+          "[cpu]",
+          "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+          "[pgoenabled]",
+          "0",
+          "[pgoprofilingenabled]",
+          "0",
+          "[ltoenabled]",
+          "0",
+          "[asan]",
+          "0",
+          "[mergedmodules]",
+          "0",
+          "[compacttset]",
+          "0",
+          "[loginid]",
+          "f9c6591d46504bec2cccb4b075c4b533",
+          "[llm]",
+          "0",
+          "[zenstreaming]",
+          "0",
+          "[systemresolution.resx]",
+          "1920",
+          "[systemresolution.resy]",
+          "1080",
+          "[extradevelopmentmemorymb]",
+          "0",
+          "[verbatimrhiname]",
+          "D3D11",
+          "[rhiname]",
+          "D3D11",
+          "[rhifeaturelevel]",
+          "SM5",
+          "[shaderplatform]",
+          "PCD3D_SM5",
+          "[gpu]",
+          "NVIDIA GeForce RTX 3070",
+          "[gpudriver]",
+          "560.94",
+          "[deviceprofile]",
+          "WindowsEditor",
+          "[largeworldcoordinates]",
+          "1",
+          "[raytracing]",
+          "0",
+          "[streamingpoolsizemb]",
+          "1000",
+          "[csvid]",
+          "F7CFC9B747CA71AB00169290E981161C",
+          "[targetframerate]",
+          "60",
+          "[starttimestamp]",
+          "1789895879",
+          "[namedevents]",
+          "0",
+          "[hasgtstalls]",
+          "0",
+          "[vsyncenabled]",
+          "0",
+          "[csvbench_timingstat_ns]",
+          "61.470000",
+          "[csvbench_customstat_ns]",
+          "24.632500",
+          "[csvbench_duration_ms]",
+          "3.444700",
+          "[endtimestamp]",
+          "1789895884",
+          "[captureduration]",
+          "4.999833",
+          "[csvmaxfilebytesreached]",
+          "0",
+          "[commandline]",
+          " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\aaa53-jetty-surface-native-1\\editor.log -nohmd -flat"
+        ]
+      },
+      {
+        "phase": {
+          "name": "aaa53-surface03-timing-1-1",
+          "bake": true,
+          "frames": 600,
+          "started_seconds": 14.549091399996541,
+          "camera": {
+            "position_cm": [
+              247360.0,
+              329380.0,
+              95.0
+            ],
+            "rotation_deg": [
+              -23.517427444458008,
+              163.01527404785156,
+              0.0
+            ]
+          },
+          "csv": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Profiling\\CSV\\aaa53-surface03-timing-1-1.csv"
+        },
+        "statistics": {
+          "FrameTime": {
+            "median": 8.3335,
+            "p95": 8.3353,
+            "maximum": 8.5696
+          },
+          "GameThreadTime": {
+            "median": 4.425,
+            "p95": 4.9101,
+            "maximum": 8.7407
+          },
+          "RenderThreadTime": {
+            "median": 0.0003,
+            "p95": 0.0005,
+            "maximum": 2.4517
+          },
+          "GPUTime": {
+            "median": 7.0011,
+            "p95": 8.4029,
+            "maximum": 8.8464
+          },
+          "GPU/Basepass": {
+            "median": 0.9574,
+            "p95": 1.0015,
+            "maximum": 1.0557
+          },
+          "GPU/ShadowDepths": {
+            "median": 1.3978,
+            "p95": 1.5422,
+            "maximum": 2.4115
+          },
+          "GPU/Translucency": {
+            "median": 0.3276,
+            "p95": 0.3298,
+            "maximum": 0.421
+          },
+          "RHI/DrawCalls": {
+            "median": 411.0,
+            "p95": 411.0,
+            "maximum": 411.0
+          },
+          "RHI/PrimitivesDrawn": {
+            "median": 12109940.0,
+            "p95": 12109940.0,
+            "maximum": 12109940.0
+          }
+        },
+        "csv_sha256": "efb6e25560f2314887cd370b02c8e70cfd7e7c7ed836f3a3cb43e988c0bfc40e",
+        "metadata": [
+          "[HasHeaderRowAtEnd]",
+          "1",
+          "[EventTimestamps]",
+          "1",
+          "[platform]",
+          "Windows",
+          "[config]",
+          "Development",
+          "[buildversion]",
+          "++UE5+Release-5.8-CL-56702186",
+          "[engineversion]",
+          "5.8.2-56702186+++UE5+Release-5.8",
+          "[enginereleaseversion]",
+          "5.8.2",
+          "[os]",
+          "Windows 10 (22H2) [10.0.19045.6466] ",
+          "[cpu]",
+          "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+          "[pgoenabled]",
+          "0",
+          "[pgoprofilingenabled]",
+          "0",
+          "[ltoenabled]",
+          "0",
+          "[asan]",
+          "0",
+          "[mergedmodules]",
+          "0",
+          "[compacttset]",
+          "0",
+          "[loginid]",
+          "f9c6591d46504bec2cccb4b075c4b533",
+          "[llm]",
+          "0",
+          "[zenstreaming]",
+          "0",
+          "[systemresolution.resx]",
+          "1920",
+          "[systemresolution.resy]",
+          "1080",
+          "[extradevelopmentmemorymb]",
+          "0",
+          "[verbatimrhiname]",
+          "D3D11",
+          "[rhiname]",
+          "D3D11",
+          "[rhifeaturelevel]",
+          "SM5",
+          "[shaderplatform]",
+          "PCD3D_SM5",
+          "[gpu]",
+          "NVIDIA GeForce RTX 3070",
+          "[gpudriver]",
+          "560.94",
+          "[deviceprofile]",
+          "WindowsEditor",
+          "[largeworldcoordinates]",
+          "1",
+          "[raytracing]",
+          "0",
+          "[streamingpoolsizemb]",
+          "1000",
+          "[csvid]",
+          "46473C12443AE02058B8B3A41E49F964",
+          "[targetframerate]",
+          "60",
+          "[starttimestamp]",
+          "1789895890",
+          "[namedevents]",
+          "0",
+          "[hasgtstalls]",
+          "0",
+          "[vsyncenabled]",
+          "0",
+          "[csvbench_timingstat_ns]",
+          "53.307500",
+          "[csvbench_customstat_ns]",
+          "25.080000",
+          "[csvbench_duration_ms]",
+          "3.135600",
+          "[endtimestamp]",
+          "1789895895",
+          "[captureduration]",
+          "4.999542",
+          "[csvmaxfilebytesreached]",
+          "0",
+          "[commandline]",
+          " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\aaa53-jetty-surface-native-1\\editor.log -nohmd -flat"
+        ]
+      },
+      {
+        "phase": {
+          "name": "aaa53-surface03-timing-1-2",
+          "bake": false,
+          "frames": 600,
+          "started_seconds": 23.974314799997956,
+          "camera": {
+            "position_cm": [
+              247360.0,
+              329380.0,
+              95.0
+            ],
+            "rotation_deg": [
+              -23.517427444458008,
+              163.01527404785156,
+              0.0
+            ]
+          },
+          "csv": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Profiling\\CSV\\aaa53-surface03-timing-1-2.csv"
+        },
+        "statistics": {
+          "FrameTime": {
+            "median": 8.3334,
+            "p95": 8.3347,
+            "maximum": 8.3892
+          },
+          "GameThreadTime": {
+            "median": 4.347099999999999,
+            "p95": 4.8603,
+            "maximum": 8.5078
+          },
+          "RenderThreadTime": {
+            "median": 0.0003,
+            "p95": 0.0006,
+            "maximum": 2.7855
+          },
+          "GPUTime": {
+            "median": 7.04915,
+            "p95": 8.3976,
+            "maximum": 10.5889
+          },
+          "GPU/Basepass": {
+            "median": 0.9410499999999999,
+            "p95": 0.9646,
+            "maximum": 1.0025
+          },
+          "GPU/ShadowDepths": {
+            "median": 1.3987,
+            "p95": 1.5821,
+            "maximum": 2.3102
+          },
+          "GPU/Translucency": {
+            "median": 0.3286,
+            "p95": 0.3379,
+            "maximum": 0.4219
+          },
+          "RHI/DrawCalls": {
+            "median": 411.0,
+            "p95": 411.0,
+            "maximum": 411.0
+          },
+          "RHI/PrimitivesDrawn": {
+            "median": 12109940.0,
+            "p95": 12109940.0,
+            "maximum": 12109940.0
+          }
+        },
+        "csv_sha256": "ec3f0cd41910f32f3c78ed007cae1e63bf52b068507373d103702cf554fd8d81",
+        "metadata": [
+          "[HasHeaderRowAtEnd]",
+          "1",
+          "[EventTimestamps]",
+          "1",
+          "[platform]",
+          "Windows",
+          "[config]",
+          "Development",
+          "[buildversion]",
+          "++UE5+Release-5.8-CL-56702186",
+          "[engineversion]",
+          "5.8.2-56702186+++UE5+Release-5.8",
+          "[enginereleaseversion]",
+          "5.8.2",
+          "[os]",
+          "Windows 10 (22H2) [10.0.19045.6466] ",
+          "[cpu]",
+          "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+          "[pgoenabled]",
+          "0",
+          "[pgoprofilingenabled]",
+          "0",
+          "[ltoenabled]",
+          "0",
+          "[asan]",
+          "0",
+          "[mergedmodules]",
+          "0",
+          "[compacttset]",
+          "0",
+          "[loginid]",
+          "f9c6591d46504bec2cccb4b075c4b533",
+          "[llm]",
+          "0",
+          "[zenstreaming]",
+          "0",
+          "[systemresolution.resx]",
+          "1920",
+          "[systemresolution.resy]",
+          "1080",
+          "[extradevelopmentmemorymb]",
+          "0",
+          "[verbatimrhiname]",
+          "D3D11",
+          "[rhiname]",
+          "D3D11",
+          "[rhifeaturelevel]",
+          "SM5",
+          "[shaderplatform]",
+          "PCD3D_SM5",
+          "[gpu]",
+          "NVIDIA GeForce RTX 3070",
+          "[gpudriver]",
+          "560.94",
+          "[deviceprofile]",
+          "WindowsEditor",
+          "[largeworldcoordinates]",
+          "1",
+          "[raytracing]",
+          "0",
+          "[streamingpoolsizemb]",
+          "1000",
+          "[csvid]",
+          "487F23DE458ED32A8A2A69BCB9302005",
+          "[targetframerate]",
+          "60",
+          "[starttimestamp]",
+          "1789895899",
+          "[namedevents]",
+          "0",
+          "[hasgtstalls]",
+          "0",
+          "[vsyncenabled]",
+          "0",
+          "[csvbench_timingstat_ns]",
+          "51.962500",
+          "[csvbench_customstat_ns]",
+          "27.840000",
+          "[csvbench_duration_ms]",
+          "3.192300",
+          "[endtimestamp]",
+          "1789895904",
+          "[captureduration]",
+          "4.999397",
+          "[csvmaxfilebytesreached]",
+          "0",
+          "[commandline]",
+          " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\aaa53-jetty-surface-native-1\\editor.log -nohmd -flat"
+        ]
+      },
+      {
+        "phase": {
+          "name": "aaa53-surface03-timing-1-3",
+          "bake": true,
+          "frames": 600,
+          "started_seconds": 33.64356579998275,
+          "camera": {
+            "position_cm": [
+              247360.0,
+              329380.0,
+              95.0
+            ],
+            "rotation_deg": [
+              -23.517427444458008,
+              163.01527404785156,
+              0.0
+            ]
+          },
+          "csv": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Profiling\\CSV\\aaa53-surface03-timing-1-3.csv"
+        },
+        "statistics": {
+          "FrameTime": {
+            "median": 8.33345,
+            "p95": 8.3352,
+            "maximum": 9.3935
+          },
+          "GameThreadTime": {
+            "median": 4.4902999999999995,
+            "p95": 5.7666,
+            "maximum": 9.4861
+          },
+          "RenderThreadTime": {
+            "median": 0.0003,
+            "p95": 0.0006,
+            "maximum": 2.4768
+          },
+          "GPUTime": {
+            "median": 7.124750000000001,
+            "p95": 8.3977,
+            "maximum": 10.3288
+          },
+          "GPU/Basepass": {
+            "median": 0.95745,
+            "p95": 1.0138,
+            "maximum": 1.5002
+          },
+          "GPU/ShadowDepths": {
+            "median": 1.3993,
+            "p95": 1.6373,
+            "maximum": 2.7658
+          },
+          "GPU/Translucency": {
+            "median": 0.3277,
+            "p95": 0.3317,
+            "maximum": 0.4229
+          },
+          "RHI/DrawCalls": {
+            "median": 411.0,
+            "p95": 411.0,
+            "maximum": 411.0
+          },
+          "RHI/PrimitivesDrawn": {
+            "median": 12109940.0,
+            "p95": 12109940.0,
+            "maximum": 12109940.0
+          }
+        },
+        "csv_sha256": "8ed3508bdf398899bf0db750af9b81f4ad905746e24856dc334b9ecd2f953430",
+        "metadata": [
+          "[HasHeaderRowAtEnd]",
+          "1",
+          "[EventTimestamps]",
+          "1",
+          "[platform]",
+          "Windows",
+          "[config]",
+          "Development",
+          "[buildversion]",
+          "++UE5+Release-5.8-CL-56702186",
+          "[engineversion]",
+          "5.8.2-56702186+++UE5+Release-5.8",
+          "[enginereleaseversion]",
+          "5.8.2",
+          "[os]",
+          "Windows 10 (22H2) [10.0.19045.6466] ",
+          "[cpu]",
+          "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+          "[pgoenabled]",
+          "0",
+          "[pgoprofilingenabled]",
+          "0",
+          "[ltoenabled]",
+          "0",
+          "[asan]",
+          "0",
+          "[mergedmodules]",
+          "0",
+          "[compacttset]",
+          "0",
+          "[loginid]",
+          "f9c6591d46504bec2cccb4b075c4b533",
+          "[llm]",
+          "0",
+          "[zenstreaming]",
+          "0",
+          "[systemresolution.resx]",
+          "1920",
+          "[systemresolution.resy]",
+          "1080",
+          "[extradevelopmentmemorymb]",
+          "0",
+          "[verbatimrhiname]",
+          "D3D11",
+          "[rhiname]",
+          "D3D11",
+          "[rhifeaturelevel]",
+          "SM5",
+          "[shaderplatform]",
+          "PCD3D_SM5",
+          "[gpu]",
+          "NVIDIA GeForce RTX 3070",
+          "[gpudriver]",
+          "560.94",
+          "[deviceprofile]",
+          "WindowsEditor",
+          "[largeworldcoordinates]",
+          "1",
+          "[raytracing]",
+          "0",
+          "[streamingpoolsizemb]",
+          "1000",
+          "[csvid]",
+          "83E4A83A4DBFC45B33165688015D30F4",
+          "[targetframerate]",
+          "60",
+          "[starttimestamp]",
+          "1789895909",
+          "[namedevents]",
+          "0",
+          "[hasgtstalls]",
+          "0",
+          "[vsyncenabled]",
+          "0",
+          "[csvbench_timingstat_ns]",
+          "56.955000",
+          "[csvbench_customstat_ns]",
+          "24.797500",
+          "[csvbench_duration_ms]",
+          "3.270300",
+          "[endtimestamp]",
+          "1789895914",
+          "[captureduration]",
+          "5.000321",
+          "[csvmaxfilebytesreached]",
+          "0",
+          "[commandline]",
+          " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\aaa53-jetty-surface-native-1\\editor.log -nohmd -flat"
+        ]
+      }
+    ],
+    "scope": "Mono editor fixed-camera CSV,600frames per phase. ABAB toggles only the five destination material bindings on the jetty, shore link and camp crate. All other groups and appearance settings remain unchanged. Not VR or played acceptance.",
+    "whole_goal_accepted": false
+  },
+  "scope": "Three destination materials, five bindings; other593actor fields and16jetty contacts exact. Geometry, collision, floating motion, shore link, home, foliage, water, beach and cliffs unchanged.",
+  "open_defects": [
+    "Tent cloth broad lumpy normal shading",
+    "Supporting rope/fender surface detail",
+    "Broad submerged sediment structure",
+    "Integrated final user, played and stereo review"
+  ],
+  "whole_goal_accepted": false
+}

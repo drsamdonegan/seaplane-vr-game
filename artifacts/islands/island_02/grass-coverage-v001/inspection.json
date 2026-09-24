@@ -1,0 +1,594 @@
+{
+  "result": "GRASS_COVERAGE_CURRENT_STATE_INSPECTED",
+  "pid": 8796,
+  "groups": [
+    {
+      "label": "Island02_Dressing_grass_A",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_113.HISM",
+      "count": 985,
+      "beach": 63,
+      "custom_floats": 0,
+      "custom_data_length": 0,
+      "lod_distance_scale": 0.4000000059604645,
+      "cull_start": 6500,
+      "cull_end": 8500,
+      "cast_shadow": false
+    },
+    {
+      "label": "Island02_Dressing_grass_B",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_114.HISM",
+      "count": 945,
+      "beach": 43,
+      "custom_floats": 0,
+      "custom_data_length": 0,
+      "lod_distance_scale": 0.4000000059604645,
+      "cull_start": 6500,
+      "cull_end": 8500,
+      "cast_shadow": false
+    },
+    {
+      "label": "Island02_Dressing_grass_C",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_115.HISM",
+      "count": 1009,
+      "beach": 64,
+      "custom_floats": 0,
+      "custom_data_length": 0,
+      "lod_distance_scale": 0.4000000059604645,
+      "cull_start": 6500,
+      "cull_end": 8500,
+      "cast_shadow": false
+    },
+    {
+      "label": "Island02_Dressing_grass_D",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_116.HISM",
+      "count": 996,
+      "beach": 62,
+      "custom_floats": 0,
+      "custom_data_length": 0,
+      "lod_distance_scale": 0.4000000059604645,
+      "cull_start": 6500,
+      "cull_end": 8500,
+      "cast_shadow": false
+    },
+    {
+      "label": "Island02_Dressing_grass_E",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_117.HISM",
+      "count": 954,
+      "beach": 51,
+      "custom_floats": 0,
+      "custom_data_length": 0,
+      "lod_distance_scale": 0.4000000059604645,
+      "cull_start": 6500,
+      "cull_end": 8500,
+      "cast_shadow": false
+    }
+  ],
+  "textures": {
+    "/Game/SeaplaneVR/Environment/Groundcover_V1/T_ShoreGrass_Base.T_ShoreGrass_Base": {
+      "properties": {
+        "srgb": true,
+        "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+        "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+        "filter": "<TextureFilter.TF_DEFAULT: 3>",
+        "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+        "lod_bias": 0,
+        "do_scale_mips_for_alpha_coverage": false,
+        "alpha_coverage_thresholds": [
+          0.0,
+          0.0,
+          0.0,
+          0.75
+        ],
+        "adjust_min_alpha": 0.0,
+        "adjust_max_alpha": 1.0,
+        "flip_green_channel": false,
+        "virtual_texture_streaming": false
+      },
+      "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>",
+      "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>"
+    },
+    "/Game/SeaplaneVR/Environment/Groundcover_V1/T_ShoreGrass_Normal.T_ShoreGrass_Normal": {
+      "properties": {
+        "srgb": false,
+        "compression_settings": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+        "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+        "filter": "<TextureFilter.TF_DEFAULT: 3>",
+        "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+        "lod_bias": 0,
+        "do_scale_mips_for_alpha_coverage": false,
+        "alpha_coverage_thresholds": [
+          0.0,
+          0.0,
+          0.0,
+          0.75
+        ],
+        "adjust_min_alpha": 0.0,
+        "adjust_max_alpha": 1.0,
+        "flip_green_channel": false,
+        "virtual_texture_streaming": false
+      },
+      "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>",
+      "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>"
+    },
+    "/Game/SeaplaneVR/Environment/Groundcover_V1/T_ShoreGrass_Rough.T_ShoreGrass_Rough": {
+      "properties": {
+        "srgb": false,
+        "compression_settings": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+        "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+        "filter": "<TextureFilter.TF_DEFAULT: 3>",
+        "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+        "lod_bias": 0,
+        "do_scale_mips_for_alpha_coverage": false,
+        "alpha_coverage_thresholds": [
+          0.0,
+          0.0,
+          0.0,
+          0.75
+        ],
+        "adjust_min_alpha": 0.0,
+        "adjust_max_alpha": 1.0,
+        "flip_green_channel": false,
+        "virtual_texture_streaming": false
+      },
+      "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>",
+      "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE: 7>"
+    },
+    "/Game/SeaplaneVR/Environment/Groundcover_V1/T_ShoreGrass_Alpha.T_ShoreGrass_Alpha": {
+      "properties": {
+        "srgb": false,
+        "compression_settings": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+        "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+        "filter": "<TextureFilter.TF_DEFAULT: 3>",
+        "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+        "lod_bias": 0,
+        "do_scale_mips_for_alpha_coverage": false,
+        "alpha_coverage_thresholds": [
+          0.0,
+          0.0,
+          0.0,
+          0.75
+        ],
+        "adjust_min_alpha": 0.0,
+        "adjust_max_alpha": 1.0,
+        "flip_green_channel": false,
+        "virtual_texture_streaming": false
+      },
+      "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>",
+      "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE: 7>"
+    }
+  },
+  "meshes": {
+    "/Game/SeaplaneVR/Environment/Groundcover_V1/SM_ShoreGrass_A.SM_ShoreGrass_A": {
+      "triangles": [
+        714,
+        560,
+        478,
+        330
+      ],
+      "screens": [
+        1.0,
+        0.11999999731779099,
+        0.04500000178813934,
+        0.017999999225139618
+      ]
+    },
+    "/Game/SeaplaneVR/Environment/Groundcover_V1/SM_ShoreGrass_B.SM_ShoreGrass_B": {
+      "triangles": [
+        1760,
+        1232,
+        717,
+        355
+      ],
+      "screens": [
+        1.0,
+        0.11999999731779099,
+        0.04500000178813934,
+        0.017999999225139618
+      ]
+    },
+    "/Game/SeaplaneVR/Environment/Groundcover_V1/SM_ShoreGrass_C.SM_ShoreGrass_C": {
+      "triangles": [
+        1215,
+        874,
+        487,
+        200
+      ],
+      "screens": [
+        1.0,
+        0.11999999731779099,
+        0.04500000178813934,
+        0.017999999225139618
+      ]
+    },
+    "/Game/SeaplaneVR/Environment/Groundcover_V1/SM_ShoreGrass_D.SM_ShoreGrass_D": {
+      "triangles": [
+        2489,
+        1568,
+        921,
+        558
+      ],
+      "screens": [
+        1.0,
+        0.11999999731779099,
+        0.04500000178813934,
+        0.017999999225139618
+      ]
+    },
+    "/Game/SeaplaneVR/Environment/Groundcover_V1/SM_ShoreGrass_E.SM_ShoreGrass_E": {
+      "triangles": [
+        1664,
+        767,
+        531,
+        417
+      ],
+      "screens": [
+        1.0,
+        0.11999999731779099,
+        0.04500000178813934,
+        0.017999999225139618
+      ]
+    }
+  },
+  "materials": {
+    "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01": {
+      "signature": "61fe886a24ff0a42059412cc113c80adea2ca276cf537f7bf05172921c88cae1",
+      "graph": {
+        "material": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01",
+        "settings": {
+          "blend_mode": "<BlendMode.BLEND_MASKED: 1>",
+          "shading_model": "<MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE: 6>",
+          "two_sided": true,
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+          "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+          "refraction_method": "<RefractionMode.RM_NONE: 3>",
+          "tangent_space_normal": true,
+          "disable_depth_test": false,
+          "output_translucent_velocity": false,
+          "use_material_attributes": false
+        },
+        "outputs": {
+          "MP_BASE_COLOR": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionMultiply_0",
+            "output": ""
+          },
+          "MP_NORMAL": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionTextureSample_1",
+            "output": "RGB"
+          },
+          "MP_OPACITY": {
+            "node": null,
+            "output": ""
+          },
+          "MP_ROUGHNESS": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionTextureSample_2",
+            "output": "R"
+          },
+          "MP_SPECULAR": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionConstant_0",
+            "output": ""
+          },
+          "MP_WORLD_POSITION_OFFSET": {
+            "node": null,
+            "output": ""
+          },
+          "MP_EMISSIVE_COLOR": {
+            "node": null,
+            "output": ""
+          },
+          "MP_REFRACTION": {
+            "node": null,
+            "output": ""
+          }
+        },
+        "nodes": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionConstant_0",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.23701350390911102
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionMultiply_0",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 0.75
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionTextureSample_0",
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionTextureSample_0",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionMultiply_1",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 0.30000001192092896
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionMultiply_0",
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionMultiply_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionMultiply_2",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 1.0
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionTextureSample_3",
+              "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionPerInstanceFadeAmount_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionTextureSample_3",
+                "output": "R",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionPerInstanceFadeAmount_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionPerInstanceFadeAmount_0",
+            "class": "MaterialExpressionPerInstanceFadeAmount",
+            "properties": {},
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionTextureSample_0",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Environment/Groundcover_V1/T_ShoreGrass_Base.T_ShoreGrass_Base",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionTextureSample_1",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Environment/Groundcover_V1/T_ShoreGrass_Normal.T_ShoreGrass_Normal",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionTextureSample_2",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Environment/Groundcover_V1/T_ShoreGrass_Rough.T_ShoreGrass_Rough",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE: 7>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/M_CoveGrass01.M_CoveGrass01:MaterialExpressionTextureSample_3",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Environment/Groundcover_V1/T_ShoreGrass_Alpha.T_ShoreGrass_Alpha",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE: 7>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          }
+        ],
+        "exact_all_graph_semantics_verified": false
+      },
+      "properties": {
+        "blend_mode": "<BlendMode.BLEND_MASKED: 1>",
+        "two_sided": true,
+        "shading_model": "<MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE: 6>",
+        "opacity_mask_clip_value": 0.2800000011920929,
+        "dithered_lod_transition": false
+      }
+    }
+  },
+  "renderer": {
+    "r.ForwardShading": 1,
+    "r.MSAACount": 4,
+    "r.AntiAliasingMethod": 3
+  }
+}

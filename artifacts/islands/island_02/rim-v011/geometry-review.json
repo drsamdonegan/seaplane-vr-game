@@ -1,0 +1,45 @@
+{
+  "result": "RIM_SOURCE_GEOMETRY_REVIEW",
+  "source_sha256": "f23fbf6b02ca7a1a155f1bf4f8503abd9b19c0e31d926bdf93541faee94177b4",
+  "records": [
+    {
+      "name": "SM_Island02_Sector_07",
+      "vertices": 132104,
+      "triangles": 264204,
+      "changed_vertices": 36880,
+      "original_triangles_outside_changed_region": 190151,
+      "zero_area_triangles": 0,
+      "bvh_pairs": 10,
+      "nonadjacent_pairs_tested": 3,
+      "proper_intersections": [
+        [
+          164442,
+          203339
+        ],
+        [
+          164440,
+          203339
+        ],
+        [
+          164441,
+          203339
+        ]
+      ]
+    },
+    {
+      "name": "SM_Island02_Sector_08",
+      "vertices": 132104,
+      "triangles": 264204,
+      "changed_vertices": 36880,
+      "original_triangles_outside_changed_region": 190151,
+      "zero_area_triangles": 0,
+      "bvh_pairs": 2,
+      "nonadjacent_pairs_tested": 0,
+      "proper_intersections": []
+    }
+  ],
+  "all18_mesh_inventory_and_other16_geometry_exact": true,
+  "shared_position_comparisons": 9269,
+  "shared_positions_exact": true,
+  "scope": "Finite crossings within each changed closed sector; shared-vertex neighbours and coplanar containment excluded. Only07/08 differ from V28; original common positions remain exact. No complete intersection theorem."
+}

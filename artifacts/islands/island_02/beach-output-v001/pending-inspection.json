@@ -1,0 +1,92 @@
+{
+  "result": "PARTIAL_CONTROL_INSPECTED",
+  "dirty": [
+    "/Game/SeaplaneVR/Islands/Island02/BeachOutput_V1Trial/MI_BaseOnly01"
+  ],
+  "candidate": "/Game/SeaplaneVR/Islands/Island02/BeachOutput_V1Trial/MI_BaseOnly01.MI_BaseOnly01",
+  "parent": "/Game/SeaplaneVR/Islands/Island02/BeachOutput_V1Trial/M_BaseOnly01.M_BaseOnly01",
+  "source_overrides": "(bOverride_OpacityMaskClipValue=False,bOverride_BlendMode=False,bOverride_ShadingModel=False,bOverride_DitheredLODTransition=False,bOverride_CastDynamicShadowAsMasked=False,bOverride_TwoSided=False,bOverride_bIsThinSurface=False,bOverride_OutputTranslucentVelocity=False,bOverride_bHasPixelAnimation=False,bOverride_bEnableTessellation=False,bOverride_DisplacementScaling=False,bOverride_bEnableDisplacementFade=False,bOverride_DisplacementFadeRange=False,bOverride_MaxWorldPositionOffsetDisplacement=False,bOverride_CompatibleWithLumenCardSharing=False,bOverride_UsageFlags=0,TwoSided=False,bIsThinSurface=False,DitheredLODTransition=False,bCastDynamicShadowAsMasked=False,bOutputTranslucentVelocity=False,bHasPixelAnimation=False,bEnableTessellation=False,bEnableDisplacementFade=False,bCompatibleWithLumenCardSharing=False,BlendMode=BLEND_Opaque,ShadingModel=MSM_DefaultLit,OpacityMaskClipValue=0.333300,DisplacementScaling=(Magnitude=4.000000,Center=0.500000),DisplacementFadeRange=(StartSizePixels=4.000000,EndSizePixels=1.000000),MaxWorldPositionOffsetDisplacement=0.000000,UsageFlags=4194432)",
+  "candidate_overrides": "(bOverride_OpacityMaskClipValue=False,bOverride_BlendMode=False,bOverride_ShadingModel=False,bOverride_DitheredLODTransition=False,bOverride_CastDynamicShadowAsMasked=False,bOverride_TwoSided=False,bOverride_bIsThinSurface=False,bOverride_OutputTranslucentVelocity=False,bOverride_bHasPixelAnimation=False,bOverride_bEnableTessellation=False,bOverride_DisplacementScaling=False,bOverride_bEnableDisplacementFade=False,bOverride_DisplacementFadeRange=False,bOverride_MaxWorldPositionOffsetDisplacement=False,bOverride_CompatibleWithLumenCardSharing=False,bOverride_UsageFlags=0,TwoSided=False,bIsThinSurface=False,DitheredLODTransition=False,bCastDynamicShadowAsMasked=False,bOutputTranslucentVelocity=False,bHasPixelAnimation=False,bEnableTessellation=False,bEnableDisplacementFade=False,bCompatibleWithLumenCardSharing=False,BlendMode=BLEND_Opaque,ShadingModel=MSM_Unlit,OpacityMaskClipValue=0.333300,DisplacementScaling=(Magnitude=4.000000,Center=0.500000),DisplacementFadeRange=(StartSizePixels=4.000000,EndSizePixels=1.000000),MaxWorldPositionOffsetDisplacement=0.000000,UsageFlags=4194432)",
+  "parameters": {
+    "scalar": {
+      "SandWorldScale": 0.004999999888241291,
+      "SandOne": 1.0,
+      "SandBrightness": 2.450000047683716,
+      "SandCavityAmount": 0.8500000238418579,
+      "SandCavityCurve": 1.600000023841858,
+      "SandZSSandAbsorbDepth": -1.0,
+      "SandAbsorbDepth": 160.0,
+      "SandZSSandDeepDepth": -1.0,
+      "SandDeepDepth": 450.0,
+      "SandDeepCurve": 1.2999999523162842,
+      "SandNormalStrength": 1.0,
+      "SandRoughScale": 0.8999999761581421,
+      "SandSpecular": 0.15000000596046448,
+      "CoastWetTop": 55.0,
+      "CoastWetFade": 65.0,
+      "CoastWetBrightness": 0.6800000071525574,
+      "CoastDryRoughness": 0.9200000166893005,
+      "CoastWetRoughness": 0.36000001430511475,
+      "CoastNormalStrength": 0.5,
+      "CoastRootRadius": 700.0,
+      "CoastRootFade": 500.0,
+      "CoastRootCover": 1.0,
+      "SandDesaturation": 0.47999998927116394,
+      "BeachContactAO": 0.699999988079071
+    },
+    "vector": {
+      "SandTint": [
+        1.159999966621399,
+        1.065000057220459,
+        0.8899999856948853,
+        1.0
+      ],
+      "SandAbsorbColor": [
+        0.012000000104308128,
+        0.4449999928474426,
+        0.6200000047683716,
+        1.0
+      ],
+      "SandDeepColor": [
+        0.0020000000949949026,
+        0.017999999225139618,
+        0.03400000184774399,
+        1.0
+      ]
+    },
+    "texture": {
+      "SandBase": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/T_ShoreSand_Base.T_ShoreSand_Base",
+      "SandNrm": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/T_ShoreSand_Normal.T_ShoreSand_Normal"
+    }
+  },
+  "raw_parameters": {
+    "scalar_parameter_values": [
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"SandAbsorbDepth\",Association=GlobalParameter,Index=-1),ParameterValue=160.000000,ExpressionGUID=6E4813F0479129B72DFBF8882C99DCA5)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"SandDeepDepth\",Association=GlobalParameter,Index=-1),ParameterValue=450.000000,ExpressionGUID=5BE19F3E48873D2DF28F92AD0BA74A3C)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"SandDeepCurve\",Association=GlobalParameter,Index=-1),ParameterValue=1.300000,ExpressionGUID=FBCBD27D4D79E5B6EB1FB8ABFE9B1377)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"SandBrightness\",Association=GlobalParameter,Index=-1),ParameterValue=2.450000,ExpressionGUID=C485833846587EB2475FA790A9B8C4F9)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"SandNormalStrength\",Association=GlobalParameter,Index=-1),ParameterValue=1.000000,ExpressionGUID=44FBA4D442C1FB30E5AD65954094CE18)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"SandWorldScale\",Association=GlobalParameter,Index=-1),ParameterValue=0.005000,ExpressionGUID=A1DCF1604E2C68AE9A975B9E28F67A9B)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"SandSpecular\",Association=GlobalParameter,Index=-1),ParameterValue=0.150000,ExpressionGUID=F23ED8024A42F558F9BFACB517781C81)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"CoastWetTop\",Association=GlobalParameter,Index=-1),ParameterValue=55.000000,ExpressionGUID=B1FE78E142F1A183DB06398DB267F55F)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"CoastWetFade\",Association=GlobalParameter,Index=-1),ParameterValue=65.000000,ExpressionGUID=29535C81495C416C58670AAD277F7CCE)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"CoastWetBrightness\",Association=GlobalParameter,Index=-1),ParameterValue=0.680000,ExpressionGUID=5F6BD8394CD23B45C0D5E3863C862510)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"CoastDryRoughness\",Association=GlobalParameter,Index=-1),ParameterValue=0.920000,ExpressionGUID=8238B6E24515F626F0CAA89109D35C1B)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"CoastWetRoughness\",Association=GlobalParameter,Index=-1),ParameterValue=0.360000,ExpressionGUID=7D4AF11649098B2E0C26B697FF6A1E31)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"CoastNormalStrength\",Association=GlobalParameter,Index=-1),ParameterValue=0.500000,ExpressionGUID=B4FCD6FB43D8C02963C12DB084C344A0)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"CoastRootRadius\",Association=GlobalParameter,Index=-1),ParameterValue=700.000000,ExpressionGUID=B4EDBDE84E20D3E9B0EA5482D4FD867C)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"CoastRootFade\",Association=GlobalParameter,Index=-1),ParameterValue=500.000000,ExpressionGUID=A04E00EA45C8675B65F28C9D99FFE5C1)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"CoastRootCover\",Association=GlobalParameter,Index=-1),ParameterValue=1.000000,ExpressionGUID=3F02B813415DEF8DC924AC8C8FF99CA7)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"SandDesaturation\",Association=GlobalParameter,Index=-1),ParameterValue=0.480000,ExpressionGUID=B9A5B7214D10D5D5A85188B4390BE2FE)"
+    ],
+    "vector_parameter_values": [
+      "(ParameterInfo=(Name=\"SandAbsorbColor\",Association=GlobalParameter,Index=-1),ParameterValue=(R=0.012000,G=0.445000,B=0.620000,A=1.000000),ExpressionGUID=071534024CB9D5638B8F5D960A176B66)",
+      "(ParameterInfo=(Name=\"SandDeepColor\",Association=GlobalParameter,Index=-1),ParameterValue=(R=0.002000,G=0.018000,B=0.034000,A=1.000000),ExpressionGUID=7741D92F483D9120999C12BB5C43A310)",
+      "(ParameterInfo=(Name=\"SandTint\",Association=GlobalParameter,Index=-1),ParameterValue=(R=1.160000,G=1.065000,B=0.890000,A=1.000000),ExpressionGUID=B44ADC914A3A173597388784EAA55E7F)"
+    ],
+    "texture_parameter_values": [
+      "(ParameterInfo=(Name=\"SandBase\",Association=GlobalParameter,Index=-1),ParameterValue=\"/Script/Engine.Texture2D'/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/T_ShoreSand_Base.T_ShoreSand_Base'\",ExpressionGUID=01DEF36B428B988865FE849C682A82CA)",
+      "(ParameterInfo=(Name=\"SandNrm\",Association=GlobalParameter,Index=-1),ParameterValue=\"/Script/Engine.Texture2D'/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/T_ShoreSand_Normal.T_ShoreSand_Normal'\",ExpressionGUID=B04484624D6746F4A184929B276FEA19)"
+    ]
+  }
+}

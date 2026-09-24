@@ -1,0 +1,116 @@
+{
+  "result": "NINE_NEW_VIEW_DESKTOP_TIMINGS_RECORDED",
+  "all_raw_rows_retained": true,
+  "views": {
+    "whole_island": {
+      "GPUTime": {
+        "median": 9.4351,
+        "p95": 9.5201,
+        "maximum": 10.0536
+      },
+      "FrameTime": {
+        "median": 9.4185,
+        "p95": 9.9152,
+        "maximum": 13.4138
+      }
+    },
+    "lagoon_overhead": {
+      "GPUTime": {
+        "median": 10.71005,
+        "p95": 10.8063,
+        "maximum": 11.2138
+      },
+      "FrameTime": {
+        "median": 10.72475,
+        "p95": 11.3376,
+        "maximum": 14.3128
+      }
+    },
+    "offshore_approach": {
+      "GPUTime": {
+        "median": 7.3165,
+        "p95": 7.381,
+        "maximum": 7.7005
+      },
+      "FrameTime": {
+        "median": 7.3027,
+        "p95": 7.696,
+        "maximum": 11.2338
+      }
+    },
+    "entrance_taxi": {
+      "GPUTime": {
+        "median": 9.8089,
+        "p95": 9.9051,
+        "maximum": 10.2298
+      },
+      "FrameTime": {
+        "median": 9.813500000000001,
+        "p95": 10.2055,
+        "maximum": 10.7183
+      }
+    },
+    "arch_passage": {
+      "GPUTime": {
+        "median": 10.6772,
+        "p95": 10.7469,
+        "maximum": 11.0623
+      },
+      "FrameTime": {
+        "median": 10.67075,
+        "p95": 11.163,
+        "maximum": 14.5951
+      }
+    },
+    "jetty_float_height": {
+      "GPUTime": {
+        "median": 8.234,
+        "p95": 8.318,
+        "maximum": 8.9251
+      },
+      "FrameTime": {
+        "median": 8.2318,
+        "p95": 8.6365,
+        "maximum": 10.0092
+      }
+    },
+    "landing_final_proxy": {
+      "GPUTime": {
+        "median": 4.9654,
+        "p95": 5.0105,
+        "maximum": 6.0365
+      },
+      "FrameTime": {
+        "median": 4.9725,
+        "p95": 5.2031,
+        "maximum": 6.094
+      }
+    },
+    "cliff_crown_transition": {
+      "GPUTime": {
+        "median": 9.2344,
+        "p95": 9.3174,
+        "maximum": 9.8304
+      },
+      "FrameTime": {
+        "median": 9.23475,
+        "p95": 9.5222,
+        "maximum": 10.2579
+      }
+    },
+    "camp_close": {
+      "GPUTime": {
+        "median": 5.2562,
+        "p95": 5.3156,
+        "maximum": 5.7907
+      },
+      "FrameTime": {
+        "median": 5.2537,
+        "p95": 5.4343,
+        "maximum": 6.206
+      }
+    }
+  },
+  "scope": "600 frames per stationary diagnostic camera, 1600x900 monoscopic D3D11/SM5 on RTX3070. Native CSV confirms actual view pose. Deferred commands/logging may affect frame/CPU times; no input/flight/VR/90Hz acceptance.",
+  "whole_goal_accepted": false
+}

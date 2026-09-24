@@ -1,0 +1,36 @@
+{
+  "result": "SHORT_OUTCROPS_SOURCE_AND_NATIVE_MATERIAL_TRIAL",
+  "source_sha256": "39f9894e0bce9c7092899cc31441bdfa5ed5644b036bcc9af09479b6bb525ce5",
+  "decision": {
+    "result": "SHORT_OUTCROPS_IMPROVED_OVER_25_BUT_VISUALLY_REJECTED_FOR_PRODUCTION",
+    "source": "cliff-cage-v026",
+    "source_sha256": "39f9894e0bce9c7092899cc31441bdfa5ed5644b036bcc9af09479b6bb525ce5",
+    "improvements": [
+      "Short, staggered outcrops break up Cage25 continuous dark shelves.",
+      "Asymmetric shallow relief reads less repetitive in the wide lagoon view."
+    ],
+    "defects": [
+      "Close views still show triangular facets on outcrop undersides.",
+      "Broad smooth faces with thin etched joints remain unlike the fractured, layered reference limestone.",
+      "The boundary of the two-section study remains conspicuous against canonical terrain.",
+      "This is a two-section form study; whole environment coherence and moving/performance review remain open."
+    ],
+    "rejected_experiment": {
+      "source": "cliff-cage-v027",
+      "attempts": 4,
+      "source_saved": false,
+      "rendered": false,
+      "native_imported": false,
+      "reason": "Curved normal encoding error0.40499537deg exceeded0.1deg; no guard relaxation to force a pass."
+    },
+    "source_baseline": "Exact qualified Cage24, not Cage25 stacked geometry.",
+    "native_baseline": "Fresh canonical V35 with canopy26; previous Cage25 images are separately identified.",
+    "reference": "docs/reference/new-island-compact-arch-2026-09-13/photo-6.jpg",
+    "next_action": "Isolate shading visually on one existing Cage26 outcrop before another shape pass. Make an explicitly unsaved flat-versus-geological-crease-preserving automatic-normal diagnostic render, with unchanged geometry and clean rollback. Do not claim the failed Cage27 custom-normal encoding passed. Inspect worst encoded corners to identify the encoding/fan cause. Only author a saved candidate if the diagnostic improves the visible underside; retain the flat geometry guard and verify any saved-normal transport independently.",
+    "production_retained": false,
+    "full_AAA_complete": false
+  },
+  "native_imported": true,
+  "production_retained": false,
+  "full_AAA_complete": false
+}

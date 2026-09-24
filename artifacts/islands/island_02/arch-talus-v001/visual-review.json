@@ -1,0 +1,17 @@
+{
+  "result": "REJECT_ARCH_TALUS01_FOR_PRODUCTION",
+  "actually_inspected": [
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\new-island\\2026-09-22-arch-talus\\aaa112-before-down-1.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\new-island\\2026-09-22-arch-talus\\aaa112-talus-down-1.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\new-island\\2026-09-22-arch-talus\\aaa112-before-exit-1.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\new-island\\2026-09-22-arch-talus\\aaa112-talus-exit-1.png"
+  ],
+  "reference": "docs/reference/new-island-compact-arch-2026-09-13/photo-5.jpg",
+  "findings": [
+    "Downward comparison: added boulders remain visually detached in places and leave the rectangular pillar support visible.",
+    "Taxi-height comparison: little improvement to the strong rectangular submerged edge; extra rocks add visual clutter.",
+    "Only geometry/placement changed. Water material and bathymetry stayed current; the latter was not recomputed for this transient composition trial, so this is not a complete optical integration test."
+  ],
+  "limits": "No retained candidate, source edit, save, fresh reopen, motion, performance, cooked package, played route or stereo acceptance.",
+  "whole_goal_accepted": false
+}

@@ -1,0 +1,62 @@
+{
+  "decision": "reject_refresh_restore_production",
+  "native_visual_cycles": 1,
+  "comparison": "Same1024-face offline capture at original position; same live shader except cube pointer. Additional42-second comparator pair removes ripple-time variation.",
+  "actually_viewed": [
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa49-original-water-1\\water_detail.png",
+      "file": "aaa49-original-water-1-water_detail.png",
+      "sha256": "11b0d59c431e60b92a4b8ea5192248902c4fb2245f78b7c75969e3d4ff7f6325",
+      "actually_viewed": true,
+      "role": "original"
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa49-original-bowl-1\\bowl_waterline.png",
+      "file": "aaa49-original-bowl-1-bowl_waterline.png",
+      "sha256": "d97a5443ddf5b3dbf2c32a89eb5a94d60e54012050a4660a31de5655f633d04e",
+      "actually_viewed": true,
+      "role": "original"
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa49-candidate-water-2\\water_detail.png",
+      "file": "aaa49-candidate-water-2-water_detail.png",
+      "sha256": "f49fd8ffe4c3a597a3fe05f9e166f49c84b67deeae8765d8786d971e5e153b17",
+      "actually_viewed": true,
+      "role": "refreshed"
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa49-candidate-bowl-1\\bowl_waterline.png",
+      "file": "aaa49-candidate-bowl-1-bowl_waterline.png",
+      "sha256": "976eceeb8d95d9891310652c6d3e339149cb2825c32b66ce53333e1fe186298c",
+      "actually_viewed": true,
+      "role": "refreshed"
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa49-frozen-old-water-1\\water_detail.png",
+      "file": "aaa49-frozen-old-water-1-water_detail.png",
+      "sha256": "3483873df008d081f2f7a700272ffe5d1a53bffb072427fe34332f4c73f75b10",
+      "actually_viewed": true,
+      "role": "fixed_time_original"
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa49-frozen-new-water-1\\water_detail.png",
+      "file": "aaa49-frozen-new-water-1-water_detail.png",
+      "sha256": "490dc3d3ae0127d769e0bd3950f480fab5f06d80c9bf15124d57ddb255240e1f",
+      "actually_viewed": true,
+      "role": "fixed_time_refreshed"
+    }
+  ],
+  "reference_images_actually_viewed": [
+    "docs/reference/new-island-compact-arch-2026-09-13/photo-1.jpg",
+    "docs/reference/new-island-compact-arch-2026-09-13/photo-6.jpg"
+  ],
+  "observations": [
+    "Animated water/bowl comparisons show no compelling art improvement.",
+    "Same-time water comparison retains the same broad turquoise shapes and limestone highlights.",
+    "Lower-water ROI mean channel difference0.4483/255,95th-percentile max channel difference3/255, only0.697percent pixels differ by more than8/255; temporal rendering/dynamic foliage remain possible contributors.",
+    "Outdated cube refresh is not a useful correction for the remaining broad flat appearance in these views; do not promote merely for freshness."
+  ],
+  "invalid_capture": "aaa49-candidate-water-1 was still Original after failed selection; excluded from candidate comparison.",
+  "next": "Inspect the beach-to-water transition at actual beach, close shoreline and float-height\nviews against compact references1/6. Read shore-finish-v001, shore-contact-v002,\nbeach-occlusion-v001 and beach-tufts-v002 AUTHORING before changes: earlier wet-band,\nstone-contact and thin-grass defects were already addressed. Inspect the current terrain\nmaterial slots/height/slope and sand/gravel scale to identify the largest remaining\nshoreline mismatch, then choose one coherent source or local-material correction.\nDo not resume reflection-refresh, global radiance or disconnected submerged-rock trials.\nPreserve approved cliffs/materials, existing tree prototypes/wind, water and all route/\nturning/depth/jetty envelopes. Broader seabed structure and foliage cost remain open.",
+  "whole_goal_accepted": false
+}

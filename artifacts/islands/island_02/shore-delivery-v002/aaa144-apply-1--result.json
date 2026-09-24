@@ -1,0 +1,7 @@
+{
+  "result": "FAIL",
+  "mode": "APPLY",
+  "pid": 4892,
+  "whole_goal_accepted": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\shore-delivery-v002\\native-pilot.py\", line 33, in main\n    r.update(runpy.run_path(str(H/'candidate-native.py'))['run'](N,s,H,mode,out,observe,verify))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\shore-delivery-v002\\candidate-native.py\", line 63, in run\n    actual=observe();expected,r=scope(N,s,H,actual);s.update(after=expected,selected='ShoreGrade01');(H/'world-candidate.json.gz').write_bytes(gzip.compress(json.dumps(actual).encode(),mtime=0));N.write(H/'apply-proof.json',r)\n                                ^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\shore-delivery-v002\\candidate-native.py\", line 12, in scope\n    assert U.EditorAssetLibrary.get_metadata_tag(mesh,'SeaplaneVR.SourceFbxSha256')==exp['fbx_sha256']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

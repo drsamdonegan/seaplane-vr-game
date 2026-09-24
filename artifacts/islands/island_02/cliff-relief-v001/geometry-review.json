@@ -1,0 +1,40 @@
+{
+  "result": "CLIFF_RELIEF_GEOMETRY_REVIEW",
+  "source_sha256": "2f34c6eb69fb8821fcc61f7e14305f91b8c7ae155647e4428e9c3bc8291cf9c9",
+  "records": [
+    {
+      "name": "SM_Island02_Sector_04",
+      "vertices": 33930,
+      "triangles": 67856,
+      "changed_vertices": 15740,
+      "zero_area_triangles": 0,
+      "nonadjacent_pairs_tested": 0,
+      "proper_intersections": []
+    },
+    {
+      "name": "SM_Island02_Sector_05",
+      "vertices": 33930,
+      "triangles": 67856,
+      "changed_vertices": 15888,
+      "zero_area_triangles": 0,
+      "nonadjacent_pairs_tested": 3,
+      "proper_intersections": [
+        [
+          201,
+          67619
+        ],
+        [
+          199,
+          67619
+        ],
+        [
+          8520,
+          8980
+        ]
+      ]
+    }
+  ],
+  "shared_position_comparisons": 9269,
+  "shared_positions_exact": true,
+  "scope": "Within each changed mesh, finite edge/triangle crossings; shared-vertex neighbours and coplanar containment excluded. Not a complete global intersection theorem."
+}

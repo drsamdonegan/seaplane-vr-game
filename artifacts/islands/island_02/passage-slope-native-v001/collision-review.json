@@ -1,0 +1,88 @@
+{
+  "result": "UNACCEPTED_EXACT_CONTROL_COMPARISON_FAILED",
+  "pairs": 51,
+  "source_support_rays": 240,
+  "maximum_source_error_cm": 0.0004553221371131737,
+  "changed_controls": [
+    {
+      "index": 9,
+      "ray": [
+        [
+          -10,
+          125,
+          12
+        ],
+        [
+          -10,
+          125,
+          -38
+        ]
+      ],
+      "fields": {
+        "time": {
+          "before": 0.39753490686416626,
+          "after": 0.39755943417549133,
+          "absolute_delta": 2.4527311325073242e-05
+        },
+        "distance_cm": {
+          "before": 1987.674560546875,
+          "after": 1987.797119140625,
+          "absolute_delta": 0.12255859375
+        },
+        "location_cm": {
+          "before": [
+            240700.0,
+            322600.0,
+            -787.6745343208313
+          ],
+          "after": [
+            240700.0,
+            322600.0,
+            -787.7971708774567
+          ],
+          "euclidean_delta": 0.12263655662536621
+        },
+        "impact_point_cm": {
+          "before": [
+            240700.00011551427,
+            322600.00018275395,
+            -787.6746120317796
+          ],
+          "after": [
+            240700.00011551427,
+            322600.00018275395,
+            -787.7970603918079
+          ],
+          "euclidean_delta": 0.12244836002832926
+        },
+        "normal": {
+          "before": [
+            0.0487793395640747,
+            -0.07110081922572059,
+            0.9962756895243025
+          ],
+          "after": [
+            0.04573194919289209,
+            -0.06882964298895153,
+            0.9965796852580493
+          ],
+          "euclidean_delta": 0.0038127736595524844
+        },
+        "impact_normal": {
+          "before": [
+            0.0487793395640747,
+            -0.07110081922572059,
+            0.9962756895243025
+          ],
+          "after": [
+            0.04573194919289209,
+            -0.06882964298895153,
+            0.9965796852580493
+          ],
+          "euclidean_delta": 0.0038127736595524844
+        }
+      }
+    }
+  ],
+  "scope": "No tolerance was weakened. The candidate is rejected visually and is not production. This is not a full aircraft sweep or played route."
+}

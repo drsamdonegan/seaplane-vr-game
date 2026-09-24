@@ -1,0 +1,78 @@
+{
+  "path": "/Game/SeaplaneVR/Islands/Island02/CoastSubstrate_V1Trial/M_NeutralSubstrate.M_NeutralSubstrate",
+  "signature": "1c3847496dc33e8c5f9c6e5d5e800a305eb01007a2c1113d4c2c7bceec171229",
+  "graph": {
+    "material": "/Game/SeaplaneVR/Islands/Island02/CoastSubstrate_V1Trial/M_NeutralSubstrate.M_NeutralSubstrate",
+    "settings": {
+      "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "shading_model": "<MaterialShadingModel.MSM_UNLIT: 0>",
+      "two_sided": false,
+      "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+      "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+      "refraction_method": "<RefractionMode.RM_NONE: 3>",
+      "tangent_space_normal": true,
+      "disable_depth_test": false,
+      "output_translucent_velocity": false,
+      "use_material_attributes": false
+    },
+    "outputs": {
+      "MP_BASE_COLOR": {
+        "node": null,
+        "output": ""
+      },
+      "MP_NORMAL": {
+        "node": null,
+        "output": ""
+      },
+      "MP_OPACITY": {
+        "node": null,
+        "output": ""
+      },
+      "MP_ROUGHNESS": {
+        "node": null,
+        "output": ""
+      },
+      "MP_SPECULAR": {
+        "node": null,
+        "output": ""
+      },
+      "MP_WORLD_POSITION_OFFSET": {
+        "node": null,
+        "output": ""
+      },
+      "MP_EMISSIVE_COLOR": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/CoastSubstrate_V1Trial/M_NeutralSubstrate.M_NeutralSubstrate:MaterialExpressionConstant3Vector_0",
+        "output": ""
+      },
+      "MP_REFRACTION": {
+        "node": null,
+        "output": ""
+      }
+    },
+    "nodes": [
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/CoastSubstrate_V1Trial/M_NeutralSubstrate.M_NeutralSubstrate:MaterialExpressionConstant3Vector_0",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            0.18000000715255737,
+            0.18000000715255737,
+            0.18000000715255737,
+            1.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      }
+    ],
+    "exact_all_graph_semantics_verified": false
+  },
+  "compile_errors": []
+}

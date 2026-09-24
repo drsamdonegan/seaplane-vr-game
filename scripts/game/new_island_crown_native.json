@@ -1,0 +1,25 @@
+{
+  "feature_id": "island_02",
+  "source_recipe": "scripts/game/new_island_crown_prototype_v1.json",
+  "export_folder": "export-2",
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V1",
+  "inspection_run": "aaa05-crown-v1-inspect-1",
+  "verification_run": "aaa05-crown-v1-import-1",
+  "expected_groups": 1,
+  "expected_instances": 12,
+  "review_close_distance_m": 8,
+  "review_views": ["tree_close"],
+  "review_isolate_groups": true,
+  "lod_screen_sizes": [1.0, 0.30, 0.10, 0.025],
+  "material_sources": {
+    "island_tree_02": "/Game/SeaplaneVR/Environment/CoastalCrown_V1/M_Crown_Trunk",
+    "Broadleaf_Leaves_Runtime": "/Game/SeaplaneVR/Environment/CoastalCrown_V1/M_Crown_Leaves",
+    "island_tree_02_branches": "/Game/SeaplaneVR/Environment/CoastalCrown_V1/M_Crown_Branches"
+  },
+  "expected_map_sha256": "4957c8170d7b343b19776d979a8b7620c1db57e827b141afb25933a8ccf7e965",
+  "rollout": false,
+  "verdict": "UNASSIGNED_NOT_SELECTED_CROWN_VOLUME_AND_COLOUR",
+  "review_receipt": "D:/SeaplaneVR-Authoring/new-island/art-native/aaa05-crown-v1-compare-1/result.json",
+  "isolated_diagnostic_receipt": "D:/SeaplaneVR-Authoring/new-island/art-native/aaa05-crown-v1-isolated-1/result.json",
+  "notes": "Four native LODs pass full position/UV/normal correspondence. Full-scene 12-tree A/B restores all 822 plants and scene state. Two closer views were occluded by neighbours; final isolated diagnostic temporarily hides/restores 20 other canopy groups in both conditions. Detailed bark and fine leaves improve, but crown coverage is too open and yellow-green/white branch highlights are too conspicuous for the references. Keep this asset unassigned. Next source study should preserve the existing crown volume using detailed three-dimensional leaf clusters, with a much cheaper distant representation; do not rerun unchanged single-tree source or full-population cost trials."
+}

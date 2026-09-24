@@ -1,0 +1,89 @@
+{
+  "result": "NORMAL_SCALE_DIAGNOSIS",
+  "native_signature": "76563a07224c43a23c3ead3af7d2c6e3474a28612c9c144c752cb18b3a1137dd",
+  "source_code_sha256": {
+    "MaterialExpressionCustom_17": "1dd88961364060db45e85e2b2a9e1fcdfa5110ea4c4b7d1f211d21573657a635",
+    "MaterialExpressionCustom_14": "47eb39d972db3200dbb5949ab5f034f456c42f9bc6b1dd8068ec55c25ce98896",
+    "MaterialExpressionCustom_12": "7a439cb8209dd5c21966a691957959b7ddcaa33db26cabb7e0880e99aafea574",
+    "MaterialExpressionCustom_8": "00188baa436b06a3a47e1958b8b597bc949ebbf1bcdbe62e098d8dbb8a9f7978",
+    "MaterialExpressionCustom_6": "45dc779bfbd9b4f844a59803f0da5d9f63e462f0dd5d4e61c169377f25bb0595",
+    "MaterialExpressionCustom_3": "f23b5d627b737dc5b3374ed58bf8f83d6e21f69521ef58c6d6f847647385aeae",
+    "MaterialExpressionCustom_18": "4e0585e710915814dbf7314017887f16f0abac4dbdfce02527834b4c54665b64"
+  },
+  "facts": [
+    "Both current and rejected materials transform tangent normals to world space.",
+    "WaveA/B/C resolve to the1024normal texture, linear/sRGBfalse, normal-map compression, zero LOD bias. These settings do not prove resident mip level during a draw.",
+    "Positive WaveStrength multiplies XYZ together immediately before a normalize operation. Its scalar therefore cancels; changing its current1.25 value cannot strengthen this normal path.",
+    "Within full lagoon shelter, six authored wavelengths span29..360cm; shortest wavelengths have the weakest slopes."
+  ],
+  "texture_slope_retention": {
+    "minimum": 0.005468400000000001,
+    "maximum": 0.015623999999999999,
+    "conditions": "Full shelter and region; no foam; horizonDetail1; intermediate z guards inactive. Relative to the blended input texture slope, not a single texture sample."
+  },
+  "sheltered_waves": [
+    {
+      "wavelength_cm": 360,
+      "authored_slope": 0.035,
+      "nominal_final_slope_coefficient": 0.03528,
+      "nominal_slope_angle_degrees": 2.020557064710688,
+      "note": "Coefficient before packet/cosine/warp/footprint filtering; not a measured maximum or RMS."
+    },
+    {
+      "wavelength_cm": 190,
+      "authored_slope": 0.026,
+      "nominal_final_slope_coefficient": 0.026207999999999995,
+      "nominal_slope_angle_degrees": 1.5012641333534178,
+      "note": "Coefficient before packet/cosine/warp/footprint filtering; not a measured maximum or RMS."
+    },
+    {
+      "wavelength_cm": 110,
+      "authored_slope": 0.019,
+      "nominal_final_slope_coefficient": 0.019152,
+      "nominal_slope_angle_degrees": 1.0971946323509725,
+      "note": "Coefficient before packet/cosine/warp/footprint filtering; not a measured maximum or RMS."
+    },
+    {
+      "wavelength_cm": 70,
+      "authored_slope": 0.012,
+      "nominal_final_slope_coefficient": 0.012095999999999999,
+      "nominal_slope_angle_degrees": 0.6930159511780265,
+      "note": "Coefficient before packet/cosine/warp/footprint filtering; not a measured maximum or RMS."
+    },
+    {
+      "wavelength_cm": 43,
+      "authored_slope": 0.006,
+      "nominal_final_slope_coefficient": 0.0060479999999999996,
+      "nominal_slope_angle_degrees": 0.34652064949044664,
+      "note": "Coefficient before packet/cosine/warp/footprint filtering; not a measured maximum or RMS."
+    },
+    {
+      "wavelength_cm": 29,
+      "authored_slope": 0.003,
+      "nominal_final_slope_coefficient": 0.0030239999999999998,
+      "nominal_slope_angle_degrees": 0.17326190911328354,
+      "note": "Coefficient before packet/cosine/warp/footprint filtering; not a measured maximum or RMS."
+    }
+  ],
+  "ggx_distribution_normal_halfwidth": [
+    {
+      "roughness": 0.16,
+      "ggx_alpha": 0.0256,
+      "normal_halfwidth_degrees": 0.9443582419850649
+    },
+    {
+      "roughness": 0.18,
+      "ggx_alpha": 0.0324,
+      "normal_halfwidth_degrees": 1.195471931981291
+    },
+    {
+      "roughness": 0.2,
+      "ggx_alpha": 0.04000000000000001,
+      "normal_halfwidth_degrees": 1.476354167459681
+    }
+  ],
+  "diagnosis": "Fine texture slope is retained at only0.547..1.5624percent under the stated conditions. The29cm wave nominal coefficient is0.003024 (~0.173deg), much smaller than the~1.20deg distribution halfwidth at roughness.18. This supports insufficient fine-scale slope variation as a cause of the smooth sun lobe.",
+  "limits": "Analytical shader coefficients, not sampled rendered normals. Native derivative values, exact mip residency, packet phase and per-pixel filtering contribution were not measured. Does not prove antialiasing has no contribution. Reference sunlight/camera differ.",
+  "decision": "Do not retune the ineffective WaveStrength control or lower global roughness. One copy of rejected WaterSun01 changes only shared Custom14 by adding independently footprint-filtered9/14/21cm facets within shelter. Judge native sun patch/facing/off-axis and float views before any qualification.",
+  "whole_goal_accepted": false
+}

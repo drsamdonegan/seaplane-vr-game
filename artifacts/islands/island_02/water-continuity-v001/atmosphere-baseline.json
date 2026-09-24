@@ -1,0 +1,256 @@
+{
+  "result": "ATMOSPHERE_INSPECTED",
+  "mode": "INSPECT_ATMOSPHERE",
+  "pid": 9896,
+  "whole_goal_accepted": false,
+  "cvars": {
+    "ShowFlag.Fog": 2,
+    "ShowFlag.SkyAtmosphere": 0
+  },
+  "actors": {
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SkyAtmosphere_0": {
+      "label": "ENV_SkyAtmosphere",
+      "class": "/Script/Engine.SkyAtmosphere",
+      "tags": [],
+      "hidden": false,
+      "editable": true,
+      "transform": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": {
+        "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SkyAtmosphere_0.Sprite": {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SkyAtmosphere_0",
+          "class": "/Script/Engine.BillboardComponent",
+          "tags": [],
+          "relative_transform": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "world_transform": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "attach_parent": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SkyAtmosphere_0.SkyAtmosphereComponent",
+          "attach_socket": "None",
+          "mobility": "<ComponentMobility.MOVABLE: 2>",
+          "visible": true,
+          "hidden_in_game": true,
+          "render_in_main_pass": true,
+          "cast_shadow": false,
+          "simulating_physics": false,
+          "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+          "collision_profile": "NoCollision",
+          "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+          "registered": null,
+          "collision_responses": "(ResponseArray=((Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+          "materials": [],
+          "observable_render_eligible": false
+        },
+        "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SkyAtmosphere_0.SkyAtmosphereComponent": {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SkyAtmosphere_0",
+          "class": "/Script/Engine.SkyAtmosphereComponent",
+          "tags": [],
+          "relative_transform": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "world_transform": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "attach_parent": null,
+          "attach_socket": "None",
+          "mobility": "<ComponentMobility.MOVABLE: 2>",
+          "visible": true,
+          "hidden_in_game": false
+        },
+        "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SkyAtmosphere_0.ArrowComponent": {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SkyAtmosphere_0",
+          "class": "/Script/Engine.ArrowComponent",
+          "tags": [],
+          "relative_transform": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "world_transform": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "attach_parent": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SkyAtmosphere_0.SkyAtmosphereComponent",
+          "attach_socket": "None",
+          "mobility": "<ComponentMobility.MOVABLE: 2>",
+          "visible": true,
+          "hidden_in_game": true,
+          "render_in_main_pass": true,
+          "cast_shadow": false,
+          "simulating_physics": false,
+          "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+          "collision_profile": "NoCollision",
+          "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+          "registered": null,
+          "collision_responses": "(ResponseArray=((Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+          "materials": [],
+          "observable_render_eligible": false
+        }
+      }
+    },
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.ExponentialHeightFog_0": {
+      "label": "HeightFog",
+      "class": "/Script/Engine.ExponentialHeightFog",
+      "tags": [
+        "gen:light"
+      ],
+      "hidden": false,
+      "editable": true,
+      "transform": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": {
+        "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.ExponentialHeightFog_0.Sprite": {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.ExponentialHeightFog_0",
+          "class": "/Script/Engine.BillboardComponent",
+          "tags": [],
+          "relative_transform": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "world_transform": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "attach_parent": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.ExponentialHeightFog_0.HeightFogComponent0",
+          "attach_socket": "None",
+          "mobility": "<ComponentMobility.MOVABLE: 2>",
+          "visible": true,
+          "hidden_in_game": true,
+          "render_in_main_pass": true,
+          "cast_shadow": false,
+          "simulating_physics": false,
+          "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+          "collision_profile": "NoCollision",
+          "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+          "registered": null,
+          "collision_responses": "(ResponseArray=((Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+          "materials": [],
+          "observable_render_eligible": false
+        },
+        "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.ExponentialHeightFog_0.HeightFogComponent0": {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.ExponentialHeightFog_0",
+          "class": "/Script/Engine.ExponentialHeightFogComponent",
+          "tags": [],
+          "relative_transform": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "world_transform": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "attach_parent": null,
+          "attach_socket": "None",
+          "mobility": "<ComponentMobility.MOVABLE: 2>",
+          "visible": true,
+          "hidden_in_game": false
+        }
+      }
+    }
+  }
+}

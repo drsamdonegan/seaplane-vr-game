@@ -1,0 +1,155 @@
+{
+  "result": "BEACH_SCATTER1_ABAB_METRICS_VERIFIED",
+  "run": "aaa21-beach-perf-2",
+  "phases": [
+    {
+      "kind": "baseline",
+      "csv": "aaa21-beach-perf-2-0-baseline.csv",
+      "sha256": "92c7473d4547f94f1cb48cc8023aa3bd45fb2785a35900e6db2b72668c407208",
+      "frames": 600,
+      "stats": {
+        "GPUTime": {
+          "median": 6.93145,
+          "p95": 8.3937
+        },
+        "GPU/Basepass": {
+          "median": 1.1376499999999998,
+          "p95": 1.2421
+        },
+        "GPU/ShadowDepths": {
+          "median": 0.9872,
+          "p95": 1.4961
+        },
+        "FrameTime": {
+          "median": 8.3334,
+          "p95": 8.3356
+        },
+        "RHI/DrawCalls": {
+          "median": 304.0,
+          "p95": 304.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1109.6016,
+          "p95": 1109.6016
+        }
+      }
+    },
+    {
+      "kind": "candidate",
+      "csv": "aaa21-beach-perf-2-1-candidate.csv",
+      "sha256": "d1c4564be0c6873e70cf204afa30cb31956ab0ff56471a49451dfdcd1f65941f",
+      "frames": 600,
+      "stats": {
+        "GPUTime": {
+          "median": 6.2387,
+          "p95": 8.3896
+        },
+        "GPU/Basepass": {
+          "median": 1.1602,
+          "p95": 1.2636
+        },
+        "GPU/ShadowDepths": {
+          "median": 0.9871,
+          "p95": 1.6507
+        },
+        "FrameTime": {
+          "median": 8.3334,
+          "p95": 8.3346
+        },
+        "RHI/DrawCalls": {
+          "median": 304.0,
+          "p95": 304.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1109.8516,
+          "p95": 1109.8516
+        }
+      }
+    },
+    {
+      "kind": "baseline",
+      "csv": "aaa21-beach-perf-2-2-baseline.csv",
+      "sha256": "e480efe0630d464addb78f4e297aa6df517e268f9be97c923cbfe17bfd86c10f",
+      "frames": 600,
+      "stats": {
+        "GPUTime": {
+          "median": 6.7712,
+          "p95": 8.3907
+        },
+        "GPU/Basepass": {
+          "median": 1.1387,
+          "p95": 1.2575
+        },
+        "GPU/ShadowDepths": {
+          "median": 0.9851,
+          "p95": 0.9923
+        },
+        "FrameTime": {
+          "median": 8.3334,
+          "p95": 8.3347
+        },
+        "RHI/DrawCalls": {
+          "median": 304.0,
+          "p95": 304.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1109.7266,
+          "p95": 1109.7266
+        }
+      }
+    },
+    {
+      "kind": "candidate",
+      "csv": "aaa21-beach-perf-2-3-candidate.csv",
+      "sha256": "0e7c96a1c56fcbaae54157298b1d5d9dc3732a68cddfbf26cc894586c763562a",
+      "frames": 600,
+      "stats": {
+        "GPUTime": {
+          "median": 6.24625,
+          "p95": 8.3862
+        },
+        "GPU/Basepass": {
+          "median": 1.1632500000000001,
+          "p95": 1.279
+        },
+        "GPU/ShadowDepths": {
+          "median": 0.9861,
+          "p95": 0.9923
+        },
+        "FrameTime": {
+          "median": 8.3334,
+          "p95": 8.3347
+        },
+        "RHI/DrawCalls": {
+          "median": 304.0,
+          "p95": 304.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1109.8516,
+          "p95": 1109.8516
+        }
+      }
+    }
+  ],
+  "csv_system_resolution": [
+    "1920",
+    "1080"
+  ],
+  "camera": {
+    "position_cm": [
+      245920.0,
+      331560.0,
+      300.0
+    ],
+    "rotation_deg": [
+      -16.699243545532227,
+      90.0,
+      0.0
+    ]
+  },
+  "paired_gpu_delta_ms": [
+    -0.6927500000000002,
+    -0.5249500000000005
+  ],
+  "scope": "Same monoscopic editor beach close view; four alternating600-frame captures. Native camera readback at each capture start/end. Editor CSV does not provide View/Pos fields. No screenshots during measurements; not standalone/VR/native90Hz or statistical-equivalence acceptance."
+}

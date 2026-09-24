@@ -1,0 +1,33 @@
+{
+  "feature_id": "island_02",
+  "source_recipe": "scripts/game/new_island_crown_export_v2.json",
+  "export_folder": "export-1",
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2",
+  "inspection_run": "aaa05-crown-v2-inspect-1",
+  "verification_run": "aaa05-crown-v2-import-1",
+  "expected_groups": 1,
+  "expected_instances": 12,
+  "review_close_distance_m": 8,
+  "review_views": [
+    "tree_close",
+    "tree_distance"
+  ],
+  "review_isolate_groups": true,
+  "lod_screen_sizes": [
+    1.0,
+    0.3,
+    0.1,
+    0.025
+  ],
+  "material_sources": {
+    "ClusterBark": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V5/M_Island02_ClusterBark",
+    "IndividualLeaves": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V5/M_Island02_IndividualLeaves",
+    "ClusterBranches": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V5/M_Island02_ClusterBranches"
+  },
+  "expected_map_sha256": "cd8ea864559615d516d36199e35e3f5327ee691d5d41eada15d11c505369b3f6",
+  "rollout": true,
+  "verdict": "RETAINED_TWELVE_TREE_PILOT",
+  "notes": "Twelve crowns retained through canopy-v007. Native mesh bounds now include all four LODs; geometry and materials unchanged. Runtime review config is historical baseline evidence; do not rerun its old-map trials on the retained scene. Remaining 810 plants unchanged; larger rollout and stereo performance remain unqualified.",
+  "review_baseline_directory": "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V1",
+  "runtime_review_config": "scripts/game/new_island_crown_runtime_v2.json"
+}

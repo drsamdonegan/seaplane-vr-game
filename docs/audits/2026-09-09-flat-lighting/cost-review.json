@@ -1,0 +1,22 @@
+{
+  "status": "ACCEPT_BOUNDED_GEOMETRY_COST",
+  "scope": "Fifteen flat-surface lighting derivatives preserving 36 LODs and 182408 LOD0 triangles, original thresholds and separate collision.",
+  "measurements": [
+    "flat-lm-cost-beach-1",
+    "flat-lm-cost-beach-2",
+    "flat-lm-cost-aerial-1"
+  ],
+  "beach_repeat_paired_GPU_ms": [
+    0.00515,
+    0.00255,
+    0.01485
+  ],
+  "aerial_paired_GPU_ms": [
+    0.00615,
+    0.0686,
+    0.01225
+  ],
+  "draw_delta_repeat_beach_and_aerial": 0,
+  "reason": "Accept limited integration cost. Repeat beach shows consistent near-zero increments across all three pairs; aerial likewise. First beach run retained: pairs2/3 had 2.24665/2.22765ms increases and variable extra draw calls, not reproduced in repeat. Cause unproven, so final runtime profiling remains required.",
+  "limitations": "Per-pass GPU CSV counters are zero/unavailable and prove no pass cost. Mono full beach 9.34-9.37ms and aerial17.08-17.14ms do not prove PSVR2. No baked-memory or final allocation acceptance."
+}

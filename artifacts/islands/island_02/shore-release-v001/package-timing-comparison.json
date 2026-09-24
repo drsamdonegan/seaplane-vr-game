@@ -1,0 +1,117 @@
+{
+  "result": "MATCHED_SEPARATE_RUN_TIMINGS_RECORDED",
+  "views": [
+    {
+      "view": "beach_to_water",
+      "prior": "final-review-v001",
+      "old_gpu_ms": {
+        "median": 11.6992,
+        "p95": 11.8599,
+        "maximum": 66.2272
+      },
+      "new_gpu_ms": {
+        "median": 11.8436,
+        "p95": 11.992,
+        "maximum": 12.8737
+      },
+      "median_change_pct": 1.2342724288840312
+    },
+    {
+      "view": "lagoon_overhead",
+      "prior": "canopy-distance-delivery-v001",
+      "old_gpu_ms": {
+        "median": 10.7315,
+        "p95": 10.8318,
+        "maximum": 11.4637
+      },
+      "new_gpu_ms": {
+        "median": 10.66905,
+        "p95": 10.8175,
+        "maximum": 12.6424
+      },
+      "median_change_pct": -0.5819316964077781
+    },
+    {
+      "view": "entrance_taxi",
+      "prior": "canopy-distance-delivery-v001",
+      "old_gpu_ms": {
+        "median": 9.72035,
+        "p95": 9.814,
+        "maximum": 10.3629
+      },
+      "new_gpu_ms": {
+        "median": 9.82015,
+        "p95": 9.8878,
+        "maximum": 11.1442
+      },
+      "median_change_pct": 1.026712001111063
+    },
+    {
+      "view": "waterline",
+      "prior": "canopy-distance-delivery-v001",
+      "old_gpu_ms": {
+        "median": 9.9835,
+        "p95": 10.0567,
+        "maximum": 10.369
+      },
+      "new_gpu_ms": {
+        "median": 10.156,
+        "p95": 10.2676,
+        "maximum": 119.6247
+      },
+      "median_change_pct": 1.7278509540742393
+    },
+    {
+      "view": "offshore_approach",
+      "prior": "final-review-v001",
+      "old_gpu_ms": {
+        "median": 7.27855,
+        "p95": 7.3564,
+        "maximum": 7.7323
+      },
+      "new_gpu_ms": {
+        "median": 7.296,
+        "p95": 7.3666,
+        "maximum": 7.6841
+      },
+      "median_change_pct": 0.2397455537160642
+    },
+    {
+      "view": "whole_island",
+      "prior": "canopy-distance-delivery-v001",
+      "old_gpu_ms": {
+        "median": 9.4587,
+        "p95": 9.5222,
+        "maximum": 9.8652
+      },
+      "new_gpu_ms": {
+        "median": 9.507349999999999,
+        "p95": 9.5959,
+        "maximum": 9.9031
+      },
+      "median_change_pct": 0.5143412942581804
+    },
+    {
+      "view": "home_water",
+      "prior": "canopy-distance-delivery-v001",
+      "old_gpu_ms": {
+        "median": 12.65455,
+        "p95": 12.9679,
+        "maximum": 13.6775
+      },
+      "new_gpu_ms": {
+        "median": 12.6582,
+        "p95": 13.0478,
+        "maximum": 13.995
+      },
+      "median_change_pct": 0.028843380444198985
+    }
+  ],
+  "waterline_spike": {
+    "gpu_ms": 119.6247,
+    "frame_ms": 144.1361,
+    "status": "Unexplained; pacing not passed"
+  },
+  "scope": "600frames per fixed mono1600x900D3D11SM5 camera. Separate runs, no causal speedup claim. VR/stereo and played timing not measured.",
+  "whole_goal_accepted": false
+}

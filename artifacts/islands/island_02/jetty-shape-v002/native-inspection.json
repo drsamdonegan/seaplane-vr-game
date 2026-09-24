@@ -1,0 +1,180 @@
+{
+  "world_actor": {
+    "label": "Island02_BarrelJetty",
+    "class": "/Script/SeaplaneVR.SeaplaneFloatingJetty",
+    "tags": [
+      "island_02",
+      "island_02:jetty_v1"
+    ],
+    "hidden": false,
+    "editable": true,
+    "transform": [
+      246780.0,
+      329040.0,
+      0.0,
+      -0.0,
+      0.0,
+      -0.31622775185354723,
+      0.9486833027716106,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "components": {
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneFloatingJetty_0.AnchorRoot": {
+        "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneFloatingJetty_0",
+        "class": "/Script/Engine.SceneComponent",
+        "tags": [],
+        "relative_transform": [
+          246780.0,
+          329040.0,
+          0.0,
+          -0.0,
+          0.0,
+          -0.31622775185354723,
+          0.9486833027716106,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "world_transform": [
+          246780.0,
+          329040.0,
+          0.0,
+          -0.0,
+          0.0,
+          -0.31622775185354723,
+          0.9486833027716106,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attach_parent": null,
+        "attach_socket": "None",
+        "mobility": "<ComponentMobility.STATIC: 0>",
+        "visible": true,
+        "hidden_in_game": false
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck": {
+        "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneFloatingJetty_0",
+        "class": "/Script/Engine.StaticMeshComponent",
+        "tags": [],
+        "relative_transform": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "world_transform": [
+          246780.0,
+          329040.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.31622775185354723,
+          0.9486833027716106,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attach_parent": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneFloatingJetty_0.AnchorRoot",
+        "attach_socket": "None",
+        "mobility": "<ComponentMobility.MOVABLE: 2>",
+        "visible": true,
+        "hidden_in_game": false,
+        "render_in_main_pass": true,
+        "cast_shadow": true,
+        "simulating_physics": false,
+        "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+        "collision_profile": "BlockAll",
+        "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+        "registered": null,
+        "collision_responses": "(ResponseArray=)",
+        "materials": [
+          "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood",
+          "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface03_pale_barrel.M_JettySurface03_pale_barrel",
+          "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rust.M_CoveArrival_rust",
+          "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rope.M_CoveArrival_rope",
+          "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface03_blue_barrel.M_JettySurface03_blue_barrel",
+          "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rubber.M_CoveArrival_rubber"
+        ],
+        "observable_render_eligible": true,
+        "mesh": "/Game/SeaplaneVR/Islands/Island02/JettyFinish_V1Trial/SM_Island02_FloatingJetty.SM_Island02_FloatingJetty",
+        "override_materials": [
+          "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood",
+          "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface03_pale_barrel.M_JettySurface03_pale_barrel",
+          "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rust.M_CoveArrival_rust",
+          "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rope.M_CoveArrival_rope",
+          "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface03_blue_barrel.M_JettySurface03_blue_barrel",
+          "/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/M_CoveArrival_rubber.M_CoveArrival_rubber"
+        ]
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink": {
+        "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneFloatingJetty_0",
+        "class": "/Script/Engine.StaticMeshComponent",
+        "tags": [],
+        "relative_transform": [
+          0.0,
+          2400.0,
+          102.0,
+          0.025883047638371553,
+          0.0,
+          0.0,
+          0.9996649778025386,
+          1.0,
+          1.0013416619550917,
+          1.0
+        ],
+        "world_transform": [
+          248219.99994267104,
+          330960.0000429967,
+          102.0,
+          0.02455481511936526,
+          -0.008184937965800502,
+          -0.316121808537223,
+          0.9483654728068212,
+          1.0,
+          1.0013416619550917,
+          1.0
+        ],
+        "attach_parent": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneFloatingJetty_0.AnchorRoot",
+        "attach_socket": "None",
+        "mobility": "<ComponentMobility.MOVABLE: 2>",
+        "visible": true,
+        "hidden_in_game": false,
+        "render_in_main_pass": true,
+        "cast_shadow": true,
+        "simulating_physics": false,
+        "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+        "collision_profile": "BlockAll",
+        "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+        "registered": null,
+        "collision_responses": "(ResponseArray=)",
+        "materials": [
+          "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood"
+        ],
+        "observable_render_eligible": true,
+        "mesh": "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/SM_Island02_ShoreLink.SM_Island02_ShoreLink",
+        "override_materials": [
+          "/Game/SeaplaneVR/Islands/Island02/JettySurface_V1Trial/M_JettySurface01_wood.M_JettySurface01_wood"
+        ]
+      }
+    }
+  },
+  "properties": {
+    "shore_hinge_local_cm": "<Struct 'Vector' (0x00000229B4891680) {x: 0.000000, y: 2400.000000, z: 102.000000}>",
+    "deck_contact_local_cm": "<Struct 'Vector' (0x00000229B4891698) {x: 0.000000, y: 1300.000000, z: 45.000000}>",
+    "shore_link_length_cm": "1100.0",
+    "bob_amplitude_cm": "2.5",
+    "bob_period_seconds": "5.7",
+    "roll_amplitude_degrees": "0.12",
+    "roll_period_seconds": "7.3",
+    "max_surface_tilt_degrees": "3.0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "scope": "Transfer filtered destination wavelet slope variance into microfacet roughness. Original normal, physical water, optics, atlas, colour and foam are preserved; original roughness is returned outside the destination mask.",
+  "inputs": {"P":"MaterialExpressionWorldPosition_6","D":"MaterialExpressionCustom_3"},
+  "code": "float region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));\nfloat footprint=max(length(ddx(P.xy)),length(ddy(P.xy)));\nfloat4 a=1-smoothstep(.55,1.8,footprint/float4(138,57,23,9.5));\nfloat lost=dot(1-a*a,float4(.0121,.01,.003025,.000625));\nfloat slopeScale=1.08*smoothstep(12,90,D.x);\nfloat variance=.17*lost*slopeScale*slopeScale*region;\nfloat rough=pow(.00028561+variance,.25);\nreturn lerp(rough,.65,F);",
+  "base_roughness": 0.13,
+  "gradient_component_variance_estimate": 0.17,
+  "added_texture_samples": 0
+}

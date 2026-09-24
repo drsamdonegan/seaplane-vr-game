@@ -1,0 +1,27 @@
+{
+  "feature_id": "island_02",
+  "intent": "Temporary connected polyhedral rock caps across the visible Sector07 crest; replace curved ground within a bounded patch with planar caps, steep faces and recessed soil.",
+  "baseline": "canopy-v019",
+  "baseline_sha256": "2199fd6b603fe178d826dc1ec92ba9fa709888e74d224b8654b42756e81c53ab",
+  "topology_helper": "artifacts/islands/island_02/rim-v012/geometry.py",
+  "topology_helper_sha256": "cff3e8548fd2d4c36609493e5a1690bd05b3540b2062b7cbf4edefdbdd06f89b",
+  "target": "SM_Island02_Sector_07",
+  "subdivision_cuts": 47,
+  "soil_cut_m": 1.1,
+  "cap_slope": [0.055, 0.015],
+  "caps": [
+    {"centre": [29.0,-260.0], "raise_m": 1.25, "side_slope": 2.3, "outline": [[-2.3,-2.2],[0.5,-3.1],[2.5,-1.5],[2.7,1.2],[0.4,2.3],[-2.6,1.5]]},
+    {"centre": [22.2,-259.4], "raise_m": 1.7, "side_slope": 2.0, "outline": [[-2.8,-2.9],[0.7,-3.6],[3.0,-1.1],[2.6,2.2],[-0.9,2.5],[-3.2,0.5]]},
+    {"centre": [15.1,-260.5], "raise_m": 1.35, "side_slope": 2.5, "outline": [[-2.5,-3.4],[1.5,-3.0],[3.0,-0.5],[2.1,2.7],[-1.4,2.3],[-3.1,0.0]]},
+    {"centre": [9.1,-263.0], "raise_m": 1.8, "side_slope": 2.2, "outline": [[-1.6,-3.2],[1.5,-2.7],[2.2,-0.2],[1.8,2.1],[-1.4,3.0],[-2.2,0.1]]},
+    {"centre": [18.8,-268.2], "raise_m": 1.55, "side_slope": 2.7, "outline": [[-3.4,-2.0],[-0.1,-3.0],[3.5,-1.4],[3.2,1.7],[-0.7,2.6],[-3.2,0.5]]},
+    {"centre": [27.4,-267.2], "raise_m": 1.2, "side_slope": 2.1, "outline": [[-2.1,-2.6],[0.9,-2.7],[2.7,-0.7],[2.0,1.7],[-1.0,2.2],[-2.8,0.3]]}
+  ],
+  "views": {
+    "close": {"position": [26,238,67], "target": [0,266,45]},
+    "detail": {"position": [51,210,83], "target": [0,266,44]},
+    "aerial": {"position": [110,40,150], "target": [0,160,22]}
+  },
+  "horizontal_fov_deg": 90,
+  "render": {"lens_mm": 18, "sensor_width_mm": 36, "resolution": [1280,900]}
+}

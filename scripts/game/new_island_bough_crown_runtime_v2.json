@@ -1,0 +1,70 @@
+{
+  "feature_id": "island_02",
+  "inspection_run": "aaa05-bough2-inspect-1",
+  "prototype_packages": {
+    "M_Island02_ClusterBark.uasset": "820e49a3ca7bf34c17140e3b9f17e28da86a316d9cc6cafce5ca007045570d13",
+    "M_Island02_ClusterBranches.uasset": "e1b983d5bd65f97df9a27cf1978f0b545f33d7f09630a4d6c16ed1d45049ed7e",
+    "M_Island02_IndividualLeaves.uasset": "1245589e9c0ce5a5ed5eea9e1c20dca75b7d2179f8660cd81ecc794213dec6b0",
+    "M_Island02_LeafClusters.uasset": "067a87f8da44f3d35777851e7993724790c1f18f4fe421989e080f232b239a8d",
+    "SM_Island02_Crown_A01.uasset": "f8a35fe3a700c53e077c01f5f4cbe93df0f97ba6f17ec267faf6f03b3c1018df"
+  },
+  "distances_m": [
+    35,
+    65
+  ],
+  "camera_heights_m": [
+    25,
+    24
+  ],
+  "target_height_m": 4,
+  "warmup_seconds": 4,
+  "travel_seconds": 28,
+  "motion_seconds": 36,
+  "capture_frames": 240,
+  "watchdog_seconds": 180,
+  "cost_order": [
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "runs": {
+    "VIEWS": "aaa05-bough2-views-1"
+  },
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "canopy_config": "scripts/game/new_island_canopy_v13.json",
+  "comparison": "Darker neutral-green foliage V2 versus bright V1, identical bough geometry and textures at the same 17 placements, all 822 plants visible. Restore original coarse A01 meshes after review.",
+  "bounds_refresh_required": true,
+  "bounds_settle_seconds": 1.0,
+  "bounds_settle_timeout_seconds": 12.0,
+  "restore_timeout_seconds": 20.0,
+  "view_warmup_seconds": 6.0,
+  "view_order": [
+    {
+      "condition": "baseline",
+      "view": "whole_island"
+    },
+    {
+      "condition": "candidate",
+      "view": "whole_island"
+    },
+    {
+      "condition": "baseline",
+      "view": "inner_wall"
+    },
+    {
+      "condition": "candidate",
+      "view": "inner_wall"
+    },
+    {
+      "condition": "baseline",
+      "view": "tree_close"
+    },
+    {
+      "condition": "candidate",
+      "view": "tree_close"
+    }
+  ]
+}

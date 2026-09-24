@@ -1,0 +1,42 @@
+{
+  "decision": "retain_working_revision",
+  "water_signature": "78c2ce020bfac5d1eba048f25e9311fd219d8d215dac7aac1745ab32f3e2b783",
+  "sand_signature": "5e247d90414a28f130641058c66f9dc55c719cb9a056b76460ac4ee27cb4a0c6",
+  "findings": [
+    "NO_SHADOWS control removes abrupt dark boundary; baseline lighting restored. Shadow contrast is reduced by the water light-response change, not by disabling shadows.",
+    "Three water after views inspected; preserve shadow shape, ripples and arch/underwater reading. This is approximate local water illumination, not physically calibrated volume transport.",
+    "Fresh canopy shows distant gravel cell pattern. Removing macro sand variation does not remove it. Restored macro variation and changed gravel mask/relative colour; visible grid no longer evident in refined canopy view, with close gravel detail retained.",
+    "Home after view inspected; no obvious home water regression."
+  ],
+  "reviewed": {
+    "before": [
+      "beach",
+      "canopy"
+    ],
+    "no-shadows": [
+      "beach"
+    ],
+    "after": [
+      "beach",
+      "arch",
+      "overhead",
+      "home"
+    ],
+    "sandtest": [
+      "canopy",
+      "sand"
+    ],
+    "refined": [
+      "canopy",
+      "sand",
+      "beach"
+    ]
+  },
+  "remaining": [
+    "Water still has distinct sunlight shadows; final integrated lighting/performance review remains.",
+    "233 inherited exposed roots, bare canopy transitions and beach/jetty/camp dressing.",
+    "No current playable package or final user visual acceptance."
+  ],
+  "accepted_cliffs_preserved": true,
+  "whole_goal_accepted": false
+}

@@ -1,0 +1,29 @@
+{
+  "OpaqueLocal01": {
+    "changes": {
+      "MaterialExpressionCustom_22": "float2 local=UV*50000+float2(-25000,-8000);float inside=1-smoothstep(.85,1.1,length((local-float2(0,16116))/float2(9000,8500)));float passage=(1-smoothstep(1200,2800,abs(local.x)))*smoothstep(-2000,1000,local.y)*(1-smoothstep(11000,14000,local.y));float coverage=max(inside,passage);float edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));float mask=smoothstep(0,0.02,edge);float depth=lerp(Raw.x,max(Bed*Bed*5000,0),mask*coverage);float extinction=max(smoothstep(1800,3200,depth),coverage*smoothstep(1500,2600,Raw.y)*smoothstep(150,350,Raw.x));float original=lerp(A,1,extinction*mask);float column=max(Bed*Bed*5000,0);\nfloat deepWater=smoothstep(450,1100,column);\nfloat transmissionPath=max(Actual.y,0);\nfloat absorptionLength=lerp(2400,800,deepWater);\nfloat optical=(.035+.965*(1-exp(-transmissionPath/absorptionLength)))*smoothstep(0,12,Raw.x);float2 sharedUV=UV;float sharedDepth=max(Bed*Bed*5000,0);float sharedEdge=min(min(sharedUV.x,sharedUV.y),min(1-sharedUV.x,1-sharedUV.y));float sharedWeight=smoothstep(0,.12,sharedEdge)*smoothstep(650,1100,sharedDepth)*(1-smoothstep(1800,3200,sharedDepth));float test=(1-smoothstep(4500,6500,abs(local.x)))*smoothstep(-2000,0,local.y)*(1-smoothstep(15500,18500,local.y));return lerp(lerp(original,optical,sharedWeight),1,test);"
+    },
+    "scope": "Diagnostic only: opacity forced to one inside entrance-local mask. All other code, graph inputs, textures and parameters exact."
+  },
+  "NoVolumeLocal01": {
+    "changes": {
+      "MaterialExpressionCustom_34": "// Preserve old lagoon illumination outside the entrance; original texture stays exact.\nfloat2 d=P.xy-float2(234000,312000);\nfloat2 local=float2(.8*d.x-.6*d.y,.6*d.x+.8*d.y);\nfloat test=(1-smoothstep(4500,6500,abs(local.x)))*smoothstep(-2000,0,local.y)*(1-smoothstep(15500,18500,local.y));\nfloat entrance=(1-smoothstep(1800,4500,abs(local.x)))*smoothstep(0,2500,local.y)*(1-smoothstep(10500,14500,local.y));\n[branch] if(entrance<=0)return Old*(1-test);\nfloat2 uv=(local-float2(-6000,-2000))/float2(12000,16500);\n// Both data textures use the same linear/clamp state; reuse it to stay within SM5.\nfloat visibility=Texture2DSample(Arch,ExistingSampler,uv).r;\nreturn lerp(Old,Volume*lerp(.28,1,visibility),entrance)*(1-test);\n"
+    },
+    "scope": "Diagnostic only: Custom34 volume radiance zero inside entrance-local mask. Downstream reflection/direct sunlight, opacity, normals and graph inputs exact."
+  },
+  "CoherentVolume01": {
+    "changes": {
+      "MaterialExpressionCustom_33": "// Entrance volume radiance only. Preserve original contact/transparency elsewhere.\nfloat2 local=UV*50000+float2(-25000,-8000);\nfloat column=max(Bed.r*Bed.r*5000,0);\nfloat edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));\nfloat regionalWeight=smoothstep(0,.12,edge)*smoothstep(650,1100,column)*(1-smoothstep(1800,3200,column));\nfloat entrance=(1-smoothstep(1800,4500,abs(local.x)))*smoothstep(0,2500,local.y)*(1-smoothstep(10500,14500,local.y));\nfloat mask=smoothstep(0,.12,edge)*(1-smoothstep(4500,6500,abs(local.x)))*smoothstep(-2000,0,local.y)*(1-smoothstep(15500,18500,local.y));\n[branch] if(mask<=0)return Old;\nfloat3 R=refract(normalize(P-Eye),float3(0,0,1),1.0/1.333);\nfloat2 dUV=float2(.8*R.x-.6*R.y,.6*R.x+.8*R.y)/50000;\nfloat dz=max(-R.z,.1),lo=0,hi=6500;\n[loop] for(int i=1;i<=16;i++) {\n float q=(float)i/16,t=6500*q*q;\n float b=Texture2DSampleLevel(BedTex,BedTexSampler,UV+dUV*t,0).r;\n if(t*dz>=b*b*5000) {hi=t;break;}\n lo=t;\n}\n[unroll] for(int j=0;j<5;j++) {\n float mid=(lo+hi)*.5;\n float b=Texture2DSampleLevel(BedTex,BedTexSampler,UV+dUV*mid,0).r;\n if(mid*dz>=b*b*5000)hi=mid;else lo=mid;\n}\nfloat path=(lo+hi)*.5;\n// Preserve foreground contact in the first eighty centimetres.\npath=lerp(min(path,Old.y),path,smoothstep(20,80,Old.x));\nreturn lerp(Old,float2(min(column,path*dz),path),mask);\n",
+      "MaterialExpressionCustom_24": "float2 d=P.xy-float2(234000,312000);float2 local=float2(.8*d.x-.6*d.y,.6*d.x+.8*d.y);// Use the same refracted depth as colour/scattering inside the entrance.\nD=lerp(D,Measured,(1-smoothstep(4500,6500,abs(local.x)))*smoothstep(-2000,0,local.y)*(1-smoothstep(15500,18500,local.y)));\nfloat inside=1-smoothstep(.85,1.1,length((local-float2(0,16116))/float2(9000,8500)));float passage=(1-smoothstep(1200,2800,abs(local.x)))*smoothstep(-2000,1000,local.y)*(1-smoothstep(11000,14000,local.y));float coverage=max(inside,passage);float region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));float volume=smoothstep(10,110,D.x)*(1-exp(-max(D.y,0)/2000));float3 original=E+C*lerp(.85,.50,coverage*smoothstep(1500,2600,D.y)*smoothstep(150,350,D.x))*volume*region*(1-saturate(F));float3 optical=(E*.35+C*.65)*smoothstep(0,80,D.x)*(1-saturate(F));float2 sharedUV=(local-float2(-25000,-8000))/50000;float sharedDepth=max(Bed*Bed*5000,0);float sharedEdge=min(min(sharedUV.x,sharedUV.y),min(1-sharedUV.x,1-sharedUV.y));float sharedWeight=smoothstep(0,.12,sharedEdge)*smoothstep(650,1100,sharedDepth)*(1-smoothstep(1800,3200,sharedDepth));return lerp(original,optical,sharedWeight);"
+    },
+    "new_inputs": [
+      {
+        "target": "MaterialExpressionCustom_24",
+        "pin": "Measured",
+        "source": "MaterialExpressionCustom_33",
+        "output": ""
+      }
+    ],
+    "scope": "Unqualified candidate: a locally continuous measured Snell path feeds volume colour/scattering/contact weighting. Custom33 uses a world-space entrance mask instead of depth-dependent partial fallback; Custom24 gains one Measured input. Opacity/refraction/normals/reflection/terrain remain exact; preserve original outputs outside the mask. Must inspect native images; not production acceptance."
+  }
+}

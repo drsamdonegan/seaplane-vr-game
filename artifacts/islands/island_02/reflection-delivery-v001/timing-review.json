@@ -1,0 +1,44 @@
+{
+  "result": "CURRENT_THREE_VIEW_TIMINGS_RECORDED",
+  "frames_per_view": 600,
+  "views": {
+    "float_water": {
+      "GPUTime": {
+        "median": 9.60155,
+        "p95": 9.7044,
+        "maximum": 10.6046
+      },
+      "FrameTime": {
+        "median": 9.597000000000001,
+        "p95": 9.9839,
+        "maximum": 10.5195
+      }
+    },
+    "arch_passage": {
+      "GPUTime": {
+        "median": 10.7059,
+        "p95": 10.7868,
+        "maximum": 12.5645
+      },
+      "FrameTime": {
+        "median": 10.68855,
+        "p95": 10.9764,
+        "maximum": 12.356
+      }
+    },
+    "home_water": {
+      "GPUTime": {
+        "median": 12.6689,
+        "p95": 13.9807,
+        "maximum": 15.102
+      },
+      "FrameTime": {
+        "median": 12.71265,
+        "p95": 14.0588,
+        "maximum": 15.2264
+      }
+    }
+  },
+  "scope": "All1800stationary rows retained and camera pose verified. MonoD3D11SM5; no paired performance improvement claim or VR90 pass. Home medianGPU12.6689ms. No concurrent GPU editor or profiling workload during capture.",
+  "whole_goal_accepted": false
+}

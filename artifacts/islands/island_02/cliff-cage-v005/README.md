@@ -1,0 +1,13 @@
+# Connected cliff cage — corrected normals and native review
+
+The geometry/import foundation passes, but the triangular face design remains visibly artificial and is not retained in the game. Canonical V35/c26, all 822 approved plants and the saved island remain unchanged. See the [native comparison](../../../../docs/audits/new-island/2026-09-16-conditioned-cage-native/README.md).
+
+Reproduction: Cage 4 authors the conditioned source from the canonical c26 bundle; this version's author-normals.py loads that exact saved parent and sets explicit double-precision geometric normals only on changed flat inner faces. All other corner normals, sharp flags, mesh geometry/UV/material roles, plants and transforms stay exact. Saved/reopened source SHA256: 5c2c4dd518b4420b04c19b322a5de4ad671a8b72553c7b6403d3bb9b55e6dba1.
+
+Run source helpers through Blender MCP. Export requires root/scope and geometry checks. Two FBX preserve 165696 triangles exactly in Unreal; native vertex expectations intentionally include every referenced vertex and exclude unused source bookkeeping vertices. The full triangle-position fingerprint still validates all connectivity. Selected exported normal expectations cover 61592 faces/184776 corners; native-normal checks match by exact triangle positions and allow 1 degree for packed normals (measured max 0.355 degrees).
+
+Source evidence: 7485 opposite shared-cap faces, 243 paired boundary edges, 232 exact external-cap faces per mesh; original Z/below 3 m/822 plants/840 poses/838other objects exact. Six residual protected exterior triangles remain below 1e-7 m², minimum 4.33e-8 m², with no zero-area faces. Conditioning changes parent-interpolated UVs by at most 0.000193287. The inherited exterior report's final generic warning predates the separate normal repair; author-normals.py and the native normal readback establish the actual repaired state.
+
+All nine actual Unreal images were viewed. Lit/plain detail and lagoon pairs show that the large triangular lattice is the designed cage itself. facet-design-review.py distinguishes all construction cells from the 38 actually used paired cells: all 38 have diagonal creases above 1 degree. Keep the corrected pipeline, replace the randomly displaced triangular design with geological panels, and add irregular connected bedding. Do not smooth over the triangles and call them finished limestone.
+
+The six trial packages in native-packages/ were saved, archived with hashes/references, then removed from Content through Unreal MCP after exact world restoration. The archive is evidence/rollback, not a runtime dependency. Motion, cost, packaged journey, headset and final AAA approval remain unrun for this trial.

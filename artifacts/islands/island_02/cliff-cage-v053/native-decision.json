@@ -1,0 +1,29 @@
+{
+  "status": "NATIVE_QUALIFIED_NEXT_WORKING_BASE_ART_INCOMPLETE",
+  "supersedes_status": "candidate-status.json",
+  "source_sha256": "36a695424b952b235c9c9bc3baed8fa811418121e869f1fd68dc4bb3823f1757",
+  "immediate_parent": "cliff-cage-v051",
+  "native_controls": "gates/mcp/aaa03-cliff-cage-native-24",
+  "native_pid": 8640,
+  "native_imported": true,
+  "technical_qualification": "Exact564824 triangles; declared503254 faces/1509762 corner normals maximum0.375979648degrees; every906 shared-boundary edge exact in actual importedLOD0 and opposite-wound across the join. The exactly welded exterior is closed.314 finite first-hit contacts maximum0.001843129cm;7 static landing/taxi/arch/turning route sweeps clear;16 static jetty contacts;822 plants exact.",
+  "actual_images_reviewed": [
+    "aaa03-cage53-before-lit-focus-1", "aaa03-cage53-before-lit-detail-1", "aaa03-cage53-before-lit-context-1", "aaa03-cage53-before-lit-wide-1", "aaa03-cage53-before-lit-join-1", "aaa03-cage53-before-lit-foot-1",
+    "aaa03-cage53-after-lit-focus-1", "aaa03-cage53-after-lit-detail-1", "aaa03-cage53-after-lit-context-1", "aaa03-cage53-after-lit-wide-1", "aaa03-cage53-after-lit-join-1", "aaa03-cage53-after-lit-foot-1",
+    "prior51-after-foot-native", "prior51-after-context-native", "source52-exterior-foot-equivalent53"
+  ],
+  "visual_decision": "Select53 as the next working source. Actual Unreal foot/context comparisons against51 show a substantial reduction of the coarse lower shelf: bedding and relief now reach much closer to the waterline. The formerly sharp mid-wall spikes of canonicalV35 are replaced in these two sections with coherent horizontal structure. This is partial progress, not final AAA acceptance.",
+  "remaining_defects": [
+    {"id":"NI-AAA03-SOFT-PANELS","priority":1,"detail":"Large broadly smooth or swollen wall panels still lack angular broken limestone masses and convincing nested bedding; avoid adding undirected rounded noise."},
+    {"id":"NI-AAA03-LONG-GROOVES","priority":1,"detail":"Long black slit-like horizontal grooves and straight vertical joints read as procedural cuts; need irregular lengths, widths, offsets and locally broken termination."},
+    {"id":"NI-AAA03-COARSE-TRANSITION","priority":1,"detail":"The right-hand junction to unrefined terrain remains abruptly coarse and spiky; do not propagate this treatment island-wide without resolving the form contrast."},
+    {"id":"NI-AAA04-WATERLINE-STRIPES","priority":2,"detail":"Vertical greenish streaks/striped reflection along the cliff foot remain in water; this revision changes geometry only and does not qualify water appearance or motion."}
+  ],
+  "camera_scope": "All6 before/after and prior51 camera position/target definitions match. FOV was not independently measured; before53 is canonicalV35/C26, not51. The2 explicitly named prior51 images are separate native-session comparisons.",
+  "production_retained": false,
+  "full_AAA_complete": false,
+  "user_visual_acceptance": false,
+  "water_motion_qualified": false,
+  "performance_qualified": false,
+  "next": "Use saved53, not51, for the next bounded reference-led cliff study. Fix soft panels and procedural groove lengths/terminations on the close lagoon wall before broad propagation. Preserve adaptive topology, shared906-edge paired exterior, root/UV/material lineage, source/native precision and playable envelopes. Source54 studies/source55 candidate are available next version numbers; inspect current owner and files first. Native review has established53 as a working base, not final art or playable delivery. Continue remaining AAA stages after correcting the largest visual defects."
+}

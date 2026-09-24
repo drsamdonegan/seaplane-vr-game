@@ -4,11 +4,11 @@ import importlib.util,json,gzip,os
 import unreal as U
 ROOT=Path(__file__).resolve().parents[2]
 
-def main(run_id):
+def main(run_id,baseline='gates/mcp/cliff-lods-fresh-close-1'):
     spec=importlib.util.spec_from_file_location('_lightmap_budget_shared',ROOT/'scripts/game/water_discontinuity.py');W=importlib.util.module_from_spec(spec);spec.loader.exec_module(W)
     A,S,N,O,F=W.A,W.S,W.N,W.O,W.F
     out=ROOT/'gates/mcp'/run_id;S.require(not out.exists(),'Fresh evidence required');out.mkdir(parents=True)
-    base=ROOT/'gates/mcp/cliff-lods-fresh-close-1';pins=S.read(base/'result.json')['packages'];expected=json.loads(gzip.decompress((base/'world-after.json.gz').read_bytes()))
+    base=(ROOT/baseline).resolve();S.require(base.is_relative_to(ROOT/'gates/mcp'),'Local saved native baseline');pins=S.read(base/'result.json')['packages'];expected=json.loads(gzip.decompress((base/'world-after.json.gz').read_bytes()))
     before=O.observe(U,N);S.compare_world(before,expected,N.C);S.require(A.packages()==pins and not O.dirty_package_names(U),'Clean baseline required')
     errors=[]
     def props(obj,names):

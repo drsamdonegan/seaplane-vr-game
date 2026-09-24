@@ -2225,3 +2225,18 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
             return module.main(mode, run_id)
         finally:
             _STATE["busy"] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def review_reference_aircraft(mode: str, run_id: str) -> str:
+        """Inspect/import/bind the fixed reference floatplane and its matching contact data."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_reference_aircraft_native', SCRIPT_ROOT / 'reference_aircraft_native.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False

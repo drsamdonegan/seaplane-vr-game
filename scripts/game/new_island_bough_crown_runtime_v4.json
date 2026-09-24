@@ -1,0 +1,65 @@
+{
+  "feature_id": "island_02",
+  "inspection_run": "aaa05-bough3-inspect-1",
+  "prototype_packages": {
+    "M_Island02_ClusterBark.uasset": "ccc05a45bbfd2c62c3915eeaf7d5c894b234f685361d82a239eebd34aa58ba58",
+    "M_Island02_ClusterBranches.uasset": "a51d9b774523f01814a21f1adf301c256541354ff5ba95a755217544a1d76fe3",
+    "M_Island02_IndividualLeaves.uasset": "9a17683f77209f590dcb53122571d6bdd3686b88aff4d42a04e9219c9cf402e5",
+    "M_Island02_LeafClusters.uasset": "b7088d2174aafaac59137b0f3e6d7c8bd6f42ed98c1db0320faef1904ddbd6df",
+    "SM_Island02_Crown_A01.uasset": "ed86182730e6f0907615490d701718d5ca6f336cc11b4cc766df466ce18588fe"
+  },
+  "distances_m": [
+    35,
+    65
+  ],
+  "camera_heights_m": [
+    25,
+    24
+  ],
+  "target_height_m": 4,
+  "warmup_seconds": 4,
+  "travel_seconds": 28,
+  "motion_seconds": 36,
+  "capture_frames": 240,
+  "watchdog_seconds": 180,
+  "cost_order": [
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "runs": {
+    "VIEWS": "aaa05-bough3-lod-diagnostic-1"
+  },
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "canopy_config": "scripts/game/new_island_canopy_v13.json",
+  "comparison": "One shader change from Bough V2: prevent card backfaces from reversing baked leaf normals. Geometry, atlas, tint, screen sizes and placements unchanged. Match forced LOD0/1 and automatic views before retention.",
+  "bounds_refresh_required": true,
+  "bounds_settle_seconds": 1.0,
+  "bounds_settle_timeout_seconds": 12.0,
+  "restore_timeout_seconds": 20.0,
+  "view_warmup_seconds": 6.0,
+  "view_order": [
+    {
+      "condition": "candidate",
+      "view": "tree_distance",
+      "force_lod": 0
+    },
+    {
+      "condition": "candidate",
+      "view": "tree_distance",
+      "force_lod": 1
+    },
+    {
+      "condition": "candidate",
+      "view": "tree_distance",
+      "force_lod": -1
+    }
+  ],
+  "motion_orbit_degrees": [
+    -25,
+    35
+  ]
+}

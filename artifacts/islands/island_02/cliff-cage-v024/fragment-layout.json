@@ -1,0 +1,77 @@
+{
+  "model": "exact_macro_and_local_bedding_partition",
+  "source_config": {
+    "source": "artifacts/islands/island_02/canopy-v026/DriftwoodCove_Canopy.blend",
+    "source_sha256": "6237d61d8cbe5f59bfa28ce8123664a39bc24e86b4dbf812ab35218fbe54159a",
+    "base_cage": "artifacts/islands/island_02/cliff-cage-v007/base-cage.npz",
+    "base_cage_sha256": "301d88ae464a4ab2c3a1dbe01d2c84d48ef0974ec354ac83695ec0d428a63d12",
+    "intent": "Exact common partition of macro and local bedding fields, preventing macro breakpoints from turning into arbitrary triangulation ridges.",
+    "cage_spatial_bin_m": 1,
+    "network": {
+      "u_range_m": [
+        -23,
+        29
+      ],
+      "z_range_m": [
+        -3,
+        52
+      ],
+      "bed_height_m": [
+        0.22,
+        0.88
+      ],
+      "large_bed_probability": 0.18,
+      "large_bed_height_m": [
+        1.1,
+        2.7
+      ],
+      "cell_width_m": [
+        0.85,
+        3.8
+      ],
+      "long_cell_probability": 0.22,
+      "long_cell_multiplier": 1.8,
+      "joint_slant_fraction": 0.12,
+      "edge_sample_spacing_m": 1.1,
+      "edge_wander_fraction": 0.045,
+      "cell_depth_range_m": [
+        -0.04,
+        0.04
+      ],
+      "bed_depth_range_m": [
+        -0.25,
+        0.25
+      ],
+      "voronoi_scale_m": [
+        3.2,
+        1
+      ],
+      "vertical_seed_jitter_fraction": 0.2,
+      "weathered_edge_step_m": 0.45,
+      "weathered_edge_offset_m": 0.055,
+      "front_fracture_depth_m": [
+        0.006,
+        0.07
+      ],
+      "inset_fraction": [
+        0.013,
+        0.045
+      ],
+      "seam_recess_m": [
+        0.002,
+        0.028
+      ],
+      "lean_variation": 0.018,
+      "yaw_variation": 0.022,
+      "seed": 1313
+    },
+    "local_control": "artifacts/islands/island_02/cliff-cage-v022/face-cage.npz",
+    "local_control_sha256": "5482ffb7b2deb97aef95e8c58a82eec0d9cb453ec85a1ff3fbc13c91a1e94b27",
+    "polygon_triangulation": "shared-boundary ears valid in chart and serialized physical projection; no interior centroid vertices"
+  },
+  "control_source": {
+    "path": "artifacts/islands/island_02/cliff-cage-v023/face-cage.npz",
+    "sha256": "9c581a5a8bcf62230125e2465bda6575c1e2b8a7e8139f5405ac11e416da13b1"
+  },
+  "local_parent_semantics": "Cage23 local_parent indexes the unchanged Cage22 local relief field. Macro parent indexes the Cage7 base cage. Full triangles use exact common partition; no old fitted caches or vertex-specific repairs reused."
+}

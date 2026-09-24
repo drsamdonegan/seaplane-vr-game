@@ -1,0 +1,9 @@
+# Final EF6 pier distance candidate
+
+This is the third and final existing EF6 visual revision, currently awaiting native visual/motion/cost acceptance. The original three deck render components can be replaced by fourteen render-only section/bearer components. All 7,992 close triangles are retained; plank islands are grouped in blocks of at most sixteen. Their two-LOD sections preserve grain placement and per-plank colour in the simpler continuous distant surface, filling subpixel physical gaps there. Three separate bearer components preserve the original supporting geometry. The physical/query deck, understructure and gangway are not replaced.
+
+The original nine source objects and source blend remain unchanged. All 25 LOD exports pass geometry/UV transport checks. Initial centimetre-export normals differed; export-normal preserves the source normals exactly. Native comparison then found the original production transport had slightly different packed bases, so export-native-basis encodes the preserved native near normals and defined tangents. Sixteen zero-length original neck-bearer tangent corners receive verified unit orthogonal engine fallback; do not claim exact preservation of those zero vectors. Initial failed export and native receipts are retained.
+
+Material provenance remains the existing licensed Poly Haven wood-planks-grey textures and reviewed pier materials. No new texture or material purchase or replacement. Far lightmap UV1 is separate, with a guard UV2; no new bake or baked allocation acceptance is implied by this fallback-lit candidate.
+
+Current state and acceptance are in scripts/game/pier_distance.json. The actual native verification is gates/pier-lod-review/native-verification.json. This source artifact does not prove AAA, playable journey, motion/stereo or PSVR2 performance.

@@ -1,0 +1,206 @@
+{
+  "result": "GROUND_SURFACE_V9_AUDIT_PASS",
+  "mode": "AUDIT",
+  "pid": 15356,
+  "helper_sha256": "4c9a9da2d651fa258caec81642ea1052f32d8899a3850c6a89f4b105b6c88749",
+  "layers": {
+    "result": "LAGOON_AUDIT_PASS",
+    "preservation": {
+      "home_actors": 529,
+      "unchanged_home_packages": 1697,
+      "destination_actors": 41
+    },
+    "bindings": 35,
+    "checks": {
+      "result": "SURFACE_AUDIT_PASS",
+      "preservation": {
+        "home_actors": 529,
+        "unchanged_home_packages": 1697,
+        "destination_actors": 41
+      },
+      "checks": {
+        "result": "MASSING_CHECK_PASS",
+        "preservation": {
+          "home_actors": 529,
+          "unchanged_home_packages": 1697,
+          "destination_actors": 41
+        },
+        "collision": {
+          "result": "COLLISION_CHECK_PASS",
+          "cliff_contacts": 105,
+          "maximum_contact_error_cm": 0.0004805281866520104,
+          "depth_samples": 19,
+          "clear_route_sweeps": 7,
+          "scope": "Native static geometry/contact evidence; not played taxi/flight"
+        },
+        "jetty": {
+          "actor_count": 1,
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneFloatingJetty_0",
+          "geometry": [
+            {
+              "name": "SM_Island02_FloatingJetty",
+              "triangles": 53832,
+              "maximum_coordinate_error_cm": 0.0,
+              "mesh_bounds_cm": [
+                [
+                  -136.0,
+                  -1300.0,
+                  -35.04999923706055
+                ],
+                [
+                  136.0,
+                  1300.0,
+                  47.900001525878906
+                ]
+              ]
+            },
+            {
+              "name": "SM_Island02_ShoreLink",
+              "triangles": 612,
+              "maximum_coordinate_error_cm": 0.0,
+              "mesh_bounds_cm": [
+                [
+                  -121.00200653076172,
+                  -1107.5,
+                  -14.0
+                ],
+                [
+                  121.00200653076172,
+                  7.500000476837158,
+                  0.0
+                ]
+              ]
+            }
+          ],
+          "pose": {
+            "anchor": {
+              "location_cm": [
+                246780.0,
+                329040.0,
+                0.0
+              ],
+              "quaternion_xyzw": [
+                -0.0,
+                0.0,
+                -0.31622775185354723,
+                0.9486833027716106
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "deck": {
+              "location_cm": [
+                246780.0,
+                329040.0,
+                0.0
+              ],
+              "quaternion_xyzw": [
+                0.0,
+                0.0,
+                -0.31622775185354723,
+                0.9486833027716106
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "shore_link": {
+              "location_cm": [
+                248219.99994267104,
+                330960.0000429967,
+                102.0
+              ],
+              "quaternion_xyzw": [
+                0.02455481511936526,
+                -0.008184937965800502,
+                -0.316121808537223,
+                0.9483654728068212
+              ],
+              "scale": [
+                1.0,
+                1.0013416619550917,
+                1.0
+              ]
+            },
+            "contact_cm": [
+              247559.9999689468,
+              330080.0000232899,
+              45.0
+            ],
+            "hinge_cm": [
+              248219.99994267104,
+              330960.0000429967,
+              102.0
+            ],
+            "endpoint_error_cm": 1.3926637620897964e-12,
+            "water_valid": false,
+            "water_height_cm": 0.0
+          },
+          "contact_count": 16,
+          "max_contact_error_cm": 8.049201028538143e-05,
+          "hinge_above_ground_cm": 10.949571902739422,
+          "north_barrel_bottom_clearance_cm": 611.7867292238469
+        },
+        "canopy": {
+          "result": "CANOPY_VERIFY_PASS",
+          "actor_count": 21,
+          "plants": 822,
+          "native_ground_controls": 822,
+          "maximum_ground_error_cm": 0.004937223642699411,
+          "source_sha256": "2c8366d30b597341eb7d6ef7d6122e5f4fdcb655f16ac74ea6387599be1dfbc6",
+          "scope": "Native instances, spatial query, bounds, ground and saved settings; internal tree build counters, pixels/motion/performance are separate"
+        },
+        "water": {
+          "result": "WATER_REFLECTION_VERIFY_PASS",
+          "actor_count": 1,
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SphereReflectionCapture_0",
+          "position_cm": [
+            243669.6,
+            324892.8,
+            600.0
+          ],
+          "radius_cm": 15000,
+          "material": "/Game/SeaplaneVR/Islands/Island02/LagoonShapeDepth_V1/MI_Island02_Water.MI_Island02_Water",
+          "depth_extension": {
+            "result": "SHORE_DEPTH_VERIFY_PASS",
+            "inherited": {
+              "result": "COAST_DEPTH_VERIFY_PASS",
+              "inherited": {
+                "result": "LOCAL_WATER_PATH_VERIFY_PASS",
+                "inherited": {
+                  "result": "LOCAL_OPTICS_VERIFY_PASS",
+                  "depth": {
+                    "result": "DEPTH_WATER_VERIFY_PASS",
+                    "graph_signature": "db2dcf7a2717e8a6d791c1f0c7817ef0ee6a2df38aa12d53da8858ab285e0cd4",
+                    "image_sha256": "91d246b716dfda1c53679a225d96c875dc3932b0d3a23eb839a51ee329991eb7"
+                  },
+                  "graph_signature": "d9bbbca00e3f1cbef89ebda4771faa504a52b2f557c622ddbdff86ebc271b353"
+                },
+                "graph_signature": "4b5dad24fbb50e6dbcd0c881454364ab2fc13ce9c994dc8eafecf36de7089415",
+                "scope": "Pinned reviewed local path code and one bounded extinction node; all inherited source/depth/optics verified. Movement and final performance are separate."
+              },
+              "source_sha256": "b756410f467748b1b5a05b5d808e20894da01af48c8399b4199b7dd1357d6839",
+              "image_sha256": "a74a4bfe0c77efdde661b9ebb11a25c03324b998bc8d722220ca45e025a7886f",
+              "graph_signature": "03357dd0028b5abd3a899f0e15abfa0cb9f04c7470a9f3958d068f144e26915b"
+            },
+            "source_sha256": "0b9b34374a3cd55b82ebd79cf32c73e2cb50e82177f3f73c2e2db6645972b9ec",
+            "image_sha256": "86786dc34d18abb57d0562a1c0d13db69dbe620f723263b77e86032316d8a670",
+            "graph_signature": "544aceff07fdf580b800476e25942ab1bc9a75b21482aea8ede960d1e8587ea5"
+          },
+          "scope": "Declared capture, pinned water assets/parameters and optional validated depth extension; pixel, persistence and performance evidence is separate"
+        },
+        "map_sha256": "44979cc7a4d89646e0f89ff453a65d1c0e23273641f5a79d31f1cadd6477ce50",
+        "scope": "Source/native terrain and static contact checks; art, played and performance gates are separate"
+      },
+      "bindings": 34,
+      "map_sha256": "44979cc7a4d89646e0f89ff453a65d1c0e23273641f5a79d31f1cadd6477ce50"
+    },
+    "map_sha256": "44979cc7a4d89646e0f89ff453a65d1c0e23273641f5a79d31f1cadd6477ce50"
+  },
+  "map_sha256": "44979cc7a4d89646e0f89ff453a65d1c0e23273641f5a79d31f1cadd6477ce50"
+}

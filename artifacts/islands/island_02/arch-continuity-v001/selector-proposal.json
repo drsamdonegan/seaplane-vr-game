@@ -1,0 +1,62 @@
+{
+  "result": "CONTINUOUS_SELECTOR_PREPARED",
+  "faces": 16645,
+  "vertices": 8602,
+  "screening_length_m": 1.2,
+  "outer_edges": 551,
+  "outer_vertices": 551,
+  "conflicting_boundary_vertices": [
+    84005,
+    169226
+  ],
+  "outer_edge_section_values_exact": true,
+  "remaining_discontinuous_edges": [
+    {
+      "vertices": [
+        169226,
+        169229
+      ],
+      "faces": [
+        332040,
+        332000
+      ],
+      "jump": 1.0,
+      "positions_m": [
+        [
+          47.620322265625,
+          141.27755859375,
+          -11.669007568359374
+        ],
+        [
+          47.843994140625,
+          140.60115234375002,
+          -11.709681396484376
+        ]
+      ]
+    },
+    {
+      "vertices": [
+        84005,
+        1522876
+      ],
+      "faces": [
+        3043727,
+        3049718
+      ],
+      "jump": 1.0,
+      "positions_m": [
+        [
+          14.13681396484375,
+          94.38404296875,
+          -0.36471908569335937
+        ],
+        [
+          14.1648046875,
+          94.504375,
+          -0.43318416595458986
+        ]
+      ]
+    }
+  ],
+  "scope": "A shared screened surface scalar replaces Original section selection inside wet slots. Exact original values on outer edges; only inherited contradictory boundary-point fans retain corner discontinuities. UV0,UV1.x and all geometry/material assignment unchanged."
+}

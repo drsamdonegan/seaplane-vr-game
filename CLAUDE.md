@@ -2,16 +2,35 @@
 
 ## Current orientation — 2026-09-05 (takes precedence over historical bridge notes below)
 
+New island priority (2026-09-13): the user accepts the second island and barrel jetty as
+intact. `docs/goals/NEW-ISLAND-AAA-GOAL.md` now owns the active environment-art goal:
+AAA game quality matching all seven references as closely as possible; references are NOT
+TO SCALE. The top NEW-ISLAND block in GAME-STATE owns its live queue;
+`NEW-ISLAND-PROMPT.md` resumes it after compaction. Start the art progression, not the old
+construction/test loop. Preserve flight/taxi usability and the accepted home island.
+Latest NI-D08: make the second island smaller with a cosy enclosed lagoon and a natural
+rock arch as the sea entrance. Six later references live in
+docs/reference/new-island-compact-arch-2026-09-13/. This takes priority over planting the
+old-size canopy. Land offshore and taxi through the arch; retain aircraft and jetty size.
+`NEW-ISLAND-PLAN.md` and `NEW-ISLAND-RUNBOOK.md` retain construction context. The archive is
+`docs/reference/new-island-2026-09-13/`, in this request's exact photo order.
+
 Production world source: the accepted Blender bundle in this repo (D-G2). Unreal is the only
 playable runtime, confirmed by the user on 2026-09-05; Blender may author assets as needed.
-Use Blender MCP and Unreal MCP for asset/scene changes. ../Seaplanes retains historical Unity
-work and shared art/tools/docs; no Unity runtime is required. scripts/game is the active runtime
+Use Blender MCP and Unreal MCP for asset/scene changes. Historical Unity work is archived in
+artifacts/retired-repositories; no Unity runtime is required. scripts/game is the active runtime
 pipeline; scripts/unity_bridge is historical look-dev.
 
-Authority: ../Seaplanes/docs/goals/GAME-PLAN.md owns product/tracks/gates/exits/stop;
+Authority: docs/goals/GAME-PLAN.md owns product/tracks/gates/exits/stop;
 GAME-RUNBOOK.md owns exact order/commands/verification/caps/fallbacks; GAME-STATE.md owns live
 queue/ownership/evidence. docs/PSVR2_UNREAL_IMPLEMENTATION_PLAN.md owns runtime contracts;
 its old phase order is superseded. Old stills queues are backlogs, not work orders.
+
+The user retired the sibling Seaplanes repository on 2026-09-10. All active planning is now
+under docs/goals here. legacy/Seaplanes retains the historical look tools and references used
+by the diagnostic scripts; scripts/game/env.json points there. The verified retirement ZIP
+preserves the old repository, Git history and unsaved files, excluding its generated Library.
+The historical two-repository paths below are historical records, not current instructions.
 
 User outcome: a high-quality island and lagoon, beach/pier movement, boarding and realistic
 Sense cockpit operation to fly out of the lagoon and return. The seven reference photos are

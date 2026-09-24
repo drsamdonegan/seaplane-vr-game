@@ -1,0 +1,61 @@
+{
+  "result": "LOG_REVIEW_WITH_EXISTING_ENGINE_DEBUG_SHADER_FAILURE",
+  "rows": [
+    {
+      "gate": "aaa71-coast-fracture-native-1",
+      "material_compile_failures": [
+        {
+          "line": 2351,
+          "text": "[2026.09.20-21.19.42:292][623]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2364,
+          "text": "[2026.09.20-21.20.37:358][918]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2376,
+          "text": "[2026.09.20-21.20.47:461][931]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2432,
+          "text": "[2026.09.20-21.25.09:427][808]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2446,
+          "text": "[2026.09.20-21.26.00:246][411]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2462,
+          "text": "[2026.09.20-21.26.43:990][864]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2626,
+          "text": "[2026.09.20-21.27.59:470][676]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2740,
+          "text": "[2026.09.20-21.29.32:966][414]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        }
+      ],
+      "session_errors": [
+        {
+          "line": 2262,
+          "text": "[2026.09.20-21.18.37:626][253]LogModelContextProtocol: Error: Unknown session id 'e33f67934a90717bee4646b4651e39b6' for 'tools/call'; client should reinitialize"
+        }
+      ],
+      "fatal_lines": []
+    },
+    {
+      "gate": "aaa71-coast-fracture-native-2",
+      "material_compile_failures": [],
+      "session_errors": [
+        {
+          "line": 2262,
+          "text": "[2026.09.20-21.32.38:676][605]LogModelContextProtocol: Error: Unknown session id '87d2c5e74955d912e792a991fdb11111' for 'tools/call'; client should reinitialize"
+        }
+      ],
+      "fatal_lines": []
+    }
+  ],
+  "scope": "No new shader authored. Existing D3D11 CustomDepthWorldUnits debug material fails during screenshots; not a clean all-engine shader pass. MCP stale sessions recovered on fresh discovery."
+}

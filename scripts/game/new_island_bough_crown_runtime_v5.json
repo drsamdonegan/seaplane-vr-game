@@ -1,0 +1,76 @@
+{
+  "feature_id": "island_02",
+  "inspection_run": "aaa05-bough4-inspect-1",
+  "prototype_packages": {
+    "M_Island02_ClusterBark.uasset": "33f3b114ca259780322d13acefa6e236126d0574a90f4cb6fcc5d5092a1b20ac",
+    "M_Island02_ClusterBranches.uasset": "a6bc04c295e6bb9c362768ae8b433b55816b5c6bba1182c3892ae715bc8fd16e",
+    "M_Island02_IndividualLeaves.uasset": "c93b7ec31c4d180bbf30a5f13cb9f3774ff5232649919821df8076a4df47d31c",
+    "M_Island02_LeafClusters.uasset": "41518fe6d20678f6cc9d244a7699800898e183e0c4499842f117a58d3d8a2645",
+    "SM_Island02_Crown_A01.uasset": "3ed2e8e2aa5a327fdbe3749a3dfff662be001ecd60e8886c01147d7f77559ad9",
+    "T_Island02_LeafCluster_Base.uasset": "fc521fb60d556b9851817fd7c86de638bf78b2fdf3a5a1836bb89b57e774bba3",
+    "T_Island02_LeafCluster_Normal.uasset": "4271294b11d314395bd4bdf732881f7099f379f11d20704986ae3f459bfc1777"
+  },
+  "distances_m": [
+    35,
+    65
+  ],
+  "camera_heights_m": [
+    25,
+    24
+  ],
+  "target_height_m": 4,
+  "warmup_seconds": 4,
+  "travel_seconds": 28,
+  "motion_seconds": 36,
+  "capture_frames": 240,
+  "watchdog_seconds": 180,
+  "cost_order": [
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "runs": {
+    "VIEWS": "aaa05-bough4-lod-diagnostic-1"
+  },
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "canopy_config": "scripts/game/new_island_canopy_v13.json",
+  "comparison": "Only atlas transparent RGB padding changed from Bough V2; normal map, alpha, all nonzero-alpha RGB pixels, geometry, tint, LOD screens and placements unchanged. Normal-sign V3 experiment rejected.",
+  "bounds_refresh_required": true,
+  "bounds_settle_seconds": 1.0,
+  "bounds_settle_timeout_seconds": 12.0,
+  "restore_timeout_seconds": 20.0,
+  "view_warmup_seconds": 6.0,
+  "view_order": [
+    {
+      "condition": "candidate",
+      "view": "tree_distance",
+      "force_lod": 0,
+      "lighting": 0
+    },
+    {
+      "condition": "candidate",
+      "view": "tree_distance",
+      "force_lod": 1,
+      "lighting": 0
+    },
+    {
+      "condition": "candidate",
+      "view": "tree_distance",
+      "force_lod": 0,
+      "lighting": -1
+    },
+    {
+      "condition": "candidate",
+      "view": "tree_distance",
+      "force_lod": 1,
+      "lighting": -1
+    }
+  ],
+  "motion_orbit_degrees": [
+    -25,
+    35
+  ]
+}

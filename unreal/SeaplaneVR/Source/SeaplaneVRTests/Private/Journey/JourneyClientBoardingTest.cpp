@@ -90,6 +90,13 @@ bool SafeRunId(const FString& Id)
     return true;
 }
 
+bool PromptsRemainDisabled(const AVRExplorerCharacter* Explorer)
+{
+    const auto* Layer = Explorer ? Explorer->PromptLayer.Get() : nullptr;
+    return Layer && !Layer->IsVisible() && !Layer->IsPromptVisible()
+        && Layer->GetPromptText().IsEmpty() && Layer->GetTexture() == nullptr;
+}
+
 struct FBoardingProbe
 {
     TWeakObjectPtr<UWorld> World;
@@ -100,6 +107,7 @@ struct FBoardingProbe
     TWeakObjectPtr<AActor> OwnedObstacle;
     TArray<FTransform> SavedGangwayPoses;
     FString ObstaclePath;
+    uint64 ObstructionMessageSequence = 0;
     TArray<TWeakObjectPtr<USceneComponent>> Rig;
     EBoardingProbe Phase = EBoardingProbe::Prerequisites;
     FString ExpectedMap, Directory, Failure;
@@ -324,6 +332,9 @@ struct FBoardingProbe
         {
             Row->SetNumberField(TEXT("state"), static_cast<int32>(Explorer->GetJourneyState()));
             Row->SetStringField(TEXT("prompt"), Explorer->PromptLayer ? Explorer->PromptLayer->GetPromptText() : TEXT(""));
+            Row->SetBoolField(TEXT("prompts_disabled"), PromptsRemainDisabled(Explorer.Get()));
+            Row->SetStringField(TEXT("journey_diagnostic"), Explorer->GetLastJourneyMessage());
+            Row->SetNumberField(TEXT("journey_diagnostic_sequence"), static_cast<double>(Explorer->GetJourneyMessageSequence()));
             Row->SetStringField(TEXT("head_world"), Explorer->HMD->GetComponentTransform().ToHumanReadableString());
             if (const auto* Move = Explorer->GetCharacterMovement())
             {
@@ -566,9 +577,9 @@ bool InitializeProbe(FBoardingProbe& State)
     { State.Failure = TEXT("native prompt HUD/layer and one persistent HMD/Grip/Aim rig required"); return false; }
     State.Rig = {Explorer->VROrigin.Get(), Explorer->HMD.Get(), Explorer->LeftGrip.Get(), Explorer->RightGrip.Get(), Explorer->LeftAim.Get(), Explorer->RightAim.Get()};
     if (Explorer->GetJourneyState() != EExplorerState::Suspended || !ContextsMatch(Explorer, false, false)
-        || !Explorer->PromptLayer->IsDesktopPrompt() || !Explorer->PromptLayer->IsPromptVisible()
-        || Explorer->PromptLayer->GetPromptText().IsEmpty() || PC->PlayerCameraManager->FadeAmount < 0.99f)
-    { State.Failure = TEXT("fresh client must start suspended with full fade, native prompt message and UI contexts"); return false; }
+        || !Explorer->PromptLayer->IsDesktopPrompt() || !PromptsRemainDisabled(Explorer)
+        || PC->PlayerCameraManager->FadeAmount < 0.99f)
+    { State.Failure = TEXT("fresh client must start suspended with full fade, disabled prompts and UI input contexts"); return false; }
     int32 FMappings = 0;
     for (const FEnhancedActionKeyMapping& Mapping : Explorer->InputConfig->Context(EJourneyContext::VRGlobal)->GetMappings())
         if (Mapping.Key == EKeys::F && Mapping.Action == Explorer->InputConfig->Action(EJourneyAction::UseRight)) ++FMappings;
@@ -578,7 +589,7 @@ bool InitializeProbe(FBoardingProbe& State)
     State.InitialGeneration = Step.BodyGeneration;
     if (!State.InitialGeneration || !Aircraft->FlightModel->GetTelemetry().bCompletedPhysicsValid)
     { State.Failure = TEXT("fixture has no valid completed aircraft physics publication"); return false; }
-    State.Record(TEXT("authored_fixture_and_prompt_logic_ready; pixels_unverified"));
+    State.Record(TEXT("authored_fixture_and_disabled_prompt_logic_ready; pixels_unverified"));
     return true;
 }
 }
@@ -623,6 +634,8 @@ bool FRunJourneyClientBoarding::Update()
     const bool bFocusProbe = State->bGangwayProbe && (State->Phase == EBoardingProbe::FocusLossRequested || State->Phase == EBoardingProbe::FocusStopped);
     if (!World || World->IsPaused() || !Explorer || !Aircraft || !PC || PC->GetPawn() != Explorer || (!bFocusProbe && !HasRealClientFocus(World)))
         return Fail(TEXT("world/pawn ownership or actual client focus lost; no retry or focus override"));
+    if (!PromptsRemainDisabled(Explorer))
+        return Fail(TEXT("journey prompt text, layer visibility or texture returned during the mapped-input journey"));
     const auto* Water = World->GetSubsystem<UWaterSurfaceSubsystem>();
     const auto* Flat = Water ? Cast<UFlatWaterProvider>(Water->GetActiveProviderObject()) : nullptr;
     if (!Flat || Flat->SeaLevelCm != 0.0f)
@@ -732,11 +745,11 @@ bool FRunJourneyClientBoarding::Update()
         {
             if (Journey != EExplorerState::SeatedCalibrating || !ContextsMatch(Explorer, false, false)
                 || !PC->IsInputKeyDown(EKeys::F)
-                || !Explorer->PromptLayer->IsPromptVisible() || Explorer->PromptLayer->GetPromptText().IsEmpty()
+                || !PromptsRemainDisabled(Explorer)
                 || PC->PlayerCameraManager->FadeAmount < 0.99f
                 || Explorer->GetCapsuleComponent()->GetCollisionEnabled() != ECollisionEnabled::NoCollision
                 || Explorer->GetCharacterMovement()->IsComponentTickEnabled())
-                return Fail(TEXT("mapped boarding did not reach faded calibration with disabled foot capsule/movement and native prompt"));
+                return Fail(TEXT("mapped boarding did not reach faded calibration with disabled foot capsule/movement and disabled prompts"));
             State->Key(EKeys::F, false); State->Advance(EBoardingProbe::BoardReleased, TEXT("calibration_requires_release"));
         }
         break;
@@ -821,6 +834,7 @@ bool FRunJourneyClientBoarding::Update()
             if (!Box->IsPhysicsStateCreated() || !Box->BodyInstance.IsValidBodyInstance())
                 return Fail(TEXT("owned obstruction lacks actual query collision"));
             State->ObstaclePath = Box->GetPathName();
+            State->ObstructionMessageSequence = Explorer->GetJourneyMessageSequence();
             State->Key(EKeys::LeftMouseButton, true);
             State->Advance(EBoardingProbe::ObstructionHeld, TEXT("actual_query_obstruction_inserted_raise_press"));
         }
@@ -874,7 +888,7 @@ bool FRunJourneyClientBoarding::Update()
             State->Record(TEXT("actual_fixture_constraint_released_observed"));
         }
         if (State->bReleaseObserved && bMoored) return Fail(TEXT("held or released M recaptured without a new press"));
-        if (!State->bReleaseObserved && Since > 1.0) return Fail(TEXT("mapped M did not release the actual fixture constraint: ") + Explorer->PromptLayer->GetPromptText());
+        if (!State->bReleaseObserved && Since > 1.0) return Fail(TEXT("mapped M did not release the actual fixture constraint: ") + Explorer->GetLastJourneyMessage());
         if (State->bReleaseObserved && Step.CallbackSequence > State->ReleaseSequence)
         {
             ++State->ReleasedCompletedFrames; State->ReleaseSequence = Step.CallbackSequence;
@@ -1068,7 +1082,8 @@ bool FRunJourneyClientBoarding::Update()
             return Fail(TEXT("obstructed raise changed state/pose or seat ownership"));
         if (Since >= 0.4)
         {
-            if (!Explorer->PromptLayer->GetPromptText().Contains(State->ObstaclePath))
+            if (Explorer->GetJourneyMessageSequence() <= State->ObstructionMessageSequence
+                || !Explorer->GetLastJourneyMessage().Contains(State->ObstaclePath))
                 return Fail(TEXT("mapped raise did not report the actual inserted obstruction; no no-op pass"));
             State->Key(EKeys::LeftMouseButton, false);
             State->OwnedObstacle->Destroy(); State->OwnedObstacle.Reset();

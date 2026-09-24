@@ -1,0 +1,30 @@
+{
+  "feature_id": "island_02",
+  "size": 1024,
+  "bounds_local_cm": [
+    [
+      -25000,
+      -8000
+    ],
+    [
+      25000,
+      42000
+    ]
+  ],
+  "maximum_depth_cm": 5000,
+  "uncovered_depth_cm": 4500,
+  "filter_sigma_pixels": 0.75,
+  "border_blend_uv": 0.02,
+  "minimum_ray_cosine": 0.12,
+  "stage": "AAA04_COAST_DEPTH_SOURCE",
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "source_directory": "artifacts/islands/island_02/water-depth-v002",
+  "native_expectations_sha256": "8981dfc9db89bc486db39a5b5d9550de7fa93d8ae3f532d7432dcb316801182e",
+  "input_parent": "/Game/SeaplaneVR/Islands/Island02/Water_V4/M_Island02_Water.M_Island02_Water",
+  "input_material": "/Game/SeaplaneVR/Islands/Island02/Water_V4/MI_Island02_Water.MI_Island02_Water",
+  "destination": "/Game/SeaplaneVR/Islands/Island02/Water_V5",
+  "candidate_parent": "/Game/SeaplaneVR/Islands/Island02/Water_V5/M_Island02_Water.M_Island02_Water",
+  "candidate_material": "/Game/SeaplaneVR/Islands/Island02/Water_V5/MI_Island02_Water.MI_Island02_Water",
+  "old_texture": "/Game/SeaplaneVR/Islands/Island02/Water_V2/T_Island02_Bathymetry.T_Island02_Bathymetry",
+  "intent": "Only replace the optical atlas to match V25 deeper offshore bed. Preserve the exact WaterV4 graph and home branch, all waves, refraction, foam, colour, extinction, opacity and material settings."
+}

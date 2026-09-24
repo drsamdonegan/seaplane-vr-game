@@ -1,0 +1,55 @@
+{
+  "status": "ACCEPT_BOUNDED_GEOMETRY_COST",
+  "scope": "Only five verified cave/inner-cove surfaces, 122051 original triangles across 29 LOD0 lighting sections.",
+  "maximum_paired_GPU_increase_ms": 0.05940000000000012,
+  "draw_call_delta_range": [
+    47.0,
+    71.0
+  ],
+  "reason": "Native original geometry, winding, full shading basis, UV0/UV1 and colors remain exact. This bounded LOD0 exception retains identical section boundaries and valid lightmap density. Paired mono measurements show small incremental cost in both held views. It does not authorize unrelated LOD removal. Whole-scene aerial remains about17ms mono; no PSVR2 performance acceptance.",
+  "minimum_native_density": 4.115076853378379,
+  "allocation_scenario": {
+    "resolutions": [
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "nominal_grid_texels": 30408704,
+    "one_coefficient_pair_full_mips_MiB": {
+      "8_byte_4x4_blocks": 38.66740417480469,
+      "16_byte_4x4_blocks": 77.33480834960938
+    }
+  },
+  "memory_limitations": "Unbaked coefficient-pair scenario only; atlas padding, shadow/AO layers, VLM, cooked formats and headset residency remain unmeasured.",
+  "native_readback": "artifacts/environment/cove-lighting-v1/native-verification.json",
+  "measurements": [
+    "gates/lightmap-allocation/cove-lm-v2-cost-beach-1-performance.json",
+    "gates/lightmap-allocation/cove-lm-v2-cost-aerial-1-performance.json"
+  ]
+}

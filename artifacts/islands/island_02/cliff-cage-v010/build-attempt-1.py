@@ -1,0 +1,87 @@
+"""Explicit connected plane intersections for finite cross-bed fracture cuts."""
+from pathlib import Path
+import numpy as np,json,hashlib,runpy,time
+H=Path(__file__).parent;R=Path('C:/Users/User/Desktop/seaplane-vr-game')
+def build():
+    started=time.monotonic();parent=H.with_name('cliff-cage-v009')/'face-cage.npz';d=np.load(parent);v=d['control_vertices_m'];f=d['control_triangles'];coords=d['control_coordinates'];tri=v[f];c=coords[f];h=runpy.run_path(str(H.with_name('cliff-cage-v008')/'build-prototype.py'))['h']
+    matrices=np.stack((c[:,1]-c[:,0],c[:,2]-c[:,0]),axis=2);inv=np.linalg.inv(matrices)
+    planes=np.linalg.solve(np.concatenate((tri[:,:,1:],np.ones((len(f),3,1))),axis=2),tri[:,:,0])
+    def site(u,z):
+        b=np.einsum('ijk,ik->ij',inv,np.array([u,z])-c[:,0]);ids=np.flatnonzero((b[:,0]>=-1e-9)&(b[:,1]>=-1e-9)&(b.sum(1)<=1+1e-9));assert len(ids)
+        k=int(ids[0]);w=b[k];return (1-w.sum())*tri[k,0]+w[0]*tri[k,1]+w[1]*tri[k,2],planes[k]
+    zones=[];meta=[]
+    for row,z0 in enumerate(np.arange(7.5,47,4.1)):
+        for col,u0 in enumerate(np.arange(-20,28,5.0)):
+            key=row*17+col;u=float(u0+1.4*(h(key,3)-.5));z=float(z0+1.1*(h(key,4)-.5));point,plane=site(u,z);y=point[1]
+            width=2.1+3.1*float(h(key,5));height=1.8+4.2*float(h(key,6));peak=.18+.5*float(h(key,7));slant=.35*(2*float(h(key,8))-1);sy=.35+.35*float(h(key,9));sz=.22+.3*float(h(key,10))
+            # Use the local plane's vertical lean and a bounded horizontal lean;
+            # the finite envelope meets the bed surface by actual intersections.
+            base=np.array([np.clip(plane[0],-.9,.9),np.clip(plane[1],-.3,.3),0.]);base[2]=point[0]-base[0]*y-base[1]*z
+            offsets=np.array([[.05*(2*h(key,11)-1),.07*(2*h(key,12)-1),0.],[-sy,sy*slant,sy*(width*.5+y-slant*z)],[sy,-sy*slant,sy*(width*.5-y+slant*z)],[-.05,-sz,sz*(height*.5+z)+.05*y],[.05,sz,sz*(height*.5-z)-.05*y]])
+            offsets[0,2]=peak-offsets[0,0]*y-offsets[0,1]*z;zone=offsets+base
+            zones.append(zone);meta.append(dict(u_m=u,z_m=z,width_m=width,height_m=height,erosion_peak_m=peak,planes=zone.tolist()))
+    candidates=[[] for _ in f]
+    yz1=np.concatenate((tri[:,:,1:],np.ones((len(f),3,1))),axis=2)
+    for zi,zone in enumerate(zones):
+        difference=np.einsum('nkj,pj->nkp',yz1,zone)-tri[:,:,0,None]
+        active=np.flatnonzero(np.min(np.max(difference,axis=1),axis=1)>-1e-10)
+        for i in active:candidates[int(i)].append(zi)
+    def area(p):
+        if len(p)<3:return 0.
+        x=p[:,0]-p[0,0];y=p[:,1]-p[0,1];return .5*abs(np.sum(x*np.roll(y,-1)-y*np.roll(x,-1)))
+    def clip(p,line,positive=True):
+        if len(p)<3:return np.empty((0,3))
+        dist=(1 if positive else -1)*(p[:,2]*line[0]+p[:,1]*line[1]+line[2]);out=[]
+        for i,x in enumerate(p):
+            j=(i+1)%len(p);a=dist[i];b=dist[j]
+            if a>=0:out.append(x)
+            if (a>=0)!=(b>=0):out.append(x+(p[j]-x)*(a/(a-b)))
+        clean=[]
+        for x in out:
+            if not clean or np.linalg.norm(x[:2]-clean[-1][:2])>1e-10:clean.append(x)
+        if len(clean)>1 and np.linalg.norm(clean[0][:2]-clean[-1][:2])<1e-10:clean.pop()
+        return np.array(clean) if len(clean)>2 else np.empty((0,3))
+    def erode(poly,plane,zone):
+        differences=zone-plane
+        if any(np.max(poly[:,2]*line[0]+poly[:,1]*line[1]+line[2])<0 for line in differences):return [(poly,plane)]
+        remainder=poly;out=[]
+        for line in differences:
+            if np.linalg.norm(line)<1e-13:continue
+            outside=clip(remainder,line,False)
+            if area(outside)>1e-12:out.append((outside,plane))
+            remainder=clip(remainder,line)
+            if area(remainder)<1e-12:return out
+        for i,target in enumerate(zone):
+            part=remainder
+            for j,other in enumerate(zone):
+                if i==j:continue
+                line=other-target
+                if np.linalg.norm(line)<1e-13:
+                    if j<i:part=np.empty((0,3));break
+                    continue
+                part=clip(part,line)
+                if area(part)<1e-12:break
+            if area(part)>1e-12:out.append((part,target))
+        return out
+    verts=[];uv=[];faces=[];cache={};max_error=0.;max_shared=0.;discarded=0.;changed=0
+    for i,ids in enumerate(f):
+        original=np.c_[coords[ids],v[ids,1]];pieces=[(original,planes[i])]
+        for k in candidates[i]:pieces=[item for poly,plane in pieces for item in erode(poly,plane,zones[k])]
+        if len(pieces)>1:changed+=1
+        error=abs(sum(area(p) for p,_ in pieces)-area(original));max_error=max(max_error,error);assert error<1e-7,(i,error)
+        for poly,plane in pieces:
+            indices=[]
+            for p in poly:
+                pos=np.array([plane[0]*p[2]+plane[1]*p[1]+plane[2],p[2],p[1]]);key=tuple(np.round(p[:2],9))
+                if key in cache:
+                    index=cache[key];e=float(np.linalg.norm(verts[index]-pos));max_shared=max(max_shared,e);assert e<1e-6,(key,e)
+                else:index=len(verts);cache[key]=index;verts.append(pos);uv.append(p[:2])
+                indices.append(index)
+            for j in range(1,len(indices)-1):
+                face=[indices[0],indices[j],indices[j+1]];xy=np.array([uv[k] for k in face]);signed=float(np.cross(xy[1]-xy[0],xy[2]-xy[0]))
+                if signed<=1e-12:discarded+=abs(signed)*.5;continue
+                faces.append(face)
+    verts=np.asarray(verts);faces=np.asarray(faces,np.int32);uv=np.asarray(uv)
+    np.savez_compressed(H/'face-cage.npz',control_vertices_m=verts,control_coordinates=uv,control_triangles=faces,z_m=d['z_m'],boundaries_u_m=d['boundaries_u_m'])
+    result=dict(result='EXPLICIT_FINITE_FRACTURE_CONTROL',vertices=len(verts),triangles=len(faces),fracture_zones=len(zones),subdivided_parent_triangles=changed,maximum_partition_area_error_m2=max_error,maximum_shared_position_error_m=max_shared,discarded_submicroscopic_chart_area_m2=discarded,elapsed_seconds=time.monotonic()-started,parent_sha256=hashlib.sha256(parent.read_bytes()).hexdigest(),face_cage_sha256=hashlib.sha256((H/'face-cage.npz').read_bytes()).hexdigest(),scope='Open source control prototype. Exact planar cut partitions are not proof of full closed source, fitted borders or native acceptance.')
+    (H/'prototype-build.json').write_text(json.dumps(result,indent=2)+'\n');(H/'fractures.json').write_text(json.dumps(meta,indent=2)+'\n');return result

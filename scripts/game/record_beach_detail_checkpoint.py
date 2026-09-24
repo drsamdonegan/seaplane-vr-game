@@ -24,7 +24,7 @@ def main():
             'Next: inspect the main cliff material projection and source scale; both rock colour channels currently use the same generated limestone image, and both normal channels use the same normal. '
             'Use that evidence to define a backing-material correction, preserving routes and existing geometry while retaining all parked cladding/scan/heightfield caps. '
             'Do not repeat the completed beach comparisons or return to forest detailing.')
-    targets={ROOT.parent/'Seaplanes/docs/goals'/name:'../../../seaplane-vr-game/docs/audits/2026-09-08-beach-detail/README.md' for name in ['GAME-PLAN.md','GAME-RUNBOOK.md','GAME-STATE.md']}
+    targets={ROOT/'docs/goals'/name:'../audits/2026-09-08-beach-detail/README.md' for name in ['GAME-PLAN.md','GAME-RUNBOOK.md','GAME-STATE.md']}
     targets.update({ROOT/'docs/PSVR2_UNREAL_IMPLEMENTATION_PLAN.md':'audits/2026-09-08-beach-detail/README.md',ROOT/'docs/audits/2026-09-07-environment-status.md':'2026-09-08-beach-detail/README.md'})
     for path,link in targets.items():
         data=path.read_bytes();assert b'Beach gravel transitions saved' not in data

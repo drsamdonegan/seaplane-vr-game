@@ -1,0 +1,441 @@
+{
+  "decision": "QUALIFIED_VISUAL_DIRECTION_FOR_MOTION_COST_AND_CANONICAL_INTEGRATION",
+  "canonical_retained": false,
+  "source_sha256": "a936cbff06ae3ea2e8a3a94e293503f91f2f1c62b5101efd159b9d1ebdfd35ce",
+  "pins": {
+    "artifacts/islands/island_02/shoreline-cove-v001/DriftwoodCove_ShorelineCove.blend": "a936cbff06ae3ea2e8a3a94e293503f91f2f1c62b5101efd159b9d1ebdfd35ce",
+    "artifacts/islands/island_02/shoreline-cove-v001/config.json": "32e0dc2dc6d654f67e4f27ee669eb950e79c51f18f9da6e073fbcbb6d549cf2a",
+    "artifacts/islands/island_02/shoreline-cove-v001/shore-field.py": "b070272069e579ac43ccbacd69aab1a0d9ecbae301d2753ac53e80022d3597a2",
+    "artifacts/islands/island_02/shoreline-cove-v001/manifest.json": "9c1c196d6bd899d973582c66811b2ff72edc12ec2619dcb61294395f30d6083a",
+    "artifacts/islands/island_02/shoreline-cove-v001/export-manifest.json": "aebd0442a19b1c444269ac068d2f4ff6933c0e8c8851c6cf103da74762ddb475",
+    "artifacts/islands/island_02/shoreline-cove-v001/geometry-review.json": "3616757dcbccf259284fc74a18a552f26af34b6828b47ed3e2f8cde384559723",
+    "artifacts/islands/island_02/shoreline-cove-v001/source-scope-root-review.json": "c77028357c6021adfc70ca0f826890e7584f10747e184d38fe4fbae7dc491519",
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-optics/manifest.json": "aff6100ac9655c7595922c9bec714f776717101082ad79b64cbb88fce8e5f66f",
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-optics/T_Island02_Bathymetry.png": "11e2166d5a7db2daff71453e431d652f3ab965446f50d58729d2f117064271be",
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-optics/depth.npz": "d1a7a24102d86ac5c88d29323431935c3e21d33e5d4e3ad0c445a1385e3de21a",
+    "artifacts/islands/island_02/shoreline-cove-v001/prepared.json": "579f94e67b9a5b9dcbf6667cbc620538b6a2f0b5a044f206122249436691c764",
+    "artifacts/islands/island_02/shoreline-cove-v001/material-prepared-v2.json": "87d1caa006646aa811e91cff214d1bede10855ca30e155cc8519f74647576759",
+    "artifacts/islands/island_02/shoreline-cove-v001/shore-radius-fit-v2.json": "3277037ac985915dffc86295bb6cf68f70593c4f51e76628397413a91a95036f",
+    "artifacts/islands/island_02/shoreline-cove-v001/shore-material-v2.py": "28d960af39158da3dad7574a34ff561ed8d0350d86c19fac0e4520e22550945b",
+    "artifacts/islands/island_02/shoreline-cove-v001/native-config.json": "f40c98e2099885977e966a77c1b2ce060e31c6a0c3d5f6a5e6f79e3651d68883",
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-native-config.json": "3cdb7c6e8db5e68d9ed4547f0a2377f726618d9b69b3dd072ea45e8b343b3fce"
+  },
+  "reviewed_native_images": [
+    {
+      "label": "before-wide",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-before-wide-1\\whole_lagoon.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/before-wide.png",
+      "sha256": "4345f170b5ee865dca85cdbb1b3b4a595e024d4ebdafb71570915a9fd72af601",
+      "view": {
+        "position": [
+          0,
+          113,
+          3.2
+        ],
+        "target": [
+          0,
+          232,
+          27
+        ]
+      },
+      "visual_observation": "Saved SurfaceV9 baseline: broad level pale bank around the lagoon.",
+      "viewed": true
+    },
+    {
+      "label": "before-flank",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-before-flank-1\\shore_flank.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/before-flank.png",
+      "sha256": "da00fae2ad595ea07fcd9b61bdf1bad5c0f5e0936fa7cf6d3a5a7bb1493a8572",
+      "view": {
+        "position": [
+          18,
+          175,
+          2
+        ],
+        "target": [
+          55,
+          169,
+          6
+        ]
+      },
+      "visual_observation": "Existing two-sector transition with raised pale banks at both sides.",
+      "viewed": true
+    },
+    {
+      "label": "after-wide",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-after-wide-1\\whole_lagoon.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/after-wide.png",
+      "sha256": "43153c79477eb57bada1e98e4b224dcffa343d68295ee825ed61f802e70ac4ac",
+      "view": {
+        "position": [
+          0,
+          113,
+          3.2
+        ],
+        "target": [
+          0,
+          232,
+          27
+        ]
+      },
+      "visual_observation": "Lowered side banks leave a smaller asymmetric beach and more direct rock-water contact.",
+      "viewed": true
+    },
+    {
+      "label": "after-flank",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-after-flank-1\\shore_flank.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/after-flank.png",
+      "sha256": "757c1c4d90852bf5efcc87e8e9d54ccfb40e8898ef05858fde4626753e02634f",
+      "view": {
+        "position": [
+          18,
+          175,
+          2
+        ],
+        "target": [
+          55,
+          169,
+          6
+        ]
+      },
+      "visual_observation": "Geometry and matching depth expose angular underwater material patches.",
+      "viewed": true
+    },
+    {
+      "label": "after-beach",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-after-beach-1\\beach_to_water.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/after-beach.png",
+      "sha256": "8f96a1a1d2860094ee5af0e04385f49dceaffd086344264145da9da6df1c314c",
+      "view": {
+        "position": [
+          7,
+          239,
+          2.8
+        ],
+        "target": [
+          0,
+          135,
+          8
+        ]
+      },
+      "visual_observation": "Protected beach and jetty shore attachment remain usable; arch remains open.",
+      "viewed": true
+    },
+    {
+      "label": "after-aerial",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-after-aerial-1\\whole_island.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/after-aerial.png",
+      "sha256": "d3c521d40794de5fc5a483138b5703ff39dcc6ca2d04f4771c57f46a9d0be918",
+      "view": {
+        "position": [
+          110,
+          40,
+          150
+        ],
+        "target": [
+          0,
+          160,
+          22
+        ]
+      },
+      "visual_observation": "Geometry candidate preserves all approved vegetation and the island silhouette.",
+      "viewed": true
+    },
+    {
+      "label": "hidden-flank",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-hidden-flank-1\\shore_flank.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/hidden-flank.png",
+      "sha256": "93a1c817ae14338443be4bd6155c7f956720258beb91eda00d014b8fdd2220d1",
+      "view": {
+        "position": [
+          18,
+          175,
+          2
+        ],
+        "target": [
+          55,
+          169,
+          6
+        ]
+      },
+      "visual_observation": "Water hidden: the angular patches are visible on the substrate.",
+      "viewed": true
+    },
+    {
+      "label": "blend-flank",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend-flank-1\\shore_flank.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend-flank.png",
+      "sha256": "877dd36cf91f935b17acd54c6ada6f989b4e75ab40ff0e9c862fb72a3b0cfe12",
+      "view": {
+        "position": [
+          18,
+          175,
+          2
+        ],
+        "target": [
+          55,
+          169,
+          6
+        ]
+      },
+      "visual_observation": "Broader/deeper shared mineral blend removes the angular patches.",
+      "viewed": true
+    },
+    {
+      "label": "blend-wide",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend-wide-1\\whole_lagoon.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend-wide.png",
+      "sha256": "c1df95cce7c643e1ba101b1f2031cb04bfe5d1f3c7840ce2fb2c34f8d74ac5ba",
+      "view": {
+        "position": [
+          0,
+          113,
+          3.2
+        ],
+        "target": [
+          0,
+          232,
+          27
+        ]
+      },
+      "visual_observation": "V1 blend keeps the improved beach composition.",
+      "viewed": true
+    },
+    {
+      "label": "blend-beach",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend-beach-1\\beach_to_water.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend-beach.png",
+      "sha256": "a4f26182868447e4a283bd16c7ef1a02a06d4f5d266cf1e19ed2f4e526fa911b",
+      "view": {
+        "position": [
+          7,
+          239,
+          2.8
+        ],
+        "target": [
+          0,
+          135,
+          8
+        ]
+      },
+      "visual_observation": "V1 beach/jetty view remains intact.",
+      "viewed": true
+    },
+    {
+      "label": "blend-aerial",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend-aerial-1\\whole_island.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend-aerial.png",
+      "sha256": "2c221d5c030fc8a2a35726953bffed5a82191ae6a072f54fe166531f240f4ba3",
+      "view": {
+        "position": [
+          110,
+          40,
+          150
+        ],
+        "target": [
+          0,
+          160,
+          22
+        ]
+      },
+      "visual_observation": "Rejected V1 material extent: repeated mineral-bed pattern spreads into the basin centre.",
+      "viewed": true
+    },
+    {
+      "label": "blend-entrance",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend-entrance-1\\arch_passage.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend-entrance.png",
+      "sha256": "71b99069478d9ee5e87e7d4c349dc49883fcaf925a4ab6cbfab9f01d0cb979b3",
+      "view": {
+        "position": [
+          0,
+          71,
+          2.6
+        ],
+        "target": [
+          0,
+          185,
+          12
+        ]
+      },
+      "visual_observation": "Existing arch and navigable passage remain intact; existing arch/shore detail remains unfinished.",
+      "viewed": true
+    },
+    {
+      "label": "blend2-aerial",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend2-aerial-1\\whole_island.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend2-aerial.png",
+      "sha256": "82df1c196c44bbafd82be80bc6e4d57fcc12e092739d7bcf5511f470db8c8f93",
+      "view": {
+        "position": [
+          110,
+          40,
+          150
+        ],
+        "target": [
+          0,
+          160,
+          22
+        ]
+      },
+      "visual_observation": "Shore-following V2 collar removes the added central basin pattern.",
+      "viewed": true
+    },
+    {
+      "label": "blend2-flank",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend2-flank-1\\shore_flank.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend2-flank.png",
+      "sha256": "26e76f6a51a402cf607eee6cfe9118400d1e8a9c7eb44537c953da380a1c2f41",
+      "view": {
+        "position": [
+          18,
+          175,
+          2
+        ],
+        "target": [
+          55,
+          169,
+          6
+        ]
+      },
+      "visual_observation": "V2 retains continuous underwater shading without the angular patches.",
+      "viewed": true
+    },
+    {
+      "label": "blend2-wide",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend2-wide-1\\whole_lagoon.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend2-wide.png",
+      "sha256": "cb6e98b7badffc628b79e4e46e95971dcac2b6a8261e2937d33ac1587ec218fa",
+      "view": {
+        "position": [
+          0,
+          113,
+          3.2
+        ],
+        "target": [
+          0,
+          232,
+          27
+        ]
+      },
+      "visual_observation": "V2 retains the smaller beach pocket and direct side-cliff contact.",
+      "viewed": true
+    },
+    {
+      "label": "blend2-beach",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend2-beach-1\\beach_to_water.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend2-beach.png",
+      "sha256": "d2fe4306585336352a7f4543ec32d74957370817392704b2b88dd7b3f327a558",
+      "view": {
+        "position": [
+          7,
+          239,
+          2.8
+        ],
+        "target": [
+          0,
+          135,
+          8
+        ]
+      },
+      "visual_observation": "V2 preserves the jetty, central beach and arch relationship.",
+      "viewed": true
+    },
+    {
+      "label": "restored-beach",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-restored-beach-1\\beach_to_water.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/restored-beach.png",
+      "sha256": "350c437ab0343ada69e79cc23fdba1a11518abdb53a5c2ee3f9fefdbfbb37645",
+      "view": {
+        "position": [
+          7,
+          239,
+          2.8
+        ],
+        "target": [
+          0,
+          135,
+          8
+        ]
+      },
+      "visual_observation": "Canonical baseline restored; paired beach comparison.",
+      "viewed": true
+    },
+    {
+      "label": "restored-aerial",
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-restored-aerial-1\\whole_island.png",
+      "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/restored-aerial.png",
+      "sha256": "6e935cc49cd9ebf2bf9f9540df16099f2935b7ac1f8653f5989ffc4a6661700c",
+      "view": {
+        "position": [
+          110,
+          40,
+          150
+        ],
+        "target": [
+          0,
+          160,
+          22
+        ]
+      },
+      "visual_observation": "Canonical baseline restored; approved canopy remains intact.",
+      "viewed": true
+    }
+  ],
+  "accepted": "Lowered connected side shore, matching depth atlas and ShorelineCoveTransition_V2 collar improve the intimate beach/rock-water composition while preserving all822 approved plants.",
+  "rejected": "Do not retain the geometry-only material appearance or the unconfined ShorelineCoveTransition_V1 field. The first exposes angular substrate joins; the second exposes repeated texture in the basin centre.",
+  "source_checks": {
+    "objects": 840,
+    "approved_plants_exact": 822,
+    "closed_meshes": 18,
+    "shared_positions_exact": 9269,
+    "finite_crossing_check_pass": true,
+    "root_checks": 822,
+    "arch_exact": true,
+    "protected_beach_exact": true
+  },
+  "native_checks": {
+    "meshes": 16,
+    "maximum_coordinate_error_cm": 0,
+    "contacts": 361,
+    "maximum_contact_error_cm": 0.001799316861375112,
+    "clear_route_sweeps": 7,
+    "jetty_verified": true,
+    "home_actors": 529,
+    "home_packages": 1697,
+    "material_bindings": 52,
+    "original_world_restored": true
+  },
+  "shader_statistics": {
+    "Limestone": {
+      "old_graph": "b37e01a7a87c3663940c9ef3e0d9c08f03e594510df3b30dc6095c8396f77a2b",
+      "new_graph": "6c5c331d5f875a69bc288410465eb6f58cd9e3dd29d6fc001ea8ef3fdeccccb7",
+      "changed_custom_nodes": 1,
+      "all_other_graph_fields_exact": true,
+      "compile_errors": [],
+      "pixel_instructions": 2131,
+      "samplers": 11
+    },
+    "Sediment": {
+      "old_graph": "50b590ed5191a8633ddfbc94298daee855adef7c7becb40f847daf4fbc693129",
+      "new_graph": "4e14d458946bf9303192630db94213a2993a96be0cf8dd60c7a3b6618b47c5b7",
+      "changed_custom_nodes": 1,
+      "all_other_graph_fields_exact": true,
+      "compile_errors": [],
+      "pixel_instructions": 2039,
+      "samplers": 16
+    }
+  },
+  "limits": [
+    "Actual static Unreal D3D11 SM5 views only; no new motion, CPU/GPU timing, VR, package or user final approval.",
+    "Sediment uses16samplers; shader statistics are not frame-time evidence.",
+    "The existing local reflection capture was not rebuilt for this candidate.",
+    "Finite crossing review excludes shared-vertex neighbours and coplanar containment."
+  ],
+  "remaining": [
+    "Focused movement and material-cost comparison, then integrate this exact qualified source/depth/V2 blend into canonical versioned source/assets.",
+    "Existing thin/regular cliff layers, exposed crest forms and outer-coast vertical streaks.",
+    "Beach/jetty/camp detail, integrated lighting/reflections, performance and current playable delivery."
+  ],
+  "full_AAA_complete": false
+}

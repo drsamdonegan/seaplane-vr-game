@@ -1,0 +1,215 @@
+{
+  "result": "AERIAL_GROUP_DIAGNOSTIC_COST_RECORDED",
+  "run": "aaa134-overhead-terrain-1",
+  "original_run_result": "AERIAL_COST_TIMING_RESTORED",
+  "original_run_error": null,
+  "excluded_unbracketed_or_partial_phases": 0,
+  "phases": [
+    {
+      "hidden_group": "baseline",
+      "frames": 600,
+      "camera": {
+        "position_cm": [
+          243500.0,
+          320500.0,
+          21000.0
+        ],
+        "rotation_deg": [
+          -76.4510498046875,
+          82.73455047607422,
+          0.0
+        ]
+      },
+      "csv": "aaa134-overhead-terrain-1-0.csv",
+      "sha256": "bb58eb2de6bf1865022c90311751acf69c8221b8818ef9d0c46fb1412a64a88f",
+      "metrics": {
+        "FrameTime": {
+          "median": 13.3231,
+          "p95": 13.9649
+        },
+        "GameThreadTime": {
+          "median": 4.731199999999999,
+          "p95": 5.5559
+        },
+        "RenderThreadTime": {
+          "median": 0.0002,
+          "p95": 0.0005
+        },
+        "GPUTime": {
+          "median": 13.31815,
+          "p95": 15.32
+        },
+        "GPU/Translucency": {
+          "median": 0.4177,
+          "p95": 0.423
+        },
+        "GPU/Basepass": {
+          "median": 4.8292,
+          "p95": 4.8804
+        },
+        "GPU/ShadowDepths": {
+          "median": 2.8078,
+          "p95": 2.8354
+        },
+        "GPU/ShadowProjection": {
+          "median": 0.087,
+          "p95": 0.0901
+        },
+        "RHI/DrawCalls": {
+          "median": 687.0,
+          "p95": 690.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 973.4375,
+          "p95": 973.4375
+        }
+      }
+    },
+    {
+      "hidden_group": "terrain",
+      "frames": 600,
+      "camera": {
+        "position_cm": [
+          243500.0,
+          320500.0,
+          21000.0
+        ],
+        "rotation_deg": [
+          -76.4510498046875,
+          82.73455047607422,
+          0.0
+        ]
+      },
+      "csv": "aaa134-overhead-terrain-1-1.csv",
+      "sha256": "09a89b469f8c15debc543972c80d344cbfb39601f4441c0fc71d8bc712c2f8b6",
+      "metrics": {
+        "FrameTime": {
+          "median": 8.9332,
+          "p95": 9.2923
+        },
+        "GameThreadTime": {
+          "median": 4.5497499999999995,
+          "p95": 4.9666
+        },
+        "RenderThreadTime": {
+          "median": 0.0002,
+          "p95": 0.0004
+        },
+        "GPUTime": {
+          "median": 8.9026,
+          "p95": 10.7651
+        },
+        "GPU/Translucency": {
+          "median": 0.5407,
+          "p95": 0.5458
+        },
+        "GPU/Basepass": {
+          "median": 2.0337,
+          "p95": 2.0521
+        },
+        "GPU/ShadowDepths": {
+          "median": 1.5534,
+          "p95": 1.7224
+        },
+        "GPU/ShadowProjection": {
+          "median": 0.084,
+          "p95": 0.086
+        },
+        "RHI/DrawCalls": {
+          "median": 662.0,
+          "p95": 664.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 973.6875,
+          "p95": 973.6875
+        }
+      }
+    },
+    {
+      "hidden_group": "baseline",
+      "frames": 600,
+      "camera": {
+        "position_cm": [
+          243500.0,
+          320500.0,
+          21000.0
+        ],
+        "rotation_deg": [
+          -76.4510498046875,
+          82.73455047607422,
+          0.0
+        ]
+      },
+      "csv": "aaa134-overhead-terrain-1-2.csv",
+      "sha256": "d4d98b8762f3fc471a741dfbf97d4076195ea5a8ca83b339d65d64b317e3ed3f",
+      "metrics": {
+        "FrameTime": {
+          "median": 13.28055,
+          "p95": 13.5391
+        },
+        "GameThreadTime": {
+          "median": 4.67345,
+          "p95": 5.111
+        },
+        "RenderThreadTime": {
+          "median": 0.0002,
+          "p95": 0.0005
+        },
+        "GPUTime": {
+          "median": 13.25415,
+          "p95": 15.2812
+        },
+        "GPU/Translucency": {
+          "median": 0.4188,
+          "p95": 0.4249
+        },
+        "GPU/Basepass": {
+          "median": 4.85475,
+          "p95": 4.9121
+        },
+        "GPU/ShadowDepths": {
+          "median": 2.8231,
+          "p95": 2.8487
+        },
+        "GPU/ShadowProjection": {
+          "median": 0.087,
+          "p95": 0.0891
+        },
+        "RHI/DrawCalls": {
+          "median": 687.0,
+          "p95": 690.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 973.3125,
+          "p95": 973.3125
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "hidden_group": "terrain",
+      "baseline_median_ms": 13.28615,
+      "hidden_median_ms": 8.9026,
+      "reduction_ms": 4.38355,
+      "reduction_percent": 32.993380324623764,
+      "bracket_drift_percent": 0.48170463226743687,
+      "metric_reductions": {
+        "FrameTime": 4.3686250000000015,
+        "GameThreadTime": 0.15257500000000057,
+        "RenderThreadTime": 0.0,
+        "GPUTime": 4.38355,
+        "GPU/Translucency": -0.12244999999999995,
+        "GPU/Basepass": 2.8082749999999996,
+        "GPU/ShadowDepths": 1.2620500000000003,
+        "GPU/ShadowProjection": 0.002999999999999989,
+        "RHI/DrawCalls": 25.0,
+        "GPUMem/LocalUsedMB": -0.3125
+      }
+    }
+  ],
+  "scope": "Mono editor fixed-camera group ablation,600frames per phase,8second warmup. Baselines bracket every hidden group. Differences are diagnostic marginal costs, not additive or an accepted optimization; not VR or played acceptance.",
+  "restoration_verified": true,
+  "production_accepted": false,
+  "whole_goal_accepted": false
+}

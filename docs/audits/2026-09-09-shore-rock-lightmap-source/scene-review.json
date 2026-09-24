@@ -1,0 +1,46 @@
+{
+  "status": "ACCEPT_LIGHTING_PREPARATION",
+  "views": [
+    {
+      "name": "toe-overview",
+      "before_sha256": "a6219c37f1f01affa9f82e29e2852370ab833694952906dc07be87aa95422ba2",
+      "preview_sha256": "a006d95519d9ca05fabfd92a9aef94c9ecad0fb33e74a6488a63fda0fd524bfc",
+      "mean_absolute_channel_difference": 0.09942065227679171,
+      "visually_reviewed": true
+    },
+    {
+      "name": "beach",
+      "before_sha256": "870a6f8ba758191dcc7cec3d252faff0c0fb613f5a8e062ac5cff67aa84be4e7",
+      "preview_sha256": "568ad193fbb67b75a284dd0346771334bd931a3c7be7690dea0158e443deb40a",
+      "mean_absolute_channel_difference": 0.5642449238578681,
+      "visually_reviewed": true
+    },
+    {
+      "name": "aerial",
+      "before_sha256": "264a7888af2767578a1fc5706ad4eb191a24dc098fafb099622d6449e2f9006e",
+      "preview_sha256": "ea15a139188357252c9407d14fd7d46afd85f6c8bbb4371044b198017cb38f43",
+      "mean_absolute_channel_difference": 0.19298415760449927,
+      "visually_reviewed": true
+    }
+  ],
+  "visible_review": "No new silhouette, contact, material-scale, LOD or scene-composition regression in the three held views. Existing broad dark faces, uniform cliff terraces and unfinished water/beach richness remain. This is UV preparation, not final art or baked-lighting acceptance.",
+  "allocation_exception": {
+    "base_resolution": 1024,
+    "effective_lod_resolutions": [
+      1024,
+      512,
+      256,
+      128
+    ],
+    "reason": "The current fully verified authored layouts require four-pixel chart separation and at least4.5px borders; halving this fixed layout fails padding. Native minimum densities8.106\u201396.172texels/m exceed4 at every LOD. No geometry/LOD removal or per-instance resolution override.",
+    "coefficient_pair_full_mip_scenario_MiB_by_block_bytes": {
+      "8": 69.06646728515625,
+      "16": 138.1329345703125
+    },
+    "scenario_limits": "Arithmetic for39instances and four separate LOD maps; excludes atlas waste, shadows, AO, VLM, allocator overhead and runtime residency. Final bake/package/PSVR2 budget acceptance remains open."
+  },
+  "collision": "4212 simple/complex component traces preserve every hit mask, location and normal exactly; source geometry/shading/materialUV0 remain exact.",
+  "source_and_native_layout_verified": true,
+  "bake_attempted": false,
+  "AAA_accepted": false
+}

@@ -1,0 +1,1096 @@
+{
+  "result": "SHORE_COVE_REVIEWED_CHECKPOINT_CANONICAL_RESTORED",
+  "source_sha256": "a936cbff06ae3ea2e8a3a94e293503f91f2f1c62b5101efd159b9d1ebdfd35ce",
+  "visual_review": {
+    "decision": "QUALIFIED_VISUAL_DIRECTION_FOR_MOTION_COST_AND_CANONICAL_INTEGRATION",
+    "canonical_retained": false,
+    "source_sha256": "a936cbff06ae3ea2e8a3a94e293503f91f2f1c62b5101efd159b9d1ebdfd35ce",
+    "pins": {
+      "artifacts/islands/island_02/shoreline-cove-v001/DriftwoodCove_ShorelineCove.blend": "a936cbff06ae3ea2e8a3a94e293503f91f2f1c62b5101efd159b9d1ebdfd35ce",
+      "artifacts/islands/island_02/shoreline-cove-v001/config.json": "32e0dc2dc6d654f67e4f27ee669eb950e79c51f18f9da6e073fbcbb6d549cf2a",
+      "artifacts/islands/island_02/shoreline-cove-v001/shore-field.py": "b070272069e579ac43ccbacd69aab1a0d9ecbae301d2753ac53e80022d3597a2",
+      "artifacts/islands/island_02/shoreline-cove-v001/manifest.json": "9c1c196d6bd899d973582c66811b2ff72edc12ec2619dcb61294395f30d6083a",
+      "artifacts/islands/island_02/shoreline-cove-v001/export-manifest.json": "aebd0442a19b1c444269ac068d2f4ff6933c0e8c8851c6cf103da74762ddb475",
+      "artifacts/islands/island_02/shoreline-cove-v001/geometry-review.json": "3616757dcbccf259284fc74a18a552f26af34b6828b47ed3e2f8cde384559723",
+      "artifacts/islands/island_02/shoreline-cove-v001/source-scope-root-review.json": "c77028357c6021adfc70ca0f826890e7584f10747e184d38fe4fbae7dc491519",
+      "artifacts/islands/island_02/shoreline-cove-v001/depth-optics/manifest.json": "aff6100ac9655c7595922c9bec714f776717101082ad79b64cbb88fce8e5f66f",
+      "artifacts/islands/island_02/shoreline-cove-v001/depth-optics/T_Island02_Bathymetry.png": "11e2166d5a7db2daff71453e431d652f3ab965446f50d58729d2f117064271be",
+      "artifacts/islands/island_02/shoreline-cove-v001/depth-optics/depth.npz": "d1a7a24102d86ac5c88d29323431935c3e21d33e5d4e3ad0c445a1385e3de21a",
+      "artifacts/islands/island_02/shoreline-cove-v001/prepared.json": "579f94e67b9a5b9dcbf6667cbc620538b6a2f0b5a044f206122249436691c764",
+      "artifacts/islands/island_02/shoreline-cove-v001/material-prepared-v2.json": "87d1caa006646aa811e91cff214d1bede10855ca30e155cc8519f74647576759",
+      "artifacts/islands/island_02/shoreline-cove-v001/shore-radius-fit-v2.json": "3277037ac985915dffc86295bb6cf68f70593c4f51e76628397413a91a95036f",
+      "artifacts/islands/island_02/shoreline-cove-v001/shore-material-v2.py": "28d960af39158da3dad7574a34ff561ed8d0350d86c19fac0e4520e22550945b",
+      "artifacts/islands/island_02/shoreline-cove-v001/native-config.json": "f40c98e2099885977e966a77c1b2ce060e31c6a0c3d5f6a5e6f79e3651d68883",
+      "artifacts/islands/island_02/shoreline-cove-v001/depth-native-config.json": "3cdb7c6e8db5e68d9ed4547f0a2377f726618d9b69b3dd072ea45e8b343b3fce"
+    },
+    "reviewed_native_images": [
+      {
+        "label": "before-wide",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-before-wide-1\\whole_lagoon.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/before-wide.png",
+        "sha256": "4345f170b5ee865dca85cdbb1b3b4a595e024d4ebdafb71570915a9fd72af601",
+        "view": {
+          "position": [
+            0,
+            113,
+            3.2
+          ],
+          "target": [
+            0,
+            232,
+            27
+          ]
+        },
+        "visual_observation": "Saved SurfaceV9 baseline: broad level pale bank around the lagoon.",
+        "viewed": true
+      },
+      {
+        "label": "before-flank",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-before-flank-1\\shore_flank.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/before-flank.png",
+        "sha256": "da00fae2ad595ea07fcd9b61bdf1bad5c0f5e0936fa7cf6d3a5a7bb1493a8572",
+        "view": {
+          "position": [
+            18,
+            175,
+            2
+          ],
+          "target": [
+            55,
+            169,
+            6
+          ]
+        },
+        "visual_observation": "Existing two-sector transition with raised pale banks at both sides.",
+        "viewed": true
+      },
+      {
+        "label": "after-wide",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-after-wide-1\\whole_lagoon.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/after-wide.png",
+        "sha256": "43153c79477eb57bada1e98e4b224dcffa343d68295ee825ed61f802e70ac4ac",
+        "view": {
+          "position": [
+            0,
+            113,
+            3.2
+          ],
+          "target": [
+            0,
+            232,
+            27
+          ]
+        },
+        "visual_observation": "Lowered side banks leave a smaller asymmetric beach and more direct rock-water contact.",
+        "viewed": true
+      },
+      {
+        "label": "after-flank",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-after-flank-1\\shore_flank.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/after-flank.png",
+        "sha256": "757c1c4d90852bf5efcc87e8e9d54ccfb40e8898ef05858fde4626753e02634f",
+        "view": {
+          "position": [
+            18,
+            175,
+            2
+          ],
+          "target": [
+            55,
+            169,
+            6
+          ]
+        },
+        "visual_observation": "Geometry and matching depth expose angular underwater material patches.",
+        "viewed": true
+      },
+      {
+        "label": "after-beach",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-after-beach-1\\beach_to_water.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/after-beach.png",
+        "sha256": "8f96a1a1d2860094ee5af0e04385f49dceaffd086344264145da9da6df1c314c",
+        "view": {
+          "position": [
+            7,
+            239,
+            2.8
+          ],
+          "target": [
+            0,
+            135,
+            8
+          ]
+        },
+        "visual_observation": "Protected beach and jetty shore attachment remain usable; arch remains open.",
+        "viewed": true
+      },
+      {
+        "label": "after-aerial",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-after-aerial-1\\whole_island.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/after-aerial.png",
+        "sha256": "d3c521d40794de5fc5a483138b5703ff39dcc6ca2d04f4771c57f46a9d0be918",
+        "view": {
+          "position": [
+            110,
+            40,
+            150
+          ],
+          "target": [
+            0,
+            160,
+            22
+          ]
+        },
+        "visual_observation": "Geometry candidate preserves all approved vegetation and the island silhouette.",
+        "viewed": true
+      },
+      {
+        "label": "hidden-flank",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-hidden-flank-1\\shore_flank.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/hidden-flank.png",
+        "sha256": "93a1c817ae14338443be4bd6155c7f956720258beb91eda00d014b8fdd2220d1",
+        "view": {
+          "position": [
+            18,
+            175,
+            2
+          ],
+          "target": [
+            55,
+            169,
+            6
+          ]
+        },
+        "visual_observation": "Water hidden: the angular patches are visible on the substrate.",
+        "viewed": true
+      },
+      {
+        "label": "blend-flank",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend-flank-1\\shore_flank.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend-flank.png",
+        "sha256": "877dd36cf91f935b17acd54c6ada6f989b4e75ab40ff0e9c862fb72a3b0cfe12",
+        "view": {
+          "position": [
+            18,
+            175,
+            2
+          ],
+          "target": [
+            55,
+            169,
+            6
+          ]
+        },
+        "visual_observation": "Broader/deeper shared mineral blend removes the angular patches.",
+        "viewed": true
+      },
+      {
+        "label": "blend-wide",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend-wide-1\\whole_lagoon.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend-wide.png",
+        "sha256": "c1df95cce7c643e1ba101b1f2031cb04bfe5d1f3c7840ce2fb2c34f8d74ac5ba",
+        "view": {
+          "position": [
+            0,
+            113,
+            3.2
+          ],
+          "target": [
+            0,
+            232,
+            27
+          ]
+        },
+        "visual_observation": "V1 blend keeps the improved beach composition.",
+        "viewed": true
+      },
+      {
+        "label": "blend-beach",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend-beach-1\\beach_to_water.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend-beach.png",
+        "sha256": "a4f26182868447e4a283bd16c7ef1a02a06d4f5d266cf1e19ed2f4e526fa911b",
+        "view": {
+          "position": [
+            7,
+            239,
+            2.8
+          ],
+          "target": [
+            0,
+            135,
+            8
+          ]
+        },
+        "visual_observation": "V1 beach/jetty view remains intact.",
+        "viewed": true
+      },
+      {
+        "label": "blend-aerial",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend-aerial-1\\whole_island.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend-aerial.png",
+        "sha256": "2c221d5c030fc8a2a35726953bffed5a82191ae6a072f54fe166531f240f4ba3",
+        "view": {
+          "position": [
+            110,
+            40,
+            150
+          ],
+          "target": [
+            0,
+            160,
+            22
+          ]
+        },
+        "visual_observation": "Rejected V1 material extent: repeated mineral-bed pattern spreads into the basin centre.",
+        "viewed": true
+      },
+      {
+        "label": "blend-entrance",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend-entrance-1\\arch_passage.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend-entrance.png",
+        "sha256": "71b99069478d9ee5e87e7d4c349dc49883fcaf925a4ab6cbfab9f01d0cb979b3",
+        "view": {
+          "position": [
+            0,
+            71,
+            2.6
+          ],
+          "target": [
+            0,
+            185,
+            12
+          ]
+        },
+        "visual_observation": "Existing arch and navigable passage remain intact; existing arch/shore detail remains unfinished.",
+        "viewed": true
+      },
+      {
+        "label": "blend2-aerial",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend2-aerial-1\\whole_island.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend2-aerial.png",
+        "sha256": "82df1c196c44bbafd82be80bc6e4d57fcc12e092739d7bcf5511f470db8c8f93",
+        "view": {
+          "position": [
+            110,
+            40,
+            150
+          ],
+          "target": [
+            0,
+            160,
+            22
+          ]
+        },
+        "visual_observation": "Shore-following V2 collar removes the added central basin pattern.",
+        "viewed": true
+      },
+      {
+        "label": "blend2-flank",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend2-flank-1\\shore_flank.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend2-flank.png",
+        "sha256": "26e76f6a51a402cf607eee6cfe9118400d1e8a9c7eb44537c953da380a1c2f41",
+        "view": {
+          "position": [
+            18,
+            175,
+            2
+          ],
+          "target": [
+            55,
+            169,
+            6
+          ]
+        },
+        "visual_observation": "V2 retains continuous underwater shading without the angular patches.",
+        "viewed": true
+      },
+      {
+        "label": "blend2-wide",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend2-wide-1\\whole_lagoon.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend2-wide.png",
+        "sha256": "cb6e98b7badffc628b79e4e46e95971dcac2b6a8261e2937d33ac1587ec218fa",
+        "view": {
+          "position": [
+            0,
+            113,
+            3.2
+          ],
+          "target": [
+            0,
+            232,
+            27
+          ]
+        },
+        "visual_observation": "V2 retains the smaller beach pocket and direct side-cliff contact.",
+        "viewed": true
+      },
+      {
+        "label": "blend2-beach",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-blend2-beach-1\\beach_to_water.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/blend2-beach.png",
+        "sha256": "d2fe4306585336352a7f4543ec32d74957370817392704b2b88dd7b3f327a558",
+        "view": {
+          "position": [
+            7,
+            239,
+            2.8
+          ],
+          "target": [
+            0,
+            135,
+            8
+          ]
+        },
+        "visual_observation": "V2 preserves the jetty, central beach and arch relationship.",
+        "viewed": true
+      },
+      {
+        "label": "restored-beach",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-restored-beach-1\\beach_to_water.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/restored-beach.png",
+        "sha256": "350c437ab0343ada69e79cc23fdba1a11518abdb53a5c2ee3f9fefdbfbb37645",
+        "view": {
+          "position": [
+            7,
+            239,
+            2.8
+          ],
+          "target": [
+            0,
+            135,
+            8
+          ]
+        },
+        "visual_observation": "Canonical baseline restored; paired beach comparison.",
+        "viewed": true
+      },
+      {
+        "label": "restored-aerial",
+        "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-cove-restored-aerial-1\\whole_island.png",
+        "archive": "docs/audits/new-island/2026-09-16-shoreline-cove/restored-aerial.png",
+        "sha256": "6e935cc49cd9ebf2bf9f9540df16099f2935b7ac1f8653f5989ffc4a6661700c",
+        "view": {
+          "position": [
+            110,
+            40,
+            150
+          ],
+          "target": [
+            0,
+            160,
+            22
+          ]
+        },
+        "visual_observation": "Canonical baseline restored; approved canopy remains intact.",
+        "viewed": true
+      }
+    ],
+    "accepted": "Lowered connected side shore, matching depth atlas and ShorelineCoveTransition_V2 collar improve the intimate beach/rock-water composition while preserving all822 approved plants.",
+    "rejected": "Do not retain the geometry-only material appearance or the unconfined ShorelineCoveTransition_V1 field. The first exposes angular substrate joins; the second exposes repeated texture in the basin centre.",
+    "source_checks": {
+      "objects": 840,
+      "approved_plants_exact": 822,
+      "closed_meshes": 18,
+      "shared_positions_exact": 9269,
+      "finite_crossing_check_pass": true,
+      "root_checks": 822,
+      "arch_exact": true,
+      "protected_beach_exact": true
+    },
+    "native_checks": {
+      "meshes": 16,
+      "maximum_coordinate_error_cm": 0,
+      "contacts": 361,
+      "maximum_contact_error_cm": 0.001799316861375112,
+      "clear_route_sweeps": 7,
+      "jetty_verified": true,
+      "home_actors": 529,
+      "home_packages": 1697,
+      "material_bindings": 52,
+      "original_world_restored": true
+    },
+    "shader_statistics": {
+      "Limestone": {
+        "old_graph": "b37e01a7a87c3663940c9ef3e0d9c08f03e594510df3b30dc6095c8396f77a2b",
+        "new_graph": "6c5c331d5f875a69bc288410465eb6f58cd9e3dd29d6fc001ea8ef3fdeccccb7",
+        "changed_custom_nodes": 1,
+        "all_other_graph_fields_exact": true,
+        "compile_errors": [],
+        "pixel_instructions": 2131,
+        "samplers": 11
+      },
+      "Sediment": {
+        "old_graph": "50b590ed5191a8633ddfbc94298daee855adef7c7becb40f847daf4fbc693129",
+        "new_graph": "4e14d458946bf9303192630db94213a2993a96be0cf8dd60c7a3b6618b47c5b7",
+        "changed_custom_nodes": 1,
+        "all_other_graph_fields_exact": true,
+        "compile_errors": [],
+        "pixel_instructions": 2039,
+        "samplers": 16
+      }
+    },
+    "limits": [
+      "Actual static Unreal D3D11 SM5 views only; no new motion, CPU/GPU timing, VR, package or user final approval.",
+      "Sediment uses16samplers; shader statistics are not frame-time evidence.",
+      "The existing local reflection capture was not rebuilt for this candidate.",
+      "Finite crossing review excludes shared-vertex neighbours and coplanar containment."
+    ],
+    "remaining": [
+      "Focused movement and material-cost comparison, then integrate this exact qualified source/depth/V2 blend into canonical versioned source/assets.",
+      "Existing thin/regular cliff layers, exposed crest forms and outer-coast vertical streaks.",
+      "Beach/jetty/camp detail, integrated lighting/reflections, performance and current playable delivery."
+    ],
+    "full_AAA_complete": false
+  },
+  "files": {
+    "artifacts/islands/island_02/shoreline-cove-v001/author.py": {
+      "sha256": "86d2ce379dc0f513095ac37bde6b9f6c31c1ed5a24f52396958fda42f051d434",
+      "bytes": 7156
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/bank-area-comparison.json": {
+      "sha256": "5862803eadd229a6d76e3cd32280ea23d233a7d098f04db9d80af4ba8a82fce8",
+      "bytes": 3142
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/bathymetry-comparison.json": {
+      "sha256": "68906ebc1e4c54d306c363204deb069ff1066f46367d1b6e6bb4fd71adcbad05",
+      "bytes": 696
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/checkpoint.py": {
+      "sha256": "6c08b35d3535676a238dee6e210a5b9fdb8f34f6292a6805553354973355031c",
+      "bytes": 5634
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/closure.py": {
+      "sha256": "03893645156be8bb6736ee26867290eee666c006a3637cc57dd41d969400039d",
+      "bytes": 3835
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/config.json": {
+      "sha256": "32e0dc2dc6d654f67e4f27ee669eb950e79c51f18f9da6e073fbcbb6d549cf2a",
+      "bytes": 896
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/contact-rays.py": {
+      "sha256": "37f7cd0e119fedde8f2d36a92e1fd609b750027db402858c63bd7ec483bd0d4f",
+      "bytes": 2777
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/DECISIONS.md": {
+      "sha256": "d8809282281c4d71aeaba863564ff82686c405880b53fd92fbb7116ab0825a9a",
+      "bytes": 4296
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-config.json": {
+      "sha256": "415cdd4312cb5050872d62e29f8ec696cda3c5598aabe6028aea28769173aedf",
+      "bytes": 537
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-native-config.json": {
+      "sha256": "3cdb7c6e8db5e68d9ed4547f0a2377f726618d9b69b3dd072ea45e8b343b3fce",
+      "bytes": 2110
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-native.py": {
+      "sha256": "6f6fd9d8ec4543360f7e483282234e1c9de6a9bd9776dd2124cf5ea23828ce16",
+      "bytes": 13689
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-terrain-config.json": {
+      "sha256": "88e612ac7b830a8b885bd262581b32d31b076279252ed72cd4d3793a681841a4",
+      "bytes": 11530
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/DriftwoodCove_ShorelineCove.blend": {
+      "sha256": "a936cbff06ae3ea2e8a3a94e293503f91f2f1c62b5101efd159b9d1ebdfd35ce",
+      "bytes": 312869774
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/export-manifest.json": {
+      "sha256": "aebd0442a19b1c444269ac068d2f4ff6933c0e8c8851c6cf103da74762ddb475",
+      "bytes": 10541
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/export.py": {
+      "sha256": "ce01bb21026acd27c70cbe64e43cef6824b2eb468f2910aa804bf9cf4712131c",
+      "bytes": 3544
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/field-proposal.json": {
+      "sha256": "0fa30216a4838e9f5171ec606b8c721ab5fc5b8d99619e52ef7b65a091081b49",
+      "bytes": 2333
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/geometry-review.json": {
+      "sha256": "3616757dcbccf259284fc74a18a552f26af34b6828b47ed3e2f8cde384559723",
+      "bytes": 4350
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/geometry-review.py": {
+      "sha256": "a41547935210a304cc4231cb0a1696a15c889e9286df376a4c0b357304e792f3",
+      "bytes": 2961
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/inspect-source.py": {
+      "sha256": "8b06a9d0c89fc9234c054835688492c3f7d86aa57286a876964b1397689c9f91",
+      "bytes": 3511
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/manifest.json": {
+      "sha256": "9c1c196d6bd899d973582c66811b2ff72edc12ec2619dcb61294395f30d6083a",
+      "bytes": 7498
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/material-inspection-v2.json": {
+      "sha256": "87eecf05b4d17a1a21df8d40bb86c0ef948f50331167dd61a400c32c89c75167",
+      "bytes": 27489
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/material-inspection.json": {
+      "sha256": "63680eb1987071317bf2679a02f6293d9947409058bc242ed58215631ed6fc11",
+      "bytes": 26772
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/material-prepared-v2.json": {
+      "sha256": "87d1caa006646aa811e91cff214d1bede10855ca30e155cc8519f74647576759",
+      "bytes": 3636
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/material-prepared.json": {
+      "sha256": "c2e22b8ec77fe7a10b7ea692191186769c9b13ae8473873362e9532c0d056d22",
+      "bytes": 2919
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/native-config.json": {
+      "sha256": "f40c98e2099885977e966a77c1b2ce060e31c6a0c3d5f6a5e6f79e3651d68883",
+      "bytes": 781
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/native-expectations.json": {
+      "sha256": "275e2a21403bc6d40d8162b4596569bc67aa215fb748f551daa50eea47b0fe06",
+      "bytes": 38913011
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/native-pilot.py": {
+      "sha256": "65d8a1e57b60af4b6b8cfd10661578219154170c2ee0eec9b1da4c10ad441f10",
+      "bytes": 12345
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/prepare-depth.py": {
+      "sha256": "5947602374d5ab493c405636f730f0c789156643dc0e4447db4af2d03c123df0",
+      "bytes": 4001
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/prepared.json": {
+      "sha256": "579f94e67b9a5b9dcbf6667cbc620538b6a2f0b5a044f206122249436691c764",
+      "bytes": 760
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/profiles.json": {
+      "sha256": "69867aa5e619cc9ee82b029cf1d6b49308bc680360fd9eb2e320e8dcacab449b",
+      "bytes": 73004
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/proposal-review.json": {
+      "sha256": "b95426062fbd80c473d688597434ba4e2e748959d1ddc21825187137beac242c",
+      "bytes": 5043
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/record-review.py": {
+      "sha256": "62017068cdca11e84e2377671cd5547d5c2f6c695cfbe463358c9f320e182dec",
+      "bytes": 7022
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/scope-roots.py": {
+      "sha256": "5671738827d5eaba816ce1584c3f86fc136c0987ac4926c7220a200f97589ee6",
+      "bytes": 3001
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/shore-field.py": {
+      "sha256": "b070272069e579ac43ccbacd69aab1a0d9ecbae301d2753ac53e80022d3597a2",
+      "bytes": 1794
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/shore-material-v2.py": {
+      "sha256": "28d960af39158da3dad7574a34ff561ed8d0350d86c19fac0e4520e22550945b",
+      "bytes": 11851
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/shore-material.py": {
+      "sha256": "fb864182a285810709b9b66037119f82de472e8f6080af6f86a1e6644c688a10",
+      "bytes": 11049
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/shore-radius-fit-v2.json": {
+      "sha256": "3277037ac985915dffc86295bb6cf68f70593c4f51e76628397413a91a95036f",
+      "bytes": 665
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/shore-radius-fit.json": {
+      "sha256": "2381c7af84471c1b56085be46d408cd362c3a2a3823e0a6af34ee95e73a111e8",
+      "bytes": 493
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_EntranceArch.npz": {
+      "sha256": "3922d9962125eea6bc483345b5e34a01aadecc7616b87fbe26dd18875fa7b822",
+      "bytes": 4351506
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_LagoonFloor.fbx": {
+      "sha256": "3cc3619e89a4149008b107866f6801c27dbe743827727c712b9db40767f6b09a",
+      "bytes": 1921164
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_LagoonFloor.npz": {
+      "sha256": "7ce9b833611cfbc06d350ce9ceff1256f9ca717cb798f9681036353d7f9cf7f0",
+      "bytes": 458621
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_00.fbx": {
+      "sha256": "f4c25f6e494c75e40bd1d1b11536c4171ae344e930b0cd335515f55b08f5918f",
+      "bytes": 5041932
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_00.npz": {
+      "sha256": "6d00b63736742be063d8fa4a76ef5a63998ed844c6d99f9b38e18c1a1505eca4",
+      "bytes": 1247704
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_01.fbx": {
+      "sha256": "70ddb793e2784eb8e9d164866260e6ec19c0d963dbebf5e3fb8fc123bdb8384c",
+      "bytes": 4896972
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_01.npz": {
+      "sha256": "a916c4c3c58292b7c70fdcb77b6dd8fd2356fc286a2f11c639bdb93ce6b25dc7",
+      "bytes": 1213787
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_02.fbx": {
+      "sha256": "3dd49d6e7c2c0dbdcb833e29258ee96c2750c6d41914da9bcb360b69fc951b7d",
+      "bytes": 4697500
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_02.npz": {
+      "sha256": "57664191ce82c7b77ca6cec06891491d60df6e97e2387f4a88a17ced8369f709",
+      "bytes": 1208506
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_03.fbx": {
+      "sha256": "212440c7b685ebab2da40a1191e77679d7770e6124d5a340d53465fb80a34888",
+      "bytes": 4805580
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_03.npz": {
+      "sha256": "c4f54b8578202ffb8e10d99271ed72b1436b2c4dcfb6dd06484f6c8c12c2b086",
+      "bytes": 1182455
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_04.fbx": {
+      "sha256": "87dd141338a059a321932de312523a61cb4795f0a557d18e94cc255f2b9ee697",
+      "bytes": 5244300
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_04.npz": {
+      "sha256": "da3cd19d6888604a50ab023b29dc260a79f53052198f73b0bb9d7ec8e95d03cf",
+      "bytes": 1186901
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_05.fbx": {
+      "sha256": "98d98fa14dee7f1b3f96fdf42d0e6c6e4bff5e601c2fa2d6309713a96e47cfc4",
+      "bytes": 5249900
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_05.npz": {
+      "sha256": "625068999113bfe1bca3366612ea7c2cce0b53ecbf666a983f5e9c4a436190da",
+      "bytes": 1202575
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_06.fbx": {
+      "sha256": "5770e0c6c1d8207b950af87cb2e90bce02917a3643d132fba9489bffebf1be0f",
+      "bytes": 14023756
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_06.npz": {
+      "sha256": "a3c6d1e2e3f66631a8ce4f091073adfe5fdd0f28781c9602ecb92b137bd4c881",
+      "bytes": 3384276
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_07.fbx": {
+      "sha256": "ee0d88d84acba4e1487973c70ecc89de8eded58097e1f25cb78df4acee211a2a",
+      "bytes": 16950444
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_07.npz": {
+      "sha256": "5c4c5faaa0aedfd3fbe3ce21a93cd780587a89a93a16475b1a6766937333e51f",
+      "bytes": 4006958
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_08.npz": {
+      "sha256": "3c334ea2ef6a3fd167b21f2d145aeea1e25c12a9fe74a2fa54c3aa0a545edb3b",
+      "bytes": 4120430
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_09.fbx": {
+      "sha256": "df2c0e922131306517bddec6fda95ccc91e60b4ec8a167908375b7158b9600f0",
+      "bytes": 16911052
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_09.npz": {
+      "sha256": "c250309746955d6f794d46d65104d2d6677a41a06fc41558ebe47ed512712c4d",
+      "bytes": 4116066
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_10.fbx": {
+      "sha256": "90a3bf76de25b014add17a228271010350f9012d305157463d96e03e4bfae310",
+      "bytes": 5465660
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_10.npz": {
+      "sha256": "f10b4d5cf14671db3289025dc4c643a85d9e63bd4c9c3a2c631eb6bd3d0ade7b",
+      "bytes": 1210053
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_11.fbx": {
+      "sha256": "d3b26955c8e31d3f71408579eb7c443dae827f4572616516be42392488d82bee",
+      "bytes": 5428668
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_11.npz": {
+      "sha256": "1076e9a51373b8e510a8b611605e1961d4d18fbb28881f716e1dec1e66de57e2",
+      "bytes": 1209113
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_12.fbx": {
+      "sha256": "19e0ade00001263651809dd2759697731b00ec96fa5d7b91d261c4f41c672307",
+      "bytes": 4993372
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_12.npz": {
+      "sha256": "d3d35ff242053aea7a7c3b8a6fe5722d1b2b337c03735a0fa22ff5ffb1a8fbe2",
+      "bytes": 1184329
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_13.fbx": {
+      "sha256": "eb853c5b82a9ae200585810819975e629b3059ffdd062e424c3bfcc07a512c56",
+      "bytes": 4794284
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_13.npz": {
+      "sha256": "deb0e592e097eab48e1f300a8e45118d06af7bf2d3e816b8c0a5aef3ab888634",
+      "bytes": 1204737
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_14.fbx": {
+      "sha256": "d190e83c9b3ddaf5e3ea7fe2b35101c3fd67bca95950a3ea8a6b8fed5e83db83",
+      "bytes": 4944332
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_14.npz": {
+      "sha256": "c17475682351573c011ffac5aea45c2f5354820315d35d6f1080d95314ede664",
+      "bytes": 1203068
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_15.fbx": {
+      "sha256": "5b0af21ccb01e2daf9dc0ea28c952803cf114b59c12761568fbcc781a0467170",
+      "bytes": 5099788
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/SM_Island02_Sector_15.npz": {
+      "sha256": "cb2a8fbc4ddd7c18931e616232c42154c559ab20d31f06f9a158a1ad237f25e5",
+      "bytes": 1243626
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/source-before.json": {
+      "sha256": "9340c93ae271e5c68966905ee704c76f6406c77bca4fe7b207521d930cd5a76d",
+      "bytes": 1406669
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/source-contact-rays.json": {
+      "sha256": "a982a15583ae872953261dc4c034a7ba94f43324ea8c672570cf38a015931251",
+      "bytes": 183747
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/source-inspection.json": {
+      "sha256": "12d0ae58c2c2b1445856af76b0a443e6f5c47340066d20ee8462a6a1a387ea60",
+      "bytes": 37035
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/source-readback.json": {
+      "sha256": "9064d534ba9f240caad040d0f2d94d302b6d8c453677ff2fc6c43a666190433f",
+      "bytes": 1406669
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/source-scope-root-review.json": {
+      "sha256": "c77028357c6021adfc70ca0f826890e7584f10747e184d38fe4fbae7dc491519",
+      "bytes": 177684
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/submerged-role-boundaries.json": {
+      "sha256": "0666ceeddbe0a9ab9f423bc34a7aef2992347ddf60f5b7602380c52db0fce35b",
+      "bytes": 2143
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/visual-review.json": {
+      "sha256": "3b287de3fa8fcbc9b89372d6f702a8c19179f022a6ccb017a078f15a66f82cf0",
+      "bytes": 16707
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/manifest.json": {
+      "sha256": "9455ca4a09891d195e5f18c44ea31422894e42ae33c524982d1c9a734c9cafa4",
+      "bytes": 3204
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/native-expectations.json": {
+      "sha256": "96e16d6a8cc30da5ed403d395c0fb477c6aac1ad0f5c4dd3eabdd4e14b44cf30",
+      "bytes": 51229074
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_EntranceArch.npz": {
+      "sha256": "7ca775c1810d8dbd77eb8662b8d05f839158142f0ae0724d5206358976ad2cfb",
+      "bytes": 3405310
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_LagoonFloor.npz": {
+      "sha256": "39ae3a242ecd6f4c7343526f584e77bdef1274d5630b96a7afcd2413ad48e5f5",
+      "bytes": 365068
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_Sector_00.npz": {
+      "sha256": "4110a653fe350759c9be997306b65964e3cc8da40102e678632ad15e4950d6ff",
+      "bytes": 990575
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_Sector_01.npz": {
+      "sha256": "020f676d5a4e5d922787ab328e6ec83f1c696223058d109958bda4f2b1f8cc80",
+      "bytes": 966851
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_Sector_02.npz": {
+      "sha256": "658aa5e47e2467c887003a206c1f8539979edd36795556cbc9ad0612b482da6c",
+      "bytes": 963726
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_Sector_03.npz": {
+      "sha256": "3096dddf1865e349a48b8daa18dfa68eb21e7c599555220b64f37af7a0236bef",
+      "bytes": 939736
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_Sector_04.npz": {
+      "sha256": "9a30146260cefca46509f9d9a56a4ac3039cd67cbc54043315f485b6085c78b0",
+      "bytes": 941893
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_Sector_05.npz": {
+      "sha256": "8805e0f176ae2578820e13265bf8c12ade35cb8b9c16292b81de2fd3a0e2d46d",
+      "bytes": 958070
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_Sector_06.npz": {
+      "sha256": "86cca25a0b99a9d9150c48e32b1e62cf3b4e70c807d16924b316d0f139340683",
+      "bytes": 2737489
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_Sector_07.npz": {
+      "sha256": "4d90c575aaa0a739d598513db93cf8afa856f523b105ae3fac3a2e8a9557980b",
+      "bytes": 3224034
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_Sector_08.npz": {
+      "sha256": "4bbd33291de0752ec858c74bc6c6b75339f33dea680d3b1666c3b8e1cb1300f9",
+      "bytes": 3310732
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_Sector_09.npz": {
+      "sha256": "bd3cbcdeae0f096cd6d6e382e828068abb5df26a2e285bea9579a0d1ce3f5e98",
+      "bytes": 3305157
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_Sector_10.npz": {
+      "sha256": "951addb8f128caf202629f93103c47a7eabaaebed96eddc6307c942bb0cd8a82",
+      "bytes": 968133
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_Sector_11.npz": {
+      "sha256": "32f58f54109b75b695c6450aee3d48ba01980dd7a4018ee627e9d9468106ca20",
+      "bytes": 966218
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_Sector_12.npz": {
+      "sha256": "b656c70f303a9f7fab828c8237776aea86089197b410c523ada170da6605c31a",
+      "bytes": 943373
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_Sector_13.npz": {
+      "sha256": "2c98366c52d9619a73a9c14f472f67cfa0c57393264c93fe8105895d4f911cb0",
+      "bytes": 965800
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_Sector_14.npz": {
+      "sha256": "7eb971af8c882d26091c0d73dce65b1aeeb96d6deecf9f73fe59d4672e467984",
+      "bytes": 968444
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-inputs/SM_Island02_Sector_15.npz": {
+      "sha256": "de52d897e32bd04650e7123367207985f38e6c18faafb4932a00ba1c0cb717c1",
+      "bytes": 995929
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-optics/authoring-config.json": {
+      "sha256": "415cdd4312cb5050872d62e29f8ec696cda3c5598aabe6028aea28769173aedf",
+      "bytes": 537
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-optics/depth.npz": {
+      "sha256": "d1a7a24102d86ac5c88d29323431935c3e21d33e5d4e3ad0c445a1385e3de21a",
+      "bytes": 3273981
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-optics/manifest.json": {
+      "sha256": "aff6100ac9655c7595922c9bec714f776717101082ad79b64cbb88fce8e5f66f",
+      "bytes": 4331
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/depth-optics/T_Island02_Bathymetry.png": {
+      "sha256": "11e2166d5a7db2daff71453e431d652f3ab965446f50d58729d2f117064271be",
+      "bytes": 57530
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_EntranceArch.npz": {
+      "sha256": "68c5d9cdb20180753725cfb5d94fc1db0b5aae9cb8caf5a655f683381042301c",
+      "bytes": 1451241
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_LagoonFloor.npz": {
+      "sha256": "9d4f8c39b33997935cd77dca45a59a1652ed47aa8854fe26b2c4462d8437f179",
+      "bytes": 126685
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_Sector_00.npz": {
+      "sha256": "b4f295ca8335f50eada01ce7c46817c89d67ab502880c2a90708bb7bcd6a6d27",
+      "bytes": 628249
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_Sector_01.npz": {
+      "sha256": "03e5a25b2d2fa18b7f8f06cedcd1ad9fd02e497ebe649229a25763ef024dd0d7",
+      "bytes": 696946
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_Sector_02.npz": {
+      "sha256": "d9488cf4ed80c7ebe8ef846a18476242b6fe098a428b17f36c7fb834417fe4a1",
+      "bytes": 803150
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_Sector_03.npz": {
+      "sha256": "1323b3ad502bb4f24d3412b0cf44316669a06eeb56dfa01805ec9d753870fc4f",
+      "bytes": 772403
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_Sector_04.npz": {
+      "sha256": "e0614ff75882438f3b903d60b6d2d6b10908eb56181129c76d6e07213c0ddb13",
+      "bytes": 730855
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_Sector_05.npz": {
+      "sha256": "5ac8baad4cd84f47773b7eba3eaf68191083731337a4b112cf26217b52df9d9a",
+      "bytes": 626851
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_Sector_06.npz": {
+      "sha256": "1fff3f419d28841f6e8e9efdc200369d65998e6b63a3832588fcf04a11971fd9",
+      "bytes": 1798782
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_Sector_07.npz": {
+      "sha256": "4ffaa596d251d8453f48c39eb1adc89f612f86d98f8ac2c8c391932b5451c65a",
+      "bytes": 1918304
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_Sector_08.npz": {
+      "sha256": "9401606ded3d8526c59cc7ddcbfb3fee823626fd3a1a5a68977100d483d669a6",
+      "bytes": 1823491
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_Sector_09.npz": {
+      "sha256": "e6c79c70d615a5a812b8a611cc307b908257cad471aaed0361ee1bb6998b54d1",
+      "bytes": 1691499
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_Sector_10.npz": {
+      "sha256": "9dd96d0d3a9a155a003eb616af57fa6df9c47a19614477dbecae410cfd25d2ee",
+      "bytes": 497234
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_Sector_11.npz": {
+      "sha256": "3ce5a587edad8ec24e63c1917c957a514eb789e4e54aba73579e68fc7134f381",
+      "bytes": 535541
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_Sector_12.npz": {
+      "sha256": "688b7dee72f8eda0b665fcf7dcf903af53fd73c6edc19e1e74ac574e933629e0",
+      "bytes": 521249
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_Sector_13.npz": {
+      "sha256": "a3d0cad982a7cdea990976b97ecc7ee84a8c9e34ce5e82ab729fa241f9289401",
+      "bytes": 545169
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_Sector_14.npz": {
+      "sha256": "ac36bdce09dde2ae3994a9964a88f68fa673625b8688b38fac652c2709c5ec25",
+      "bytes": 567027
+    },
+    "artifacts/islands/island_02/shoreline-cove-v001/low-shore-inputs/SM_Island02_Sector_15.npz": {
+      "sha256": "474190bcb02705a481c1b7d2ea96a361b1d21f8943e8efda8043218a924f1ae2",
+      "bytes": 633915
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/Island02_ground.uasset": {
+      "sha256": "51a2729883037fcfebf20dedec5e08a3cef70f245608e6246a35863949231953",
+      "bytes": 63945
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/Island02_rock.uasset": {
+      "sha256": "b41a32cf1a303c794b9a58978ca493aca2cafb856d5d10f1c1d15acfa6443d79",
+      "bytes": 63911
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/Island02_sand.uasset": {
+      "sha256": "ded44b33160ad183aef3876312512b0caf62f355c2777011953512a835003251",
+      "bytes": 63911
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/Island02_seabed.uasset": {
+      "sha256": "b29777a30f32d046d69553f417e062752fe02bf7e911e1d32160542ff82396ba",
+      "bytes": 63945
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_LagoonFloor.uasset": {
+      "sha256": "8d4e85d9a8d5377228bb29befe2e8046b3bf98bbca13e324e21d40388e186a2d",
+      "bytes": 1231818
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_00.uasset": {
+      "sha256": "90e56bba1da2a578b55e43dc470be154c62bb425ee620e18e54d605212a1d15d",
+      "bytes": 2946729
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_01.uasset": {
+      "sha256": "0fac5e6eaada63cc4127846ef6dbc3901985e4d1dc50cb363d049386863fe685",
+      "bytes": 2830358
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_02.uasset": {
+      "sha256": "be5aac7adcdb435edffa6b49212b6e49c3a903a340564e61f97f8fbc8c5ab1c4",
+      "bytes": 2710989
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_03.uasset": {
+      "sha256": "b665846c224dc45dbbdd3bc0bd48687a8b8ee2d3f0c2bd542d744e1c6d7e380f",
+      "bytes": 2776231
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_04.uasset": {
+      "sha256": "e90af74841c7d26dfe1482f3f84e4427171b7d5471eb84e2264db4eb3c5c7820",
+      "bytes": 3031825
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_05.uasset": {
+      "sha256": "0657fbf0ff87c12943ff3382848b7d087d9dcb706d77a69d32ac0626aa9a7288",
+      "bytes": 3021260
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_06.uasset": {
+      "sha256": "0e87fd5967ca4a02e17b566cf907ee7b1cdd133e13eb589be487d3a4ae89c867",
+      "bytes": 8783705
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_07.uasset": {
+      "sha256": "dd6be33ab38f61552f9dbe5b2e8b46dd3a45973b0d3d8fde09d3300426eac774",
+      "bytes": 10623629
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_09.uasset": {
+      "sha256": "a11156fbd279014dbe6e6dda497030d8829c35056ed9431a095db36125ef41a6",
+      "bytes": 10653659
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_10.uasset": {
+      "sha256": "b2581216a464822eca1fb230bffa5914a7f0cba2672dbc90d47f738d998bbfd0",
+      "bytes": 3134684
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_11.uasset": {
+      "sha256": "3328019581e6c23a35e6d863a55c5df6eaf37bc3da117f51c40034bf4b1fcb67",
+      "bytes": 3129468
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_12.uasset": {
+      "sha256": "e08fcf19b5c248e1dbb5bc90cd07430dcf33a80d4a42834f1beda0503eedc0dd",
+      "bytes": 2855294
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_13.uasset": {
+      "sha256": "128e2f12b8ff74baf0fbdcfde2bad276f4dc9ba02cb7208265c7e8986a3bcd74",
+      "bytes": 2753312
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_14.uasset": {
+      "sha256": "5185585d80f5a08ee46cb83be7dd8d2305d2252564faa274479113add6166191",
+      "bytes": 2843822
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_15.uasset": {
+      "sha256": "a1718538da6c9ca6b2e3ed06b172ad5c46251d43c231eceb2806c8b549184275",
+      "bytes": 2965509
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCoveDepth_V1/MI_Island02_Water.uasset": {
+      "sha256": "4aa9319593f9c4ec08315ea9ccbc162160959dbe224884adaf3b671567b863e0",
+      "bytes": 12483
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCoveDepth_V1/M_Island02_Water.uasset": {
+      "sha256": "74c118909d561ac21e25fa0bff1f7da3ec50aa447af21cf5f74b1e29a1b10ce4",
+      "bytes": 77887
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCoveDepth_V1/T_Island02_Bathymetry.uasset": {
+      "sha256": "0c66aa1c305ffe2ae30aac3b551ad0cdd8883ad91979cbba628f0786b8b56cad",
+      "bytes": 69575
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V1/MI_Limestone.uasset": {
+      "sha256": "25054371003888e85fb48baa08d21c7db0d045d205800ce97865b7a040154b39",
+      "bytes": 9507
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V1/MI_Sediment.uasset": {
+      "sha256": "c7482ad442f9a86d6349e3a2834a733eec09d7635d3c5a11ad590bb2d88341f9",
+      "bytes": 21184
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V1/M_Limestone.uasset": {
+      "sha256": "1ef499c07c317afe18e8c6d45cdde86c17bd8a708b5eee0ec08f1b045d75eda2",
+      "bytes": 133518
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V1/M_Sediment.uasset": {
+      "sha256": "78a6873b22f9ec19363eaf5c9fb50d115ab8333eaf1bdc4018c879ae3ec0a0dc",
+      "bytes": 93432
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V2/MI_Limestone.uasset": {
+      "sha256": "711aac63b911a7be9d95636e2bd513bf219b15329964dfa192bdf332c88dce92",
+      "bytes": 9507
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V2/MI_Sediment.uasset": {
+      "sha256": "eeb3d2ba7f16fe4f5df32abc657bc6f625669fa25bf087cb021ecaa8bfdb79f5",
+      "bytes": 21184
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V2/M_Limestone.uasset": {
+      "sha256": "064e16430c31b909099507e3e7b3acc0421ab63244dada28880a1e56e252308a",
+      "bytes": 134221
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V2/M_Sediment.uasset": {
+      "sha256": "04b1ac69d68a09b735daf60449d2958c99fe7ec49f2547b480e7a1f7f3ae7fae",
+      "bytes": 94135
+    }
+  },
+  "raw": {
+    "files": 332,
+    "sha256": "f7fe15789731052a724f6dc97055eb81d2035c85ff0d24e815e24f1a5e1c49e3"
+  },
+  "baseline_packages_exact": 2671,
+  "private_new_packages": {
+    "SeaplaneVR/Islands/Island02/ShorelineCoveDepth_V1/MI_Island02_Water.uasset": "4aa9319593f9c4ec08315ea9ccbc162160959dbe224884adaf3b671567b863e0",
+    "SeaplaneVR/Islands/Island02/ShorelineCoveDepth_V1/M_Island02_Water.uasset": "74c118909d561ac21e25fa0bff1f7da3ec50aa447af21cf5f74b1e29a1b10ce4",
+    "SeaplaneVR/Islands/Island02/ShorelineCoveDepth_V1/T_Island02_Bathymetry.uasset": "0c66aa1c305ffe2ae30aac3b551ad0cdd8883ad91979cbba628f0786b8b56cad",
+    "SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V1/MI_Limestone.uasset": "25054371003888e85fb48baa08d21c7db0d045d205800ce97865b7a040154b39",
+    "SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V1/MI_Sediment.uasset": "c7482ad442f9a86d6349e3a2834a733eec09d7635d3c5a11ad590bb2d88341f9",
+    "SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V1/M_Limestone.uasset": "1ef499c07c317afe18e8c6d45cdde86c17bd8a708b5eee0ec08f1b045d75eda2",
+    "SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V1/M_Sediment.uasset": "78a6873b22f9ec19363eaf5c9fb50d115ab8333eaf1bdc4018c879ae3ec0a0dc",
+    "SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V2/MI_Limestone.uasset": "711aac63b911a7be9d95636e2bd513bf219b15329964dfa192bdf332c88dce92",
+    "SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V2/MI_Sediment.uasset": "eeb3d2ba7f16fe4f5df32abc657bc6f625669fa25bf087cb021ecaa8bfdb79f5",
+    "SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V2/M_Limestone.uasset": "064e16430c31b909099507e3e7b3acc0421ab63244dada28880a1e56e252308a",
+    "SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V2/M_Sediment.uasset": "04b1ac69d68a09b735daf60449d2958c99fe7ec49f2547b480e7a1f7f3ae7fae",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/Island02_ground.uasset": "51a2729883037fcfebf20dedec5e08a3cef70f245608e6246a35863949231953",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/Island02_rock.uasset": "b41a32cf1a303c794b9a58978ca493aca2cafb856d5d10f1c1d15acfa6443d79",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/Island02_sand.uasset": "ded44b33160ad183aef3876312512b0caf62f355c2777011953512a835003251",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/Island02_seabed.uasset": "b29777a30f32d046d69553f417e062752fe02bf7e911e1d32160542ff82396ba",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_LagoonFloor.uasset": "8d4e85d9a8d5377228bb29befe2e8046b3bf98bbca13e324e21d40388e186a2d",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_00.uasset": "90e56bba1da2a578b55e43dc470be154c62bb425ee620e18e54d605212a1d15d",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_01.uasset": "0fac5e6eaada63cc4127846ef6dbc3901985e4d1dc50cb363d049386863fe685",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_02.uasset": "be5aac7adcdb435edffa6b49212b6e49c3a903a340564e61f97f8fbc8c5ab1c4",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_03.uasset": "b665846c224dc45dbbdd3bc0bd48687a8b8ee2d3f0c2bd542d744e1c6d7e380f",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_04.uasset": "e90af74841c7d26dfe1482f3f84e4427171b7d5471eb84e2264db4eb3c5c7820",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_05.uasset": "0657fbf0ff87c12943ff3382848b7d087d9dcb706d77a69d32ac0626aa9a7288",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_06.uasset": "0e87fd5967ca4a02e17b566cf907ee7b1cdd133e13eb589be487d3a4ae89c867",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_07.uasset": "dd6be33ab38f61552f9dbe5b2e8b46dd3a45973b0d3d8fde09d3300426eac774",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_09.uasset": "a11156fbd279014dbe6e6dda497030d8829c35056ed9431a095db36125ef41a6",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_10.uasset": "b2581216a464822eca1fb230bffa5914a7f0cba2672dbc90d47f738d998bbfd0",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_11.uasset": "3328019581e6c23a35e6d863a55c5df6eaf37bc3da117f51c40034bf4b1fcb67",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_12.uasset": "e08fcf19b5c248e1dbb5bc90cd07430dcf33a80d4a42834f1beda0503eedc0dd",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_13.uasset": "128e2f12b8ff74baf0fbdcfde2bad276f4dc9ba02cb7208265c7e8986a3bcd74",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_14.uasset": "5185585d80f5a08ee46cb83be7dd8d2305d2252564faa274479113add6166191",
+    "SeaplaneVR/Islands/Island02/ShorelineCove_V1/SM_Island02_ShorelineCoveV1_Sector_15.uasset": "a1718538da6c9ca6b2e3ed06b172ad5c46251d43c231eceb2806c8b549184275"
+  },
+  "all822_approved_plants_retained": true,
+  "full_AAA_complete": false,
+  "new_package": false
+}

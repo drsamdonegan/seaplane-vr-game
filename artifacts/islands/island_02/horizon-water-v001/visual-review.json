@@ -1,0 +1,25 @@
+{
+  "result": "HORIZON_FILTER_ACCEPTED_FOR_BOUNDED_INTEGRATION",
+  "whole_goal_accepted": false,
+  "views": [
+    "offshore original/filtered",
+    "taxi original/filtered",
+    "shore original/filtered",
+    "home-2 warmed original/filtered"
+  ],
+  "motion": {
+    "original": "aaa115-original-motion-1",
+    "candidate": "aaa115-filtered-motion-1",
+    "actual_frames_each": 47,
+    "inspected_frames_each": [
+      0,
+      23,
+      46
+    ],
+    "finding": "Original distant dark dots persist through travel; filtered material removes them in sampled actual frames while nearby water detail and reflections remain."
+  },
+  "isolations": "Hide deep ocean and terrain, disable refraction, remove shore gradient: dots remain. Flat final normals and footprint-filtered final normals: dots absent. Exact GPU arithmetic cause not proven.",
+  "filter": "Only Custom17 final wave-normal detail fades with pixel world footprint 150 to 600 cm; physical waves, WPO, other graph nodes and texture bindings preserved.",
+  "cost": "Four 600-frame ABAB fixed-camera native mono captures: mean of GPU medians original11.51965ms versus filtered11.45235ms. No appreciable cost change; not VR acceptance.",
+  "excluded": "First filtered-home-1 capture had unsettled textures; superseded by warm home-2 pair. Motion evidence is sampled frames, not played flight or all-frame inspection."
+}

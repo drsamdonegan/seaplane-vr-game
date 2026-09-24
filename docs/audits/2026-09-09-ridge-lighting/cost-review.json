@@ -1,0 +1,35 @@
+{
+  "status": "ACCEPT_BOUNDED_GEOMETRY_COST",
+  "scope": "Only RearRidge,27164 original triangles across11 LOD0 sections with new lighting coordinates.",
+  "maximum_paired_GPU_increase_ms": 0.027149999999998897,
+  "draw_call_delta_range": [
+    0.0,
+    31.0
+  ],
+  "reason": "Native surface/winding/fullbasis/materialUV/color exact. This small bounded LOD0 exception retains original section boundaries and valid density; measured incremental mono cost is small. Beach has no added visible draws. No unrelated LOD removal or whole-scene PSVR2 acceptance.",
+  "minimum_native_density": 4.2004297223233005,
+  "allocation_scenario": {
+    "resolutions": [
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "one_coefficient_pair_full_mips_MiB": {
+      "8_byte_4x4_blocks": 14.666946411132812,
+      "16_byte_4x4_blocks": 29.333892822265625
+    }
+  },
+  "memory_limitations": "Unbaked scenario only; final atlases/other layers/VLM and headset residency remain unmeasured.",
+  "measurements": [
+    "gates/lightmap-allocation/ridge-lm-cost-beach-1-performance.json",
+    "gates/lightmap-allocation/ridge-lm-cost-aerial-1-performance.json"
+  ]
+}

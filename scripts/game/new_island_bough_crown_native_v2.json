@@ -1,0 +1,86 @@
+{
+  "feature_id": "island_02",
+  "source_recipe": "scripts/game/new_island_bough_crown_v1.json",
+  "export_folder": "export-1",
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V2",
+  "inspection_run": "aaa05-bough2-inspect-1",
+  "verification_run": "aaa05-bough2-import-1",
+  "expected_groups": 1,
+  "expected_instances": 17,
+  "review_close_distance_m": 8,
+  "review_views": [
+    "tree_close",
+    "tree_distance"
+  ],
+  "review_isolate_groups": true,
+  "lod_screen_sizes": [
+    1.0,
+    0.3,
+    0.1,
+    0.025
+  ],
+  "material_sources": {
+    "ClusterBark": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V1/M_Island02_ClusterBark",
+    "IndividualLeaves": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V1/M_Island02_IndividualLeaves",
+    "ClusterBranches": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V1/M_Island02_ClusterBranches",
+    "LeafClusters": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V1/M_Island02_LeafClusters"
+  },
+  "expected_map_sha256": "06228492149f979a86462e02fd55dab974677d1a8be6a1b9c0aea9484193e886",
+  "rollout": false,
+  "verdict": "UNASSIGNED_PREFERRED_PALETTE_NEEDS_MOTION_AND_NEAR_COST",
+  "notes": "Palette-only native variant of BoughCrown V1. Exact four source LODs and shared V1 atlas textures; leaf tint changes from [0.5,0.68,0.38] to [0.30,0.34,0.25]. Review against V1 on 17 original placements. Saved production scene restored after comparisons. Native palette recipe owns this material revision; Blender geometry source retains its initial preview palette. Native V2 source correspondence and six matched palette views passed; darker olive foliage is preferred, but coarse neighbouring trees still dominate. Exact memory and saved-map restoration passed. No motion or close cost trial yet.",
+  "runtime_review_config": "scripts/game/new_island_bough_crown_runtime_v2.json",
+  "selection_by_actor_label": true,
+  "include_all_lod_bounds": true,
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "expected_current_meshes": {
+    "SM_Veg_broadleaf_a_01": "/Game/SeaplaneVR/Island/CanopyNormals_V1/SM_Veg_broadleaf_a_01.SM_Veg_broadleaf_a_01"
+  },
+  "leaf_cluster_materials": {
+    "atlas_directory": "artifacts/islands/island_02/bough-crown-v001",
+    "atlas_size": [
+      4096,
+      4096
+    ],
+    "leaf_tint": [
+      0.3,
+      0.34,
+      0.25,
+      1
+    ],
+    "branch_tint": [
+      0.48,
+      0.42,
+      0.32,
+      1
+    ],
+    "roughness": 0.85,
+    "specular": 0.15,
+    "alpha_clip": 0.333,
+    "leaf_subsurface": 0.3,
+    "reuse_texture_directory": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V1",
+    "reuse_texture_hashes": {
+      "Base": "023458c763afacd9dbd7cccb73d533eea2315865c194d2b9dae37b5e0946aad4",
+      "Normal": "f640b8c5c944bec669c7480a7c1e280f05a85ef30f6af74895fdf74e78abf4f5"
+    }
+  },
+  "reuse_mesh_directory": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V1",
+  "runtime_baseline": {
+    "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V1/SM_Island02_Crown_A01.SM_Island02_Crown_A01",
+    "overrides": [
+      "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V1/M_Island02_ClusterBark.M_Island02_ClusterBark",
+      "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V1/M_Island02_IndividualLeaves.M_Island02_IndividualLeaves",
+      "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V1/M_Island02_ClusterBranches.M_Island02_ClusterBranches",
+      "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V1/M_Island02_LeafClusters.M_Island02_LeafClusters"
+    ],
+    "packages": {
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/BoughCrown_V1/M_Island02_ClusterBark.uasset": "a9897bc0e6d57c64258b0f8d0fd94cdd0800d056e0db74ed68d8f9d170b66496",
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/BoughCrown_V1/M_Island02_ClusterBranches.uasset": "c67cae3af2e691b6daffb1e3d305f0bc3eaf1525617b640ace85ba3ad32171c5",
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/BoughCrown_V1/M_Island02_IndividualLeaves.uasset": "7c1ddb74292ca10e1185a39335048f282916026b52fbf28dd47b05426fd337a2",
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/BoughCrown_V1/M_Island02_LeafClusters.uasset": "878b9be30e1ace890bb258a0ca810b9e832a334648e89aeb64ebd7555fbcee52",
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/BoughCrown_V1/SM_Island02_Crown_A01.uasset": "10fa49395c0f8bf32a637f2b0bd1d1a97a7ccc02687dc86bb6d725f54ac828ee",
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/BoughCrown_V1/T_Island02_LeafCluster_Base.uasset": "023458c763afacd9dbd7cccb73d533eea2315865c194d2b9dae37b5e0946aad4",
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/BoughCrown_V1/T_Island02_LeafCluster_Normal.uasset": "f640b8c5c944bec669c7480a7c1e280f05a85ef30f6af74895fdf74e78abf4f5"
+    }
+  }
+}

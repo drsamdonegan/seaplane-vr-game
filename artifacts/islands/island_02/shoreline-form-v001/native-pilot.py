@@ -1,0 +1,51 @@
+"""Inspect the exact saved shoreline and distinguish shading from physical form."""
+from pathlib import Path
+import json,gzip,copy,os,traceback,runpy
+H=Path(__file__).parent;KEY='_island02_shoreline_form1'
+def main(N,mode,run_id):
+ U=N.U;E=U.MaterialEditingLibrary;W=N.module('new_island_water_native');V=N.module('make_navigation_scene');O=N.module('assign_production_cockpit');P=N.module('probe_production_water');ed=U.get_editor_subsystem(U.UnrealEditorSubsystem);level=U.get_editor_subsystem(U.LevelEditorSubsystem)
+ observe=lambda:O.observe(U,V);proof=json.loads((H/'baseline.json').read_text())['saved'];content=N.ROOT/'unreal/SeaplaneVR/Content';s=getattr(U,KEY,None)
+ owners=[json.loads(p.read_text(encoding='utf-8-sig')) for p in (N.ROOT/'gates/mcp').glob('aaa51-shoreline-form-*/editor-process.json')];assert sum(o['pid']==os.getpid() for o in owners)==1
+ if mode in ('MOTION_STATUS','MOTION_CANCEL'):
+  assert s and s.get('motion',{}).get('run_id')==run_id
+  if mode.endswith('CANCEL') and s['motion']['active']:s['motion']['finish']('Explicit cancellation')
+  return json.dumps(s['motion']['record'])
+ assert not s or not s.get('motion',{}).get('active')
+ out=Path('D:/SeaplaneVR-Authoring/new-island/art-native')/run_id;out.mkdir(exist_ok=False);(out/'executed-helper.py').write_bytes(Path(__file__).read_bytes());r=dict(result='FAIL',pid=os.getpid(),mode=mode,whole_goal_accepted=False)
+ def verify():
+  N.clean_world(False);V.C.equal(observe(),s['after'],'Declared shoreline diagnostic state only')
+  assert N.sha(content/'SeaplaneVR/Maps/L_IslandJourney_V1.umap')==s.get('saved_map_sha',proof['map_sha256']);assert N.sha(content/'SeaplaneVR/Maps/L_IslandJourney_V1_BuiltData.uasset')==proof['built_data_sha256']
+  for a,b in [('parent','signature'),('sky_parent','sky_signature'),('beach_parent','beach_signature')]:assert W.graph_proof(N,U.load_asset(proof[a]))[0]==proof[b]
+ try:
+  if mode=='INSPECT':
+   assert not s;N.clean_world();world=observe();V.C.equal(world,json.loads(gzip.decompress((H/'world-baseline.json.gz').read_bytes())),'Exact saved AAA50 world')
+   s=dict(pid=os.getpid(),before=world,after=copy.deepcopy(world),camera=ed.get_level_viewport_camera_info(),game=level.editor_get_game_view(),view_mode=U.AutomationLibrary.get_editor_active_viewport_view_mode(),selected='Original');setattr(U,KEY,s)
+   water=U.find_object(None,W.recipe()['component']);assert water.get_material(0).get_path_name()==proof['material'];s['water']=water.get_path_name()
+   terrain=next((ak,ck,c) for ak,a in world['actors'].items() if a['label']=='Island02_Continuous69_Diagnostic' for ck,c in a['components'].items() if c.get('mesh'));s['terrain']=terrain[1]
+   material=U.load_asset(proof['parent']);sig,graph=W.graph_proof(N,material)
+   textures={n.get_name():n.get_editor_property('texture').get_path_name() for n in E.get_material_expressions(material) if isinstance(n,(U.MaterialExpressionTextureObject,U.MaterialExpressionTextureSample)) and n.get_editor_property('texture')}
+   verify();(H/'world-before.json.gz').write_bytes(gzip.compress(json.dumps(world).encode(),mtime=0));N.write(H/'inspection.json',dict(result='SHORELINE_FORM_INSPECTED',pid=os.getpid(),actors=593,terrain=terrain,water=s['water'],graph=graph,texture_bindings=textures,view_mode=str(s['view_mode'])));r.update(result='SHORELINE_FORM_INSPECTED',actors=593,terrain=terrain[1],water=s['water'],texture_bindings=textures)
+  elif mode=='RECOVER_SAVE_RECEIPT':
+   assert s and not s.get('saved');N.clean_world();V.C.equal(observe(),s['after'],'Reviewed scene after successful map save');mapfile=content/'SeaplaneVR/Maps/L_IslandJourney_V1.umap';assert N.sha(mapfile)=='e65a4c147603b9ea5521c0c92f543134fdda2fc3db15637c4c98d68ff1e753ed';assert N.sha(H/'JourneyBeforeShorelineForm.umap.rollback')==proof['map_sha256'];assert N.sha(content/'SeaplaneVR/Maps/L_IslandJourney_V1_BuiltData.uasset')==proof['built_data_sha256'];runpy.run_path(str(H/'candidate-native.py'))['scope'](N,s,H,observe());source=json.loads((H/'source-manifest.json').read_text());water=json.loads((H/'water-manifest.json').read_text());saved=copy.deepcopy(proof);saved.pop('save_pid',None);packages={p.relative_to(content).as_posix():N.sha(p) for p in (content/'SeaplaneVR/Islands/Island02/ShorelineForm_V1Trial').glob('*.uasset')};assert len(packages)==9
+   saved.update(result='SHORELINE_FORM1_SAVED_REOPEN_REQUIRED',pid=os.getpid(),mode=mode,map_sha256=N.sha(mapfile),prior_map_sha256=proof['map_sha256'],source_file=source['source'],source_sha256=source['sha256'],material=water['material'],parent=water['parent'],signature=water['graph_signature'],terrain_mesh_bindings=1,water_material_bindings=1,stone_heights_changed=693,new_packages=packages,unassigned_fbx_placeholder_materials=['Island02_beach_contact','Island02_ground','Island02_rock','Island02_sand','Island02_seabed'],receipt_recovery='Map save succeeded; post-save inventory assertion expected4assets but FBX importer also created5unused placeholder materials. Correct original defaults remain on candidate. No repeat save or scope relaxation.');s.update(saved=True,saved_map_sha=saved['map_sha256']);verify();N.write(H/'saved-candidate.json',saved);(H/'world-candidate.json.gz').write_bytes(gzip.compress(json.dumps(observe()).encode(),mtime=0));r.update(result=saved['result'],map_sha256=saved['map_sha256'],new_packages=len(packages),recovery=saved['receipt_recovery'])
+  elif mode=='LOAD_SAVED':
+   assert not s;N.clean_world();saved=json.loads((H/'saved-candidate.json').read_text());assert saved['pid']!=os.getpid();world=observe();V.C.equal(world,json.loads(gzip.decompress((H/'world-candidate.json.gz').read_bytes())),'Saved ShorelineForm01 world');g=json.loads((H/'group.json').read_text());s=dict(pid=os.getpid(),before=json.loads(gzip.decompress((H/'world-before.json.gz').read_bytes())),after=world,group=g,terrain=g['component'],selected='ShorelineForm01',saved=True,saved_map_sha=saved['map_sha256'],camera=ed.get_level_viewport_camera_info(),game=level.editor_get_game_view(),view_mode=U.AutomationLibrary.get_editor_active_viewport_view_mode());setattr(U,KEY,s);verify()
+   for path,digest in saved['new_packages'].items():assert N.sha(content/path)==digest,path
+   runpy.run_path(str(H/'candidate-native.py'))['scope'](N,s,H,world);r.update(saved,result='SHORELINE_FORM1_FRESH_EDITOR_VERIFIED',pid=os.getpid(),save_pid=saved['pid'],mode=mode);N.write(H/'saved-manifest.json',r)
+  else:
+   assert s and s['pid']==os.getpid();verify()
+   if mode=='MOTION_START':return runpy.run_path(str(H/'motion.py'))['start'](N,s,out,run_id,observe)
+   elif mode=='COLLISION_PROOF':r.update(runpy.run_path(str(H/'collision-proof.py'))['run'](N,s,H,observe));verify()
+   elif mode=='SAVE':
+    assert s['selected']=='ShorelineForm01' and not s.get('saved');assert json.loads((H/'visual-review.json').read_text())['decision']=='retain_working_revision';assert json.loads((H/'collision-proof.json').read_text())['result']=='SHORELINE_FORM1_COLLISION_PASS';runpy.run_path(str(H/'candidate-native.py'))['scope'](N,s,H,observe());mapfile=content/'SeaplaneVR/Maps/L_IslandJourney_V1.umap';backup=H/'JourneyBeforeShorelineForm.umap.rollback';assert not backup.exists();backup.write_bytes(mapfile.read_bytes());assert N.sha(backup)==proof['map_sha256'];assert level.save_current_level();N.clean_world();source=json.loads((H/'source-manifest.json').read_text());water=json.loads((H/'water-manifest.json').read_text());saved=copy.deepcopy(proof);saved.pop('save_pid',None);saved.update(result='SHORELINE_FORM1_SAVED_REOPEN_REQUIRED',pid=os.getpid(),mode=mode,map_sha256=N.sha(mapfile),prior_map_sha256=proof['map_sha256'],source_file=source['source'],source_sha256=source['sha256'],material=water['material'],parent=water['parent'],signature=water['graph_signature'],terrain_mesh_bindings=1,water_material_bindings=1,stone_heights_changed=693,new_packages={p.relative_to(content).as_posix():N.sha(p) for p in (content/'SeaplaneVR/Islands/Island02/ShorelineForm_V1Trial').glob('*.uasset')});assert len(saved['new_packages'])==9;s.update(saved=True,saved_map_sha=saved['map_sha256']);verify();N.write(H/'saved-candidate.json',saved);(H/'world-candidate.json.gz').write_bytes(gzip.compress(json.dumps(observe()).encode(),mtime=0));r.update({k:v for k,v in saved.items() if k not in ('tree_derivatives','new_packages')})
+   elif mode in ('UNLIT','LIT','WIREFRAME'):
+    value={'UNLIT':U.ViewModeIndex.VMI_UNLIT,'LIT':s['view_mode'],'WIREFRAME':U.ViewModeIndex.VMI_WIREFRAME}[mode];U.AutomationLibrary.set_editor_active_viewport_view_mode(value);r.update(result='DIAGNOSTIC_VIEW_MODE',view_mode=str(U.AutomationLibrary.get_editor_active_viewport_view_mode()))
+   elif mode.startswith('VIEW_'):
+    views=json.loads((N.ROOT/'scripts/game/new_island_art_views.json').read_text())['views'];views.update(shore_close=dict(position=[15,228,1.7],target=[20,222,0]),shore_float=dict(position=[20,209,1.4],target=[18,230,2.5]),shore_profile=dict(position=[25,219,1.1],target=[20,224,.3]),shelf_detail=dict(position=[4,217,2.2],target=[18,226,-.6]));name={'VIEW_CLOSE':'shore_close','VIEW_FLOAT':'shore_float','VIEW_BEACH':'beach_to_water','VIEW_OVERHEAD':'lagoon_overhead','VIEW_PROFILE':'shore_profile','VIEW_SHELF':'shelf_detail'}[mode];p=json.loads((H.with_name('massing-v035')/'runtime-config.json').read_text());p['review_cameras_local_m']=views;r.update(N.capture_view(p,out,name));r['view_mode']=str(U.AutomationLibrary.get_editor_active_viewport_view_mode())
+   elif mode in ('INSPECT_TRANSFER','IMPORT','DUMP_CANDIDATE','DUMP_COLORS','PREPARE_WATER','APPLY','RESTORE','SCOPE_PROOF'):
+    r.update(runpy.run_path(str(H/'candidate-native.py'))['run'](N,s,H,mode,out,observe,verify))
+   elif mode=='CLOSE':
+    assert s['selected']=='Original' or s.get('saved');U.AutomationLibrary.set_editor_active_viewport_view_mode(s['view_mode']);N.clean_world();verify();ed.set_level_viewport_camera_info(*s['camera']);level.editor_set_game_view(s['game']);r['result']='SHORELINE_FORM_CLOSED';N.write(out/'result.json',r);U.SystemLibrary.execute_console_command(ed.get_editor_world(),'QUIT_EDITOR');return json.dumps(r)
+   else:raise ValueError(mode)
+  N.write(out/'result.json',r);return json.dumps(r)
+ except Exception:r['error']=traceback.format_exc();N.write(out/'result.json',r);raise

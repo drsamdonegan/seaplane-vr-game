@@ -1,0 +1,50 @@
+{
+  "result": "LOCAL_ENGINE_LIGHTING_PATH_INSPECTED",
+  "files": {
+    "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Shaders\\Private\\BRDF.ush": {
+      "sha256": "dcab37441ec1d60414f26730eeced4334a318a74023f4a40ec4d02e197361893",
+      "relevant_lines": [
+        403,
+        409,
+        622,
+        630
+      ]
+    },
+    "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Shaders\\Private\\BasePassPixelShader.usf": {
+      "sha256": "52f4a945608cad8ba0ebc90e414072c49474546041695ec0eae3ad7a23dc7448",
+      "relevant_lines": [
+        1408,
+        1474,
+        1480,
+        1496
+      ]
+    },
+    "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Engine\\Classes\\Components\\LightComponent.h": {
+      "sha256": "29222ef3b3afedef5c3b07db0c7375179172e3c5c9698ff75db778b1e6bad815",
+      "relevant_lines": [
+        90,
+        357
+      ]
+    },
+    "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Engine\\Classes\\Components\\LightComponentBase.h": {
+      "sha256": "144609a6c0e5a066123dae7d88db71a0c52d046b2a715c8375a4c2af7398a069",
+      "relevant_lines": [
+        74
+      ]
+    },
+    "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Engine\\Classes\\Components\\DirectionalLightComponent.h": {
+      "sha256": "bfe93947077d59b085e69c8205521d268bf9b1f535d50bc5ff758294aa11e23f",
+      "relevant_lines": [
+        138,
+        299
+      ]
+    }
+  },
+  "facts": [
+    "Current material uses surface per pixel translucent lighting.",
+    "BasePassPixelShader forward-translucency branch calls GetForwardDirectLightingSplit and adds its SpecularLighting.",
+    "BRDF F_Schlick multiplies grazing Fresnel by saturate(50*SpecularColor.g); SpecularColor zero yields zero direct Fresnel at every angle.",
+    "Current saved material graph suppresses built-in specular under local lagoon and entrance masks."
+  ],
+  "limits": "This source read identifies a suppression mechanism, not its visual importance at any camera. Live light properties and sun-facing comparison are required before an art change."
+}

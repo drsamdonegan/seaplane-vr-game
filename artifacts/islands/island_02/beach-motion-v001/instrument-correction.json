@@ -1,0 +1,9 @@
+{
+  "result": "PER_FRAME_CAMERA_PROOF_USES_NATIVE_CSV",
+  "initial_check": "Every printed camera-call log frame tag must advance by exactly one.",
+  "finding": "Main-run printed log tags have121 non-unit deltas (0,2,3) despite every one of720 distinct actual camera poses occupying exactly one adjacent CSV render row. Full camera-command strings and order still match. First155 and last874 tags agree with the scheduled endpoints.",
+  "replacement_check": "Require exact750-row actual camera sequence: five initial held rows, poses0..719 each once,25 final held rows. Retain all original log tags and command-order checks. Require all922 movie indices0..921 without gaps and matching final engine-frame count.",
+  "limits": "Cause of log-tag discrepancies is not attributed. Tags are not treated as a reliable per-pose frame clock. PNGs have no embedded camera metadata; mapping relies on validated sequence and native deferred-command ordering.",
+  "runtime_rerun": false,
+  "tolerances_changed": false
+}

@@ -1,0 +1,97 @@
+{
+  "result": "PACKAGED_CAMERA_MOTION_VERIFIED",
+  "sequences": [
+    {
+      "kind": "approach",
+      "frames": 1200,
+      "distinct_verified_poses": 150,
+      "position_error_cm": 0.01558770943665877,
+      "direction_error": 4.9887319263364205e-05,
+      "statistics": {
+        "FrameTime": {
+          "median": 12.7084,
+          "p95": 19.179,
+          "maximum": 190.435
+        },
+        "GameThreadTime": {
+          "median": 1.0277,
+          "p95": 6.9376,
+          "maximum": 125.8741
+        },
+        "RenderThreadTime": {
+          "median": 2.4772499999999997,
+          "p95": 2.9005,
+          "maximum": 4.5294
+        },
+        "GPUTime": {
+          "median": 12.9505,
+          "p95": 16.8919,
+          "maximum": 147.8015
+        },
+        "RHI/DrawCalls": {
+          "median": 563.0,
+          "p95": 750.0,
+          "maximum": 841.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 2184.9258,
+          "p95": 2186.0508,
+          "maximum": 2186.4258
+        },
+        "PhysicalUsedMB": {
+          "median": 2569.4648,
+          "p95": 2596.8047,
+          "maximum": 2615.4375
+        }
+      },
+      "csv_sha256": "ea964f833cfa107b7f7bbaaf8fcbe624b6f6a4349e236762305d0949b7c2cb8f"
+    },
+    {
+      "kind": "close",
+      "frames": 1200,
+      "distinct_verified_poses": 150,
+      "position_error_cm": 0.015610319038387388,
+      "direction_error": 4.9516517127479176e-05,
+      "statistics": {
+        "FrameTime": {
+          "median": 15.466899999999999,
+          "p95": 21.3535,
+          "maximum": 225.2927
+        },
+        "GameThreadTime": {
+          "median": 1.1066500000000001,
+          "p95": 7.0819,
+          "maximum": 197.238
+        },
+        "RenderThreadTime": {
+          "median": 2.9407,
+          "p95": 3.4996,
+          "maximum": 7.7011
+        },
+        "GPUTime": {
+          "median": 15.5592,
+          "p95": 23.4619,
+          "maximum": 173.1318
+        },
+        "RHI/DrawCalls": {
+          "median": 768.0,
+          "p95": 859.0,
+          "maximum": 863.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 2399.1133,
+          "p95": 2412.4883,
+          "maximum": 2412.4883
+        },
+        "PhysicalUsedMB": {
+          "median": 2641.5391,
+          "p95": 2667.3359,
+          "maximum": 2688.9453
+        }
+      },
+      "csv_sha256": "1f20f5e665b10d1f7e23e21ce46e7a3cba9a71cf96817f42ff340f1274691faa"
+    }
+  ],
+  "scope": "Packaged monoscopic debug-camera sequence:180discrete poses per approach/close descent and19image samples each. Chained small EXEC batches keep only a few deferred commands pending. No player/aircraft/input changes, flown route, stereo or full temporal acceptance. Native1200frame telemetry/path verifies positions and directions. Selected image samples are reviewed separately; frame timings include deferred command overhead.",
+  "whole_goal_accepted": false
+}

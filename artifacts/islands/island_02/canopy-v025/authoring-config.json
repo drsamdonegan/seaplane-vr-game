@@ -1,0 +1,1751 @@
+{
+  "feature_id": "island_02",
+  "revision": 25,
+  "actor_tag": "island_02:canopy_v2",
+  "source_directory": "artifacts/islands/island_02/canopy-v025",
+  "blend_name": "DriftwoodCove_Canopy.blend",
+  "terrain_config": "../../artifacts/islands/island_02/massing-v034/runtime-config.json",
+  "terrain_sha256": "0b9b34374a3cd55b82ebd79cf32c73e2cb50e82177f3f73c2e2db6645972b9ec",
+  "tree_source": "artifacts/environment/canopy-normals-v1/cycle-2/Canopy_Normals.blend",
+  "tree_source_sha256": "1938abe1ae185b834d4c0ee744e25af7ee286e99da148f5748236c2c1dc2ef96",
+  "inspection": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa05-canopy-inspect-1",
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/Canopy_V2",
+  "actor_class": "/Game/SeaplaneVR/Environment/Blueprints/BP_VegHISM.BP_VegHISM_C",
+  "prototypes": [
+    {
+      "name": "SM_Veg_broadleaf_a_00",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2/SM_Island02_Crown_A.SM_Island02_Crown_A",
+      "mesh_sha256": "90e329f4bc029f53059ddb20a8332e679312559793216f0b753904122306858d",
+      "bounds_cm": [
+        [
+          -148.03630113601685,
+          -264.3739938735962,
+          -1.3395586982369423
+        ],
+        [
+          392.99142360687256,
+          253.58004570007324,
+          600.6362915039062
+        ]
+      ],
+      "triangles": [
+        258676,
+        130013,
+        67088,
+        29328
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2/M_Island02_ClusterBranches"
+      ],
+      "override_material_count": 4,
+      "native_bounds_adjustment": {
+        "mesh": "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2/SM_Island02_Crown_A.SM_Island02_Crown_A",
+        "before_sha256": "8a1b65026274b3bbadd99a5c762bf0252771aec2b198d89239b9bb7456413821",
+        "after_sha256": "90e329f4bc029f53059ddb20a8332e679312559793216f0b753904122306858d",
+        "before_bounds_cm": [
+          [
+            -148.0363006591797,
+            -264.3739929199219,
+            -1.339558720588684
+          ],
+          [
+            389.271728515625,
+            252.53758239746094,
+            599.0859375
+          ]
+        ],
+        "after_bounds_cm": [
+          [
+            -148.0863087654114,
+            -264.42398624420167,
+            -1.3895385742187045
+          ],
+          [
+            396.761127281189,
+            254.67252616882325,
+            602.2366455078125
+          ]
+        ],
+        "positive_extension_cm": [
+          3.7696950912475584,
+          1.0924633026123047,
+          1.60035400390625
+        ],
+        "negative_extension_cm": [
+          0.050000476837158206,
+          0.05000095367431641,
+          0.05
+        ],
+        "source_sha256": "aeb0dcf95347fcd0f7af1a3e2784289b46be5ee956646d02707b846896ef14f5",
+        "scope": "Native culling bounds only; saved Blender geometry and placements unchanged"
+      }
+    },
+    {
+      "name": "SM_Veg_broadleaf_a_01",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/SM_Island02_Crown_A01.SM_Island02_Crown_A01",
+      "mesh_sha256": "b9a83c42608f799bae883c26f01d6cf836fe04ead151ade2341e71d02b3b456d",
+      "bounds_cm": [
+        [
+          -315.85564613342285,
+          -342.47403144836426,
+          -4.340881481766701
+        ],
+        [
+          328.48567962646484,
+          327.8813600540161,
+          599.1169452667236
+        ]
+      ],
+      "triangles": [
+        258676,
+        10122,
+        8347,
+        8347
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 4
+    },
+    {
+      "name": "SM_Veg_broadleaf_a_02",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/SM_Island02_Crown_A02.SM_Island02_Crown_A02",
+      "mesh_sha256": "6118eb337ec32adea555224e269296eea2d71112920419f61276513fcc8c5b93",
+      "bounds_cm": [
+        [
+          -233.8487148284912,
+          -245.41122913360596,
+          -3.528459370136261
+        ],
+        [
+          239.6637201309204,
+          223.04329872131348,
+          460.3398323059082
+        ]
+      ],
+      "triangles": [
+        258676,
+        10122,
+        8347,
+        8347
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 4
+    },
+    {
+      "name": "SM_Veg_broadleaf_a_03",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/SM_Island02_Crown_A03.SM_Island02_Crown_A03",
+      "mesh_sha256": "1218ad55250dd514be816e89e0ab20cadc0fe2906b4ed25b0c3785be6550a646",
+      "bounds_cm": [
+        [
+          -316.7553663253784,
+          -271.08733654022217,
+          -4.855895414948463
+        ],
+        [
+          249.53670501708984,
+          297.65305519104004,
+          502.77323722839355
+        ]
+      ],
+      "triangles": [
+        258676,
+        10122,
+        8347,
+        8347
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 4
+    },
+    {
+      "name": "SM_Veg_broadleaf_a_04",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/SM_Island02_Crown_A04.SM_Island02_Crown_A04",
+      "mesh_sha256": "905cb57f54eae6deddbea6528840950e0a7d358457afba6d6dfa1dae5d3260a8",
+      "bounds_cm": [
+        [
+          -246.66507244110107,
+          -259.76340770721436,
+          -4.002871736884117
+        ],
+        [
+          263.10393810272217,
+          305.00104427337646,
+          508.43210220336914
+        ]
+      ],
+      "triangles": [
+        258676,
+        10122,
+        8347,
+        8347
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 4
+    },
+    {
+      "name": "SM_Veg_broadleaf_a_05",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/SM_Island02_Crown_A05.SM_Island02_Crown_A05",
+      "mesh_sha256": "850c982de9fb4dd2a093d16d44e7a7ef1af2a7b04e2d2bd7d1b7c7eb4c15a321",
+      "bounds_cm": [
+        [
+          -307.9620599746704,
+          -299.5627164840698,
+          -3.0504541471600533
+        ],
+        [
+          329.1073799133301,
+          305.7290554046631,
+          502.96759605407715
+        ]
+      ],
+      "triangles": [
+        258676,
+        10122,
+        8347,
+        8347
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 4
+    },
+    {
+      "name": "SM_Veg_broadleaf_b_00",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/SM_Island02_Crown_B00.SM_Island02_Crown_B00",
+      "mesh_sha256": "d0a8a668c7770a9add6d7b53bccc1d6231c34d52c27d0594005867445bcb4e8d",
+      "bounds_cm": [
+        [
+          -306.9308042526245,
+          -258.86101722717285,
+          -3.9418838918209076
+        ],
+        [
+          206.40943050384521,
+          240.24128913879395,
+          455.855655670166
+        ]
+      ],
+      "triangles": [
+        258676,
+        10122,
+        8347,
+        8347
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 4
+    },
+    {
+      "name": "SM_Veg_broadleaf_b_01",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/SM_Island02_Crown_B01.SM_Island02_Crown_B01",
+      "mesh_sha256": "4cf2f2e9af032cb9412792c6e4c46908b8b7384b048343b9f6dca3d6cba98282",
+      "bounds_cm": [
+        [
+          -257.94544219970703,
+          -216.7999505996704,
+          -3.151203691959381
+        ],
+        [
+          254.77445125579834,
+          195.3637957572937,
+          437.81375885009766
+        ]
+      ],
+      "triangles": [
+        258676,
+        10122,
+        8347,
+        8347
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 4
+    },
+    {
+      "name": "SM_Veg_broadleaf_b_02",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/SM_Island02_Crown_B02.SM_Island02_Crown_B02",
+      "mesh_sha256": "89dbc40a6efe4a011da86ac63596e06f35c3d9a20d6cf996da97abd1a8fdb50c",
+      "bounds_cm": [
+        [
+          -297.6259231567383,
+          -213.93489837646484,
+          -4.0086157619953156
+        ],
+        [
+          250.33674240112305,
+          263.37504386901855,
+          408.79406929016113
+        ]
+      ],
+      "triangles": [
+        258676,
+        10122,
+        8347,
+        8347
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 4
+    },
+    {
+      "name": "SM_Veg_broadleaf_b_03",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/SM_Island02_Crown_B03.SM_Island02_Crown_B03",
+      "mesh_sha256": "be1312be558dce0068dea66eb16d32dbc1a2fdedeaacbf8ab1ef52b8caaf3499",
+      "bounds_cm": [
+        [
+          -173.72440099716187,
+          -215.63632488250732,
+          -2.8487786650657654
+        ],
+        [
+          195.80907821655273,
+          236.8460178375244,
+          382.41987228393555
+        ]
+      ],
+      "triangles": [
+        258676,
+        10122,
+        8347,
+        8347
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 4
+    },
+    {
+      "name": "SM_Veg_broadleaf_b_04",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/SM_Island02_Crown_B04.SM_Island02_Crown_B04",
+      "mesh_sha256": "5bebca059535db22414db0779793843ce841818f4c5ca8da855813cc86caeb19",
+      "bounds_cm": [
+        [
+          -191.6109561920166,
+          -216.48151874542236,
+          -3.4443389624357224
+        ],
+        [
+          169.0056324005127,
+          198.18527698516846,
+          373.02308082580566
+        ]
+      ],
+      "triangles": [
+        258676,
+        10122,
+        8347,
+        8347
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 4
+    },
+    {
+      "name": "SM_Veg_broadleaf_b_05",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/SM_Island02_Crown_B05.SM_Island02_Crown_B05",
+      "mesh_sha256": "6ed9741e29f545be56cecf44d7362fb305f8488559add7d79067ae63a3fc99d8",
+      "bounds_cm": [
+        [
+          -231.48314952850342,
+          -208.48464965820312,
+          -3.5957086831331253
+        ],
+        [
+          262.57238388061523,
+          189.98740911483765,
+          401.3061046600342
+        ]
+      ],
+      "triangles": [
+        258676,
+        10122,
+        8347,
+        8347
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 4
+    },
+    {
+      "name": "SM_Veg_broadleaf_rim_00",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/SM_Island02_Crown_R00.SM_Island02_Crown_R00",
+      "mesh_sha256": "f46872dd45d094fb1b84e1f629fcccf3b12341a084f7c45945095cb21e4e958b",
+      "bounds_cm": [
+        [
+          -196.9172716140747,
+          -249.53081607818604,
+          -2.565526030957699
+        ],
+        [
+          257.27124214172363,
+          205.0424098968506,
+          464.099645614624
+        ]
+      ],
+      "triangles": [
+        258676,
+        10122,
+        8347,
+        8347
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 4
+    },
+    {
+      "name": "SM_Veg_broadleaf_rim_01",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/SM_Island02_Crown_R01.SM_Island02_Crown_R01",
+      "mesh_sha256": "d270673c5b0e41b016c5b4c073a02f512c1004fecf4b095c1d69d330e7e03fc0",
+      "bounds_cm": [
+        [
+          -226.55742168426514,
+          -244.80562210083008,
+          -4.353431239724159
+        ],
+        [
+          221.8390703201294,
+          239.35606479644775,
+          453.9658546447754
+        ]
+      ],
+      "triangles": [
+        258676,
+        10122,
+        8347,
+        8347
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 4
+    },
+    {
+      "name": "SM_Veg_broadleaf_rim_02",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/SM_Island02_Crown_R02.SM_Island02_Crown_R02",
+      "mesh_sha256": "71a506a837986ac2047d782bc708a1840d0a785d0e5fde2c823aad6635497e21",
+      "bounds_cm": [
+        [
+          -231.48694038391113,
+          -244.76971626281738,
+          -0.9367138147354126
+        ],
+        [
+          179.83042001724243,
+          244.7960615158081,
+          443.40243339538574
+        ]
+      ],
+      "triangles": [
+        258676,
+        10122,
+        8347,
+        8347
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 4
+    },
+    {
+      "name": "SM_Veg_broadleaf_rim_03",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/SM_Island02_Crown_R03.SM_Island02_Crown_R03",
+      "mesh_sha256": "1289b3ddac5977ea158655acfe73a63ff75e4f99d5ddf6304f94a4bff1a54cff",
+      "bounds_cm": [
+        [
+          -276.33049488067627,
+          -285.2409601211548,
+          -4.278911650180817
+        ],
+        [
+          270.95932960510254,
+          307.62903690338135,
+          552.5938987731934
+        ]
+      ],
+      "triangles": [
+        258676,
+        10122,
+        8347,
+        8347
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 4
+    },
+    {
+      "name": "SM_Veg_broadleaf_rim_04",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/SM_Island02_Crown_R04.SM_Island02_Crown_R04",
+      "mesh_sha256": "f218f02d2b7294c780ae3e336aac8088883ad69a755e7a384fe839ad3bd9a0a6",
+      "bounds_cm": [
+        [
+          -289.9725914001465,
+          -237.54804134368896,
+          -2.6656916365027428
+        ],
+        [
+          293.09396743774414,
+          240.77107906341553,
+          508.2676410675049
+        ]
+      ],
+      "triangles": [
+        258676,
+        10122,
+        8347,
+        8347
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 4
+    },
+    {
+      "name": "SM_Veg_broadleaf_rim_05",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/SM_Island02_Crown_R05.SM_Island02_Crown_R05",
+      "mesh_sha256": "20ef8aafe9012cde8a0a1bfe8670dc5cd1cbf09f9e4032c457eaaacc0aa83130",
+      "bounds_cm": [
+        [
+          -287.5157833099365,
+          -283.0950975418091,
+          -3.856830671429634
+        ],
+        [
+          318.09728145599365,
+          286.930251121521,
+          542.6351547241211
+        ]
+      ],
+      "triangles": [
+        258676,
+        10122,
+        8347,
+        8347
+      ],
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_IndividualLeaves",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 4
+    },
+    {
+      "name": "SM_Veg_small_tree_00",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/SmallPlants_V1/SM_Island02_SmallPlant_00.SM_Island02_SmallPlant_00",
+      "mesh_sha256": "f72b00afc3cff2a059466ccc885639240bfbea053d9f36e5393782cbe9cbbd11",
+      "bounds_cm": [
+        [
+          -89.89200592041016,
+          -143.8921332359314,
+          -5.250648409128189
+        ],
+        [
+          172.50676155090332,
+          233.784818649292,
+          382.58328437805176
+        ]
+      ],
+      "triangles": [
+        31907,
+        22874,
+        3513,
+        1587
+      ],
+      "screen_sizes": [
+        1,
+        0.2,
+        0.065,
+        0.02
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/SmallPlants_V1/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/SmallPlants_V1/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/SmallPlants_V1/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 3
+    },
+    {
+      "name": "SM_Veg_small_tree_01",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/SmallPlants_V1/SM_Island02_SmallPlant_01.SM_Island02_SmallPlant_01",
+      "mesh_sha256": "bc0d21752b3752a7074d225b80114075d7d6983637f8209db3d9ceb6b1e62363",
+      "bounds_cm": [
+        [
+          -137.3882293701172,
+          -159.55177545547485,
+          -1.4274143613874912
+        ],
+        [
+          168.91682147979736,
+          84.81580018997192,
+          398.98719787597656
+        ]
+      ],
+      "triangles": [
+        31907,
+        22874,
+        3513,
+        1587
+      ],
+      "screen_sizes": [
+        1,
+        0.2,
+        0.065,
+        0.02
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/SmallPlants_V1/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/SmallPlants_V1/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/SmallPlants_V1/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 3
+    },
+    {
+      "name": "SM_Veg_small_tree_02",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/SmallPlants_V1/SM_Island02_SmallPlant_02.SM_Island02_SmallPlant_02",
+      "mesh_sha256": "ee1891884b11947a49c06ffb7b7a73ff01b23de20421875c535026143b3bb209",
+      "bounds_cm": [
+        [
+          -206.66286945343018,
+          -84.36888456344604,
+          -2.1650632843375206
+        ],
+        [
+          97.7029025554657,
+          115.20998477935791,
+          350.363826751709
+        ]
+      ],
+      "triangles": [
+        31907,
+        22874,
+        3513,
+        1587
+      ],
+      "screen_sizes": [
+        1,
+        0.2,
+        0.065,
+        0.02
+      ],
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/SmallPlants_V1/M_Island02_ClusterBark",
+        "/Game/SeaplaneVR/Islands/Island02/SmallPlants_V1/M_Island02_ClusterBranches",
+        "/Game/SeaplaneVR/Islands/Island02/SmallPlants_V1/M_Island02_LeafClusters"
+      ],
+      "override_material_count": 3
+    }
+  ],
+  "materials": {
+    "/Game/SeaplaneVR/Environment/CanopyPalette_V1/MI_Canopy_Olive.MI_Canopy_Olive": {
+      "name": "MI_Island02_Canopy_Olive",
+      "sha256": "15c1faad819be65cbcec8cb588a8d11d36a116f68772fe856cae05fd2c66ce63"
+    },
+    "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island": {
+      "name": "MI_Island02_Bark_Island",
+      "sha256": "67bfed51cafb1a696b2069d82524ad148a5bb32f4484207c9524aded5ebc20fb"
+    },
+    "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid": {
+      "name": "MI_Island02_Leaves_Mid",
+      "sha256": "900e15c990189d3b0158aab09cae9ab82ec4d1d2980f1153b5dd77b440e6e3b0"
+    },
+    "/Game/SeaplaneVR/Environment/CanopyPalette_V1/MI_Canopy_Deep.MI_Canopy_Deep": {
+      "name": "MI_Island02_Canopy_Deep",
+      "sha256": "57106182600f4b6fedf1ee17c48cdbf5320a82c1d386f34334c5fe79850f023e"
+    }
+  },
+  "distribution": {
+    "seed": 13052026,
+    "candidates": 50000,
+    "extent_m": 150,
+    "maximum_plants": 6000,
+    "tree_height_m": [
+      6.5,
+      12
+    ],
+    "small_height_m": [
+      2.2,
+      4.5
+    ],
+    "width_factor": [
+      1.05,
+      1.28
+    ],
+    "minimum_height_m": 14,
+    "minimum_normal_z": 0.56,
+    "root_sink_m": 0.12,
+    "maximum_root_relief_m": 0.6,
+    "spacing_factor": 0.59,
+    "opening_threshold": 0.28,
+    "centre_y_m": 161.16,
+    "rim_radius_m": 86,
+    "minimum_plants": 400
+  },
+  "runtime": {
+    "instancing_seed": 13052026,
+    "cast_shadow": true,
+    "start_cull_distance_cm": 0,
+    "end_cull_distance_cm": 450000
+  },
+  "protected_prisms_m": [
+    {
+      "name": "external_landing_and_escape",
+      "low": [
+        -50,
+        -1404,
+        -6
+      ],
+      "high": [
+        50,
+        -396,
+        180
+      ]
+    },
+    {
+      "name": "arch_taxi",
+      "low": [
+        -16,
+        -404,
+        -6
+      ],
+      "high": [
+        16,
+        139,
+        12
+      ]
+    },
+    {
+      "name": "lagoon_turning",
+      "low": [
+        -32,
+        128,
+        -6
+      ],
+      "high": [
+        32,
+        194,
+        14
+      ]
+    },
+    {
+      "name": "jetty_berth_and_shore",
+      "low": [
+        -20,
+        194,
+        -6
+      ],
+      "high": [
+        20,
+        244,
+        12
+      ]
+    }
+  ],
+  "intent": "All822 approved natural plants with exact qualified asymmetric lagoon poses and fuller small-tree crowns. Complete V34 terrain; original prototype geometry/materials preserved.",
+  "reprojection": {
+    "qualified_source": "artifacts/islands/island_02/lagoon-shape-v002/DriftwoodCove_LagoonShape.blend",
+    "qualified_source_sha256": "971b0f2b849881e7445f0485278fb85164a300ea7d0b2946957dbe460bcdbe7e",
+    "placements_manifest": "artifacts/islands/island_02/lagoon-shape-v002/plant-manifest.json",
+    "placements_sha256": "efa5892119e7ae46134591924f978c4d666b987dd225de401002666fd8e9947e",
+    "changed_placement_ids": [
+      0,
+      1,
+      2,
+      3,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      19,
+      20,
+      21,
+      22,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      35,
+      36,
+      38,
+      41,
+      46,
+      47,
+      48,
+      49,
+      51,
+      53,
+      55,
+      57,
+      60,
+      61,
+      62,
+      63,
+      67,
+      68,
+      69,
+      70,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      80,
+      81,
+      83,
+      84,
+      85,
+      91,
+      94,
+      96,
+      98,
+      99,
+      101,
+      102,
+      105,
+      106,
+      107,
+      110,
+      111,
+      112,
+      113,
+      114,
+      116,
+      117,
+      118,
+      120,
+      121,
+      122,
+      125,
+      126,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      137,
+      138,
+      139,
+      141,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      152,
+      153,
+      154,
+      155,
+      156,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      170,
+      172,
+      173,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      184,
+      185,
+      186,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      196,
+      198,
+      200,
+      201,
+      202,
+      204,
+      205,
+      207,
+      208,
+      209,
+      210,
+      211,
+      213,
+      215,
+      216,
+      217,
+      218,
+      219,
+      223,
+      224,
+      225,
+      226,
+      228,
+      229,
+      230,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      251,
+      252,
+      254,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      264,
+      265,
+      266,
+      267,
+      269,
+      270,
+      272,
+      276,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      286,
+      287,
+      289,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      323,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      355,
+      356,
+      357,
+      358,
+      359,
+      360,
+      361,
+      362,
+      363,
+      364,
+      365,
+      366,
+      367,
+      369,
+      370,
+      371,
+      372,
+      374,
+      375,
+      377,
+      379,
+      381,
+      382,
+      384,
+      385,
+      386,
+      387,
+      389,
+      390,
+      391,
+      392,
+      393,
+      394,
+      395,
+      399,
+      400,
+      401,
+      402,
+      403,
+      404,
+      405,
+      406,
+      407,
+      408,
+      409,
+      410,
+      412,
+      413,
+      414,
+      416,
+      417,
+      418,
+      419,
+      420,
+      421,
+      422,
+      423,
+      424,
+      425,
+      426,
+      427,
+      428,
+      429,
+      430,
+      431,
+      432,
+      433,
+      434,
+      435,
+      436,
+      437,
+      438,
+      439,
+      440,
+      441,
+      442,
+      443,
+      444,
+      445,
+      446,
+      447,
+      448,
+      450,
+      451,
+      452,
+      453,
+      454,
+      455,
+      457,
+      458,
+      459,
+      460,
+      461,
+      462,
+      464,
+      465,
+      467,
+      468,
+      469,
+      470,
+      471,
+      472,
+      473,
+      474,
+      475,
+      476,
+      477,
+      478,
+      479,
+      480,
+      481,
+      482,
+      483,
+      484,
+      485,
+      486,
+      487,
+      488,
+      489,
+      490,
+      491,
+      492,
+      493,
+      494,
+      495,
+      496,
+      497,
+      498,
+      499,
+      500,
+      501,
+      502,
+      503,
+      504,
+      505,
+      506,
+      507,
+      508,
+      509,
+      510,
+      511,
+      512,
+      513,
+      514,
+      515,
+      516,
+      517,
+      518,
+      519,
+      520,
+      521,
+      522,
+      523,
+      524,
+      525,
+      526,
+      527,
+      528,
+      529,
+      530,
+      531,
+      532,
+      533,
+      534,
+      535,
+      536,
+      537,
+      538,
+      539,
+      540,
+      541,
+      542,
+      543,
+      544,
+      545,
+      546,
+      547,
+      548,
+      549,
+      550,
+      551,
+      552,
+      553,
+      554,
+      555,
+      556,
+      557,
+      558,
+      559,
+      560,
+      562,
+      563,
+      564,
+      566,
+      567,
+      568,
+      569,
+      570,
+      571,
+      572,
+      573,
+      574,
+      575,
+      576,
+      577,
+      578,
+      579,
+      580,
+      581,
+      582,
+      583,
+      584,
+      585,
+      586,
+      587,
+      588,
+      589,
+      590,
+      591,
+      592,
+      593,
+      594,
+      596,
+      597,
+      598,
+      599,
+      601,
+      602,
+      603,
+      604,
+      605,
+      606,
+      607,
+      608,
+      609,
+      610,
+      611,
+      612,
+      613,
+      614,
+      615,
+      616,
+      617,
+      619,
+      620,
+      621,
+      622,
+      623,
+      624,
+      625,
+      626,
+      627,
+      628,
+      629,
+      630,
+      631,
+      632,
+      633,
+      634,
+      635,
+      636,
+      637,
+      638,
+      639,
+      640,
+      641,
+      642,
+      643,
+      644,
+      646,
+      647,
+      648,
+      649,
+      650,
+      651,
+      652,
+      653,
+      654,
+      655,
+      656,
+      657,
+      658,
+      659,
+      660,
+      661,
+      662,
+      663,
+      664,
+      665,
+      666,
+      667,
+      668,
+      669,
+      670,
+      671,
+      672,
+      673,
+      674,
+      675,
+      676,
+      677,
+      678,
+      679,
+      680,
+      681,
+      682,
+      683,
+      684,
+      685,
+      686,
+      687,
+      688,
+      689,
+      690,
+      691,
+      692,
+      693,
+      694,
+      695,
+      696,
+      697,
+      698,
+      699,
+      700,
+      701,
+      702,
+      703,
+      704,
+      705,
+      706,
+      707,
+      708,
+      709,
+      710,
+      711,
+      712,
+      713,
+      714,
+      715,
+      716,
+      717,
+      718,
+      719,
+      720,
+      721,
+      722,
+      723,
+      724,
+      725,
+      726,
+      727,
+      728,
+      729,
+      730,
+      731,
+      732,
+      733,
+      734,
+      735,
+      736,
+      737,
+      738,
+      739,
+      740,
+      741,
+      742,
+      743,
+      744,
+      746,
+      747,
+      748,
+      749,
+      750,
+      751,
+      752,
+      753,
+      754,
+      755,
+      756,
+      757,
+      758,
+      759,
+      760,
+      761,
+      762,
+      763,
+      764,
+      765,
+      766,
+      767,
+      768,
+      769,
+      770,
+      771,
+      772,
+      773,
+      774,
+      775,
+      776,
+      777,
+      778,
+      779,
+      780,
+      781,
+      782,
+      783,
+      784,
+      785,
+      786,
+      787,
+      788,
+      789,
+      790,
+      791,
+      792,
+      793,
+      794,
+      795,
+      796,
+      797,
+      798,
+      799,
+      800,
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      809,
+      810,
+      811,
+      812,
+      813,
+      814,
+      815,
+      816,
+      817,
+      818,
+      819,
+      820,
+      821
+    ],
+    "previous_source_sha256": "dabdc1180c4144ec8874b89126b108939223cada7fb3feb1ee9f969f4a8d4a81"
+  },
+  "direct_materials": {
+    "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2/M_Island02_ClusterBark": "fb46dfe7ce642df8d98c113ae63e15c786f457d48e62f80bd9832c235894619d",
+    "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2/M_Island02_IndividualLeaves": "d37322a212637a72e5dddb0e32b8270141103da8511260183eceee9ad950c4e0",
+    "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2/M_Island02_ClusterBranches": "6bc8ae94c0d6092c321e19e2290ed910b2df062b5093784dccbe89d5e9f53ecc",
+    "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/M_Island02_ClusterBark": "89e599247a61504a0b3bed1ce3263e301ff9711d80a2148e3a94f98d29708ef3",
+    "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/M_Island02_IndividualLeaves": "3fd4f1859c15795db739b2dcf913a2001e83b8c42e1a7e1268bf3d7fc5263bb7",
+    "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/M_Island02_ClusterBranches": "3d13a82e1cb021388e96b46cd6028813d063f6f0fc3d1e8966cb3f4634a8548b",
+    "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/M_Island02_LeafClusters": "1119c93a4af89b73236adf1c9fe203e922160cb3b93a2d7c10b9e8062cdf745e",
+    "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_ClusterBark": "322e979afe8b302b5f53a0e17b0286a0b7d05667a94235635aee7ee03d75095a",
+    "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_IndividualLeaves": "d7f43028146ca7808d797f578d5e388c3a867db28c4f27b2d60a8ea33d93aa9d",
+    "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_ClusterBranches": "a82dbd354ec5abc81f9e38d45a038fcdc8d61c012319cf17651a39db424a1e9d",
+    "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_LeafClusters": "082f438242bd84c031772790ab8c4b734751707650de858a17eba94065562c44",
+    "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_ClusterBark": "5b8ba825f864661b385dbe9b78de857efc7b509b621cd7e65d99ffefc3edbcc6",
+    "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_IndividualLeaves": "a38f3d451914d03403df373a77b5788f69bd801f1dbb417d489827e15e89e7f6",
+    "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_ClusterBranches": "4abf8c29204ce0e358f4454cc5a833ed1de228c552d258a631d50c6060c48bdc",
+    "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_LeafClusters": "ce68025c2529c5cd7794aa1c405ed9557c2b1e1cdee0c6a7ff14c85be8a35e66",
+    "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_ClusterBark": "86a3357eecb5e16e11e96908abab5d75dff831dde6b05da5a9c932f0a7306571",
+    "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_IndividualLeaves": "2a160b66a167d26eacf67715743af768d10480c57d43fa0d6466d77061b576e8",
+    "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_ClusterBranches": "e9fcf6e5fcb8a7d77145bffbd77bc4565353aae04b5cc8bd39216d9c79ce8071",
+    "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_LeafClusters": "6a166a9e65b04b35cb7b038fecfe9c4bf09534db41dd7dde2fe7f96ff4ca1c98",
+    "/Game/SeaplaneVR/Islands/Island02/SmallPlants_V1/M_Island02_ClusterBark": "9a7a50918b58d062a515a2be609d28a4c06b4add1a3dc0e912b68e16b0d522f0",
+    "/Game/SeaplaneVR/Islands/Island02/SmallPlants_V1/M_Island02_ClusterBranches": "b2164af04f1fbcd0f171fc201afd2b14bf072e80fd39375834a5a15e037fe9d8",
+    "/Game/SeaplaneVR/Islands/Island02/SmallPlants_V1/M_Island02_LeafClusters": "cda198eb6ad7aec2aa8a4ddd1ae38b8ebd41373490d3d3be3c6676391f58e848"
+  },
+  "additional_tree_sources": {
+    "artifacts/islands/island_02/crown-prototype-v002/DriftwoodCove_DenseCrown.blend": "a93791d8b7a27574cb23a03e37a370948981e4ad23c1decf8d72640b1a210c71",
+    "artifacts/islands/island_02/bough-atlas-v003/DriftwoodCove_ColourMatchedBough.blend": "96452e02894aaf2fb5bc0b30f12a1c69df84f911c63d7e86fd7752f4c7f1315d",
+    "artifacts/islands/island_02/bough-family-v001/DriftwoodCove_BoughFamily.blend": "3299758703b908d25a7c4b4a4c9fa79ee76e108352a0d5ca011069399783405b",
+    "artifacts/islands/island_02/bough-broad-v002/DriftwoodCove_BroadBoughs.blend": "08b3aadbcd9a7306198ae859f467d4266f170e4299ffb8c0f5af3820702fa695",
+    "artifacts/islands/island_02/bough-rim-v001/DriftwoodCove_RimBoughs.blend": "f95fc35a0957526dbed72e67e1dcaae595810dfb137774eabcef5c3fc08c29e9",
+    "artifacts/islands/island_02/small-plants-v001/DriftwoodCove_SmallPlants.blend": "0a169d7e709a46fc6284cc23f1038221ab45dec4a37c2dd7cf72d8326ea5dd46"
+  },
+  "retained_pilot": {
+    "prototype": "SM_Veg_broadleaf_a_00",
+    "instances": 12,
+    "previous_config": "new_island_canopy_v6.json",
+    "previous_source_sha256": "db1123fc9b14d9cea474099663c11c56f3ec92cc744d090bce2827eb37255624",
+    "source_sha256": "a93791d8b7a27574cb23a03e37a370948981e4ad23c1decf8d72640b1a210c71",
+    "review_runs": {
+      "MOTION_BASELINE": "aaa05-crown-v2-motion-baseline-2",
+      "MOTION_CANDIDATE": "aaa05-crown-v2-motion-candidate-1",
+      "COST_CLOSE": "aaa05-crown-v2-cost-close-1",
+      "COST_AERIAL": "aaa05-crown-v2-cost-aerial-1"
+    },
+    "expected_map_sha256": "4957c8170d7b343b19776d979a8b7620c1db57e827b141afb25933a8ccf7e965"
+  },
+  "bough_pilot": {
+    "prototype": "SM_Veg_broadleaf_a_01",
+    "instances": 17,
+    "previous_source_sha256": "54bbd1f9645efb5981e1d65a5b97f40466a77a21675040f76fbc4a58f3f3f3e8",
+    "source_sha256": "96452e02894aaf2fb5bc0b30f12a1c69df84f911c63d7e86fd7752f4c7f1315d",
+    "qualification_sha256": "79d18cc8263d93bb65f6fac37e16b902d28f972029d166eb4482b8bf530553ea",
+    "leaf_tint": [
+      0.3,
+      0.34,
+      0.25,
+      1
+    ],
+    "cluster_tint": [
+      0.15,
+      0.1632,
+      0.1925,
+      1
+    ],
+    "expected_map_sha256": "06228492149f979a86462e02fd55dab974677d1a8be6a1b9c0aea9484193e886",
+    "native_config": "scripts/game/new_island_bough_crown_native_v7.json"
+  },
+  "bough_family": {
+    "prototypes": [
+      "SM_Veg_broadleaf_a_02",
+      "SM_Veg_broadleaf_a_03",
+      "SM_Veg_broadleaf_a_04",
+      "SM_Veg_broadleaf_a_05"
+    ],
+    "instances": 50,
+    "source_sha256": "3299758703b908d25a7c4b4a4c9fa79ee76e108352a0d5ca011069399783405b",
+    "qualification_sha256": "de54e03dd55efed2b5929ca33a9cf77f1563e453ea9837a935680a2ec5c51f7f",
+    "native_config": "scripts/game/new_island_bough_family_native_v1.json"
+  },
+  "bough_broad_family": {
+    "prototypes": [
+      "SM_Veg_broadleaf_b_00",
+      "SM_Veg_broadleaf_b_01",
+      "SM_Veg_broadleaf_b_02",
+      "SM_Veg_broadleaf_b_03",
+      "SM_Veg_broadleaf_b_04",
+      "SM_Veg_broadleaf_b_05"
+    ],
+    "instances": 91,
+    "source_sha256": "08b3aadbcd9a7306198ae859f467d4266f170e4299ffb8c0f5af3820702fa695",
+    "qualification_sha256": "9bec56384beaa120c811ea8cd4bfc265da0787db746a157a721b304d938b92b8",
+    "native_config": "scripts/game/new_island_bough_broad_native_v2.json"
+  },
+  "bough_rim_family": {
+    "prototypes": [
+      "SM_Veg_broadleaf_rim_00",
+      "SM_Veg_broadleaf_rim_01",
+      "SM_Veg_broadleaf_rim_02",
+      "SM_Veg_broadleaf_rim_03",
+      "SM_Veg_broadleaf_rim_04",
+      "SM_Veg_broadleaf_rim_05"
+    ],
+    "instances": 63,
+    "source_sha256": "f95fc35a0957526dbed72e67e1dcaae595810dfb137774eabcef5c3fc08c29e9",
+    "qualification_sha256": "f2d6d5ac59ead9b65a93aff8f0e5159f073a1176d09a73adfadbeceb25db4360",
+    "native_config": "scripts/game/new_island_bough_rim_native_v1.json"
+  },
+  "small_plants": {
+    "prototypes": [
+      "SM_Veg_small_tree_00",
+      "SM_Veg_small_tree_01",
+      "SM_Veg_small_tree_02"
+    ],
+    "instances": 589,
+    "source_sha256": "0a169d7e709a46fc6284cc23f1038221ab45dec4a37c2dd7cf72d8326ea5dd46",
+    "qualification_sha256": "5b429d5c88fc8d96c986150c3fd7682ffaccb7b7cb1ad69b3d5839a96c5463ae",
+    "native_config": "scripts/game/new_island_small_plants_native_v1.json"
+  },
+  "qualified_crown_overlap": {
+    "decision": "artifacts/islands/island_02/canopy-v025/DECISIONS.md",
+    "pairs_below_original_scatter_metric": 86,
+    "diagnostic_sha256": "ef2941386d35629b5f58873be1cd3dceb8fd7c6f3a3482053485ecf2ef6dfe75",
+    "qualified_visual_review_sha256": "b28a0f240bf6c9541d049ecb2cafdc4c0a051b25fecba44316e614dc1d223251"
+  }
+}

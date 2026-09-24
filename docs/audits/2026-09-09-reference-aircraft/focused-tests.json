@@ -1,0 +1,559 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "0C333A1A4CABA12864627392721BB279",
+			"instanceName": "DANS-PC-45680",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.09-06.22.56",
+	"succeeded": 19,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 4.5454325675964355,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "FlightGuide",
+			"fullTestPath": "SeaplaneVR.Journey.HandInteraction.FlightGuide",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.0074017979204654694,
+			"dateTime": "2026.09.09-06.22.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "PointerOcclusion",
+			"fullTestPath": "SeaplaneVR.Journey.HandInteraction.PointerOcclusion",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.016279302537441254,
+			"dateTime": "2026.09.09-06.22.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TeleportHold",
+			"fullTestPath": "SeaplaneVR.Journey.HandInteraction.TeleportHold",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.0043168999254703522,
+			"dateTime": "2026.09.09-06.22.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "AutomaticStartup",
+			"fullTestPath": "SeaplaneVR.Journey.Sense.AutomaticStartup",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.012495100498199463,
+			"dateTime": "2026.09.09-06.22.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ControlFeel",
+			"fullTestPath": "SeaplaneVR.Journey.Sense.ControlFeel",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.0069160014390945435,
+			"dateTime": "2026.09.09-06.22.51",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Half-travel aerodynamic torque ratio at 40m/s: 0.493 of previous input; full endpoints retained",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.51"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "HandsDrivePhysics",
+			"fullTestPath": "SeaplaneVR.Journey.Sense.HandsDrivePhysics",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.25969889760017395,
+			"dateTime": "2026.09.09-06.22.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MappedTriggerReplay",
+			"fullTestPath": "SeaplaneVR.Journey.Sense.MappedTriggerReplay",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.0127112977206707,
+			"dateTime": "2026.09.09-06.22.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ReleaseWhileLooking",
+			"fullTestPath": "SeaplaneVR.Journey.Sense.ReleaseWhileLooking",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.011702697724103928,
+			"dateTime": "2026.09.09-06.22.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "AnalogReleaseContract",
+			"fullTestPath": "SeaplaneVR.Journey.AnalogReleaseContract",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.0044679008424282074,
+			"dateTime": "2026.09.09-06.22.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "GangwayMath",
+			"fullTestPath": "SeaplaneVR.Journey.GangwayMath",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.011130597442388535,
+			"dateTime": "2026.09.09-06.22.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MooringBinding",
+			"fullTestPath": "SeaplaneVR.Journey.MooringBinding",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.011124700307846069,
+			"dateTime": "2026.09.09-06.22.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MooringPolicy",
+			"fullTestPath": "SeaplaneVR.Journey.MooringPolicy",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.10213209688663483,
+			"dateTime": "2026.09.09-06.22.51",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "MOORING_NATIVE_TETHER heave_cm=40.000000969 roll_deg=1.858222307 pitch_deg=1.134011478 repeated_cycles=100 mass_kg=1400.0",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.51"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "CONTACT_CAPTURE_NATIVE records=1 actual_floor_hit=true",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.51"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "AIRCRAFT_COMPOUND_NATIVE convexes=26 impacts=1 real_impact=true",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.51"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "PresentationMath",
+			"fullTestPath": "SeaplaneVR.Journey.PresentationMath",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.40664181113243103,
+			"dateTime": "2026.09.09-06.22.51",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "INSTRUMENT_MOTION_RANGE index=0 min=0.000000 max=15.877092 needle_travel_deg=42.732820",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "INSTRUMENT_MOTION_RANGE index=1 min=270.839977 max=330.543818 needle_travel_deg=2.686720",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "INSTRUMENT_MOTION_RANGE index=2 min=-822.865404 max=0.000000 needle_travel_deg=236.370351",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "INSTRUMENT_MOTION_RANGE index=3 min=0.000000 max=359.999987 needle_travel_deg=953.620717",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "INSTRUMENT_MOTION_RANGE index=4 min=0.000000 max=89.073372 needle_travel_deg=79.634207",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "INSTRUMENT_MOTION_RANGE index=5 min=0.000000 max=1562.553400 needle_travel_deg=140.821278",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "TACHOMETER_COAST start_rpm=1548.309495 end_rpm=586.498966 observations=180",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "INSTRUMENT_COMPONENT_MOTION_PASS observations=1080 input=production_router gravity=0 pixel_or_device_acceptance=false",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.52"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RecoveryCollision",
+			"fullTestPath": "SeaplaneVR.Journey.RecoveryCollision",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.019580699503421783,
+			"dateTime": "2026.09.09-06.22.52",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "DOCK_MESH_LOAD deck_compiling=1 aircraft_compiling=0",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "DOCK_ACCESS_NATIVE supported_exits=54 aircraft_poses=27 floor_z_cm=120 capsule_z_cm=210",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.52"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SeatTransformContract",
+			"fullTestPath": "SeaplaneVR.Journey.SeatTransformContract",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.0078558027744293213,
+			"dateTime": "2026.09.09-06.22.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TeleportCollision",
+			"fullTestPath": "SeaplaneVR.Journey.TeleportCollision",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.012242402881383896,
+			"dateTime": "2026.09.09-06.22.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TeleportTracking",
+			"fullTestPath": "SeaplaneVR.Journey.TeleportTracking",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.0076726004481315613,
+			"dateTime": "2026.09.09-06.22.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CockpitControls",
+			"fullTestPath": "SeaplaneVR.Render.CockpitControls",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 3.6182739734649658,
+			"dateTime": "2026.09.09-06.22.52",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "COCKPIT_PART Panel pose=160.000000,0.000000,69.999999|0.000000,0.000000,-0.000000|1.000000,1.000000,1.000000 bounds=IsValid=true, Min=(X=-8.583 Y=-48.190 Z=-31.950), Max=(X=8.583 Y=48.190 Z=13.615)",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.53"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "COCKPIT_PART Seat pose=90.000000,0.000000,9.999999|0.000000,0.000000,-0.000000|1.000000,1.000000,1.000000 bounds=IsValid=true, Min=(X=-28.010 Y=-22.500 Z=-14.000), Max=(X=23.000 Y=22.500 Z=48.908)",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.53"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "COCKPIT_PART Stick pose=130.000000,0.000000,37.499995|0.000000,0.000000,-0.000000|1.000000,1.000000,1.000000 bounds=IsValid=true, Min=(X=-3.300 Y=-3.300 Z=-22.700), Max=(X=3.300 Y=3.300 Z=25.425)",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.53"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "COCKPIT_PART Throttle pose=120.000008,-45.000000,39.999999|0.000000,0.000000,-0.000000|1.000000,1.000000,1.000000 bounds=IsValid=true, Min=(X=-3.500 Y=-2.100 Z=-11.448), Max=(X=3.500 Y=2.100 Z=2.375)",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.53"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "COCKPIT_ANCHORS eye=X=90.000 Y=0.000 Z=90.000 throttle=X=120.000 Y=-45.000 Z=40.000 stick=X=130.000 Y=0.000 Z=58.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.53"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "COCKPIT_GEOMETRY triangles=14356 material_sections=29",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.09-06.22.53"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "PromptLifecycle",
+			"fullTestPath": "SeaplaneVR.Render.PromptLifecycle",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C333A1A4CABA12864627392721BB279"
+			],
+			"duration": 0.012788500636816025,
+			"dateTime": "2026.09.09-06.22.56",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

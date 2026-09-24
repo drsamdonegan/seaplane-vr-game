@@ -1,0 +1,19 @@
+{
+  "result": "READ_ONLY_NEXT_ART_ORIENTATION",
+  "evidence": [
+    "composition-review-v001/foliage-inspection.json",
+    "small-plants-v001/authoring-config.json",
+    "small-plants-v001/manifest.json",
+    "woodland-review-v001/AUTHORING.md",
+    "beach-tufts-v002/AUTHORING.md"
+  ],
+  "findings": [
+    "589 original small plants and420 Understorey02 shrubs share the three SmallPlants_V1 meshes and Leaves10 Coverage02 material; they are separate from the23 mature trees changed here.",
+    "SmallPlants source retains scanned tree_small_02_LOD1 sprig arrangements; nearLODs use sprigs and distantLODs use baked bough groups. Current coarse visible shapes are not proof that the original low-poly tree proxy is assigned.",
+    "Understorey02 alone uses0.2 instanceLODdistance scale after original420 additions measured too costly. Preserve that performance decision until actual new evidence supports a change.",
+    "AAA43 already tripled each of283 beach tufts with shorter rotated copies. Repeating that density/width treatment is not new work."
+  ],
+  "next_action": "Freshly identify a visible coarse small shrub in native close and broad views; compare controlled actualLOD/material output before authoring replacements or changing grouping. Judge reference-like patches and shore transitions. Do not infer an LOD/material fault from source lineage alone.",
+  "scene_changed": false,
+  "whole_goal_accepted": false
+}

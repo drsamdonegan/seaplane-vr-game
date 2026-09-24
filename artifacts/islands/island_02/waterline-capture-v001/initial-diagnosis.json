@@ -1,0 +1,119 @@
+{
+  "result": "CAPTURE_START_BOUNDARY_IDENTIFIED",
+  "source": {
+    "path": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Core\\Private\\ProfilingDebugging\\CsvProfiler.cpp",
+    "sha256": "6ceafc60e23b0d5dd1ff44c508653c266b826be83e94b70014b68bc2e2aabda8",
+    "lines": [
+      124,
+      129,
+      807,
+      811,
+      835,
+      4110,
+      4199,
+      5158,
+      5411
+    ]
+  },
+  "findings": [
+    "All seven maximum frame times occur at CSV row0.",
+    "First rows process approximately80,000 extra timing stamps.",
+    "Development CSV benchmark defaults on; four timed scopes per10000iterations yield80000begin/end timestamps.",
+    "csvNoProcessingThread disables the processing worker, so stat processing occurs on the game thread.",
+    "The144.1361ms stall is temporally associated with capture start. The benchmark alone is not proven to explain its full magnitude."
+  ],
+  "captures": [
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-shore-release-review-1\\User\\Saved\\Profiling\\CSV\\runtime-shore-release-review-1-beach_to_water.csv",
+      "sha256": "5135b656b867864d7118a291171313d67bfe81ca6f5bdf26bb9e64848b93e42e",
+      "frames": 600,
+      "frame_peak_index": 0,
+      "frame_peak_ms": 16.1926,
+      "gpu_peak_ms": 12.8737,
+      "first_timestamps": 80322.0,
+      "median_timestamps": 338.0,
+      "after_first8_frame_max_ms": 14.8278,
+      "after_first8_gpu_max_ms": 12.8737,
+      "all_raw_samples_retained": true
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-shore-release-review-1\\User\\Saved\\Profiling\\CSV\\runtime-shore-release-review-1-entrance_taxi.csv",
+      "sha256": "f55fbfe6f7b1eb7f41668d0c1690848165a58c7c15b0bb638027befefa1cc323",
+      "frames": 600,
+      "frame_peak_index": 0,
+      "frame_peak_ms": 13.6256,
+      "gpu_peak_ms": 11.1442,
+      "first_timestamps": 80326.0,
+      "median_timestamps": 332.0,
+      "after_first8_frame_max_ms": 11.8661,
+      "after_first8_gpu_max_ms": 11.1442,
+      "all_raw_samples_retained": true
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-shore-release-review-1\\User\\Saved\\Profiling\\CSV\\runtime-shore-release-review-1-home_water.csv",
+      "sha256": "86c3e47e9a1ebc17525d683b0dd8f584e895806cc9460201cc8b14dad1451e30",
+      "frames": 600,
+      "frame_peak_index": 0,
+      "frame_peak_ms": 16.6707,
+      "gpu_peak_ms": 13.995,
+      "first_timestamps": 80406.0,
+      "median_timestamps": 419.0,
+      "after_first8_frame_max_ms": 13.8666,
+      "after_first8_gpu_max_ms": 13.995,
+      "all_raw_samples_retained": true
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-shore-release-review-1\\User\\Saved\\Profiling\\CSV\\runtime-shore-release-review-1-lagoon_overhead.csv",
+      "sha256": "8750fd1f987cafe70499f2e7d1f4a13f2b22a58db56d376aef8d3083cf40326a",
+      "frames": 600,
+      "frame_peak_index": 0,
+      "frame_peak_ms": 14.9248,
+      "gpu_peak_ms": 12.6424,
+      "first_timestamps": 80324.0,
+      "median_timestamps": 330.0,
+      "after_first8_frame_max_ms": 13.3765,
+      "after_first8_gpu_max_ms": 12.6424,
+      "all_raw_samples_retained": true
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-shore-release-review-1\\User\\Saved\\Profiling\\CSV\\runtime-shore-release-review-1-offshore_approach.csv",
+      "sha256": "b6adf9eeb1888abc6faef2cf805325ff2dbe1eb5c73ac1ceb0dd46bd5b2cf264",
+      "frames": 600,
+      "frame_peak_index": 0,
+      "frame_peak_ms": 10.8718,
+      "gpu_peak_ms": 7.6841,
+      "first_timestamps": 80316.0,
+      "median_timestamps": 330.0,
+      "after_first8_frame_max_ms": 8.0982,
+      "after_first8_gpu_max_ms": 7.6841,
+      "all_raw_samples_retained": true
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-shore-release-review-1\\User\\Saved\\Profiling\\CSV\\runtime-shore-release-review-1-waterline.csv",
+      "sha256": "98d80354b226af269512c71ef4b7c9336822eaed9e582fd09efffb5c017bf59b",
+      "frames": 600,
+      "frame_peak_index": 0,
+      "frame_peak_ms": 144.1361,
+      "gpu_peak_ms": 119.6247,
+      "first_timestamps": 80333.0,
+      "median_timestamps": 335.0,
+      "after_first8_frame_max_ms": 10.7285,
+      "after_first8_gpu_max_ms": 10.5697,
+      "all_raw_samples_retained": true
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-shore-release-review-1\\User\\Saved\\Profiling\\CSV\\runtime-shore-release-review-1-whole_island.csv",
+      "sha256": "f021ff5d75bd4dfc1e65f73b4a5056e826c55e7815c2bfe26f41b13bc5d72115",
+      "frames": 600,
+      "frame_peak_index": 0,
+      "frame_peak_ms": 13.2899,
+      "gpu_peak_ms": 9.9031,
+      "first_timestamps": 80334.0,
+      "median_timestamps": 335.0,
+      "after_first8_frame_max_ms": 10.365,
+      "after_first8_gpu_max_ms": 9.9031,
+      "all_raw_samples_retained": true
+    }
+  ],
+  "whole_goal_accepted": false
+}

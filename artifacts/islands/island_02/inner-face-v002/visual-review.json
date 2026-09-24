@@ -1,0 +1,26 @@
+{
+  "references": [
+    "docs/reference/new-island-compact-arch-2026-09-13/photo-6.jpg"
+  ],
+  "full_AAA_complete": false,
+  "new_package": false,
+  "all822_plant_replacements_retained": true,
+  "decision": "REJECT_V2_NORMAL_SEAM_SUPERSEDED_BY_V3",
+  "source_sha256": "63a3c70421ddf9bb4c1033deee3cc88f59b9732d42756b08d4b316e0046426a2",
+  "reviewed": [
+    "aaa02-face2-before-flank-1/shore_flank.png",
+    "aaa02-face2-before-close-1/inner_wall.png",
+    "aaa02-face2-before-aerial-1/whole_island.png",
+    "aaa02-face2-after-flank-1/shore_flank.png",
+    "aaa02-face2-after-close-1/inner_wall.png",
+    "aaa02-face2-after-aerial-1/whole_island.png"
+  ],
+  "findings": [
+    "Thinner interrupted beds and staggered joints improve the smooth inner wall and remove the previous common lower extrusion.",
+    "A thin continuous line appears at the shared 02/03 boundary. The native exterior-normal comparison finds a maximum 122.588149-degree mismatch; the original was 12.548802 degrees.",
+    "The shared-cap rebuild cleared 119 original boundary sharp edges per mesh, incorrectly averaging internal-cap and external-wall normals. Geometry itself remains coincident.",
+    "Broader rock masses remain soft; the right-hand retained wall is too blocky and repetitive. Aerial composition remains largely unchanged."
+  ],
+  "repair": "V3 restores only the 119 inspected edge flags on each mesh; V2 author and failed winding helper are preserved for diagnosis.",
+  "retained": false
+}

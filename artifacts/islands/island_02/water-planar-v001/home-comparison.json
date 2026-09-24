@@ -1,0 +1,127 @@
+{
+  "result": "HOME_STATIC_REGIONS_MEASURED",
+  "regions_xyxy": {
+    "aircraft": [
+      865,
+      205,
+      1075,
+      251
+    ],
+    "tail": [
+      1200,
+      159,
+      1220,
+      190
+    ],
+    "trunk": [
+      59,
+      267,
+      95,
+      283
+    ],
+    "sand": [
+      400,
+      410,
+      630,
+      500
+    ]
+  },
+  "pairs": [
+    {
+      "before": "clip1-home",
+      "after": "candidate-home",
+      "regions": {
+        "aircraft": {
+          "mean_absolute_RGB_error": 6.863768100738525,
+          "max_RGB_error": 110.0
+        },
+        "tail": {
+          "mean_absolute_RGB_error": 18.5306453704834,
+          "max_RGB_error": 70.0
+        },
+        "trunk": {
+          "mean_absolute_RGB_error": 0.6631944179534912,
+          "max_RGB_error": 57.0
+        },
+        "sand": {
+          "mean_absolute_RGB_error": 0.11222222447395325,
+          "max_RGB_error": 1.0
+        }
+      }
+    },
+    {
+      "before": "home-held-candidate1",
+      "after": "home-held-baseline1",
+      "regions": {
+        "aircraft": {
+          "mean_absolute_RGB_error": 0.16635610163211823,
+          "max_RGB_error": 48.0
+        },
+        "tail": {
+          "mean_absolute_RGB_error": 0.10322580486536026,
+          "max_RGB_error": 1.0
+        },
+        "trunk": {
+          "mean_absolute_RGB_error": 0.10532407462596893,
+          "max_RGB_error": 1.0
+        },
+        "sand": {
+          "mean_absolute_RGB_error": 0.11086956411600113,
+          "max_RGB_error": 1.0
+        }
+      }
+    },
+    {
+      "before": "home-held-baseline1",
+      "after": "home-held-candidate2",
+      "regions": {
+        "aircraft": {
+          "mean_absolute_RGB_error": 0.1411663144826889,
+          "max_RGB_error": 52.0
+        },
+        "tail": {
+          "mean_absolute_RGB_error": 0.10322580486536026,
+          "max_RGB_error": 1.0
+        },
+        "trunk": {
+          "mean_absolute_RGB_error": 0.09375,
+          "max_RGB_error": 1.0
+        },
+        "sand": {
+          "mean_absolute_RGB_error": 0.11309178918600082,
+          "max_RGB_error": 1.0
+        }
+      }
+    },
+    {
+      "before": "home-held-candidate1",
+      "after": "home-held-candidate2",
+      "regions": {
+        "aircraft": {
+          "mean_absolute_RGB_error": 0.13064181804656982,
+          "max_RGB_error": 28.0
+        },
+        "tail": {
+          "mean_absolute_RGB_error": 0.11290322244167328,
+          "max_RGB_error": 1.0
+        },
+        "trunk": {
+          "mean_absolute_RGB_error": 0.10995370149612427,
+          "max_RGB_error": 1.0
+        },
+        "sand": {
+          "mean_absolute_RGB_error": 0.11256038397550583,
+          "max_RGB_error": 1.0
+        }
+      }
+    }
+  ],
+  "images": {
+    "clip1-home": "27a3c42970b16063d345f645df408060472ac293c95347d82e695cb2f0ac036a",
+    "candidate-home": "5ab58be172c2d0d4b5a229bf86a47708afa37693db433128822a831b7fdd2abe",
+    "home-held-candidate1": "e372d14c036139c8f257bb75ee4437e5958652a4165362f379ea4c595f67026e",
+    "home-held-baseline1": "36fff42f1798437ed014cae64a199290109ff0d9715c0f457755e8a4fb8563a0",
+    "home-held-candidate2": "ef8759aa9cfec9898a85c8a71f85eb07ad8d55d1ff96d563a2131cc2018322e8"
+  },
+  "scope": "RGB 0..255. Held comparisons use an unchanged camera, original material+disabled actor versus trial material+enabled actor. Initial camera-jump comparison has visibly differing texture detail and cannot isolate reflection effects. Texture residency is a suspected explanation, not separately instrumented. Animated water is visually reviewed only; no exact full-image match claimed."
+}

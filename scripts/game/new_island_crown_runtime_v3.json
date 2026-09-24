@@ -1,0 +1,53 @@
+{
+  "feature_id": "island_02",
+  "inspection_run": "aaa05-crown-retained-inspect-2",
+  "prototype_packages": {
+    "M_Island02_ClusterBark.uasset": "fb46dfe7ce642df8d98c113ae63e15c786f457d48e62f80bd9832c235894619d",
+    "M_Island02_ClusterBranches.uasset": "6bc8ae94c0d6092c321e19e2290ed910b2df062b5093784dccbe89d5e9f53ecc",
+    "M_Island02_IndividualLeaves.uasset": "d37322a212637a72e5dddb0e32b8270141103da8511260183eceee9ad950c4e0",
+    "SM_Island02_Crown_A.uasset": "90e329f4bc029f53059ddb20a8332e679312559793216f0b753904122306858d"
+  },
+  "distances_m": [
+    10,
+    65
+  ],
+  "camera_heights_m": [
+    9,
+    24
+  ],
+  "target_height_m": 4,
+  "warmup_seconds": 4,
+  "travel_seconds": 28,
+  "motion_seconds": 36,
+  "capture_frames": 240,
+  "watchdog_seconds": 120,
+  "cost_order": [
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "runs": {
+    "COST_CLOSE": "aaa05-crown-retained-cost-close-1",
+    "COST_AERIAL": "aaa05-crown-retained-cost-aerial-1",
+    "VIEWS": "aaa05-crown-retained-views-1"
+  },
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "canopy_config": "scripts/game/new_island_canopy_v13.json",
+  "comparison": "Retained CrownV2 including corrected all-LOD bounds versus original coarse mesh/materials on exactly the same twelve placements",
+  "bounds_refresh_required": true,
+  "bounds_settle_seconds": 1.0,
+  "bounds_settle_timeout_seconds": 12.0,
+  "restore_timeout_seconds": 20.0,
+  "view_warmup_seconds": 6.0,
+  "view_order": [
+    {"view":"tree_close","condition":"baseline"},
+    {"view":"tree_close","condition":"candidate"},
+    {"view":"tree_distance","condition":"baseline"},
+    {"view":"tree_distance","condition":"candidate"},
+    {"view":"whole_island","condition":"baseline"},
+    {"view":"whole_island","condition":"candidate"}
+  ]
+}

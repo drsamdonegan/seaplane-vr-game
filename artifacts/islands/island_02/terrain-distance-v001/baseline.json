@@ -1,0 +1,244 @@
+{
+  "parent": "850715052fafa04c68da6ef2ad939812850cc2e2",
+  "saved": {
+    "result": "SHALLOW_COLOUR_PRODUCTION_SAVED_REOPENED",
+    "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
+    "map_sha256": "6e8354737dbfd7175dbb9d267e3da30b71f7a10467f4336db632e28127f986b2",
+    "built_data_sha256": "148e438ff455bf0e38e27abe7cba44cdf4364ba0e2d22675b210fd6b03b11589",
+    "built_data": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1_BuiltData",
+    "actors": 625,
+    "mesh": "/Game/SeaplaneVR/Islands/Island02/BeachRemesh_V1Trial/SM_Island02_BeachRemesh01.SM_Island02_BeachRemesh01",
+    "water": "/Game/SeaplaneVR/Islands/Island02/OceanWave_V1Trial/MI_SeaGroups02.MI_SeaGroups02",
+    "water_graph_signature": "e1116eb145d4ebcd21e991843232b6b8f84f0b20047f0aea4809060bea5d1b6d",
+    "packages": {
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/OceanWave_V1Trial/M_SeaGroups02.uasset": "3fc9ea39e998844fe18912466f6d412d7021e363e606de70cf928119956a7969",
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/OceanWave_V1Trial/MI_SeaGroups02.uasset": "9b0f6df5ffbe3334e9173d0d08f563c77ddeda3094e7da4874a8c9b561c3f94e",
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShallowColour_V1Trial/MI_Absorption01Beach.uasset": "76520bea9096ce982aaaf6fb6631d7d5b90d05986eb6b0785a72ac18a2bb129e",
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShallowColour_V1Trial/MI_Absorption01Volume.uasset": "433acba9778aefe9acf6b89a368a81b1c8bae10ae400d609a41bf0081aa64049"
+    },
+    "seabed_materials": [
+      {
+        "material": "/Game/SeaplaneVR/Islands/Island02/ShallowColour_V1Trial/MI_Absorption01Beach.MI_Absorption01Beach",
+        "parent": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02",
+        "signature": "34d10774b7c45b3090e8181d9fd535cd6680238c007e22a350694a509abb91ce",
+        "slots": [
+          1,
+          3
+        ],
+        "original": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/MI_MineralBeachScanned02.MI_MineralBeachScanned02"
+      },
+      {
+        "material": "/Game/SeaplaneVR/Islands/Island02/ShallowColour_V1Trial/MI_Absorption01Volume.MI_Absorption01Volume",
+        "parent": "/Game/SeaplaneVR/Islands/Island02/LagoonVolume_V1Trial/M_BedBounce01_1.M_BedBounce01_1",
+        "signature": "525b4246a1ce8b6dba1318bf5d31c7472580a44e1c4caa6eb29e912e5ed14303",
+        "slots": [
+          4
+        ],
+        "original": "/Game/SeaplaneVR/Islands/Island02/LagoonVolume_V1Trial/MI_BedBounce01_1.MI_BedBounce01_1"
+      }
+    ],
+    "prior_production": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\ocean-wave-detail-v001\\production-manifest.json",
+    "source": {
+      "result": "BEACH_REMESH_SOURCE_SAVED_REOPENED",
+      "pid": 25356,
+      "source": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\beach-remesh-v001\\DriftwoodCove_BeachRemesh01.blend",
+      "sha256": "dbe13ab8080eda884e27b39d54895a6bcdabbcaa591a3919beb13ded7ca0b0eb",
+      "parent_sha256": "58f199118b2657fda7029aaf4df910c53a4c612dd41c836ed5db1bf7ab7b74b5",
+      "objects": 8509,
+      "vertices": 1514455,
+      "triangles": 3028866,
+      "unchanged_triangles": 2974560,
+      "refined_triangles": 54306,
+      "protected_objects_exact": 6054,
+      "source_boundary_geometry_exact": true,
+      "outside_triangle_uv_material_normal_exact": true,
+      "existing_vertex_colors_exact": true,
+      "new_vertex_colors_parent_interpolated": true,
+      "new_corner_uv_parent_interpolated": true,
+      "stones": 2454,
+      "moved_stones": 200,
+      "maximum_stone_shift_m": 3.7116293907165527,
+      "stone_meshes_xy_orientation_scale_exact": true,
+      "source_cycles": 1,
+      "native_cycles": 0,
+      "proposal_sha256": "ee289b1530369fa67109858ee76d0c6c202584fdd133c0ab24e082a758a2c835",
+      "adjustments_sha256": "5ee473cee0448a04e316c2ed2c229a228786dce9d99146c0b1661790a1d05824",
+      "clean": true,
+      "native_visual_acceptance": false,
+      "whole_goal_accepted": false
+    },
+    "package_pending": false,
+    "whole_goal_accepted": false,
+    "package": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\build-new-island-shallow-colour-1\\package.json",
+    "package_sha256": "991898e3d276a94c639722bdb1a71993f7dd2c0c3e0590484622ba2ea2f9aa69"
+  },
+  "unrelated": {
+    "scripts/game/continuous_cliff_native.json": "1807bf37b5abbf99c2198246b2e5327789f1e8bd9dd5405822438f65ba151b33",
+    "scripts/game/lagoon_flight_review.py": "86f3bf254920f9fcb0f701b26ddf1bde4cbca992945dcb424700af3aaeee17e2",
+    "scripts/game/new_island_flight_review.py": "88affd3379a838e0317f1e9dbd4988b3cbdd2f34df3752fca004f6b6d4d9d6e1",
+    "scripts/game/summarize_new_island_flight.py": "1042bf0b7b6b463eeb3abb73e344a88f7be83ae9d76e35081e37ec70d4d02565",
+    "scripts/game/verify_eastern_cliff_native.py": "e589895e80d75c4a50821d87c46574a8c0a30bd7cfbeb6e899f997c0fad368ef",
+    "unreal/SeaplaneVR/Build/Windows/FileOpenOrder/CookerOpenOrder.log": "21255ef55f1e42ce00dc38e55228e9ea2af73332a00863be913f12ffac94fdca",
+    "unreal/SeaplaneVR/Build/Windows/FileOpenOrder/EditorOpenOrder.log": "14a1902274f56f9cad4c382369afccdb008ef129c6dfab16aea5659a9bc100e0",
+    "unreal/SeaplaneVR/Config/DefaultGame.ini": "76d7976517db6c286226e573f65d1e4a2f4f2fb0c7aa19a313501c9822acfb2f",
+    "unreal/SeaplaneVR/Content/Python/init_unreal.py": "8e2077db1599647d8dc8bd91fc022a6d8a7cae0e061c0ac29db81ec98741532a",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/RecoveryWorldSubsystem.cpp": "e333b34c1a51a40e02af95f42a1a78e72d06679ecdbb2432ecd012c1bb5c47d4",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneCockpitInteractionComponent.cpp": "34fef6eaa521c1444eaaed961c3488e89406f2fe433fa5fb9fbdaa99e237f1a2",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneJourneyAircraft.cpp": "e57c5bf568a16aeee2422dfcb1ba94d282a21e684af30fea6cacbb6e69d68fab",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneJourneyGameMode.cpp": "49ec8b0f4340eb251c0cacb6b82b229e7dc6303af9f9e0d7cca22c0e379d2978",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/VRExplorerCharacter.cpp": "7d5328a7667e0988833203e9b9ab52612175bd30b8be9a8435e8d9957c2103c8",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneCockpitInteractionComponent.h": "f9c0b4a80f5aef85c45398b8f93acdef77142dc871c6e5e99a6e701d6b4a38a1",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneJourneyAircraft.h": "17347c8853d5efd9d1effac6f7667cddbbf6e341474e1b1a4cb983f385bf1743",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneJourneyGameMode.h": "875dc3804ce59f1d3b4b3ad29cdaccb32ab5816b3753db97a1e79088b08bcc10",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplanePointerComponent.h": "c4ddc2513e4a8d68013bce6b428ff16f0d3f730e88f5ad478b05cf5df817a28f",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/VRExplorerCharacter.h": "03bc9df81d73f358e847003fc6f85682d4b5e890cb1ad375a958d74bcca7f0ce"
+  },
+  "external_files": [
+    {
+      "path": "docs/COMBAT.md",
+      "sha256": "c76ff6e882fba25056e51e83b386fadb2ddfa5a7f58c101de6acfe79cb056630"
+    },
+    {
+      "path": "scripts/game/combat_editor.py",
+      "sha256": "ac74b26f49838e600ff178293f20ad95ca82ebe3098e5a63b21372ded5140a4a"
+    },
+    {
+      "path": "scripts/game/continuous_cliff_native.json",
+      "sha256": "1807bf37b5abbf99c2198246b2e5327789f1e8bd9dd5405822438f65ba151b33"
+    },
+    {
+      "path": "scripts/game/lagoon_flight_review.py",
+      "sha256": "86f3bf254920f9fcb0f701b26ddf1bde4cbca992945dcb424700af3aaeee17e2"
+    },
+    {
+      "path": "scripts/game/make_combat_audio.py",
+      "sha256": "9813408aa5ea54db85a99b9c79e6110463d659b268781f0be077b71d6e6975c5"
+    },
+    {
+      "path": "scripts/game/new_island_flight_review.py",
+      "sha256": "88affd3379a838e0317f1e9dbd4988b3cbdd2f34df3752fca004f6b6d4d9d6e1"
+    },
+    {
+      "path": "scripts/game/summarize_new_island_flight.py",
+      "sha256": "1042bf0b7b6b463eeb3abb73e344a88f7be83ae9d76e35081e37ec70d4d02565"
+    },
+    {
+      "path": "scripts/game/verify_eastern_cliff_native.py",
+      "sha256": "e589895e80d75c4a50821d87c46574a8c0a30bd7cfbeb6e899f997c0fad368ef"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Build/Windows/FileOpenOrder/CookerOpenOrder.log",
+      "sha256": "21255ef55f1e42ce00dc38e55228e9ea2af73332a00863be913f12ffac94fdca"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Build/Windows/FileOpenOrder/EditorOpenOrder.log",
+      "sha256": "14a1902274f56f9cad4c382369afccdb008ef129c6dfab16aea5659a9bc100e0"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Config/DefaultGame.ini",
+      "sha256": "76d7976517db6c286226e573f65d1e4a2f4f2fb0c7aa19a313501c9822acfb2f"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/Python/init_unreal.py",
+      "sha256": "8e2077db1599647d8dc8bd91fc022a6d8a7cae0e061c0ac29db81ec98741532a"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/Python/seaplane_toolset/combat.py",
+      "sha256": "e558144fa556a5ba006f536cfbb8b0a47527381c5be8ae895993684d83b55cb8"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Combat/M_RivalSurface.uasset",
+      "sha256": "322668405813e3bbab68a8f29fa7137ae49c9d3d705373ad254b5e0305074acc"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Combat/M_Tracer.uasset",
+      "sha256": "16f23ad616f394ffa5dbb8b115cd160d99d08aa103d560796ebb089d4c7dd106"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Combat/S_Gunshot.uasset",
+      "sha256": "41ec88ea450e43ac579d02a2468f5923dad9e40f65fd3eeb911fb55b76072a86"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Combat/SeaplaneGunsComponent.cpp",
+      "sha256": "39696a2f651158a78a3fc9a2f0dc41b3bd6465bfbb2de29504eea2d41f80b52d"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Combat/SeaplaneRivalAircraft.cpp",
+      "sha256": "a2cf1b6815e750efa495edaeaa2ad818835f540c034122a4d89a3e1d04a59d6c"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/RecoveryWorldSubsystem.cpp",
+      "sha256": "e333b34c1a51a40e02af95f42a1a78e72d06679ecdbb2432ecd012c1bb5c47d4"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneCockpitInteractionComponent.cpp",
+      "sha256": "34fef6eaa521c1444eaaed961c3488e89406f2fe433fa5fb9fbdaa99e237f1a2"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneJourneyAircraft.cpp",
+      "sha256": "e57c5bf568a16aeee2422dfcb1ba94d282a21e684af30fea6cacbb6e69d68fab"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneJourneyGameMode.cpp",
+      "sha256": "49ec8b0f4340eb251c0cacb6b82b229e7dc6303af9f9e0d7cca22c0e379d2978"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/VRExplorerCharacter.cpp",
+      "sha256": "7d5328a7667e0988833203e9b9ab52612175bd30b8be9a8435e8d9957c2103c8"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Combat/SeaplaneGunsComponent.h",
+      "sha256": "7e3864305d15857b7e3bfc1c05c166057e2716299184a93d1ceb628b66b3ba61"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Combat/SeaplaneRivalAircraft.h",
+      "sha256": "546e646b7dbe5e4d56cc86a3a3770db8be3bda49a1f1724e8551cad2dbc41307"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneCockpitInteractionComponent.h",
+      "sha256": "f9c0b4a80f5aef85c45398b8f93acdef77142dc871c6e5e99a6e701d6b4a38a1"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneJourneyAircraft.h",
+      "sha256": "17347c8853d5efd9d1effac6f7667cddbbf6e341474e1b1a4cb983f385bf1743"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneJourneyGameMode.h",
+      "sha256": "875dc3804ce59f1d3b4b3ad29cdaccb32ab5816b3753db97a1e79088b08bcc10"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplanePointerComponent.h",
+      "sha256": "c4ddc2513e4a8d68013bce6b428ff16f0d3f730e88f5ad478b05cf5df817a28f"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/VRExplorerCharacter.h",
+      "sha256": "03bc9df81d73f358e847003fc6f85682d4b5e890cb1ad375a958d74bcca7f0ce"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneCombatTest.cpp",
+      "sha256": "e0362d4bab4c1ef9f666957490440482b66f0864142339b7fd78d8edfac69d93"
+    }
+  ],
+  "selectors": [
+    {
+      "config": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\tools\\psvr2\\.local\\machine.json",
+      "before_text": "{\n  \"packaged_build\": \"D:\\\\SeaplaneVR-Builds\\\\new-island-ocean-waves-2\\\\archive\\\\Windows\"\n}\n",
+      "before_sha256": "6164223c59219c3ca93783d2b3121ee6c66404b12243bf964d720fbf848e5fb8",
+      "previous_package": "D:\\SeaplaneVR-Builds\\new-island-ocean-waves-2\\archive\\Windows",
+      "selected_package": "D:\\SeaplaneVR-Builds\\new-island-shallow-colour-1\\archive\\Windows",
+      "after_sha256": "3f8285d84fff11d7c75089348db5901feeb94ac98431e9a56348d738d6bb457f",
+      "all_other_settings_exact": true
+    },
+    {
+      "config": "C:\\Users\\User\\Desktop\\seaplane-vr-playtest\\tools\\psvr2\\.local\\machine.json",
+      "before_text": "{\n  \"packaged_build\": \"D:\\\\SeaplaneVR-Builds\\\\new-island-ocean-waves-2\\\\archive\\\\Windows\"\n}\n",
+      "before_sha256": "6164223c59219c3ca93783d2b3121ee6c66404b12243bf964d720fbf848e5fb8",
+      "previous_package": "D:\\SeaplaneVR-Builds\\new-island-ocean-waves-2\\archive\\Windows",
+      "selected_package": "D:\\SeaplaneVR-Builds\\new-island-shallow-colour-1\\archive\\Windows",
+      "after_sha256": "3f8285d84fff11d7c75089348db5901feeb94ac98431e9a56348d738d6bb457f",
+      "all_other_settings_exact": true
+    }
+  ],
+  "previous_turn": "PROGRESS: AAA134 measured overhead rendering cost, identifying single-LOD terrain as primary optimization target.",
+  "hypothesis": "Render-only distant terrain LODs reduce geometry/shadow cost without changing accepted near geometry or collision."
+}

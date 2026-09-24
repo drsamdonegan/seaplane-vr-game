@@ -1,0 +1,22 @@
+"""Version a single additional water-volume illumination term from native occlusion."""
+from pathlib import Path
+import json
+H=Path(__file__).parent;DEST='/Game/SeaplaneVR/Islands/Island02/LagoonSunlight_V1Trial'
+def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def prepare(N):
+ U=N.U;E=U.MaterialEditingLibrary;W=N.module('new_island_water_native');V=N.module('make_navigation_scene');old=read(H/'inspection.json');assert not (H/'candidate.json').exists();assert not U.EditorAssetLibrary.does_asset_exist(DEST+'/M_LagoonSunlight01');assert W.graph_proof(N,U.load_asset(old['parent']))[0]==old['signature']
+ task=U.AssetImportTask();task.filename=str(H/'T_LagoonSunVisibility01.png');task.destination_path=DEST;task.destination_name='T_LagoonSunVisibility01';task.automated=True;task.save=False;task.replace_existing=False;task.factory=U.TextureFactory();U.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task]);tex=U.load_asset(DEST+'/T_LagoonSunVisibility01');assert tex
+ for name,value in dict(srgb=False,compression_settings=U.TextureCompressionSettings.TC_MASKS,never_stream=True,address_x=U.TextureAddress.TA_CLAMP,address_y=U.TextureAddress.TA_CLAMP,filter=U.TextureFilter.TF_BILINEAR,virtual_texture_streaming=False).items():tex.set_editor_property(name,value)
+ U.SystemLibrary.execute_console_command(U.get_editor_subsystem(U.UnrealEditorSubsystem).get_editor_world(),'Editor.AsyncTextureCompilationFinishAll');assert U.EditorAssetLibrary.save_loaded_asset(tex,False)
+ mat=U.EditorAssetLibrary.duplicate_asset(old['parent'],DEST+'/M_LagoonSunlight01');assert mat;g=N.module('build_forest_floor_materials').Graph(mat);nodes={n.get_name():n for n in E.get_material_expressions(mat)};code=(H/'sunlight.hlsl').read_text(encoding='utf-8')
+ term=g.custom('Cliff occlusion of lagoon volume illumination',code,dict(Old=nodes['MaterialExpressionCustom_24'],P=nodes['MaterialExpressionWorldPosition_5'],M=nodes['MaterialExpressionCustom_25'],T=g.node('TextureObject',texture=tex,sampler_type=U.MaterialSamplerType.SAMPLERTYPE_MASKS)),3);g.link(term,nodes['MaterialExpressionCustom_27'],'E')
+ expected=json.loads(json.dumps(old['graph']).replace(old['parent'],mat.get_path_name()));entry=next(n for n in expected['nodes'] if n['node'].endswith(':MaterialExpressionCustom_27'));j=entry['input_pin_names'].index('E');entry['input_nodes_in_native_order'][j]=term.get_path_name();entry['input_source_outputs'][j]['node']=term.get_path_name()
+ signature,graph=W.graph_proof(N,mat);known={n['node'] for n in expected['nodes']};expected['nodes']+= [n for n in graph['nodes'] if n['node'] not in known];expected['nodes'].sort(key=lambda n:n['node']);V.C.equal(graph,expected,'Only occlusion term before existing reflection contribution');errors=list(E.recompile_material(mat));assert not errors,errors;assert U.EditorAssetLibrary.save_loaded_asset(mat,False)
+ mi=U.EditorAssetLibrary.duplicate_asset(old['material'],DEST+'/MI_LagoonSunlight01');assert mi;E.set_material_instance_parent(mi,mat);E.update_material_instance(mi);assert U.EditorAssetLibrary.save_loaded_asset(mi,False)
+ R=N.module('probe_production_water')
+ def params(asset):return {kind:{str(n):R.encode(getattr(E,'get_material_instance_'+kind+'_parameter_value')(asset,n)) for n in getattr(E,'get_'+kind+'_parameter_names')(asset)} for kind in ('scalar','vector','texture')}
+ values=params(U.load_asset(old['material']));V.C.equal(params(mi),values,'All inherited physical water and optical parameters exact');stats=E.get_statistics(mi);statistics={k:int(stats.get_editor_property(k)) for k in ('num_pixel_shader_instructions','num_vertex_shader_instructions','num_samplers')};assert statistics['num_samplers']<=16
+ packages=[]
+ for asset in (tex,mat,mi):
+  p=N.ROOT/'unreal/SeaplaneVR/Content'/(asset.get_path_name().split('.')[0][6:]+'.uasset');packages.append(dict(path=p.relative_to(N.ROOT).as_posix(),sha256=N.sha(p)))
+ record=dict(result='SUNLIGHT_CANDIDATE_SAVED',material=mi.get_path_name(),parent=mat.get_path_name(),signature=signature,graph=graph,packages=packages,statistics=statistics,parameters=values,compile_errors=errors,scope='Fixed-sun main-terrain visibility modulates volume emissive only before all retained reflection layers. No opacity, depth, normal, foam, displacement, physical water, geometry, light, home or route changes.',whole_goal_accepted=False);N.write(H/'candidate.json',record);return {k:v for k,v in record.items() if k not in ('graph','parameters')}

@@ -1,0 +1,673 @@
+{
+  "materials": {
+    "/Game/SeaplaneVR/Islands/Island02/ReefShelf_V1Trial/M_ReefStone01.M_ReefStone01": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01"
+  },
+  "proof": {
+    "/Game/SeaplaneVR/Islands/Island02/ReefShelf_V1Trial/M_ReefStone01.M_ReefStone01": {
+      "material": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01",
+      "parent": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01",
+      "signature": "76865c3d18be2d3d19401c54a663bee23e4207d8db8aac2124bb015096a2a021",
+      "graph": {
+        "material": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01",
+        "settings": {
+          "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+          "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+          "two_sided": false,
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+          "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+          "refraction_method": "<RefractionMode.RM_NONE: 3>",
+          "tangent_space_normal": false,
+          "disable_depth_test": false,
+          "output_translucent_velocity": false,
+          "use_material_attributes": false
+        },
+        "outputs": {
+          "MP_BASE_COLOR": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_5",
+            "output": ""
+          },
+          "MP_NORMAL": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_6",
+            "output": ""
+          },
+          "MP_OPACITY": {
+            "node": null,
+            "output": ""
+          },
+          "MP_ROUGHNESS": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionConstant_0",
+            "output": ""
+          },
+          "MP_SPECULAR": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionConstant_1",
+            "output": ""
+          },
+          "MP_WORLD_POSITION_OFFSET": {
+            "node": null,
+            "output": ""
+          },
+          "MP_EMISSIVE_COLOR": {
+            "node": null,
+            "output": ""
+          },
+          "MP_REFRACTION": {
+            "node": null,
+            "output": ""
+          }
+        },
+        "nodes": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionConstant_0",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.8600000143051147
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionConstant_1",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.026399999856948853
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_0",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Smooth stone projection weights",
+              "code": "float3 w=pow(abs(N),4);return w/max(dot(w,1),.0001);"
+            },
+            "input_pin_names": [
+              "N"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionVertexNormalWS_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionVertexNormalWS_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_1",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Physical grain X",
+              "code": "return float2(P.y*sign(N.x),-P.z)/24;"
+            },
+            "input_pin_names": [
+              "P",
+              "N"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionWorldPosition_0",
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionVertexNormalWS_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionWorldPosition_0",
+                "output": "XYZ",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionVertexNormalWS_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_2",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Physical grain Y",
+              "code": "return float2(-P.x*sign(N.y),-P.z)/24;"
+            },
+            "input_pin_names": [
+              "P",
+              "N"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionWorldPosition_0",
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionVertexNormalWS_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionWorldPosition_0",
+                "output": "XYZ",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionVertexNormalWS_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_3",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Physical grain Z",
+              "code": "return P.xy/24;"
+            },
+            "input_pin_names": [
+              "P",
+              "N"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionWorldPosition_0",
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionVertexNormalWS_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionWorldPosition_0",
+                "output": "XYZ",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionVertexNormalWS_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_4",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Blended limestone grain",
+              "code": "return X.rgb*W.x+Y.rgb*W.y+Z.rgb*W.z;"
+            },
+            "input_pin_names": [
+              "X",
+              "Y",
+              "Z",
+              "W"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_0",
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_1",
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_2",
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_0",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_1",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_2",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_5",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Chalk cream and occasional weathered grey pebbles",
+              "code": "float lum=dot(C,float3(.2126,.7152,.0722));float3 tone=R<.86?lerp(float3(.42,.37,.29),float3(.50,.46,.395),saturate(R/.86)):float3(.27,.255,.225);return tone*clamp(.42+lum*.95,.45,1.1)*.38*exp(-max(-P.z,0)/float3(280,850,1250));"
+            },
+            "input_pin_names": [
+              "C",
+              "R",
+              "P"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_4",
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionPerInstanceRandom_0",
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionWorldPosition_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_4",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionPerInstanceRandom_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionWorldPosition_0",
+                "output": "XYZ",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_6",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Fine limestone surface normal",
+              "code": "float3 gn=normalize(N);float3 d=float3(0,X.x*sign(N.x),-X.y)*W.x+float3(-Y.x*sign(N.y),0,-Y.y)*W.y+float3(Z.x,Z.y,0)*W.z;d-=gn*dot(d,gn);return normalize(gn+d*0.55);"
+            },
+            "input_pin_names": [
+              "N",
+              "W",
+              "X",
+              "Y",
+              "Z"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionVertexNormalWS_0",
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_0",
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_3",
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_4",
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_5"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionVertexNormalWS_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_3",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_4",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_5",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionPerInstanceRandom_0",
+            "class": "MaterialExpressionPerInstanceRandom",
+            "properties": {},
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_0",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Base.T_Limestone_Base",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_1",
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_1",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_1",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Base.T_Limestone_Base",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_2",
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_2",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_2",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Base.T_Limestone_Base",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_3",
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_3",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_3",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Normal.T_Limestone_Normal",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_1",
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_1",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_4",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Normal.T_Limestone_Normal",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_2",
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_2",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionTextureSample_5",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Normal.T_Limestone_Normal",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_3",
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionCustom_3",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionVertexNormalWS_0",
+            "class": "MaterialExpressionVertexNormalWS",
+            "properties": {},
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShoreIntegration_V1Trial/M_ReefStone01_StoneDepth01.M_ReefStone01_StoneDepth01:MaterialExpressionWorldPosition_0",
+            "class": "MaterialExpressionWorldPosition",
+            "properties": {
+              "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+            },
+            "input_pin_names": [],
+            "output_names": [
+              "XYZ",
+              "XY",
+              "Z"
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          }
+        ],
+        "exact_all_graph_semantics_verified": false
+      },
+      "compile_errors": []
+    }
+  },
+  "config": {
+    "name": "StoneDepth01",
+    "purpose": "Give standalone submerged limestone the same depth-dependent irradiance and specular reduction used by the surrounding mineral seabed; natural warm limestone palette before attenuation replaces constant green tint.",
+    "materials": {
+      "/Game/SeaplaneVR/Islands/Island02/ReefShelf_V1Trial/M_ReefStone01.M_ReefStone01": {
+        "patches": [
+          {
+            "node": "MaterialExpressionCustom_5",
+            "property": "code",
+            "before": "float lum=dot(C,float3(.2126,.7152,.0722));float3 tone=R<.86?lerp(float3(0.15,0.19,0.16),float3(0.24,0.27,0.22),saturate(R/.86)):float3(0.065,0.09,0.075);return tone*clamp(.42+lum*.95,.45,1.1);",
+            "after": "float lum=dot(C,float3(.2126,.7152,.0722));float3 tone=R<.86?lerp(float3(.42,.37,.29),float3(.50,.46,.395),saturate(R/.86)):float3(.27,.255,.225);return tone*clamp(.42+lum*.95,.45,1.1)*.38*exp(-max(-P.z,0)/float3(280,850,1250));",
+            "inputs": [
+              {
+                "name": "P",
+                "source": "MaterialExpressionWorldPosition_0",
+                "output": "XYZ"
+              }
+            ]
+          },
+          {
+            "node": "MaterialExpressionConstant_1",
+            "property": "r",
+            "before": 0.2199999988079071,
+            "after": 0.0264
+          }
+        ]
+      }
+    }
+  }
+}

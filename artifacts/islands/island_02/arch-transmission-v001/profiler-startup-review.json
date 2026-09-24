@@ -1,0 +1,116 @@
+{
+  "result": "LARGE_PAUSES_LOCALIZED_TO_CSV_BEGIN_CAPTURE",
+  "profiles": [
+    {
+      "profile": 1,
+      "view": "inside",
+      "material": "candidate",
+      "frame_peak_row": 0,
+      "frame_time_ms": 5551.9043,
+      "gpu_peak_row": 1,
+      "capture_initialization": {
+        "seconds": 5.534,
+        "same_engine_frame": true,
+        "starting": "[2026.09.23-07.37.40:235][404]LogCsvProfiler: Display: Capture Starting",
+        "started": "[2026.09.23-07.37.45:769][404]LogCsvProfiler: Display: Capture started. CSV ID: 6CBE2DA54102D839A33E6CA6A0A0AAC0"
+      }
+    },
+    {
+      "profile": 5,
+      "view": "arch_passage",
+      "material": "candidate",
+      "frame_peak_row": 0,
+      "frame_time_ms": 10016.7764,
+      "gpu_peak_row": 1,
+      "capture_initialization": {
+        "seconds": 9.999,
+        "same_engine_frame": true,
+        "starting": "[2026.09.23-07.38.15:745][102]LogCsvProfiler: Display: Capture Starting",
+        "started": "[2026.09.23-07.38.25:744][102]LogCsvProfiler: Display: Capture started. CSV ID: A3F2CDEC464DA4359FAA1AAF3F2D3FBA"
+      }
+    }
+  ],
+  "source": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Core\\Private\\ProfilingDebugging\\CsvProfiler.cpp",
+  "source_sha256": "6ceafc60e23b0d5dd1ff44c508653c266b826be83e94b70014b68bc2e2aabda8",
+  "function": "FCsvProfiler::BeginCaptureInternal",
+  "source_lines": [
+    3939,
+    4040
+  ],
+  "finding": "Both multi-second row0 frame spikes coincide with a5.534s/9.999s same-engine-frame gap between Capture Starting and Capture started, before starttimestamp. The exact slow sub-operation inside BeginCaptureInternal is not identified. All rows retained; not evidence of stutter-free gameplay or headset performance.",
+  "capture_initializations": [
+    {
+      "seconds": 0.002,
+      "same_engine_frame": true,
+      "starting": "[2026.09.23-07.37.32:595][998]LogCsvProfiler: Display: Capture Starting",
+      "started": "[2026.09.23-07.37.32:597][998]LogCsvProfiler: Display: Capture started. CSV ID: F4E4E9DA4828A35932E01C80DE95EA60"
+    },
+    {
+      "seconds": 5.534,
+      "same_engine_frame": true,
+      "starting": "[2026.09.23-07.37.40:235][404]LogCsvProfiler: Display: Capture Starting",
+      "started": "[2026.09.23-07.37.45:769][404]LogCsvProfiler: Display: Capture started. CSV ID: 6CBE2DA54102D839A33E6CA6A0A0AAC0"
+    },
+    {
+      "seconds": 0.0,
+      "same_engine_frame": true,
+      "starting": "[2026.09.23-07.37.53:244][822]LogCsvProfiler: Display: Capture Starting",
+      "started": "[2026.09.23-07.37.53:244][822]LogCsvProfiler: Display: Capture started. CSV ID: 58C732C44F89DF990842018D1172517B"
+    },
+    {
+      "seconds": 0.0,
+      "same_engine_frame": true,
+      "starting": "[2026.09.23-07.38.00:746][241]LogCsvProfiler: Display: Capture Starting",
+      "started": "[2026.09.23-07.38.00:746][241]LogCsvProfiler: Display: Capture started. CSV ID: 95A5113A44B58607F1E60AA7C9A78FE6"
+    },
+    {
+      "seconds": 0.0,
+      "same_engine_frame": true,
+      "starting": "[2026.09.23-07.38.08:446][672]LogCsvProfiler: Display: Capture Starting",
+      "started": "[2026.09.23-07.38.08:446][672]LogCsvProfiler: Display: Capture started. CSV ID: 17D696D54B48D88832DCC6AE7CB4EE78"
+    },
+    {
+      "seconds": 9.999,
+      "same_engine_frame": true,
+      "starting": "[2026.09.23-07.38.15:745][102]LogCsvProfiler: Display: Capture Starting",
+      "started": "[2026.09.23-07.38.25:744][102]LogCsvProfiler: Display: Capture started. CSV ID: A3F2CDEC464DA4359FAA1AAF3F2D3FBA"
+    },
+    {
+      "seconds": 0.0,
+      "same_engine_frame": true,
+      "starting": "[2026.09.23-07.38.33:048][532]LogCsvProfiler: Display: Capture Starting",
+      "started": "[2026.09.23-07.38.33:048][532]LogCsvProfiler: Display: Capture started. CSV ID: 896017FF43A92FD43E3A81996A555807"
+    },
+    {
+      "seconds": 0.0,
+      "same_engine_frame": true,
+      "starting": "[2026.09.23-07.38.40:205][962]LogCsvProfiler: Display: Capture Starting",
+      "started": "[2026.09.23-07.38.40:205][962]LogCsvProfiler: Display: Capture started. CSV ID: C1CB20EA474E4830D69ED38F932D891F"
+    },
+    {
+      "seconds": 0.0,
+      "same_engine_frame": true,
+      "starting": "[2026.09.23-07.38.47:350][443]LogCsvProfiler: Display: Capture Starting",
+      "started": "[2026.09.23-07.38.47:350][443]LogCsvProfiler: Display: Capture started. CSV ID: 3DF15D774C673883203C689F14AF406D"
+    },
+    {
+      "seconds": 0.0,
+      "same_engine_frame": true,
+      "starting": "[2026.09.23-07.38.53:940][923]LogCsvProfiler: Display: Capture Starting",
+      "started": "[2026.09.23-07.38.53:940][923]LogCsvProfiler: Display: Capture started. CSV ID: 0F61F1BB427CA8E58A8B18A00B0F70A9"
+    },
+    {
+      "seconds": 0.0,
+      "same_engine_frame": true,
+      "starting": "[2026.09.23-07.39.00:442][402]LogCsvProfiler: Display: Capture Starting",
+      "started": "[2026.09.23-07.39.00:442][402]LogCsvProfiler: Display: Capture started. CSV ID: 292BB4DC482976BFB5BD3E9B8932BE98"
+    },
+    {
+      "seconds": 0.0,
+      "same_engine_frame": true,
+      "starting": "[2026.09.23-07.39.14:572][865]LogCsvProfiler: Display: Capture Starting",
+      "started": "[2026.09.23-07.39.14:572][865]LogCsvProfiler: Display: Capture started. CSV ID: 3A53424049E53BBF4A47248A74C1E8C6"
+    }
+  ],
+  "whole_goal_accepted": false
+}

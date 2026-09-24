@@ -1,16 +1,267 @@
 {
   "stage": "PARKED",
-  "source_cycles_used": 3,
-  "source_cycle_cap": 3,
-  "native_visual_cycles_used": 0,
+  "source_cycles_used": 8,
+  "source_cycle_cap": 9,
+  "native_visual_cycles_used": 3,
   "native_visual_cycle_cap": 3,
   "scope": "Base-wall profile and topology within a bounded beach-facing section of InteriorCliff_02_A. Distinct from earlier capped material, cladding, scan-assembly and heightfield studies; their caps remain closed.",
-  "verdict": "REJECTED_ALL_SOURCE_TRIALS",
+  "verdict": "SOURCE8_SAVED_BOUNDED_GEOMETRY_IMPROVEMENT",
   "trial1": "Isolated visible-vertex deformation creates pinched slivers and 29 faces rotated beyond 90 degrees.",
   "trial2": "Continuous deformation requires a 0.25 step to avoid severe face rotation/collapse; maximum 0.308m movement leaves the broad shelves visually intact.",
   "trial3": "Connected patch retopology preserves all356 seam vertices, original open edges and62521 outside faces, but neutral and matched colour views show rounded relief and no convincing fractured limestone. No native import justified.",
   "AAA_accepted": false,
-  "production_changed": false,
+  "production_changed": true,
   "audit": "docs/audits/2026-09-08-cliff-structure/README.md",
-  "next": "Inspect the current native beach-to-water contact and wetness coverage before defining further beach work. Do not reopen this structural campaign or earlier material campaigns by renaming a trial."
+  "next": "Structural native3/3 exhausted. Preserve saved source8 and outcrop cleanup. Repeating limestone material and wider terrace forms remain unresolved; no fourth aesthetic variant under this campaign. Current package and actual PSVR2 acceptance remain pending.",
+  "approval": {
+    "date": "2026-09-09",
+    "user_text": "I approve all, just get it done",
+    "scope": "The pending exception: up to three further source revisions and three Unreal reviews. Total source cap is now6 with3 already used; native reviews remain limited to3. Other caps and visual/runtime completion criteria are unchanged."
+  },
+  "revision4_profile": {
+    "domain": [
+      45,
+      85,
+      2,
+      31,
+      180,
+      94
+    ],
+    "grid_step_m": 0.18,
+    "seam_blend_m": 1.8,
+    "reason": "Covers the actual player-facing wall while avoiding eight projected boundary crossings in the larger proposed domain. CPU analysis gives one boundary loop and zero projected self-intersections; native seam checks remain mandatory.",
+    "domain_analysis": "gates/cliff-reopen/domain-analysis.json"
+  },
+  "trial4": "Seam-safe 483-vertex connected patch reaches player wall, but regular bevelled blocks and flat triangle facets fail close and wide source review. No native import.",
+  "revision5_profile": {
+    "domain": [
+      45,
+      85,
+      2,
+      31,
+      180,
+      94
+    ],
+    "grid_step_m": 0.13,
+    "seam_blend_m": 1.8,
+    "reason": "Same verified boundary, varied geological bed thickness and broken joint spacing, shallow irregular bevels, fine surface erosion and angle-limited normals.",
+    "domain_analysis": "gates/cliff-reopen/domain-analysis.json",
+    "fracture_spacing_m": [
+      1.3,
+      0.55
+    ],
+    "row_height_m": [
+      0.28,
+      0.95
+    ],
+    "column_width_m": [
+      0.55,
+      2.5
+    ],
+    "face_relief_m": [
+      -0.08,
+      0.27
+    ],
+    "joint_depth_m": 0.08,
+    "bevel_width": 0.085,
+    "sharp_angle_degrees": 32,
+    "erosion_m": 0.07,
+    "macro_variation_m": 0.22,
+    "feature_aligned_topology": true
+  },
+  "trial5": "Same-profile edge tessellation repair passes topology after excluding crossing perimeter constraints and duplicate Voronoi floor edges. Close and wide render still show graphic polygonal plate faces and insufficient natural fracture variation; no native import.",
+  "revision6_profile": {
+    "domain": [
+      45,
+      85,
+      2,
+      31,
+      180,
+      94
+    ],
+    "grid_step_m": 0.13,
+    "seam_blend_m": 1.8,
+    "reason": "Final authorized source revision: smaller irregular beds, asymmetric fracture depths and warped fracture edges, retaining the exact outer seam. Larger mass variation and restrained fine erosion reduce graphic polygon plates.",
+    "domain_analysis": "gates/cliff-reopen/domain-analysis.json",
+    "fracture_spacing_m": [
+      0.75,
+      0.32
+    ],
+    "row_height_m": [
+      0.18,
+      0.6
+    ],
+    "column_width_m": [
+      0.3,
+      1.65
+    ],
+    "face_relief_m": [
+      0.025,
+      0.2
+    ],
+    "joint_depth_m": 0.035,
+    "bevel_width": 0.15,
+    "sharp_angle_degrees": 48,
+    "erosion_m": 0.14,
+    "macro_variation_m": 0.65,
+    "feature_aligned_topology": true,
+    "chart_warp_m": [
+      0.12,
+      0.055
+    ]
+  },
+  "trial6": "Smaller warped fractures and larger mass variation retain all483 seam vertices and zero new nonmanifold/open edges, but close/wide source views remain artificially fragmented and visibly polygonal. Rejected before native import.",
+  "renewed_approval": {
+    "date": "2026-09-10",
+    "user_text": "Can you please work on the cliff faces next after you\u2019re finished with the current step? They don\u2019t look natural because there are repeating outcrops placed strangely. Please focus your attention on making the limestone cliffs look realistic",
+    "scope": "Up to three further structural source revisions if required; prior6 retained, native0/3 unchanged. See GAME-RUNBOOK renewed direction."
+  },
+  "revision7_profile": {
+    "domain": [
+      45,
+      85,
+      2,
+      31,
+      180,
+      94
+    ],
+    "grid_step_m": 0.16,
+    "seam_blend_m": 2.5,
+    "source": "artifacts/environment/coastal-cliff-02-source/coastal_cliff_02_4k.blend",
+    "atlas_bounds_xz": [
+      -12,
+      12,
+      0.6,
+      7.6
+    ],
+    "atlas_resolution": [
+      3072,
+      896
+    ],
+    "scan_relief_scale": 0.55,
+    "max_relief_m": 1.7,
+    "reason": "Replace connected base-wall faces, preserving the seam and all outside geometry. Relief and colour from one frontmost photogrammetric surface, never a closed scan overlay; no procedural fracture/heightfield retry. Source and native visual review required before integration.",
+    "atlas_preparation_failure": "Initial top crop included empty sky (coverage92.18%). Preserved in cliff-scan-surface-v1; crop lowered to measured continuous surface before structural geometry work.",
+    "sharp_angle_degrees": 60,
+    "atlas": "artifacts/environment/cliff-scan-surface-v2",
+    "albedo_tint": [
+      1.45,
+      1.4,
+      1.25
+    ],
+    "normal_strength": 0.35,
+    "review": {
+      "samples": 20,
+      "resolution": [
+        1600,
+        900
+      ],
+      "sun_energy": 3,
+      "world_strength": 0.7,
+      "sun_rotation_degrees": [
+        28,
+        -30,
+        -35
+      ]
+    }
+  },
+  "trial7": "Continuous measured scan-front relief replaces20895faces with147165triangles, preserving483seam vertices and54556outside faces. Full scan colour remains too dark; native comparison uses original MI_Rock_Island. Original alpha masks interpolated after a transport fix. Native source/render201721triangles and3UVchannels match; position error0cm, normal error0.003937, alpha error0.003922. Unsaved preview pending visual review; collision remains original during this diagnostic. Native1 removes the broad ledge but close views reveal saw-tooth fracture edges. Native2 scanned material is rejected as soft/plaster-like with a conspicuous toe transition. Both are restored; no structural geometry remains bound.",
+  "revision8_profile": {
+    "domain": [
+      45,
+      85,
+      2,
+      31,
+      180,
+      94
+    ],
+    "grid_step_m": 0.12,
+    "seam_blend_m": 2.5,
+    "source": "artifacts/environment/coastal-cliff-02-source/coastal_cliff_02_4k.blend",
+    "atlas_bounds_xz": [
+      -12,
+      12,
+      0.6,
+      7.6
+    ],
+    "atlas_resolution": [
+      3072,
+      896
+    ],
+    "scan_relief_scale": 0.55,
+    "max_relief_m": 1.7,
+    "reason": "Refine the measured-depth discontinuities causing saw-tooth fracture edges in native close views. A 16cm Gaussian footprint and12cm tessellation retain the same connected boundary and large profile; original mask transport is built into authoring. Native review uses existing limestone; failed scanned material remains unbound.",
+    "atlas_preparation_failure": "Initial top crop included empty sky (coverage92.18%). Preserved in cliff-scan-surface-v1; crop lowered to measured continuous surface before structural geometry work.",
+    "sharp_angle_degrees": 60,
+    "atlas": "artifacts/environment/cliff-scan-surface-v2",
+    "albedo_tint": [
+      1.45,
+      1.4,
+      1.25
+    ],
+    "normal_strength": 0.35,
+    "review": {
+      "samples": 20,
+      "resolution": [
+        1600,
+        900
+      ],
+      "sun_energy": 3,
+      "world_strength": 0.7,
+      "sun_rotation_degrees": [
+        28,
+        -30,
+        -35
+      ],
+      "clay_colour": [
+        0.4,
+        0.4,
+        0.4,
+        1
+      ],
+      "clay_roughness": 0.9,
+      "camera_lens_mm": 24,
+      "views": {
+        "beach": [
+          [
+            79.65,
+            190,
+            2.95
+          ],
+          [
+            39,
+            229,
+            16
+          ]
+        ],
+        "close": [
+          [
+            48.80409048,
+            184.66070979,
+            2.95
+          ],
+          [
+            52.18503658,
+            191.91117208,
+            16
+          ]
+        ],
+        "wide": [
+          [
+            0,
+            100,
+            8
+          ],
+          [
+            70,
+            213,
+            20
+          ]
+        ]
+      }
+    },
+    "depth_filter_sigma_world_m": 0.16,
+    "source_review_clay": true
+  },
+  "trial8": "Filtered measured scan relief removes the nearby broad dark shelf and source7 teeth. Integrated315783-triangle render mesh, exact315783-triangle query surface,76710-triangle physical volume preserving9208outside faces/108seam vertices. Native geometry/response/corridor checks, paired mono cost and sampled motion support only a bounded improvement. Fresh9372 reproduces514actors/1524packages, zero unbuilt light/primitive interactions. Existing masonry-like texture and overall close-up performance/AAA remain inadequate."
 }

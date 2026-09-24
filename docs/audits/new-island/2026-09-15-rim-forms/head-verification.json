@@ -1,0 +1,755 @@
+{
+  "result": "SCOPED_COMMIT_AND_RETAINED_BASELINE_VERIFIED",
+  "head": "f2d9277206251d9befd319380da2aed83be490ba",
+  "scoped_files": 95,
+  "lfs_files": 36,
+  "lfs_bytes": 1086917745,
+  "raw_archive_sha256": "1abe2faedb5fb6e16f9e5a9727d10f82b91bac5f4e3ee34966bfa3c2e9a8fcd3",
+  "source_native_manifest_sha256": "f2b86c1e13bfeb4658760c10f3d644863dac248bc76d434a461977a556a033c1",
+  "retained_files": [
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap",
+      "bytes": 7168039,
+      "sha256": "46da8664a364b18ded624c821ab449f70a6bf6061ae6c53d601c2bbc0d77de30"
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v028/DriftwoodCove_Massing.blend",
+      "bytes": 58156927,
+      "sha256": "c704865b0ff7929de357c534e95eeffe8cd3d9f53d8c9fc3a9f6c0a8deafd51b"
+    },
+    {
+      "path": "artifacts/islands/island_02/canopy-v019/DriftwoodCove_Canopy.blend",
+      "bytes": 309169633,
+      "sha256": "2199fd6b603fe178d826dc1ec92ba9fa709888e74d224b8654b42756e81c53ab"
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "lfs": false,
+      "sha256": "87ba345c072c1a92d62df11b77bbb4c3d1ee2b5a60ed692568fd933ac00aac0d",
+      "working_sha256": "6c68d773975c0a420fcc992364ad15a82fd9e83c42628faf8740ece15b695e0b",
+      "bytes": 122559,
+      "comparison": "CRLF to LF"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v009/config.json",
+      "lfs": false,
+      "sha256": "6622cc9fe1b3897ce2d0d4c28f03ca88b8210d5b1fe0ad9fb9bae4fff61cdcb7",
+      "working_sha256": "6622cc9fe1b3897ce2d0d4c28f03ca88b8210d5b1fe0ad9fb9bae4fff61cdcb7",
+      "bytes": 2699,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v009/diagnostic-aerial.json",
+      "lfs": false,
+      "sha256": "57d7f489f46eb7bff71967cb7cbc8357cc876649c7e2a505667fd6ad71d53a38",
+      "working_sha256": "57d7f489f46eb7bff71967cb7cbc8357cc876649c7e2a505667fd6ad71d53a38",
+      "bytes": 1754,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v009/diagnostic-aerial.png",
+      "lfs": true,
+      "sha256": "b8aa09bd4dae8dde96a6077a31556d707c6129ff1fed943036b9b3cf499c5ab1",
+      "bytes": 1497455,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v009/diagnostic-before.json",
+      "lfs": false,
+      "sha256": "50ef500c7ad10cdc341478a96a6ed9a85cb07e4d25103466d8b1532bd9519c20",
+      "working_sha256": "50ef500c7ad10cdc341478a96a6ed9a85cb07e4d25103466d8b1532bd9519c20",
+      "bytes": 93,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v009/diagnostic-before.png",
+      "lfs": true,
+      "sha256": "94292cb8e78387cb04ba1d4afc1c7a28f48da3897ad9e76f80500c9961c461c6",
+      "bytes": 1150048,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v009/diagnostic-forms.json",
+      "lfs": false,
+      "sha256": "aadfe87cf4b498e48b7ed95fb8b535584b9cfdd06e94eab127a03da40f79c4cb",
+      "working_sha256": "aadfe87cf4b498e48b7ed95fb8b535584b9cfdd06e94eab127a03da40f79c4cb",
+      "bytes": 1753,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v009/diagnostic-forms.png",
+      "lfs": true,
+      "sha256": "72063fde93ae951c4881a84e1421aa98a2d5923997f55c3f44625ab1212140d5",
+      "bytes": 1184079,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v009/geometry.py",
+      "lfs": false,
+      "sha256": "2693eb97d3e8860c60dd94f080cdfded6f30c3f02294bfde17da991cad3148a1",
+      "working_sha256": "2693eb97d3e8860c60dd94f080cdfded6f30c3f02294bfde17da991cad3148a1",
+      "bytes": 8363,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v009/prototype-preview.py",
+      "lfs": false,
+      "sha256": "06435c6ced837bd0db1015a182345c500b90e4527a33ed37108a9753b94401cf",
+      "working_sha256": "06435c6ced837bd0db1015a182345c500b90e4527a33ed37108a9753b94401cf",
+      "bytes": 2163,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v009/visual-review.json",
+      "lfs": false,
+      "sha256": "387ae64cd299d0f6ce8fe20694b1a085c177808fee2f45797ac7768db08176d2",
+      "working_sha256": "387ae64cd299d0f6ce8fe20694b1a085c177808fee2f45797ac7768db08176d2",
+      "bytes": 507,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/DriftwoodCove_Rim.blend",
+      "lfs": true,
+      "sha256": "6fb2cd4bf3a3b7b1d8ac1441885a8a30d5c37c734a6ddac8b2356933c8c6a746",
+      "bytes": 313323945,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/author.py",
+      "lfs": false,
+      "sha256": "3d4be9748965f5bc735349eb70d3f027434da8e374cf815d2a549cebc9f24d9c",
+      "working_sha256": "3d4be9748965f5bc735349eb70d3f027434da8e374cf815d2a549cebc9f24d9c",
+      "bytes": 3076,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/config.json",
+      "lfs": false,
+      "sha256": "0a920addac00e017a3048a88093852b4a52505bab8aa367ec8274bb06e900539",
+      "working_sha256": "0a920addac00e017a3048a88093852b4a52505bab8aa367ec8274bb06e900539",
+      "bytes": 3065,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/context-after.json",
+      "lfs": false,
+      "sha256": "12600ec49219c198b2b6acefb34a8e4f403a0b77d8294697c10a54334b0513f3",
+      "working_sha256": "12600ec49219c198b2b6acefb34a8e4f403a0b77d8294697c10a54334b0513f3",
+      "bytes": 10875,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/context-after.png",
+      "lfs": true,
+      "sha256": "8b570dc18822a71a959ff6da44201d43ab520c876887ad317799c980af4664dd",
+      "bytes": 1813562,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/context-before.json",
+      "lfs": false,
+      "sha256": "9eceb566c64fce32345c0cff54e0dbd1e2371c3250cf8b104bf501f92944deb6",
+      "working_sha256": "9eceb566c64fce32345c0cff54e0dbd1e2371c3250cf8b104bf501f92944deb6",
+      "bytes": 3141,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/context-before.png",
+      "lfs": true,
+      "sha256": "23481376eb4fbf788748d603c6f161fcca4a4a401ce7cd83a54cbe2a37610e88",
+      "bytes": 1805750,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/context-preview.py",
+      "lfs": false,
+      "sha256": "7c706972c6ff3956156a00bcbf193beb1632e7ed654ef32b0a0d43664ab6e6fa",
+      "working_sha256": "7c706972c6ff3956156a00bcbf193beb1632e7ed654ef32b0a0d43664ab6e6fa",
+      "bytes": 3347,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/diagnostic-aerial-before.json",
+      "lfs": false,
+      "sha256": "81fbb9e5e0828e1c3a114f9e04796250210f69dc2677194adf36b333ca6db4b9",
+      "working_sha256": "81fbb9e5e0828e1c3a114f9e04796250210f69dc2677194adf36b333ca6db4b9",
+      "bytes": 100,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/diagnostic-aerial-before.png",
+      "lfs": true,
+      "sha256": "ac7d8a5f101867cbc4a09ceae979da259a9b84bd654be11e702650c404ba5cbd",
+      "bytes": 837526,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/diagnostic-aerial.json",
+      "lfs": false,
+      "sha256": "2b37c63e1b0ec95a3412946acebf88fdd4880fc950ac9222920c09be6967e864",
+      "working_sha256": "2b37c63e1b0ec95a3412946acebf88fdd4880fc950ac9222920c09be6967e864",
+      "bytes": 1752,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/diagnostic-aerial.png",
+      "lfs": true,
+      "sha256": "7f8f39311efd953e04604433c12aa449c1eab8c5e87c0f68e0d8c409e2fc0cf4",
+      "bytes": 839540,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/diagnostic-forms.json",
+      "lfs": false,
+      "sha256": "3cd4e19a1e0b76b50b149cda6e21c982feaba84e9a3c037f55b661d02dbcdab4",
+      "working_sha256": "3cd4e19a1e0b76b50b149cda6e21c982feaba84e9a3c037f55b661d02dbcdab4",
+      "bytes": 1751,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/diagnostic-forms.png",
+      "lfs": true,
+      "sha256": "5079000c8aba77563f5602cbdff19e004b1d58332dd9b0dc3f94393ed5974ced",
+      "bytes": 1215082,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/geometry.py",
+      "lfs": false,
+      "sha256": "3493aba25fa38443378cf11c1722b54747f7fce3e75eeacde06d7cf0bc1f3e88",
+      "working_sha256": "3493aba25fa38443378cf11c1722b54747f7fce3e75eeacde06d7cf0bc1f3e88",
+      "bytes": 9025,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/manifest.json",
+      "lfs": false,
+      "sha256": "6839eade23110869638b8efbe111350729cfcb2769b0e9ff11dcdd90ceb2aea6",
+      "working_sha256": "6839eade23110869638b8efbe111350729cfcb2769b0e9ff11dcdd90ceb2aea6",
+      "bytes": 2557,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/prototype-preview.py",
+      "lfs": false,
+      "sha256": "42f2f878406516d5cef331eec410057279b80937b7ad0554711ec7e17451c62e",
+      "working_sha256": "42f2f878406516d5cef331eec410057279b80937b7ad0554711ec7e17451c62e",
+      "bytes": 2163,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/source-readback.json",
+      "lfs": true,
+      "sha256": "7c40a4b93e1fbc64e7155ea8d110c06afa4f1cc095883dbc27124bf5669278ff",
+      "bytes": 1563983,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/visual-review.json",
+      "lfs": false,
+      "sha256": "5908cfdf49ab07a48c2787953f63278d6b2ffd52e1c375a64070a64010e53508",
+      "working_sha256": "5908cfdf49ab07a48c2787953f63278d6b2ffd52e1c375a64070a64010e53508",
+      "bytes": 829,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v010/wide-preview.py",
+      "lfs": false,
+      "sha256": "0b50db4f0462582492a4cadc30f2bc92d7093446091c45d65b3cde57a6c8d3cb",
+      "working_sha256": "0b50db4f0462582492a4cadc30f2bc92d7093446091c45d65b3cde57a6c8d3cb",
+      "bytes": 2200,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v011/DriftwoodCove_Rim.blend",
+      "lfs": true,
+      "sha256": "f23fbf6b02ca7a1a155f1bf4f8503abd9b19c0e31d926bdf93541faee94177b4",
+      "bytes": 313324122,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v011/config.json",
+      "lfs": false,
+      "sha256": "eaaefa14b0314bf73cdc9056c649230bb1299057bfc4c6dd4a4eeba8192dc836",
+      "working_sha256": "eaaefa14b0314bf73cdc9056c649230bb1299057bfc4c6dd4a4eeba8192dc836",
+      "bytes": 324,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v011/crossing-diagnosis.json",
+      "lfs": false,
+      "sha256": "164d36713afe9bc9e42c9de58af0f874eb2bd89430a4b9c8997ec111bb29dfa2",
+      "working_sha256": "164d36713afe9bc9e42c9de58af0f874eb2bd89430a4b9c8997ec111bb29dfa2",
+      "bytes": 5791,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v011/export-pilot.py",
+      "lfs": false,
+      "sha256": "08e318cf6740e0bf6df53abd972934ac1434c6fb8846350d12d22ddd88e58be4",
+      "working_sha256": "08e318cf6740e0bf6df53abd972934ac1434c6fb8846350d12d22ddd88e58be4",
+      "bytes": 4254,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v011/geometry-review.json",
+      "lfs": false,
+      "sha256": "a9848bf2e8c8cd66181af5dd8ebe6ddcb7fceaa94fe7a89523f6f8e22bda7d6b",
+      "working_sha256": "a9848bf2e8c8cd66181af5dd8ebe6ddcb7fceaa94fe7a89523f6f8e22bda7d6b",
+      "bytes": 1372,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v011/geometry-review.py",
+      "lfs": false,
+      "sha256": "9c143bd17ab062dae368b53c4e8587627d013e2863e828948de10f5908ff6132",
+      "working_sha256": "9c143bd17ab062dae368b53c4e8587627d013e2863e828948de10f5908ff6132",
+      "bytes": 3276,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v011/manifest.json",
+      "lfs": false,
+      "sha256": "cb170122d6f834ac461192c313d9ee945403976cc1d3f516e9768827149c770f",
+      "working_sha256": "cb170122d6f834ac461192c313d9ee945403976cc1d3f516e9768827149c770f",
+      "bytes": 359,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v011/plant-manifest.json",
+      "lfs": false,
+      "sha256": "5b7817d036469a06930335cca4d59dcb1a6819c952664f73061976bde18571d3",
+      "working_sha256": "5b7817d036469a06930335cca4d59dcb1a6819c952664f73061976bde18571d3",
+      "bytes": 732446,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v011/reproject-plants.py",
+      "lfs": false,
+      "sha256": "d49437271b6a2e5c902d806f2665d0c872dd22a8c304299fa29b3ff42c0549fc",
+      "working_sha256": "d49437271b6a2e5c902d806f2665d0c872dd22a8c304299fa29b3ff42c0549fc",
+      "bytes": 7072,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v011/rim-surfaces.npz",
+      "lfs": true,
+      "sha256": "b8bbe36c393f015b84721adf13127c2d65bd68c35c66aafd3ccc32b12f864e7d",
+      "bytes": 4677368,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v011/scope-roots.py",
+      "lfs": false,
+      "sha256": "89269e6d165f3fd85a96fa6bc5b7f91d3d7487cf2bf13a2bf5c78ac3cdf3cd5b",
+      "working_sha256": "89269e6d165f3fd85a96fa6bc5b7f91d3d7487cf2bf13a2bf5c78ac3cdf3cd5b",
+      "bytes": 3589,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v012/config.json",
+      "lfs": false,
+      "sha256": "39340870ed3fbc677474aa9559dcb9a5bb34f9e130942a67d1cd5ccb97b76d6b",
+      "working_sha256": "39340870ed3fbc677474aa9559dcb9a5bb34f9e130942a67d1cd5ccb97b76d6b",
+      "bytes": 3063,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v012/diagnostic-forms.json",
+      "lfs": false,
+      "sha256": "f0690f0e92668b67e938d1a21e480443418c8c59056865f11eb7bc5206314986",
+      "working_sha256": "f0690f0e92668b67e938d1a21e480443418c8c59056865f11eb7bc5206314986",
+      "bytes": 1751,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v012/diagnostic-forms.png",
+      "lfs": true,
+      "sha256": "96c4cbff6a10df06c8cecdee5e35555461be014262e513ea1c4ee7b8c6ecb8fb",
+      "bytes": 1213543,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v012/geometry-review.json",
+      "lfs": false,
+      "sha256": "495be43cc5e95233f731877ac182ddb79f8cf8120e3ca17b363f56a00634c427",
+      "working_sha256": "495be43cc5e95233f731877ac182ddb79f8cf8120e3ca17b363f56a00634c427",
+      "bytes": 1196,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v012/geometry.py",
+      "lfs": false,
+      "sha256": "cff3e8548fd2d4c36609493e5a1690bd05b3540b2062b7cbf4edefdbdd06f89b",
+      "working_sha256": "cff3e8548fd2d4c36609493e5a1690bd05b3540b2062b7cbf4edefdbdd06f89b",
+      "bytes": 9025,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v012/prototype-preview.py",
+      "lfs": false,
+      "sha256": "07fef1b4eff07920a3bf280552d308f9bdccf1c8bc9f80438426bae5ec8ccd69",
+      "working_sha256": "07fef1b4eff07920a3bf280552d308f9bdccf1c8bc9f80438426bae5ec8ccd69",
+      "bytes": 2163,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v012/rim-surfaces.npz",
+      "lfs": true,
+      "sha256": "5b5f890a316df2552f4f22d905598622c32bec5859750bbdf4843bb5005fd1c6",
+      "bytes": 4677284,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v012/temporary-geometry-review.py",
+      "lfs": false,
+      "sha256": "bb4c63a0ff29ca70746ad1b920394249aa0facf48ffa2c594e14240160c0b977",
+      "working_sha256": "bb4c63a0ff29ca70746ad1b920394249aa0facf48ffa2c594e14240160c0b977",
+      "bytes": 3307,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v012/temporary-proof.json",
+      "lfs": false,
+      "sha256": "bc5da2abe4075147d94e6369d43201f60db791c6a132b17666c35349bacf486e",
+      "working_sha256": "bc5da2abe4075147d94e6369d43201f60db791c6a132b17666c35349bacf486e",
+      "bytes": 2883,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v012/temporary-proof.py",
+      "lfs": false,
+      "sha256": "f105e1c28523900a77572b17c9452f10983aa997f9b2fe3e50a4f3175d4f09b9",
+      "working_sha256": "f105e1c28523900a77572b17c9452f10983aa997f9b2fe3e50a4f3175d4f09b9",
+      "bytes": 896,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v012/wide-preview.py",
+      "lfs": false,
+      "sha256": "aac6b8b444717ce0c9e8255c3897716cdb40bcb7723f75e0ec50b14e63285260",
+      "working_sha256": "aac6b8b444717ce0c9e8255c3897716cdb40bcb7723f75e0ec50b14e63285260",
+      "bytes": 2200,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/DriftwoodCove_Rim.blend",
+      "lfs": true,
+      "sha256": "3862d96410c9a52b26d0c3eba01d28146d8bd32ff67039837b3b47ac5d6ed4ac",
+      "bytes": 313324574,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/SM_Island02_Sector_07.fbx",
+      "lfs": true,
+      "sha256": "9f60ab815f7914c328f789f566083c45791d33531aca09f2623e4da88019142c",
+      "bytes": 19437420,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/SM_Island02_Sector_08.fbx",
+      "lfs": true,
+      "sha256": "8edb4a6d0e90a496c15a84e973209b8d0c97b2a75352a20e8e954396b9af1796",
+      "bytes": 19594716,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/author-supported-source.py",
+      "lfs": false,
+      "sha256": "ef423e48f5fad659a6af15e2fe491e17f2e27e15d3675e61ca235f4693388a0d",
+      "working_sha256": "ef423e48f5fad659a6af15e2fe491e17f2e27e15d3675e61ca235f4693388a0d",
+      "bytes": 8387,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/config.json",
+      "lfs": false,
+      "sha256": "826ccc10f4a422eaa785e3338effdb40e68633b913e0c656b7c68ee1e292ff11",
+      "working_sha256": "826ccc10f4a422eaa785e3338effdb40e68633b913e0c656b7c68ee1e292ff11",
+      "bytes": 665,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/context-supported.json",
+      "lfs": false,
+      "sha256": "593dee1a3790981c758578f2ded310f75f704a09870a3fd2aeee803af5a495ee",
+      "working_sha256": "593dee1a3790981c758578f2ded310f75f704a09870a3fd2aeee803af5a495ee",
+      "bytes": 179,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/context-supported.png",
+      "lfs": true,
+      "sha256": "f32d34ecf367cab58f9af80e7a7b4fb7c1a8fee96475d835f62399ca52ceef69",
+      "bytes": 1811972,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/export-manifest.json",
+      "lfs": false,
+      "sha256": "98998c6d9558e486a7c5e50b5fe5804ee4f8ef237d15fac330779d287dcbd7b9",
+      "working_sha256": "98998c6d9558e486a7c5e50b5fe5804ee4f8ef237d15fac330779d287dcbd7b9",
+      "bytes": 1325,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/export-pilot.py",
+      "lfs": false,
+      "sha256": "3d1fc5e4c760cb5fe5cb867d99dac28f1dfe7094073b8efd1df4c8225ca73bb3",
+      "working_sha256": "3d1fc5e4c760cb5fe5cb867d99dac28f1dfe7094073b8efd1df4c8225ca73bb3",
+      "bytes": 6355,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/geometry-review.json",
+      "lfs": false,
+      "sha256": "3f5e8d87560be824049a6983632e6026bc10385b65f93f9f8cfe8ef97de686d3",
+      "working_sha256": "3f5e8d87560be824049a6983632e6026bc10385b65f93f9f8cfe8ef97de686d3",
+      "bytes": 1184,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/geometry-review.py",
+      "lfs": false,
+      "sha256": "97cde256a395884cd49b17fdc82e03879c0d6d595019d91a0df06592ec9afca0",
+      "working_sha256": "97cde256a395884cd49b17fdc82e03879c0d6d595019d91a0df06592ec9afca0",
+      "bytes": 3276,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/manifest.json",
+      "lfs": false,
+      "sha256": "33257ba2c39bcf55ca64a6c70e35f17f10ff30607019b48b5a460107d421b421",
+      "working_sha256": "33257ba2c39bcf55ca64a6c70e35f17f10ff30607019b48b5a460107d421b421",
+      "bytes": 768,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/native-expectations.json",
+      "lfs": true,
+      "sha256": "618ac82542c19e255aad0e5ba8fe3a83a252ef7cf3f55d1de4c16b9fe772b01a",
+      "bytes": 13742624,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/native-pilot.py",
+      "lfs": false,
+      "sha256": "105f9a730e5d85e140b1053f6b2a93376bb3cd6eb0d0d96b564fe6b9e14d64b2",
+      "working_sha256": "105f9a730e5d85e140b1053f6b2a93376bb3cd6eb0d0d96b564fe6b9e14d64b2",
+      "bytes": 15992,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/plant-manifest.json",
+      "lfs": false,
+      "sha256": "6dded07e83e339e034361a9e554306a6d2bfe06f5fcca3de25e25f38c2305f96",
+      "working_sha256": "6dded07e83e339e034361a9e554306a6d2bfe06f5fcca3de25e25f38c2305f96",
+      "bytes": 734815,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/preview-supported.py",
+      "lfs": false,
+      "sha256": "5a30d1f20afd150adaa19d781783b1cee8ff1b1f20c5464c4e5e234e4a6a1b7f",
+      "working_sha256": "5a30d1f20afd150adaa19d781783b1cee8ff1b1f20c5464c4e5e234e4a6a1b7f",
+      "bytes": 2052,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/rim-surfaces.npz",
+      "lfs": true,
+      "sha256": "5b5f890a316df2552f4f22d905598622c32bec5859750bbdf4843bb5005fd1c6",
+      "bytes": 4677284,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/scope-roots.py",
+      "lfs": false,
+      "sha256": "4ed51e08a09b39697e8a38d93281a4d0fb7d948ea007293c5e54243b495f3f55",
+      "working_sha256": "4ed51e08a09b39697e8a38d93281a4d0fb7d948ea007293c5e54243b495f3f55",
+      "bytes": 3589,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/source-contact-rays.json",
+      "lfs": false,
+      "sha256": "6cf57c3031f49d117213a4f2e6a9856c92a812097599c8c3d19f53c78c2a4a44",
+      "working_sha256": "6cf57c3031f49d117213a4f2e6a9856c92a812097599c8c3d19f53c78c2a4a44",
+      "bytes": 60602,
+      "comparison": "exact"
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v013/source-scope-root-review.json",
+      "lfs": false,
+      "sha256": "e46ba747d4d2e6b9589dfb5db7472710dbb03ed45737325111d8e4bd42bc3c49",
+      "working_sha256": "e46ba747d4d2e6b9589dfb5db7472710dbb03ed45737325111d8e4bd42bc3c49",
+      "bytes": 211195,
+      "comparison": "exact"
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-15-rim-forms/README.md",
+      "lfs": false,
+      "sha256": "9bf45e8268f146b0e3c8831cf6de8945cd63b27f2ee4c993762a09ff43a32b41",
+      "working_sha256": "9bf45e8268f146b0e3c8831cf6de8945cd63b27f2ee4c993762a09ff43a32b41",
+      "bytes": 5974,
+      "comparison": "exact"
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-15-rim-forms/manifest.json",
+      "lfs": false,
+      "sha256": "f2b86c1e13bfeb4658760c10f3d644863dac248bc76d434a461977a556a033c1",
+      "working_sha256": "f2b86c1e13bfeb4658760c10f3d644863dac248bc76d434a461977a556a033c1",
+      "bytes": 54789,
+      "comparison": "exact"
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-15-rim-forms/native-after-aerial.png",
+      "lfs": true,
+      "sha256": "7523da9f0cb75fd08c9900c76d80b65652b3ac21b5dc68e93d92c7afcbbbf5ec",
+      "bytes": 1701091,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-15-rim-forms/native-after-close.png",
+      "lfs": true,
+      "sha256": "751275bfceffc94efd2d92fb19f9b102b67882bf4f2d6b134c0410532f4eff14",
+      "bytes": 2081260,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-15-rim-forms/native-after-detail.png",
+      "lfs": true,
+      "sha256": "0d312b49fd3797ddc0307e1f4695f8657c3c16855f4c1bdcf39492607d5b06bf",
+      "bytes": 1829086,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-15-rim-forms/native-after-inner.png",
+      "lfs": true,
+      "sha256": "438d0d44d6c04913337e59484ebc3da5289effa855501478eac6d0a8d4f66a79",
+      "bytes": 1710305,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-15-rim-forms/native-before-aerial.png",
+      "lfs": true,
+      "sha256": "ef120de02432fcf58675acc4f82f3caf050397e3b3a4673ac50b66cb5cf07182",
+      "bytes": 1699961,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-15-rim-forms/native-before-close.png",
+      "lfs": true,
+      "sha256": "240aef71b5a42219472413ee4d46b558d99a19c6b4fe158b0a3672f9c57375de",
+      "bytes": 2075594,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-15-rim-forms/native-before-detail.png",
+      "lfs": true,
+      "sha256": "1f994dcdbff1570d9a62f9dd26bb5c9290c02ef28b7def93ca1d3745fcca6eb3",
+      "bytes": 1826471,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-15-rim-forms/native-before-inner.png",
+      "lfs": true,
+      "sha256": "44af52bdefa83c960d7347c6fbe30162cec0b808b143553885fb519e98accd73",
+      "bytes": 1707824,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-15-rim-forms/native-cliff-role-close.png",
+      "lfs": true,
+      "sha256": "d3c8a8adb00a9a5c19c4e9c03b0df73d80ab038161cc6e54bce688742f6e1009",
+      "bytes": 2080777,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-15-rim-forms/next-art-plan.md",
+      "lfs": false,
+      "sha256": "98086bf14a86c2ea4d068f7c2a2290727d01e4625662dd19c6e566103543d964",
+      "working_sha256": "98086bf14a86c2ea4d068f7c2a2290727d01e4625662dd19c6e566103543d964",
+      "bytes": 2674,
+      "comparison": "exact"
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-15-rim-forms/raw.zip",
+      "lfs": true,
+      "sha256": "1abe2faedb5fb6e16f9e5a9727d10f82b91bac5f4e3ee34966bfa3c2e9a8fcd3",
+      "bytes": 23641135,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "docs/goals/GAME-STATE.md",
+      "lfs": false,
+      "sha256": "724fdaca51694f774dd85271f671b2d345f617b5d9cfb79e65cb0c6da904fb9b",
+      "working_sha256": "1713dde858169653ae5462167606d17c9a57d0e7a4860e9da0c276b308aeb08a",
+      "bytes": 579265,
+      "comparison": "CRLF to LF"
+    },
+    {
+      "path": "scripts/game/archive_new_island_rim_forms.py",
+      "lfs": false,
+      "sha256": "66061762dd479064823060cc33519b761ecee0632aeceef4165a7a006e766a3e",
+      "working_sha256": "66061762dd479064823060cc33519b761ecee0632aeceef4165a7a006e766a3e",
+      "bytes": 4515,
+      "comparison": "exact"
+    },
+    {
+      "path": "scripts/game/new_island_rock_patch_native.py",
+      "lfs": false,
+      "sha256": "d2a43e83ce64765e63270556d4fc86231d24cdff500239347d85d52ab8108c2a",
+      "working_sha256": "d2a43e83ce64765e63270556d4fc86231d24cdff500239347d85d52ab8108c2a",
+      "bytes": 499,
+      "comparison": "exact"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Rim_V13/Island02_ground.uasset",
+      "lfs": true,
+      "sha256": "6a2ccb42ddda4fd9f745ffdb4745a8109bd376c4b3358909bbe81b1f7b04f28e",
+      "bytes": 63501,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Rim_V13/Island02_rock.uasset",
+      "lfs": true,
+      "sha256": "fa4e8dbdc4e3c97899dc6c573a84179957ceb375532cf360a2e3b58917fbe67d",
+      "bytes": 63467,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Rim_V13/Island02_sand.uasset",
+      "lfs": true,
+      "sha256": "bc25080a836c60d1feead049dcc93e4b03824e97111eef6141bd905c200c7bab",
+      "bytes": 63467,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Rim_V13/Island02_seabed.uasset",
+      "lfs": true,
+      "sha256": "b7952a556c534d5a3532d9b3a3b56afa6981dc599173b991a409898f89e1dc37",
+      "bytes": 63501,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Rim_V13/SM_Island02_Sector_07.uasset",
+      "lfs": true,
+      "sha256": "836838d9211bb52a4901118542e5c3a5fb2ed1f8dc61b5b43fad9134984bb925",
+      "bytes": 12262417,
+      "comparison": "Exact LFS payload"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Rim_V13/SM_Island02_Sector_08.uasset",
+      "lfs": true,
+      "sha256": "5c10b712ee4144f4edc3f06aced515087707ae07f598ff7cc7160fd928d156a6",
+      "bytes": 12336011,
+      "comparison": "Exact LFS payload"
+    }
+  ],
+  "goal_status": "active",
+  "native_trial_retained": false,
+  "whitespace_check": "PASS"
+}

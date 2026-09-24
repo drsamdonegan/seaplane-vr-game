@@ -1,0 +1,29 @@
+{
+  "result": "V30_BATHYMETRY_EXACT_ON_V31",
+  "arrays": [
+    {
+      "array": "depth_cm",
+      "exact": true,
+      "differing_values": 0,
+      "max_difference": 0.0
+    },
+    {
+      "array": "filtered_depth_cm",
+      "exact": true,
+      "differing_values": 0,
+      "max_difference": 0.0
+    },
+    {
+      "array": "coverage",
+      "exact": true,
+      "differing_values": 0,
+      "max_difference": 0.0
+    }
+  ],
+  "source_sha256": "269aa6f35621cfac27445d14ff4181bfa9393f853c1afaf20432eb57e6460348",
+  "previous_image_sha256": "a74a4bfe0c77efdde661b9ebb11a25c03324b998bc8d722220ca45e025a7886f",
+  "candidate_image_sha256": "a74a4bfe0c77efdde661b9ebb11a25c03324b998bc8d722220ca45e025a7886f",
+  "previous_manifest_sha256": "9d96ee765e1eace46524dc1d2d65b5795200cc802a13db0fe70777c2e8174282",
+  "candidate_manifest_sha256": "60816d1480aa2f558211bfa06a336ebd08f9d15d41c949641c20907494a91b7a",
+  "reason": "Complete unchanged 1024px optical raster process proves exact depth, filtered depth, coverage and encoded PNG. Only32 local low closing triangles changed; visible vertices remain exact. No water assets changed."
+}

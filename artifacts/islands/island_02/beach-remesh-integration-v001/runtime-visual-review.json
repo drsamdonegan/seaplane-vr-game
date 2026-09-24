@@ -1,0 +1,42 @@
+{
+  "result": "PACKAGED_INTEGRATED_VISUALLY_REVIEWED",
+  "decision": "retain_working_revision",
+  "shots": [
+    {
+      "view": "shore_close",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-beach-remesh-review-1\\shore_close.png",
+      "sha256": "e235f7d5187593a0678c07cbd9e73603da32bb2e62d07f754d16935caba612cf",
+      "visually_inspected": true
+    },
+    {
+      "view": "shore_profile",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-beach-remesh-review-1\\shore_profile.png",
+      "sha256": "4b2f625a27e96d3624c602f900e037fc178400ebba7bc3f590424ff50f8f736f",
+      "visually_inspected": true
+    },
+    {
+      "view": "shore_float",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-beach-remesh-review-1\\shore_float.png",
+      "sha256": "8f8b90d47a45b6739895a7286f6993fdf33376dfc7c1a1349bfd83e80ee041e4",
+      "visually_inspected": true
+    },
+    {
+      "view": "wall_right",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-beach-remesh-review-1\\wall_right.png",
+      "sha256": "1da9db72cc272955143f8f62508bb2717820d6a416ee57dccde445a9bac00b08",
+      "visually_inspected": true
+    }
+  ],
+  "findings": [
+    "Remeshed beach grade and reseated stones are visible in packaged close/profile/float views.",
+    "The broader submerged sandy surface matches the retained native revision.",
+    "Cliff ripple-light pattern is present above the waterline, with unchanged rock detail. Native motion evidence remains the separate40frame wall sequence."
+  ],
+  "open_items": [
+    "NI-AAA-WATER-PALETTE129: shallow bed reads greener than reference turquoise.",
+    "NI-AAA-SHORE-JETTY129: near-berth submerged bank remains steep.",
+    "NI-AAA-PERF-SHORE129: shore_close mono GPU median11.0229ms,p9511.1411ms; insufficient evidence for native90Hz stereo acceptance."
+  ],
+  "scope": "Four1600x900D3D11/SM5 diagnostic camera views. Initial player/aircraft/ramp and rival startup checked separately. Not physical input, taxi/flight, dynamic berth, headset or final user acceptance.",
+  "whole_goal_accepted": false
+}

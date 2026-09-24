@@ -1,0 +1,7 @@
+{
+  "prior_parent": "/Game/SeaplaneVR/Islands/Island02/GrassCoverage_V1Trial/M_WaterGrassCoverage01.M_WaterGrassCoverage01",
+  "prior_material": "/Game/SeaplaneVR/Islands/Island02/GrassCoverage_V1Trial/MI_WaterGrassCoverage01.MI_WaterGrassCoverage01",
+  "original_code": "float absorption=1-exp(-D.y/1900);float opacity=0.075+0.875*absorption;opacity=lerp(opacity,min(opacity+0.12,0.98),F);opacity=lerp(opacity,1,smoothstep(1800,3200,D.x));return saturate(opacity)*smoothstep(0,12,D.x);",
+  "candidate_code": "float region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));float absorption=1-exp(-D.y/lerp(1900,3200,region));float opacity=lerp(0.075,0.045,region)+lerp(0.875,0.905,region)*absorption;opacity=lerp(opacity,min(opacity+0.12,0.98),F);opacity=lerp(opacity,1,smoothstep(1800,3200,D.x));return saturate(opacity)*smoothstep(0,12,D.x);",
+  "hypothesis": "Longer local transmission length reveals the existing underwater shelf at beach and jetty views; same physical bathymetry, contact fade, depth cutoff, foam, colour, ripple and reflection. Outside320m identical formula."
+}

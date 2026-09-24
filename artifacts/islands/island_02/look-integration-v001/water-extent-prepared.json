@@ -1,0 +1,14 @@
+{
+  "material": "/Game/SeaplaneVR/Islands/Island02/LookIntegration_V1Trial/MI_WaterExtent01.MI_WaterExtent01",
+  "signature": "b10fa327b992679314d635f345f3e47964bfef828bf55017974e0fbd60adf0d0",
+  "config": {
+    "hypothesis": "The local baked-reflection mask fades back to built-in reflections before the complete arch passage. Test extending only its longitudinal radius.",
+    "node": "MaterialExpressionCustom_25",
+    "original_code": "float2 d=P.xy-float2(243669.6,324892.8);float2 q=float2(.8*d.x-.6*d.y,.6*d.x+.8*d.y);float radius=length(q/float2(9500,10500));return (1-smoothstep(.7,1.15,radius))*(1-saturate(F))*smoothstep(0,12,D.x);",
+    "candidate_code": "float2 d=P.xy-float2(243669.6,324892.8);float2 q=float2(.8*d.x-.6*d.y,.6*d.x+.8*d.y);float radius=length(q/float2(9500,19000));return (1-smoothstep(.7,1.15,radius))*(1-saturate(F))*smoothstep(0,12,D.x);",
+    "prior_parent": "/Game/SeaplaneVR/Islands/Island02/GrassCoverage_V1Trial/M_WaterGrassCoverage01.M_WaterGrassCoverage01",
+    "prior_material": "/Game/SeaplaneVR/Islands/Island02/GrassCoverage_V1Trial/MI_WaterGrassCoverage01.MI_WaterGrassCoverage01",
+    "unchanged": "Wave normals, optics, bathymetry, colour, cube, parallax, physical water, cliffs, foliage, home outside bounded destination mask.",
+    "accepted": false
+  }
+}

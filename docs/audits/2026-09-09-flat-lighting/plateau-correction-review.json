@@ -1,0 +1,21 @@
+{
+  "status": "ACCEPT_SOURCE_DATA_CORRECTION",
+  "scope": "Four build flags on LOD1-3 of three original plateau assets; stored geometry, UVs and colours unchanged.",
+  "proof": "gates/lightmap-allocation/plateau-lod-correction-proof.json",
+  "views": [
+    "gates/lightmap-allocation/plateau-lod-before-1/aerial.png",
+    "gates/lightmap-allocation/plateau-lod-before-1/exterior.png",
+    "gates/lightmap-allocation/plateau-lod-before-2/aerial.png",
+    "gates/lightmap-allocation/plateau-lod-before-2/exterior.png",
+    "gates/lightmap-allocation/plateau-lod-before-3/aerial.png",
+    "gates/lightmap-allocation/plateau-lod-before-3/exterior.png",
+    "gates/lightmap-allocation/plateau-lod-after-1/aerial.png",
+    "gates/lightmap-allocation/plateau-lod-after-1/exterior.png",
+    "gates/lightmap-allocation/plateau-lod-after-2/aerial.png",
+    "gates/lightmap-allocation/plateau-lod-after-2/exterior.png",
+    "gates/lightmap-allocation/plateau-lod-after-3/aerial.png",
+    "gates/lightmap-allocation/plateau-lod-after-3/exterior.png"
+  ],
+  "review": "All twelve matching native captures inspected. No conspicuous new silhouette, surface or canopy regression. Visible difference is subtle under dense canopy. Existing uniform terraces, cliff dark bands and water discontinuities remain; this is an authored-data correction, not AAA acceptance.",
+  "automatic_lods_restored": "gates/mcp/plateau-lod-correction-after-view-auto/result.json"
+}

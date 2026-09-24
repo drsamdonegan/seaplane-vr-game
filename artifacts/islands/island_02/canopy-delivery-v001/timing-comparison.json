@@ -1,0 +1,48 @@
+{
+  "result": "COMMON_PACKAGED_CAMERA_TIMINGS_COMPARED",
+  "previous": "runtime-water-mouth-review-1",
+  "current": "runtime-canopy-review-1",
+  "views": [
+    {
+      "view": "home_water",
+      "frames_each": 600,
+      "pose_exact": true,
+      "previous_gpu_ms": 12.6792,
+      "current_gpu_ms": 12.6464,
+      "delta_gpu_ms": -0.0328
+    },
+    {
+      "view": "arch",
+      "frames_each": 600,
+      "pose_exact": true,
+      "previous_gpu_ms": 9.1658,
+      "current_gpu_ms": 10.282,
+      "delta_gpu_ms": 1.1162
+    },
+    {
+      "view": "inner",
+      "frames_each": 600,
+      "pose_exact": true,
+      "previous_gpu_ms": 9.7234,
+      "current_gpu_ms": 10.2523,
+      "delta_gpu_ms": 0.5289
+    },
+    {
+      "view": "jetty_shore",
+      "frames_each": 600,
+      "pose_exact": true,
+      "previous_gpu_ms": 9.557,
+      "current_gpu_ms": 9.9753,
+      "delta_gpu_ms": 0.4183
+    },
+    {
+      "view": "aerial",
+      "frames_each": 600,
+      "pose_exact": true,
+      "previous_gpu_ms": 12.3372,
+      "current_gpu_ms": 13.63865,
+      "delta_gpu_ms": 1.30145
+    }
+  ],
+  "limitations": "Sequential packaged 1600x900 mono D3D11 SM5 runs; not ABAB or isolated attribution. Aerial +1.30145ms and arch +1.1162ms are real measured costs. Not stereo or 90Hz acceptance."
+}

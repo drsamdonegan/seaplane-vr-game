@@ -1,0 +1,67 @@
+{
+  "parent_source": "cliff-cage-v070/DriftwoodCove_AngularStudy.blend",
+  "parent_sha256": "40a57e8c81c0e40d7c5e0848d77ce57439497ea0a470bcd6b5246d4aa6e3329b",
+  "object": "SM_Island02_Continuous69",
+  "source_name": "DriftwoodCove_ShoreFoot.blend",
+  "center_native_m": [
+    0,
+    161.16
+  ],
+  "height_support_m": [
+    -12,
+    -8.5,
+    -2.1,
+    -1.4
+  ],
+  "profile_z_m": [
+    -12,
+    -8.5,
+    -6.3,
+    -4.7,
+    -3.9,
+    -3.2,
+    -2.1,
+    -1.4
+  ],
+  "profile_projection_m": [
+    0,
+    0,
+    0.55,
+    2.5,
+    2.6,
+    1.35,
+    0.3,
+    0
+  ],
+  "bed_warp_m": 0.26,
+  "maximum_projection_m": 3,
+  "material_boundary_fade_m": [
+    0,
+    3
+  ],
+  "inner_outer_transition_radius_m": [
+    82,
+    94
+  ],
+  "taxi_axis_protection_m": [
+    14,
+    21
+  ],
+  "taxi_axis_end_fade_native_y_m": [
+    195,
+    205
+  ],
+  "turning_square_guard_half_extent_m": [
+    34,
+    41
+  ],
+  "turning_center_native_m": [
+    0,
+    161
+  ],
+  "normal_clamp_degrees": 8,
+  "topology": "One bounded underwater rock edge-rotation pass, preserving vertex/triangle counts. Retain topology and UVs outside changed band faces; interpolate UVs for new diagonals.",
+  "intent": "Correct native shore-foot1 faceting: retain every face touching the top metre exactly; only submerged shelves change. Preserve upper cliffs, arch/taxi/turning space, every elevation, beach/seabed vertices and all822 plants. Compare actual native water views before retention.",
+  "preserve_surface_above_m": -1.0,
+  "protected_boundary_fade_m": 3.0
+}

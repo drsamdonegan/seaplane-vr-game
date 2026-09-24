@@ -1,0 +1,10 @@
+{
+  "intent": "Remove folded triangles inside the east-flank join so its existing rock can meet the lagoon water cleanly.",
+  "source_parent": "shore-rock-v001",
+  "cap_regions": [{"mesh":"SM_Island02_Sector_03","column":144,"faces":46},{"mesh":"SM_Island02_Sector_04","column":0,"faces":46}],
+  "allowed_geometry": "Retriangulate only the two planned cap regions. Preserve every source position, exterior triangle, exterior UV, material, plant model and object pose.",
+  "allowed_shading": "Recompute generated corner normals in the one-ring face fans incident to vertices of the changed cap triangles. The exact face lists are recorded in author-diagnostics and the manifest. Review their appearance in Unreal before retention.",
+  "normal_precision_outside_repair_fans": 0.00001,
+  "scope_reason": "The first bounded-cap reconstruction proved closed geometry but failed a requirement to retain every exterior normal: 19 otherwise unchanged sector03 faces changed their normals. A folded face can cancel the normal of a neighboring face. Removing that fold necessarily changes the generated normals at their shared vertices. The join and its incident shading fans are therefore an explicit art correction; no numerical tolerance has been widened, and no custom normals are introduced.",
+  "not_claimed": "This is not the earlier 32-triangle position-and-normal-preserving repair. That retained repair and its guard remain intact. This is a separate bounded join and shading correction supporting changed shoreline geometry. It does not establish AAA quality without actual native visual review."
+}

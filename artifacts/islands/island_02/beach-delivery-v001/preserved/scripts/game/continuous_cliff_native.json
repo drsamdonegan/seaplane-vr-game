@@ -1,0 +1,35 @@
+{
+  "revision": 45,
+  "stage": "RESTORED",
+  "name": "SM_ScannedBeachFace_76",
+  "destination": "/Game/SeaplaneVR/Environment/ContinuousCliff_V45",
+  "source_directory": "artifacts/environment/continuation/cliff-mass-v76/native-export",
+  "baseline": "D:/SeaplaneVR-Authoring/environment-gates/native/ridge1-fresh-close-1",
+  "protected_receipt": "D:/SeaplaneVR-Authoring/environment-gates/native/ridge1-fresh-close-1/result.json",
+  "replacement_actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_353",
+  "replacement_tag": true,
+  "original_ids": [
+    353
+  ],
+  "existing_collision_roles": true,
+  "collision_role_ids": [
+    159,
+    193
+  ],
+  "material": "/Game/SeaplaneVR/Environment/SubmergedLimestone_V1/MI_CliffFront",
+  "material_slots": [
+    "/Game/SeaplaneVR/Environment/SubmergedLimestone_V1/MI_CliffFront",
+    "/Game/SeaplaneVR/Environment/SubmergedSediment_V1/MI_CliffFront"
+  ],
+  "native_evidence_storage_root": "D:/SeaplaneVR-Authoring/environment-gates/native",
+  "readback_storage_root": "D:/SeaplaneVR-Review/native-readbacks",
+  "readback": "D:\\SeaplaneVR-Authoring\\environment-gates\\native\\cliff76-read-1",
+  "coincident_scan_rim": true,
+  "transport_verified": true,
+  "transport_verification": "gates/environment-art-next/cliff76-native-verification.json",
+  "visual_selected": false,
+  "visual_review": {
+    "views": "gates/environment-art-next/cliff76-candidate",
+    "verdict": "REJECTED: three matched actual Unreal views inspected. Thin scanned ledges and a conspicuous local bulge compound the old rounded wall. No collision or save acceptance."
+  }
+}

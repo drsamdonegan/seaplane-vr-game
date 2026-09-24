@@ -1,0 +1,6 @@
+from pathlib import Path
+import numpy as np,json
+H=Path(__file__).parent;d=np.load(H/'grid2-union.npz');v=d['vertices'];f=d['triangles'];p=v[f].astype(float);area=np.linalg.norm(np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0]),axis=1)*.5;c=(v*np.array([100,-100,100],np.float32))[f].astype(float);ca=np.linalg.norm(np.cross(c[:,1]-c[:,0],c[:,2]-c[:,0]),axis=1)*.5;edges=np.stack([p[:,1]-p[:,0],p[:,2]-p[:,1],p[:,0]-p[:,2]],1);length=np.linalg.norm(edges,axis=2);bad=(area<=1e-10)|(ca==0);hits=np.array(json.loads((H/'grid2-geometry.json').read_text())['proper_intersections']);ids=np.unique(hits)
+def stats(ix):return dict(faces=len(ix),shortest_edge_quantiles=np.quantile(length[ix].min(axis=1),[0,.25,.5,.75,1]).tolist(),area_quantiles=np.quantile(area[ix],[0,.25,.5,.75,1]).tolist(),bounds=[p[ix].min(axis=(0,1)).tolist(),p[ix].max(axis=(0,1)).tolist()])
+out=dict(bad=stats(np.flatnonzero(bad)),crossing=stats(ids),equal_source_vertices=len(v)-len(np.unique(v,axis=0)),equal_native_vertices=len(v)-len(np.unique(v*np.array([100,-100,100],np.float32),axis=0)),bad_faces_shorter_001=int((length[bad].min(axis=1)<.001).sum()),bad_total=int(bad.sum()))
+(H/'grid2-diagnosis.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out))

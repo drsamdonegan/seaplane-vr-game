@@ -1,0 +1,48 @@
+{
+  "result": "SHARED_CAP_RETRIANGULATED_IN_CHANGED_PROJECTION",
+  "records": [
+    {
+      "name": "SM_Island02_Sector_04",
+      "old_cap_faces": 7853,
+      "new_cap_faces": 6369,
+      "boundary_vertices": 605,
+      "new_interior_vertices": 2883,
+      "actual_xz_projection": true
+    },
+    {
+      "name": "SM_Island02_Sector_05",
+      "old_cap_faces": 7853,
+      "new_cap_faces": 6369,
+      "boundary_vertices": 605,
+      "new_interior_vertices": 2883,
+      "actual_xz_projection": true
+    }
+  ],
+  "solver": [
+    {
+      "axis": 0,
+      "iterations": 0,
+      "residual": 7.275957614183426e-12
+    },
+    {
+      "axis": 1,
+      "iterations": 208,
+      "residual": 9.397882649864187e-08
+    },
+    {
+      "axis": 2,
+      "iterations": 0,
+      "residual": 2.0463630789890885e-12
+    }
+  ],
+  "inner_collar_width_m": 1.5,
+  "collar_ease_m": 3.5,
+  "collar_height_support_m": [
+    5,
+    35
+  ],
+  "collar_height_fade_m": 3,
+  "exact_matching_faces": 6369,
+  "boundary_exact": true,
+  "note": "The prior cap triangulation crossed a newly concave perimeter after deformation. Re-triangulate actual changed outline and extend its local sector plane into a short collar before harmonic interior fill. Collar is confined to the changed height range, preserving the unmodified base/top cap shape. Exact X/Z projection retained. All wall faces remain unchanged."
+}

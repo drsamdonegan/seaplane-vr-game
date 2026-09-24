@@ -1,0 +1,230 @@
+{
+  "result": "LEAF_SHADE1_BOUGH_SOURCE_INSPECTED",
+  "source": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\bough-atlas-v003\\BoughAtlasSource.blend",
+  "source_sha256": "7a0cc55220177b6b773a984a7ca19a37feed7a2c17e2b0cac7fabdcaa1ee1f8c",
+  "objects": [
+    {
+      "name": "SOURCE_ActualBoughAtlas",
+      "type": "MESH",
+      "vertices": 935541,
+      "polygons": 107655,
+      "materials": [
+        "BAKE_ONLY_ALBEDO"
+      ]
+    }
+  ],
+  "materials": {
+    "BAKE_ONLY_ALBEDO": {
+      "nodes": [
+        {
+          "name": "Material Output",
+          "type": "ShaderNodeOutputMaterial",
+          "inputs": [
+            {
+              "name": "Surface",
+              "default": null
+            },
+            {
+              "name": "Volume",
+              "default": null
+            },
+            {
+              "name": "Displacement",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>"
+            },
+            {
+              "name": "Thickness",
+              "default": "0.0"
+            }
+          ]
+        },
+        {
+          "name": "Emission",
+          "type": "ShaderNodeEmission",
+          "inputs": [
+            {
+              "name": "Color",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>"
+            },
+            {
+              "name": "Strength",
+              "default": "1.0"
+            },
+            {
+              "name": "Weight",
+              "default": "0.0"
+            }
+          ]
+        },
+        {
+          "name": "Image Texture",
+          "type": "ShaderNodeTexImage",
+          "inputs": [
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>"
+            }
+          ]
+        },
+        {
+          "name": "Transparent BSDF",
+          "type": "ShaderNodeBsdfTransparent",
+          "inputs": [
+            {
+              "name": "Color",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>"
+            },
+            {
+              "name": "Weight",
+              "default": "0.0"
+            }
+          ]
+        },
+        {
+          "name": "Mix Shader",
+          "type": "ShaderNodeMixShader",
+          "inputs": [
+            {
+              "name": "Factor",
+              "default": "0.5"
+            },
+            {
+              "name": "Shader",
+              "default": null
+            },
+            {
+              "name": "Shader",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "ShaderNodeTexImage",
+          "inputs": [
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>"
+            }
+          ]
+        }
+      ],
+      "links": [
+        [
+          "Image Texture",
+          "Color",
+          "Mix Shader",
+          "Factor"
+        ],
+        [
+          "Transparent BSDF",
+          "BSDF",
+          "Mix Shader",
+          "Shader"
+        ],
+        [
+          "Emission",
+          "Emission",
+          "Mix Shader",
+          "Shader"
+        ],
+        [
+          "Mix Shader",
+          "Shader",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Emission",
+          "Color"
+        ]
+      ]
+    }
+  },
+  "render": {
+    "engine": "BLENDER_EEVEE",
+    "resolution": [
+      4096,
+      4096
+    ],
+    "samples": 48,
+    "camera": "SOURCE_BoughAtlasCamera",
+    "ortho_scale": 16.0
+  },
+  "images": [
+    {
+      "name": "island_tree_02_branches_diff.png",
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\environment\\forest-source\\island_tree_02\\textures\\island_tree_02_branches_diff_2k.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "space": "sRGB"
+    },
+    {
+      "name": "island_tree_02_branches_nor_gl.png",
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\environment\\forest-source\\island_tree_02\\textures\\island_tree_02_branches_nor_gl_2k.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "space": "Non-Color"
+    },
+    {
+      "name": "island_tree_02_diff.png",
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\environment\\forest-source\\island_tree_02\\textures\\island_tree_02_diff_2k.jpg",
+      "size": [
+        2048,
+        2048
+      ],
+      "space": "sRGB"
+    },
+    {
+      "name": "island_tree_02_leaves_alpha.png",
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\environment\\forest-source\\island_tree_02\\textures\\island_tree_02_leaves_alpha_2k.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "space": "Non-Color"
+    },
+    {
+      "name": "island_tree_02_leaves_diff.png",
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\environment\\forest-source\\island_tree_02\\textures\\island_tree_02_leaves_diff_2k.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "space": "Non-Color"
+    },
+    {
+      "name": "island_tree_02_leaves_nor_gl.png",
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\environment\\forest-source\\island_tree_02\\textures\\island_tree_02_leaves_nor_gl_2k.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "space": "Non-Color"
+    },
+    {
+      "name": "island_tree_02_nor_gl.png",
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\environment\\forest-source\\island_tree_02\\textures\\island_tree_02_nor_gl_2k.exr",
+      "size": [
+        2048,
+        2048
+      ],
+      "space": "Non-Color"
+    },
+    {
+      "name": "island_tree_02_rough.png",
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\environment\\forest-source\\island_tree_02\\textures\\island_tree_02_rough_2k.exr",
+      "size": [
+        2048,
+        2048
+      ],
+      "space": "Non-Color"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "result": "LOCAL_TRANSITION_REPAIR_ARRAY_SCREEN",
+  "source_sha256": "01619a67a4fa82f6e21e1a3b72ef301bc3c52a81a2a7ee802d96de10417678e6",
+  "repairs": [
+    {
+      "name": "SM_Island02_Sector_04",
+      "centres": [
+        [
+          49.91919124467468,
+          -190.26282568322716,
+          35.31752904070288
+        ]
+      ],
+      "outer_radius_m": 0.45,
+      "inner_radius_m": 0.1,
+      "moved_inserted_vertices": 58,
+      "maximum_adjustment_m": 0.03508996343714348,
+      "maximum_reference_interpolation_error_m": 2.842170943040401e-14,
+      "all_original_vertices_exact": true,
+      "all_z_exact": true,
+      "full_weight_cage_exact": true,
+      "all_caps_exact": true,
+      "uvs_unchanged": true
+    },
+    {
+      "name": "SM_Island02_Sector_05",
+      "centres": [
+        [
+          47.976379792676035,
+          -195.96318402814973,
+          7.763553290111513
+        ],
+        [
+          47.29580781641381,
+          -202.74748777243258,
+          7.841368940617616
+        ]
+      ],
+      "outer_radius_m": 0.45,
+      "inner_radius_m": 0.1,
+      "moved_inserted_vertices": 195,
+      "maximum_adjustment_m": 0.059166896573997374,
+      "maximum_reference_interpolation_error_m": 2.842170943040401e-14,
+      "all_original_vertices_exact": true,
+      "all_z_exact": true,
+      "full_weight_cage_exact": true,
+      "all_caps_exact": true,
+      "uvs_unchanged": true
+    },
+    {
+      "name": "SM_Island02_Sector_04",
+      "result": "SHARED_CAP_EAR_DIAGONAL_REPAIRED",
+      "old": [
+        [
+          129846,
+          33513,
+          129845
+        ],
+        [
+          33513,
+          129846,
+          133521
+        ]
+      ],
+      "new": [
+        [
+          129845,
+          133521,
+          33513
+        ],
+        [
+          129845,
+          129846,
+          133521
+        ]
+      ],
+      "common_cap_ordinals": [
+        138,
+        140,
+        139,
+        3776
+      ],
+      "all_positions_exact": true,
+      "uv_values_exact": true,
+      "positive_orientation": true,
+      "direct_wall_checks": []
+    },
+    {
+      "name": "SM_Island02_Sector_05",
+      "result": "SHARED_CAP_EAR_DIAGONAL_REPAIRED",
+      "old": [
+        [
+          48055,
+          48054,
+          105
+        ],
+        [
+          105,
+          128194,
+          48055
+        ]
+      ],
+      "new": [
+        [
+          48054,
+          105,
+          128194
+        ],
+        [
+          48054,
+          128194,
+          48055
+        ]
+      ],
+      "common_cap_ordinals": [
+        138,
+        140,
+        139,
+        3776
+      ],
+      "all_positions_exact": true,
+      "uv_values_exact": true,
+      "positive_orientation": true,
+      "direct_wall_checks": [
+        {
+          "wall_face": 1572,
+          "cap_triangle": [
+            48054,
+            105,
+            128194
+          ],
+          "proper_crossings": 0,
+          "shared_vertex_exclusion_disabled": true
+        },
+        {
+          "wall_face": 1572,
+          "cap_triangle": [
+            48054,
+            128194,
+            48055
+          ],
+          "proper_crossings": 0,
+          "shared_vertex_exclusion_disabled": true
+        }
+      ]
+    }
+  ],
+  "geometry": [
+    {
+      "name": "SM_Island02_Sector_04",
+      "proper_intersections": [],
+      "nonadjacent_pairs_tested": 0,
+      "minimum_area_m2": 2.277735015740986e-10
+    },
+    {
+      "name": "SM_Island02_Sector_05",
+      "proper_intersections": [],
+      "nonadjacent_pairs_tested": 0,
+      "minimum_area_m2": 2.9999541770795337e-10
+    }
+  ],
+  "scene_unchanged": true
+}

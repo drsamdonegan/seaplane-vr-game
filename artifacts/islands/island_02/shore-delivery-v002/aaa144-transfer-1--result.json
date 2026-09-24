@@ -1,0 +1,120 @@
+{
+  "result": "SHORELINE_FORM1_TRANSFER_INSPECTED",
+  "mode": "INSPECT_TRANSFER",
+  "pid": 4892,
+  "whole_goal_accepted": false,
+  "water": {
+    "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_146",
+    "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_146.StaticMeshComponent0",
+    "component_record": {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_146",
+      "class": "/Script/Engine.StaticMeshComponent",
+      "tags": [],
+      "relative_transform": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        20000.0,
+        20000.0,
+        1.0
+      ],
+      "world_transform": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        20000.0,
+        20000.0,
+        1.0
+      ],
+      "attach_parent": null,
+      "attach_socket": "None",
+      "mobility": "<ComponentMobility.MOVABLE: 2>",
+      "visible": true,
+      "hidden_in_game": false,
+      "render_in_main_pass": true,
+      "cast_shadow": false,
+      "simulating_physics": false,
+      "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+      "collision_profile": "NoCollision",
+      "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+      "registered": null,
+      "collision_responses": "(ResponseArray=((Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/OceanWave_V1Trial/MI_SeaGroups02.MI_SeaGroups02"
+      ],
+      "observable_render_eligible": true,
+      "mesh": "/Engine/BasicShapes/Plane.Plane",
+      "override_materials": [
+        "/Game/SeaplaneVR/Islands/Island02/OceanWave_V1Trial/MI_SeaGroups02.MI_SeaGroups02"
+      ]
+    },
+    "parent": "/Game/SeaplaneVR/Islands/Island02/OceanWave_V1Trial/M_SeaGroups02.M_SeaGroups02",
+    "material": "/Game/SeaplaneVR/Islands/Island02/OceanWave_V1Trial/MI_SeaGroups02.MI_SeaGroups02",
+    "texture": "/Game/SeaplaneVR/Islands/Island02/BeachRemeshWater_V1Trial/T_BeachRemesh01_Bathymetry.T_BeachRemesh01_Bathymetry",
+    "graph_signature": "e1116eb145d4ebcd21e991843232b6b8f84f0b20047f0aea4809060bea5d1b6d",
+    "parameters": {
+      "scalar": {
+        "OpacityFlat": 0.4399999976158142,
+        "OpacityEdge": 0.9399999976158142,
+        "WaveATiling": 880.0,
+        "WaveBTiling": 3300.0,
+        "WaveCTiling": 14000.0,
+        "SparkleAmount": 0.550000011920929,
+        "WaveStrength": 1.25,
+        "WaterRough": 0.07500000298023224,
+        "WaterSpec": 0.2199999988079071
+      },
+      "vector": {
+        "WaterColor": [
+          0.003000000026077032,
+          0.01600000075995922,
+          0.041999999433755875,
+          1.0
+        ],
+        "ShallowColour": [
+          0.004000000189989805,
+          0.08500000089406967,
+          0.06499999761581421,
+          1.0
+        ],
+        "DeepColour": [
+          0.001500000013038516,
+          0.012000000104308128,
+          0.03500000014901161,
+          1.0
+        ]
+      },
+      "texture": {
+        "WaveA": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+        "WaveB": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+        "WaveC": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal"
+      }
+    },
+    "texture_settings": {
+      "srgb": false,
+      "compression_settings": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+      "address_x": "<TextureAddress.TA_CLAMP: 1>",
+      "address_y": "<TextureAddress.TA_CLAMP: 1>",
+      "virtual_texture_streaming": false,
+      "filter": "<TextureFilter.TF_DEFAULT: 3>",
+      "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+      "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>"
+    },
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "stone_groups": 8,
+  "stones": 2454,
+  "maximum_source_pose_match_error_cm": 5.9604644775390625e-06,
+  "terrain_build": "<Struct 'MeshBuildSettings' (0x000001C2A00769F0) {use_mikk_t_space: True, recompute_normals: False, recompute_tangents: False, compute_weighted_normals: True, remove_degenerates: True, build_reversed_index_buffer: False, use_high_precision_tangent_basis: False, use_full_precision_u_vs: True, use_backwards_compatible_f16_trunc_u_vs: False, generate_lightmap_u_vs: False, generate_distance_field_as_if_two_sided: False, support_face_remap: False, min_lightmap_resolution: 64, src_lightmap_index: 0, dst_lightmap_index: 1, build_scale3d: {x: 1.000000, y: 1.000000, z: 1.000000}, distance_field_resolution_scale: 1.000000, distance_field_replacement_mesh: None, max_lumen_mesh_cards: 12}>"
+}

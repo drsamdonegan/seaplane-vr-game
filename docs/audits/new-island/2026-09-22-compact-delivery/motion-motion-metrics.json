@@ -1,0 +1,52 @@
+{
+  "result": "PACKAGED_CAMERA_MOTION_VERIFIED",
+  "sequences": [
+    {
+      "kind": "wall",
+      "frames": 1200,
+      "distinct_verified_poses": 150,
+      "position_error_cm": 0.01558770949486643,
+      "direction_error": 4.97096402064523e-05,
+      "statistics": {
+        "FrameTime": {
+          "median": 11.1084,
+          "p95": 17.787,
+          "maximum": 213.6826
+        },
+        "GameThreadTime": {
+          "median": 1.0075,
+          "p95": 6.8147,
+          "maximum": 149.0981
+        },
+        "RenderThreadTime": {
+          "median": 2.5713999999999997,
+          "p95": 3.0383,
+          "maximum": 4.2206
+        },
+        "GPUTime": {
+          "median": 11.72325,
+          "p95": 19.6434,
+          "maximum": 170.0331
+        },
+        "RHI/DrawCalls": {
+          "median": 534.0,
+          "p95": 558.0,
+          "maximum": 567.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 2414.2188,
+          "p95": 2414.2188,
+          "maximum": 2414.2188
+        },
+        "PhysicalUsedMB": {
+          "median": 2568.1445,
+          "p95": 2594.5742,
+          "maximum": 2603.1562
+        }
+      },
+      "csv_sha256": "f2ff5bdb70e01be6ca8e2e844f18348ed0e6f9eab3bf0ef3573df4bb832841f3"
+    }
+  ],
+  "scope": "Packaged monoscopic debug-camera sequence:180discrete poses along the reviewed shrub transition path with240frames of initial post-teleport settling and19image samples each. Chained small EXEC batches keep only a few deferred commands pending. No player/aircraft/input changes, flown route, stereo or full temporal acceptance. Native1200frame telemetry/path verifies positions and directions. Selected image samples are reviewed separately; frame timings include deferred command overhead.",
+  "whole_goal_accepted": false
+}

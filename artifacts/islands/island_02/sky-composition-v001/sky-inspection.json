@@ -1,0 +1,308 @@
+{
+  "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_148",
+  "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_148.StaticMeshComponent0",
+  "material": "/Game/SeaplaneVR/Environment/Materials/MI_Sky_Island.MI_Sky_Island",
+  "parent": "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island",
+  "signature": "35077946a341f489e6941701e0b4fdc4aee1f302173d04111519433c59d7efad",
+  "graph": {
+    "material": "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island",
+    "settings": {
+      "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "shading_model": "<MaterialShadingModel.MSM_UNLIT: 0>",
+      "two_sided": true,
+      "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+      "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+      "refraction_method": "<RefractionMode.RM_NONE: 3>",
+      "tangent_space_normal": true,
+      "disable_depth_test": false,
+      "output_translucent_velocity": false,
+      "use_material_attributes": false
+    },
+    "outputs": {
+      "MP_BASE_COLOR": {
+        "node": null,
+        "output": ""
+      },
+      "MP_NORMAL": {
+        "node": null,
+        "output": ""
+      },
+      "MP_OPACITY": {
+        "node": null,
+        "output": ""
+      },
+      "MP_ROUGHNESS": {
+        "node": null,
+        "output": ""
+      },
+      "MP_SPECULAR": {
+        "node": null,
+        "output": ""
+      },
+      "MP_WORLD_POSITION_OFFSET": {
+        "node": null,
+        "output": ""
+      },
+      "MP_EMISSIVE_COLOR": {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island:MaterialExpressionMultiply_1",
+        "output": ""
+      },
+      "MP_REFRACTION": {
+        "node": null,
+        "output": ""
+      }
+    },
+    "nodes": [
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island:MaterialExpressionMultiply_0",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island:MaterialExpressionTextureSampleParameter2D_0",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island:MaterialExpressionVectorParameter_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island:MaterialExpressionTextureSampleParameter2D_0",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island:MaterialExpressionVectorParameter_0",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island:MaterialExpressionMultiply_1",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island:MaterialExpressionMultiply_0",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island:MaterialExpressionScalarParameter_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island:MaterialExpressionMultiply_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island:MaterialExpressionScalarParameter_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island:MaterialExpressionScalarParameter_0",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SkyBrightness",
+          "default_value": 1.4500000476837158,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island:MaterialExpressionTextureCoordinate_0",
+        "class": "MaterialExpressionTextureCoordinate",
+        "properties": {
+          "coordinate_index": 0,
+          "u_tiling": 1.0,
+          "v_tiling": 1.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island:MaterialExpressionTextureSampleParameter2D_0",
+        "class": "MaterialExpressionTextureSampleParameter2D",
+        "properties": {
+          "parameter_name": "SkyTex",
+          "texture": "/Game/SeaplaneVR/Environment/Textures/T_Sky_Island.T_Sky_Island",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island:MaterialExpressionTextureCoordinate_0",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island:MaterialExpressionTextureCoordinate_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sky_Island.M_Sky_Island:MaterialExpressionVectorParameter_0",
+        "class": "MaterialExpressionVectorParameter",
+        "properties": {
+          "parameter_name": "SkyTint",
+          "default_value": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      }
+    ],
+    "exact_all_graph_semantics_verified": false
+  },
+  "parameters": {
+    "scalar": {
+      "SkyBrightness": 1.5499999523162842
+    },
+    "vector": {
+      "SkyTint": [
+        0.9300000071525574,
+        0.9900000095367432,
+        1.159999966621399,
+        1.0
+      ]
+    },
+    "texture": {
+      "SkyTex": "/Game/SeaplaneVR/Environment/Textures/T_Sky_Kloppenheim05.T_Sky_Kloppenheim05"
+    }
+  },
+  "nodes": [
+    {
+      "name": "MaterialExpressionTextureCoordinate_0",
+      "type": "MaterialExpressionTextureCoordinate",
+      "properties": {
+        "coordinate_index": 0,
+        "u_tiling": 1.0,
+        "v_tiling": 1.0,
+        "un_mirror_u": false,
+        "un_mirror_v": false
+      }
+    },
+    {
+      "name": "MaterialExpressionTextureSampleParameter2D_0",
+      "type": "MaterialExpressionTextureSampleParameter2D",
+      "properties": {
+        "parameter_name": "SkyTex"
+      }
+    },
+    {
+      "name": "MaterialExpressionVectorParameter_0",
+      "type": "MaterialExpressionVectorParameter",
+      "properties": {
+        "parameter_name": "SkyTint",
+        "default_value": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "name": "MaterialExpressionMultiply_0",
+      "type": "MaterialExpressionMultiply",
+      "properties": {
+        "const_a": 0.0,
+        "const_b": 1.0
+      }
+    },
+    {
+      "name": "MaterialExpressionScalarParameter_0",
+      "type": "MaterialExpressionScalarParameter",
+      "properties": {
+        "parameter_name": "SkyBrightness",
+        "default_value": 1.4500000476837158
+      }
+    },
+    {
+      "name": "MaterialExpressionMultiply_1",
+      "type": "MaterialExpressionMultiply",
+      "properties": {
+        "const_a": 0.0,
+        "const_b": 1.0
+      }
+    }
+  ],
+  "texture": {
+    "path": "/Game/SeaplaneVR/Environment/Textures/T_Sky_Kloppenheim05.T_Sky_Kloppenheim05",
+    "size": [
+      8192,
+      4096
+    ],
+    "settings": {
+      "srgb": true,
+      "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+      "lod_group": "<TextureGroup.TEXTUREGROUP_SKYBOX: 15>",
+      "never_stream": true,
+      "max_texture_size": 0,
+      "address_x": "<TextureAddress.TA_WRAP: 0>",
+      "address_y": "<TextureAddress.TA_WRAP: 0>"
+    }
+  },
+  "asset_pins": {
+    "SeaplaneVR/Environment/Materials/MI_Sky_Island.uasset": "42fbf52c98692aad9357fc271edec91b78de9056320c4968e43491d838b50f58",
+    "SeaplaneVR/Environment/Textures/T_Sky_Kloppenheim05.uasset": "d6eee161d35f4ad6f015ce44bbe53c5a757cce9b43b913993748e7e6a3c350a4",
+    "SeaplaneVR/Environment/Materials/M_Sky_Island.uasset": "815a4e01b0235c366ca09eb338a2a39be8e828951a70bf9600cb73267e37f435"
+  }
+}

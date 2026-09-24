@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).absolute().parents[2]
 MAP = "/Game/SeaplaneVR/Maps/L_IslandJourney_V1"
 MODE = "/Script/SeaplaneVR.SeaplaneJourneyGameMode"
-BUILD_SCHEMA = "journey-development-package-v1"
+BUILD_SCHEMA = "journey-development-package-v2"
 INPUT_SCHEMA = "journey-package-inputs-v1"
 RUN_SCHEMA = "journey-package-launch-v1"
 NATIVE_SCHEMA = "journey-packaged-shore-boot-v1"
@@ -196,9 +196,36 @@ def package_inventory(archive):
                   and p.relative_to(archive).as_posix() != "Engine/Saved/Config/Windows/Manifest.ini")
     paths = {Path(r["path"]).relative_to(archive).as_posix() for r in result}
     require({"SeaplaneVR.exe", "SeaplaneVR/Binaries/Win64/SeaplaneVR.exe",
-             "Manifest_UFSFiles_Win64.txt"} <= paths, "Archive executable/manifest missing")
-    require({".pak", ".utoc", ".ucas"} <= {Path(p).suffix.lower() for p in paths}, "Package containers incomplete")
+             "Manifest_UFSFiles_Win64.txt", "Manifest_NonUFSFiles_Win64.txt"} <= paths,
+            "Archive executable/manifest missing")
+    require({"SeaplaneVR/Content/Paks/SeaplaneVR-Windows" + suffix
+             for suffix in (".pak", ".utoc", ".ucas")} <= paths, "Game containers incomplete")
+    for name in paths:
+        if Path(name).suffix.lower() == ".utoc":
+            require(Path(name).with_suffix(".ucas").as_posix() in paths,
+                    "IoStore data missing for " + name)
+    entries = (archive / "Manifest_NonUFSFiles_Win64.txt").read_text(encoding="utf-8-sig").splitlines()
+    require(entries, "Empty NonUFS archive manifest")
+    for entry in entries:
+        name = entry.split("\t", 1)[0].replace("\\", "/")
+        require(name in paths, "Manifested archive file missing: " + name)
+    require(all(r["bytes"] > 0 for r in result if Path(r["path"]).suffix.lower()
+                in (".pak", ".utoc", ".ucas", ".dll", ".exe")), "Empty runtime payload")
     return result
+
+
+def relative_inventory(root, inventory):
+    result = {}
+    for record in inventory:
+        name = Path(record["path"]).relative_to(root).as_posix()
+        require(name not in result, "Duplicate inventory path")
+        result[name] = {k: record[k] for k in ("bytes", "sha256")}
+    return result
+
+
+def check_archive_copy(archive, inventory, staged):
+    require(relative_inventory(archive, inventory) == staged,
+            "Archive differs from complete staged files (missing, extra or changed bytes)")
 
 
 def platform_archive(archive_root):
@@ -212,6 +239,7 @@ def platform_archive(archive_root):
 def clean_log(text):
     require(not re.search(r"(?im)Fatal error:|Assertion failed:|Ensure condition failed|Unhandled Exception|"
                           r"Access violation|Log[^\r\n]*:\s*(?:Error|Fatal):|"
+                          r"SafeCopyFile Exception|Failed to copy |not enough space on the disk|"
                           r"(?:Failed to (?:load|find)|Missing) (?:asset|package)|"
                           r"JOURNEY_BOOT_REFUSED|JOURNEY_INPUT_NOT_READY|"
                           r"GPU Crashed|DXGI_ERROR_DEVICE_(?:REMOVED|HUNG|RESET)", text),
@@ -246,6 +274,11 @@ def finish_build(root, directory):
     require(response.read_bytes() == response_bytes, "IoStore response changed during capture")
     cook = cook_response_contract(response_bytes.decode("utf-8-sig"), cooked_root, cooked, root)
     packages = package_inventory(archive)
+    staged_root = root / "unreal/SeaplaneVR/Saved/StagedBuilds/Windows"
+    staged = relative_inventory(staged_root, package_inventory(staged_root))
+    check_archive_copy(archive, packages, staged)
+    staged_copy = directory / "staged-files.json"
+    write_new(staged_copy, staged)
     require(all(Path(r["path"]).stat().st_mtime >= started - 2 for r in packages
                 if Path(r["path"]).suffix.lower() in (".pak", ".utoc", ".ucas")),
             "A package container predates this build")
@@ -255,7 +288,7 @@ def finish_build(root, directory):
         "snapshot": row(snapshot_path), "build_process": row(directory / "build-process.json"),
         "logs": rows([directory / "build.log", directory / "build.stderr.log"]),
         "cook_response": row(response_copy), "cooked_root": str(cooked_root), "cooked": cooked,
-        "cook_contract": cook, "package_files": packages,
+        "cook_contract": cook, "package_files": packages, "staged_inventory": row(staged_copy),
     })
 
 
@@ -264,8 +297,9 @@ def check_package(package_path):
     require(package["schema"] == BUILD_SCHEMA and package["result"] == "PASS"
             and package["scope"] == "build_cook_archive_only" and package["whole_game_acceptance"] is False,
             "Not a current Journey package receipt")
-    for record in [package["snapshot"], package["build_process"], package["cook_response"], *package["logs"]]:
+    for record in [package["snapshot"], package["build_process"], package["cook_response"], package["staged_inventory"], *package["logs"]]:
         current(record)
+    clean_log("\n".join(Path(r["path"]).read_text(encoding="utf-8-sig", errors="replace") for r in package["logs"]))
     snapshot = read(package["snapshot"]["path"])
     source_unchanged(snapshot)
     require(Path(package["archive"]) == platform_archive(Path(snapshot["archive"])),
@@ -282,6 +316,7 @@ def check_package(package_path):
             Path(package["cooked_root"]), package["cooked"], ROOT) == package["cook_contract"],
             "Required cooked map/input inventory differs")
     require(package_inventory(Path(package["archive"])) == package["package_files"], "Archive inventory changed")
+    check_archive_copy(Path(package["archive"]), package["package_files"], read(package["staged_inventory"]["path"]))
     return package
 
 
@@ -345,7 +380,7 @@ def validate_shore_physics_observation(observed):
         require(type(actual) is list and len(actual) == len(expected)
                 and all(abs(number(a) - b) <= tolerance for a, b in zip(actual, expected)),
                 "Observed shore vector differs: " + key)
-    vector("shore_start_location_cm", [7965.000152587891, -19000., 211.09999465942383], .02)
+    vector("shore_start_location_cm", [3581.6251525878906, -19000., 214.28243942558765], .02)
     vector("shore_start_forward", [0., 1., 0.], 1e-6)
     vector("shore_start_right", [-1., 0., 0.], 1e-6)
     vector("shore_start_up", [0., 0., 1.], 1e-6)

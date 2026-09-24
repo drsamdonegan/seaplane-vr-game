@@ -629,7 +629,7 @@ bool AVRExplorerCharacter::ConfirmSittingOrResume()
     SeatCalibration = Head; bSeatCalibrated = true;
     SetState(EExplorerState::Seated, bFlatDevelopment
         ? TEXT("Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit")
-        : TEXT("Seated. Follow the flight guide below; each step advances as you complete it."));
+        : TEXT("Seated."));
     bTutorialUsedStick=false;bTutorialUsedThrottle=false;TutorialFlightSeconds=0;
     FadeTo(0); return InputEpoch != 0;
 }
@@ -1020,10 +1020,7 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
     case EJourneyAction::Recenter:
         if (bPressed && State == EExplorerState::Seated)
         {
-            ClearControls(); StableSeconds = 0; bStableAnchorSet = false;
-            // Retain the previous tracking basis while fading out. Only a later explicit
-            // sitting confirmation replaces it, after the view is fully faded.
-            SetState(EExplorerState::SeatedCalibrating, TEXT("Sit comfortably and confirm a new seat calibration")); FadeTo(1);
+            RequestSeatRecenter();
         }
         // On foot, no origin reset: physical-floor calibration remains intact.
         break;
@@ -1186,8 +1183,7 @@ bool AVRExplorerCharacter::ActivateCockpitControl(ECockpitControl Control,int32 
     case ECockpitControl::Exit:Result=RequestExit();Reason=Result?TEXT("Exiting."):
         TEXT("Exit needs a stopped, moored aircraft, lowered ramp, engine off and clear space.");break;
     case ECockpitControl::Recenter:
-        ClearControls();StableSeconds=0;bStableAnchorSet=false;
-        SetState(EExplorerState::SeatedCalibrating,TEXT("Sit comfortably, release the trigger, then confirm your seated position."));FadeTo(1);return true;
+        return RequestSeatRecenter();
     case ECockpitControl::Throttle:case ECockpitControl::Stick:case ECockpitControl::Rudder:
         Reason=USeaplaneCockpitInteractionComponent::Instruction(Control);break;
     default:return false;
@@ -1195,6 +1191,45 @@ bool AVRExplorerCharacter::ActivateCockpitControl(ECockpitControl Control,int32 
     OnJourneyPrompt(State,Reason);
     UE_LOG(LogVRExplorer,Log,TEXT("COCKPIT_SELECT hand=%d control=%s accepted=%d"),Hand,USeaplaneCockpitInteractionComponent::Name(Control),Result);
     return Result;
+}
+
+bool AVRExplorerCharacter::RequestSeatRecenter()
+{
+    FTransform Head;
+    if(!ReadViewPose(Head)||!HasFocusAndControllers()||!bFloorReady||!bInputReady||bReferenceResetPending)
+    {OnJourneyPrompt(State,TEXT("Seat position needs headset and controller tracking. Your current seat is unchanged."));return false;}
+    return ApplySeatRecenter(Head);
+}
+bool AVRExplorerCharacter::ApplySeatRecenter(const FTransform& Head)
+{
+    if(State!=EExplorerState::Seated||!bSeatCalibrated||!IsValid(Aircraft)||!InputEpoch)return false;
+    FString Reason;
+    // Check before fading, clearing commands or changing state. A flying/unmoored
+    // aircraft cannot complete the dock-only calibration used during boarding.
+    if(!Aircraft->CanTransition(Reason))
+    {
+        OnJourneyPrompt(State,TEXT("Seat position: stop at the dock, secure the mooring and switch the engine off first."));
+        UE_LOG(LogVRExplorer,Display,TEXT("SEAT_RECENTER rejected visible=true reason=%s"),*Reason);return false;
+    }
+    FTransform Eye;
+    if(!SeaplaneSeatMath::IsRigid(Head)||!TryAdjustedSeatEye(Eye))
+    {OnJourneyPrompt(State,TEXT("Seat position is obstructed. Your current seat is unchanged."));return false;}
+    const auto Candidate=SeaplaneSeatMath::Solve(Aircraft->GetCompletedPhysicsWorld(),Aircraft->SeatBaseInPhysics,Eye,Head);
+    if(!SeaplaneSeatMath::IsRigid(Candidate.CharacterWorld)||!SeaplaneSeatMath::IsRigid(Candidate.OriginRelative)
+        ||!IsHeadClear(SeaplaneSeatMath::Compose(Candidate.TrackingWorld,Head).GetLocation()))
+    {OnJourneyPrompt(State,TEXT("Seat position is obstructed. Your current seat is unchanged."));return false;}
+    // The explicit click accepts the current sitting pose. Commit only after all
+    // checks pass; no dark confirmation state or second trigger press is needed.
+    for(int32 I=0;I<2;++I)
+    {bGrabbed[I]=false;bGripArmed[I]=false;HandControl[I]=HeldSwitch[I]=ECockpitControl::None;}
+    SmoothedHandStick=FVector2D::ZeroVector;SmoothedHandRudder=0;
+    SeatCalibration=Head;
+    SetActorTransform(Candidate.CharacterWorld,false,nullptr,ETeleportType::TeleportPhysics);
+    VROrigin->SetRelativeTransform(Candidate.OriginRelative);
+    LastTrackingWorld=Candidate.TrackingWorld;
+    LastWorldHead=SeaplaneSeatMath::Compose(Candidate.TrackingWorld,Head);bHasLastWorldHead=true;
+    FadeTo(0);OnJourneyPrompt(State,TEXT("Seat position adjusted."));
+    UE_LOG(LogVRExplorer,Display,TEXT("SEAT_RECENTER accepted visible=true confirmation_steps=1"));return true;
 }
 
 void AVRExplorerCharacter::UpdateInteractionGuide(float DeltaSeconds)
@@ -1221,6 +1256,7 @@ void AVRExplorerCharacter::UpdateInteractionGuide(float DeltaSeconds)
     }
     if (State==EExplorerState::Seated&&IsValid(Aircraft))
     {
+        PromptLayer->ShowTutorial(TEXT(""));
         for(int32 I=0;I<2;++I)
         {
             auto* Ray=I==0?LeftPointer.Get():Pointer.Get();auto* Aim=I==0?LeftAim.Get():RightAim.Get();
@@ -1230,7 +1266,7 @@ void AVRExplorerCharacter::UpdateInteractionGuide(float DeltaSeconds)
             HoverControl[I]=Target;
         }
         if(Aircraft->CockpitControls)Aircraft->CockpitControls->UpdateVisuals(bCommandEngine,CommandThrottle,YawAxis,
-            Aircraft->InputRouter->GetPitchTrimRate(),HoverControl[0],HoverControl[1]);
+            Aircraft->InputRouter->GetPitchTrimRate(),bGrabbed[0]?HandControl[0]:HoverControl[0],bGrabbed[1]?HandControl[1]:HoverControl[1]);
         SeaplaneFlightTutorial::FProgress Progress;
         FString Reason;
         Progress.bGangwayStowed=!Aircraft->Gangway||Aircraft->Gangway->IsStowedAndClear(Reason);
@@ -1253,11 +1289,6 @@ void AVRExplorerCharacter::UpdateInteractionGuide(float DeltaSeconds)
         if (FlightFeedbackSeconds >= .25f)
         {
             FlightFeedbackSeconds = 0;
-            const TCHAR* Engine = !bCommandEngine?TEXT("OFF"):Progress.bEngine?TEXT("RUNNING"):Progress.bStartFailed?TEXT("START FAILED"):TEXT("STARTING");
-            const FString Status = FString::Printf(TEXT("Engine %s | RPM %.0f | Power %d%% | Speed %.0f km/h\nLeft: %s | Right: %s | Rudder %+.0f%%"),
-                Engine,Telemetry.EngineRpm,FMath::RoundToInt(CommandThrottle*100),Telemetry.AirspeedMps*3.6,
-                USeaplaneCockpitInteractionComponent::Name(HandControl[0]),USeaplaneCockpitInteractionComponent::Name(HandControl[1]),YawAxis*100);
-            PromptLayer->ShowTutorial(Status+(TutorialFlightSeconds<15?FString(TEXT("\n"))+SeaplaneFlightTutorial::Text(Step):TEXT("")));
             if (++FlightLogTicks >= 4)
             {
                 FlightLogTicks = 0;
@@ -1280,6 +1311,8 @@ void AVRExplorerCharacter::UpdateSenseVisuals()
 }
 void AVRExplorerCharacter::OnJourneyPrompt_Implementation(EExplorerState NewState, const FString& Message)
 {
+    LastJourneyMessage = Message;
+    ++JourneyMessageSequence;
     const FString Display=bFlatDevelopment?Message:Message.Replace(TEXT("Use Right"),TEXT("R2")).Replace(TEXT("Use Left"),TEXT("L2"))
         .Replace(TEXT("hold Reset"),TEXT("hold Circle for 1.5 seconds")).Replace(TEXT("release Reset"),TEXT("release Circle"));
     if (PromptLayer) PromptLayer->ShowPrompt(Display,

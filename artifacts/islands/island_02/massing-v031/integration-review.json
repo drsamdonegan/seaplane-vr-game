@@ -1,0 +1,21 @@
+{
+  "decision": "RETAIN_QUALIFIED_CLOSURE_REPAIR",
+  "full_AAA_complete": false,
+  "reviewed_views": ["shore_flank", "beach_to_water", "whole_island"],
+  "findings": [
+    "The integrated close flank view matches the qualified repair and has no thin black slivers at the low-bank joins.",
+    "The beach view retains the same arch, water, beach, jetty and natural plants; narrow black bank slivers remain removed.",
+    "The aerial composition matches the qualified and retained baselines, with no wider unintended change visible.",
+    "The constant-height bank and pale fringe, repeated inner bedding, blurred broad rock faces, pale caps and canopy gaps remain unfinished. This repair does not establish AAA visual completion."
+  ],
+  "qualification": "V31_CHECK_PASS; exact full-world correspondence with qualified ShoreContact_V1 preview after normalizing canonical mesh paths/tags. All 18 imported positions/connectivity, 105 cliff contacts, 19 depths, seven routes, sixteen jetty contacts, 822 roots and protected home actors/packages pass.",
+  "limitations": "Static native views and checks only for this integration. No new motion/cost/package/played arrival or user visual approval claimed.",
+  "images": {
+    "before-flank.png": "aaa04-shore-contact-before-flank-1/shore_flank.png",
+    "qualified-flank.png": "aaa04-shore-contact-candidate-flank-1/shore_flank.png",
+    "integrated-flank.png": "aaa04-v31-flank-1/shore_flank.png",
+    "integrated-beach.png": "aaa04-v31-beach-1/beach_to_water.png",
+    "integrated-aerial.png": "aaa04-v31-aerial-1/whole_island.png",
+    "retained-aerial.png": "aaa04-v31-retained-aerial-1/whole_island.png"
+  }
+}

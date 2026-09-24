@@ -1,0 +1,42 @@
+{
+  "result": "WATER_FIELDS1_LIGHT_CAPTURE_INSPECTED",
+  "mode": "INSPECT_LIGHT_CAPTURE",
+  "pid": 17588,
+  "whole_goal_accepted": false,
+  "lights": [
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.DirectionalLight_0",
+      "label": "Sun",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.DirectionalLight_0.LightComponent0",
+      "mobility": "<ComponentMobility.MOVABLE: 2>",
+      "properties": {
+        "intensity": 10.0,
+        "indirect_lighting_intensity": 1.0,
+        "cast_shadows": true
+      }
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SkyLight_0",
+      "label": "Sky",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SkyLight_0.SkyLightComponent0",
+      "mobility": "<ComponentMobility.MOVABLE: 2>",
+      "properties": {
+        "intensity": 1.0,
+        "indirect_lighting_intensity": 1.0,
+        "cast_shadows": true
+      }
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.PointLight_0",
+      "label": "Island02_CoveFill_BeachBounce",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.PointLight_0.LightComponent0",
+      "mobility": "<ComponentMobility.MOVABLE: 2>",
+      "properties": {
+        "intensity": 3.0,
+        "indirect_lighting_intensity": 0.0,
+        "cast_shadows": false
+      }
+    }
+  ],
+  "api": {}
+}

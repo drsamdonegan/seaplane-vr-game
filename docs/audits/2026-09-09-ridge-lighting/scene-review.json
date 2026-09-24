@@ -1,0 +1,16 @@
+{
+  "status": "ACCEPT_PREPARATION_ONLY",
+  "before": "gates/lightmap-allocation/cove-v2-fresh-views",
+  "candidate": "gates/lightmap-allocation/ridge-preview-views",
+  "views": [
+    "beach",
+    "toe-overview",
+    "aerial"
+  ],
+  "review": "Actual held PNGs inspected: no new surface/material/contact/silhouette regression. Rear ridge preserves original geometry and material fields. Native proofs establish new lighting layout while the broad dark cliff bands and repeated terraces remain unresolved. This is lighting preparation, not final visual acceptance.",
+  "native_proof": "artifacts/environment/ridge-lighting-v1/native-verification.json",
+  "cost_review": "gates/lightmap-allocation/ridge-cost-review.json",
+  "bake_attempted": false,
+  "AAA_accepted": false,
+  "PSVR2_accepted": false
+}

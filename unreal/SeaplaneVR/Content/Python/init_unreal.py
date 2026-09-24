@@ -16,6 +16,10 @@ def _register_seaplane_tools():
         if not registry.is_toolset_class_registered(SeaplaneBuilderTools):
             registry.register_toolset_class(SeaplaneBuilderTools)
         unreal.log("SeaplaneBuilderTools registered")
+        from seaplane_toolset.new_island import NewIslandTools
+        if not registry.is_toolset_class_registered(NewIslandTools):
+            registry.register_toolset_class(NewIslandTools)
+        unreal.log("NewIslandTools registered")
     except Exception as error:
         unreal.log_warning("Seaplane tools unavailable: " + str(error))
 

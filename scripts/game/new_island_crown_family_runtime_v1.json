@@ -1,0 +1,59 @@
+{
+  "feature_id": "island_02",
+  "inspection_run": "aaa05-crown-family-inspect-1",
+  "prototype_packages": {
+    "M_Island02_ClusterBark.uasset": "6042e3f49506fdcf83c5b7fc06ac7e2db0e712e73956276fd9128143f2565d0c",
+    "M_Island02_ClusterBranches.uasset": "d82ac361eccd17173778a3ae75d1752d3053bdfc0ac85db385bf2a3bfaa1d832",
+    "M_Island02_IndividualLeaves.uasset": "cab591e19407312ee46f605b60c4f2107f47c1ba6b748fff254cfe4455e0c75f",
+    "SM_Island02_Crown_A01.uasset": "674bd0428d17bca93e7ef2e657a2920e1105d5da18dced850f8170fa615b8c39",
+    "SM_Island02_Crown_A02.uasset": "f0f79f0c9d21360244135f39d7cb715b995700d5a00090c2b416b9908a3d15ab",
+    "SM_Island02_Crown_A03.uasset": "f083fb0a3c452f9d621f4c682f267483317e8e0feeb6540ac44c0147f0cb61f0",
+    "SM_Island02_Crown_A04.uasset": "e9e862e306a43c677a5d0ecefa99a5369097fa5b5c06d09246e73c74d15a123e",
+    "SM_Island02_Crown_A05.uasset": "0cb19bf293880ae58d43fea0bbecdb6bfca354b06db83ef56da0ceaadc083372"
+  },
+  "distances_m": [
+    35,
+    65
+  ],
+  "camera_heights_m": [
+    25,
+    24
+  ],
+  "target_height_m": 4,
+  "warmup_seconds": 4,
+  "travel_seconds": 28,
+  "motion_seconds": 36,
+  "capture_frames": 240,
+  "watchdog_seconds": 180,
+  "cost_order": [
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "runs": {
+    "COST_CLOSE": "aaa05-crown-family-cost-close-1",
+    "COST_AERIAL": "aaa05-crown-family-cost-aerial-1",
+    "VIEWS": "aaa05-crown-family-views-4"
+  },
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "canopy_config": "scripts/game/new_island_canopy_v13.json",
+  "comparison": "Five fitted natural Crown V2 variants versus 67 original coarse broadleaf_a trees. Other 755 trees including 12 retained natural crowns and all 822 placements are unchanged.",
+  "bounds_refresh_required": true,
+  "bounds_settle_seconds": 1.0,
+  "bounds_settle_timeout_seconds": 12.0,
+  "restore_timeout_seconds": 20.0,
+  "view_warmup_seconds": 6.0,
+  "view_order": [
+    {
+      "view": "tree_close",
+      "condition": "baseline"
+    },
+    {
+      "view": "tree_close",
+      "condition": "candidate"
+    }
+  ]
+}

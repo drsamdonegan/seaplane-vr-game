@@ -1,0 +1,113 @@
+{
+  "changes": [
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_8",
+      "before": "float2 dx0=ddx(U0),dy0=ddy(U0),dx1=ddx(U1),dy1=ddy(U1),dx2=ddx(U2),dy2=ddy(U2);\n[branch] if (Projection.x < 0.0001) return float3(0,0,0);\nfloat3 c0=Texture2DSampleGrad(T,TSampler,U0,dx0,dy0).rgb;\nfloat3 c1=Texture2DSampleGrad(T,TSampler,U1,dx1,dy1).rgb;\nfloat3 c2=Texture2DSampleGrad(T,TSampler,U2,dx2,dy2).rgb;\nreturn c0*W.x+c1*W.y+c2*W.z;",
+      "after": "float2 dx0=ddx(U0),dy0=ddy(U0),dx1=ddx(U1),dy1=ddy(U1),dx2=ddx(U2),dy2=ddy(U2);\n[branch] if (Projection.x < 0.0001) return float3(0,0,0);\nfloat3 c0=Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U0,dx0,dy0).rgb;\nfloat3 c1=Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U1,dx1,dy1).rgb;\nfloat3 c2=Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U2,dx2,dy2).rgb;\nreturn c0*W.x+c1*W.y+c2*W.z;",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V2/T_Limestone_Base.T_Limestone_Base"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_13",
+      "before": "float2 dx0=ddx(U0),dy0=ddy(U0),dx1=ddx(U1),dy1=ddy(U1),dx2=ddx(U2),dy2=ddy(U2);\n[branch] if (Projection.y < 0.0001) return float3(0,0,0);\nfloat3 c0=Texture2DSampleGrad(T,TSampler,U0,dx0,dy0).rgb;\nfloat3 c1=Texture2DSampleGrad(T,TSampler,U1,dx1,dy1).rgb;\nfloat3 c2=Texture2DSampleGrad(T,TSampler,U2,dx2,dy2).rgb;\nreturn c0*W.x+c1*W.y+c2*W.z;",
+      "after": "float2 dx0=ddx(U0),dy0=ddy(U0),dx1=ddx(U1),dy1=ddy(U1),dx2=ddx(U2),dy2=ddy(U2);\n[branch] if (Projection.y < 0.0001) return float3(0,0,0);\nfloat3 c0=Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U0,dx0,dy0).rgb;\nfloat3 c1=Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U1,dx1,dy1).rgb;\nfloat3 c2=Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U2,dx2,dy2).rgb;\nreturn c0*W.x+c1*W.y+c2*W.z;",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V2/T_Limestone_Base.T_Limestone_Base"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_18",
+      "before": "float2 dx0=ddx(U0),dy0=ddy(U0),dx1=ddx(U1),dy1=ddy(U1),dx2=ddx(U2),dy2=ddy(U2);\n[branch] if (Projection.z < 0.0001) return float3(0,0,0);\nfloat3 c0=Texture2DSampleGrad(T,TSampler,U0,dx0,dy0).rgb;\nfloat3 c1=Texture2DSampleGrad(T,TSampler,U1,dx1,dy1).rgb;\nfloat3 c2=Texture2DSampleGrad(T,TSampler,U2,dx2,dy2).rgb;\nreturn c0*W.x+c1*W.y+c2*W.z;",
+      "after": "float2 dx0=ddx(U0),dy0=ddy(U0),dx1=ddx(U1),dy1=ddy(U1),dx2=ddx(U2),dy2=ddy(U2);\n[branch] if (Projection.z < 0.0001) return float3(0,0,0);\nfloat3 c0=Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U0,dx0,dy0).rgb;\nfloat3 c1=Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U1,dx1,dy1).rgb;\nfloat3 c2=Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U2,dx2,dy2).rgb;\nreturn c0*W.x+c1*W.y+c2*W.z;",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V2/T_Limestone_Base.T_Limestone_Base"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_23",
+      "before": "float2 dx0=ddx(U0),dy0=ddy(U0),dx1=ddx(U1),dy1=ddy(U1),dx2=ddx(U2),dy2=ddy(U2);\n[branch] if (Projection.x < 0.0001) return float3(0,0,0);\nfloat3 c0=UnpackNormalMap(Texture2DSampleGrad(T,TSampler,U0,dx0,dy0)).rgb;\nfloat3 c1=UnpackNormalMap(Texture2DSampleGrad(T,TSampler,U1,dx1,dy1)).rgb;\nfloat3 c2=UnpackNormalMap(Texture2DSampleGrad(T,TSampler,U2,dx2,dy2)).rgb;\nreturn c0*W.x+c1*W.y+c2*W.z;",
+      "after": "float2 dx0=ddx(U0),dy0=ddy(U0),dx1=ddx(U1),dy1=ddy(U1),dx2=ddx(U2),dy2=ddy(U2);\n[branch] if (Projection.x < 0.0001) return float3(0,0,0);\nfloat3 c0=UnpackNormalMap(Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U0,dx0,dy0)).rgb;\nfloat3 c1=UnpackNormalMap(Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U1,dx1,dy1)).rgb;\nfloat3 c2=UnpackNormalMap(Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U2,dx2,dy2)).rgb;\nreturn c0*W.x+c1*W.y+c2*W.z;",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V2/T_Limestone_Normal.T_Limestone_Normal"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_28",
+      "before": "float2 dx0=ddx(U0),dy0=ddy(U0),dx1=ddx(U1),dy1=ddy(U1),dx2=ddx(U2),dy2=ddy(U2);\n[branch] if (Projection.y < 0.0001) return float3(0,0,0);\nfloat3 c0=UnpackNormalMap(Texture2DSampleGrad(T,TSampler,U0,dx0,dy0)).rgb;\nfloat3 c1=UnpackNormalMap(Texture2DSampleGrad(T,TSampler,U1,dx1,dy1)).rgb;\nfloat3 c2=UnpackNormalMap(Texture2DSampleGrad(T,TSampler,U2,dx2,dy2)).rgb;\nreturn c0*W.x+c1*W.y+c2*W.z;",
+      "after": "float2 dx0=ddx(U0),dy0=ddy(U0),dx1=ddx(U1),dy1=ddy(U1),dx2=ddx(U2),dy2=ddy(U2);\n[branch] if (Projection.y < 0.0001) return float3(0,0,0);\nfloat3 c0=UnpackNormalMap(Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U0,dx0,dy0)).rgb;\nfloat3 c1=UnpackNormalMap(Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U1,dx1,dy1)).rgb;\nfloat3 c2=UnpackNormalMap(Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U2,dx2,dy2)).rgb;\nreturn c0*W.x+c1*W.y+c2*W.z;",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V2/T_Limestone_Normal.T_Limestone_Normal"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_33",
+      "before": "float2 dx0=ddx(U0),dy0=ddy(U0),dx1=ddx(U1),dy1=ddy(U1),dx2=ddx(U2),dy2=ddy(U2);\n[branch] if (Projection.z < 0.0001) return float3(0,0,0);\nfloat3 c0=UnpackNormalMap(Texture2DSampleGrad(T,TSampler,U0,dx0,dy0)).rgb;\nfloat3 c1=UnpackNormalMap(Texture2DSampleGrad(T,TSampler,U1,dx1,dy1)).rgb;\nfloat3 c2=UnpackNormalMap(Texture2DSampleGrad(T,TSampler,U2,dx2,dy2)).rgb;\nreturn c0*W.x+c1*W.y+c2*W.z;",
+      "after": "float2 dx0=ddx(U0),dy0=ddy(U0),dx1=ddx(U1),dy1=ddy(U1),dx2=ddx(U2),dy2=ddy(U2);\n[branch] if (Projection.z < 0.0001) return float3(0,0,0);\nfloat3 c0=UnpackNormalMap(Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U0,dx0,dy0)).rgb;\nfloat3 c1=UnpackNormalMap(Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U1,dx1,dy1)).rgb;\nfloat3 c2=UnpackNormalMap(Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),U2,dx2,dy2)).rgb;\nreturn c0*W.x+c1*W.y+c2*W.z;",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V2/T_Limestone_Normal.T_Limestone_Normal"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_44",
+      "before": "return Texture2DSampleGrad(T,TSampler,UV,DX,DY).rgb;",
+      "after": "return Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),UV,DX,DY).rgb;",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Base.T_Limestone_Base"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_47",
+      "before": "return Texture2DSampleGrad(T,TSampler,UV,DX,DY).rgb;",
+      "after": "return Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),UV,DX,DY).rgb;",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Base.T_Limestone_Base"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_50",
+      "before": "float2 xy=Texture2DSampleGrad(T,TSampler,UV,DX,DY).rg*2-1;return float3(xy,sqrt(saturate(1-dot(xy,xy))));",
+      "after": "float2 xy=Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),UV,DX,DY).rg*2-1;return float3(xy,sqrt(saturate(1-dot(xy,xy))));",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Normal.T_Limestone_Normal"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_53",
+      "before": "float2 xy=Texture2DSampleGrad(T,TSampler,UV,DX,DY).rg*2-1;return float3(xy,sqrt(saturate(1-dot(xy,xy))));",
+      "after": "float2 xy=Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),UV,DX,DY).rg*2-1;return float3(xy,sqrt(saturate(1-dot(xy,xy))));",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Normal.T_Limestone_Normal"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_61",
+      "before": "return Texture2DSampleGrad(T,TSampler,UV,DX,DY).rgb;",
+      "after": "return Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),UV,DX,DY).rgb;",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Base.T_Limestone_Base"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_64",
+      "before": "return Texture2DSampleGrad(T,TSampler,UV,DX,DY).rgb;",
+      "after": "return Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),UV,DX,DY).rgb;",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Base.T_Limestone_Base"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_67",
+      "before": "float2 xy=Texture2DSampleGrad(T,TSampler,UV,DX,DY).rg*2-1;return float3(xy,sqrt(saturate(1-dot(xy,xy))));",
+      "after": "float2 xy=Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),UV,DX,DY).rg*2-1;return float3(xy,sqrt(saturate(1-dot(xy,xy))));",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Normal.T_Limestone_Normal"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_70",
+      "before": "float2 xy=Texture2DSampleGrad(T,TSampler,UV,DX,DY).rg*2-1;return float3(xy,sqrt(saturate(1-dot(xy,xy))));",
+      "after": "float2 xy=Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),UV,DX,DY).rg*2-1;return float3(xy,sqrt(saturate(1-dot(xy,xy))));",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Normal.T_Limestone_Normal"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_84",
+      "before": "float2 dx=ddx(Q),dy=ddy(Q);[branch] if(M<=0) return float3(0,0,0);float3 c=Texture2DSampleGrad(T,TSampler,UV,dx,dy).rgb;return c;",
+      "after": "float2 dx=ddx(Q),dy=ddy(Q);[branch] if(M<=0) return float3(0,0,0);float3 c=Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),UV,dx,dy).rgb;return c;",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Base.T_Limestone_Base"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_85",
+      "before": "float2 dx=ddx(Q),dy=ddy(Q);[branch] if(M<=0) return float3(0,0,0);float3 c=Texture2DSampleGrad(T,TSampler,UV,dx,dy).rgb;return c;",
+      "after": "float2 dx=ddx(Q),dy=ddy(Q);[branch] if(M<=0) return float3(0,0,0);float3 c=Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),UV,dx,dy).rgb;return c;",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Base.T_Limestone_Base"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_86",
+      "before": "float2 dx=ddx(Q),dy=ddy(Q);[branch] if(M<=0) return float3(0,0,0);float3 c=Texture2DSampleGrad(T,TSampler,UV,dx,dy).rgb;float2 xy=c.rg*2-1;return float3(xy,sqrt(saturate(1-dot(xy,xy))));",
+      "after": "float2 dx=ddx(Q),dy=ddy(Q);[branch] if(M<=0) return float3(0,0,0);float3 c=Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),UV,dx,dy).rgb;float2 xy=c.rg*2-1;return float3(xy,sqrt(saturate(1-dot(xy,xy))));",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Normal.T_Limestone_Normal"
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ArchJunctionMaterial_V1Trial/M_JunctionBlend01.M_JunctionBlend01:MaterialExpressionCustom_87",
+      "before": "float2 dx=ddx(Q),dy=ddy(Q);[branch] if(M<=0) return float3(0,0,0);float3 c=Texture2DSampleGrad(T,TSampler,UV,dx,dy).rgb;float2 xy=c.rg*2-1;return float3(xy,sqrt(saturate(1-dot(xy,xy))));",
+      "after": "float2 dx=ddx(Q),dy=ddy(Q);[branch] if(M<=0) return float3(0,0,0);float3 c=Texture2DSampleGrad(T,GetMaterialSharedSampler(TSampler,View.MaterialTextureBilinearWrapedSampler),UV,dx,dy).rgb;float2 xy=c.rg*2-1;return float3(xy,sqrt(saturate(1-dot(xy,xy))));",
+      "texture": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Normal.T_Limestone_Normal"
+    }
+  ],
+  "reason": "Combined material exceeded SM5 sixteen-sampler limit. Existing limestone Custom samples use the shared wrap sampler, following installed UE5.8 HLSLMaterialTranslator.cpp and SceneView.h. Caustic atlas and clamped distance sampler are unchanged. Filter/mip behaviour must be visually checked; do not claim dry pixel identity."
+}

@@ -1,0 +1,96 @@
+"""Finite paired mono GPU measurements of the final pier revision, restoring its preview."""
+from pathlib import Path
+import importlib.util, json, os, re, time, traceback
+import unreal as U
+
+ROOT=Path(__file__).resolve().parents[2]
+spec=importlib.util.spec_from_file_location('_pier_cost_binding',ROOT/'scripts/game/pier_distance_native.py')
+B=importlib.util.module_from_spec(spec);spec.loader.exec_module(B)
+A,S,N,O,F=B.A,B.S,B.N,B.O,B.F
+KEY='_seaplane_pier_distance_cost'
+
+
+def camera_row(value):
+    p,r=value;return dict(location_cm=[p.x,p.y,p.z],rotation_deg=[r.pitch,r.yaw,r.roll])
+
+
+def main(view_name,run_id):
+    S.require(view_name in ['beach','pier'] and re.fullmatch('pier-distance-cost-'+view_name+'-[0-9]+',run_id),'Bounded held-view pier cost')
+    S.require(not getattr(U,KEY,{}).get('active'),'Previous pier timing is active')
+    p,pins,baseline,source,manifest=B.context();S.require(p['stage']=='PREVIEW','Measure the unsaved pier preview')
+    out=ROOT/'gates/mcp'/run_id;S.require(not out.exists(),'Fresh cost evidence');out.mkdir(parents=True)
+    world=N.world(U);level=U.get_editor_subsystem(U.LevelEditorSubsystem)
+    S.require(world.get_outermost().get_path_name()==S.MAP and not level.is_in_play_in_editor(),'Production editor without PIE')
+    before=B.verify(p,baseline,manifest,True);dirty_before=O.dirty_package_names(U);packages=A.packages()
+    S.require(dirty_before==[S.MAP] and all(packages.get(k)==v for k,v in pins.items()),'Only the pier preview may be dirty')
+    F.world_file(out/'world-before.json.gz',before)
+    editor=U.get_editor_subsystem(U.UnrealEditorSubsystem);original=editor.get_level_viewport_camera_info()
+    perf=U.get_default_object(U.load_class(None,'/Script/UnrealEd.EditorPerformanceSettings'));throttle=perf.get_editor_property('bThrottleCPUWhenNotForeground')
+    cvars={name:U.SystemLibrary.get_console_variable_string_value(name) for name in ['r.GPUCsvStatsEnabled','r.ScreenPercentage','r.VSyncEditor','t.MaxFPS']};S.require(all(cvars.values()),'Known reversible measurement CVars')
+    view=next(v for v in S.read(ROOT/'gates/lighting-bake/cl1-current-map-1/review-player-current-eye.json')['views'] if v['name']==('waterline-close' if view_name=='pier' else view_name))['arguments']['captureTransform']
+    pos,rot=view['location'],view['rotation'];camera=(U.Vector(pos['x'],pos['y'],pos['z']),U.Rotator(pitch=rot['pitch'],yaw=rot['yaw'],roll=rot['roll']))
+    order=['candidate','previous','previous','candidate','candidate','previous']
+    r=dict(result='RUNNING',pid=os.getpid(),view=view_name,scope='Original detailed deck versus final segmented distance candidate; identical world lighting, physical/query components and held camera. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.',warmup_seconds=4,capture_frames=240,control_order=order,original_camera=camera_row(original),original_game_view=bool(level.editor_get_game_view()),original_cvars=cvars,stages=[],events=[],samples=[],AAA_accepted=False)
+    state=dict(active=True,out=out,receipt=r,handle=None,started=time.perf_counter(),stage=-1,stage_started=0.,last_tick=0.,csv=False,filename=None,in_tick=False);setattr(U,KEY,state)
+
+    def command(text):
+        U.SystemLibrary.execute_console_command(world,text);r['events'].append(dict(command=text,seconds=time.perf_counter()-state['started']))
+
+    def binding(name):
+        B.bind(name=='candidate')
+
+    def finish(error=None):
+        if not state['active']:return
+        state['active']=False
+        if state['handle'] is not None:U.unregister_slate_post_tick_callback(state['handle'])
+        failures=[]
+        try:
+            if state['csv']:command('CsvProfile STOP');state['csv']=False
+            binding('candidate')
+        except Exception as e:failures.append(str(e))
+        for name,value in cvars.items():
+            try:command(name+' '+value);S.require(U.SystemLibrary.get_console_variable_string_value(name)==value,'Restore CVar '+name)
+            except Exception as e:failures.append(str(e))
+        try:
+            perf.set_editor_property('bThrottleCPUWhenNotForeground',throttle);editor.set_level_viewport_camera_info(*original);level.editor_set_game_view(r['original_game_view'])
+            N.C.equal(camera_row(editor.get_level_viewport_camera_info()),r['original_camera'],'Restore camera')
+            S.compare_world(O.observe(U,N),before,N.C)
+            S.require(O.dirty_package_names(U)==dirty_before and A.packages()==packages,'Preserve saved packages and unsaved pier preview')
+            F.world_file(out/'world-after.json.gz',O.observe(U,N))
+        except Exception as e:failures.append(str(e))
+        r.update(result='PIER_DISTANCE_COST_PASS' if not error and not failures else 'FAIL',error=error,restore_errors=failures,elapsed_seconds=time.perf_counter()-state['started']);F.write(out/'result.json',r)
+
+    state['finish']=finish
+    try:
+        perf.set_editor_property('bThrottleCPUWhenNotForeground',False);level.editor_set_game_view(True)
+        for name,value in {'r.GPUCsvStatsEnabled':'1','r.ScreenPercentage':'100','r.VSyncEditor':'0','t.MaxFPS':'0'}.items():command(name+' '+value)
+        def tick(delta):
+            if state['in_tick']:return
+            state['in_tick']=True
+            try:
+                now=time.perf_counter()-state['started']
+                if now>120:finish('120 second watchdog');return
+                complete=False
+                if state['csv']:
+                    file=ROOT/'unreal/SeaplaneVR/Saved/Profiling/CSV'/state['filename']
+                    if file.exists() and file.stat().st_size:
+                        try:
+                            with file.open('rb') as stream:stream.seek(max(0,file.stat().st_size-65536));lines=stream.read().splitlines()
+                            complete=bool(lines and lines[-1].startswith(b'[HasHeaderRowAtEnd],1,'))
+                        except PermissionError:pass
+                if state['stage']<0 or complete:
+                    state['csv']=False;state['stage']+=1
+                    if state['stage']==len(order):finish();return
+                    state['stage_started']=now;name=order[state['stage']];binding(name);filename=run_id+'-'+str(state['stage'])+'.csv';state['filename']=filename
+                    S.require(not (ROOT/'unreal/SeaplaneVR/Saved/Profiling/CSV'/filename).exists(),'Fresh CSV filename');command('CsvProfile STARTFILE='+filename)
+                    r['stages'].append(dict(stage=state['stage'],material=name,file=filename,seconds=now))
+                if not state['csv'] and now-state['last_tick']>.5:state['stage_started']=now
+                state['last_tick']=now
+                if not state['csv'] and now-state['stage_started']>=4:command('CsvProfile FRAMES=240');state['csv']=True
+                editor.set_level_viewport_camera_info(*camera);level.editor_invalidate_viewports();N.C.equal(camera_row(editor.get_level_viewport_camera_info()),camera_row(camera),'Held camera')
+                r['samples'].append(dict(seconds=now,delta_seconds=delta,stage=state['stage'],engine_frame=U.SystemLibrary.get_frame_count()))
+            except Exception:finish(traceback.format_exc())
+            finally:state['in_tick']=False
+        state['handle']=U.register_slate_post_tick_callback(tick);F.write(out/'result.json',r)
+    except Exception:finish(traceback.format_exc());raise
+    return json.dumps(dict(result=r['result'],receipt=str(out/'result.json'),pid=r['pid']))

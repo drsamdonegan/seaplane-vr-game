@@ -1,0 +1,105 @@
+{
+  "feature": "island_02",
+  "revision": "cliff-foot-v003",
+  "parent": "artifacts/islands/island_02/canopy-v021/DriftwoodCove_Canopy.blend",
+  "parent_sha256": "b2d43575d3e058c6a36f4003a7db7dcce4ce3b780ddd43e1842a4cfd8d2f7b37",
+  "mesh": "SM_Island02_Sector_08",
+  "centre_xy_blender_m": [
+    0,
+    -161.16
+  ],
+  "topology": {
+    "first_column": 35,
+    "last_column": 140,
+    "column_feather": 12,
+    "first_row": 1,
+    "last_row": 22,
+    "row_feather": 0.4,
+    "edge_minimum_m": 0.28,
+    "long_edge_minimum_m": 2,
+    "long_edge_cuts": 15,
+    "grid_columns": 145,
+    "grid_rows": 232
+  },
+  "subdivision_cuts": 2,
+  "shore_z_m": 0.35,
+  "old_foot_z_m": 2.4,
+  "upper_fade_m": [
+    5.2,
+    7
+  ],
+  "arc_knots_m": [
+    7,
+    10,
+    13,
+    16.5,
+    20,
+    23.5,
+    27,
+    31,
+    34
+  ],
+  "foot_z_m": [
+    1.65,
+    1.4,
+    1.8,
+    1.25,
+    1.55,
+    1.1,
+    1.75,
+    1.35,
+    1.65
+  ],
+  "foot_projection_m": [
+    0.65,
+    1.4,
+    0.95,
+    1.75,
+    0.8,
+    1.6,
+    1.05,
+    1.35,
+    0.7
+  ],
+  "wedge_z_m": [
+    2.4,
+    3.15,
+    4.2,
+    5.2,
+    7
+  ],
+  "wedge_fraction": [
+    1,
+    0.62,
+    0.24,
+    0.08,
+    0
+  ],
+  "maximum_displacement_m": 3,
+  "local_camera": {
+    "position": [
+      -20,
+      229,
+      3
+    ],
+    "target": [
+      -19,
+      241,
+      3.9
+    ]
+  },
+  "intent": "Use naturally scaled scanned erosion to replace the synthetic smooth basal courses, retaining the local sloping toe and exact outside geometry.",
+  "scan": {
+    "field": "artifacts/islands/island_02/cliff-scan-v001/coastal-erosion.npz",
+    "sha256": "7cec8eadc54088010b04145d1512f804aa16b982b27dc97c3e8b278e23b4f283",
+    "source_sha256": "bedc41d93fc9d7e621a3ffe8bea24ffd5db96a5fadfc96e85e4d24f5985fd28d",
+    "provenance": "artifacts/environment/coastal-cliff-04-source/provenance.json",
+    "smooth_x_m": 2.2,
+    "smooth_z_m": 0.8,
+    "scan_x_start_m": -43,
+    "island_u_origin_m": 7,
+    "scan_z_offset_m": -1,
+    "relief_gain": 0.24,
+    "mapping": "One continuous unique crop; native X/Z scale, no repeats, mirroring or stretching."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "result": "V25_BATHYMETRY_EXACT_ON_V28",
+  "arrays": [
+    {
+      "array": "depth_cm",
+      "exact": true,
+      "differing_values": 0,
+      "max_difference": 0.0
+    },
+    {
+      "array": "filtered_depth_cm",
+      "exact": true,
+      "differing_values": 0,
+      "max_difference": 0.0
+    },
+    {
+      "array": "coverage",
+      "exact": true,
+      "differing_values": 0,
+      "max_difference": 0.0
+    }
+  ],
+  "source_sha256": "c704865b0ff7929de357c534e95eeffe8cd3d9f53d8c9fc3a9f6c0a8deafd51b",
+  "previous_image_sha256": "a74a4bfe0c77efdde661b9ebb11a25c03324b998bc8d722220ca45e025a7886f",
+  "candidate_image_sha256": "a74a4bfe0c77efdde661b9ebb11a25c03324b998bc8d722220ca45e025a7886f",
+  "previous_manifest_sha256": "a69a48ab75385a702f5d46a58a36538a4775d5fd81d06553f9284d3bfec8b803",
+  "candidate_manifest_sha256": "614fcf30b487e289898c290ac18c45c7f62c521b92f7e48ac66f8148c6b3f1e1",
+  "reason": "Four end caps were retriangulated; their submerged triangles are not index-identical. The complete original1024px optical raster process proves identical depth, filtered depth, coverage and encoded PNG. No native water asset is changed."
+}

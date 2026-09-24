@@ -1,0 +1,50 @@
+{
+  "result": "SHORELINE_FORM1_WATER_PREPARED_UNASSIGNED",
+  "source_sha256": "dbe13ab8080eda884e27b39d54895a6bcdabbcaa591a3919beb13ded7ca0b0eb",
+  "image_sha256": "e3b5c006791441fe167b85abefbde446886b2d4377eb65eb94d7484352202834",
+  "texture": "/Game/SeaplaneVR/Islands/Island02/BeachRemeshWater_V1Trial/T_BeachRemesh01_Bathymetry.T_BeachRemesh01_Bathymetry",
+  "parent": "/Game/SeaplaneVR/Islands/Island02/BeachRemeshWater_V1Trial/M_BeachRemesh01_Water.M_BeachRemesh01_Water",
+  "material": "/Game/SeaplaneVR/Islands/Island02/BeachRemeshWater_V1Trial/MI_BeachRemesh01_Water.MI_BeachRemesh01_Water",
+  "graph_signature": "d2ac279cabac69ac2d09c5918563f2794ca72956a2857080318e4ce714bb4a4a",
+  "source_graph_signature": "c48b41417946530396fe02c0b5228f690f38c8851dfb1a37886b99fe8ea4e512",
+  "compile_errors": [],
+  "parameters": {
+    "scalar": {
+      "OpacityFlat": 0.4399999976158142,
+      "OpacityEdge": 0.9399999976158142,
+      "WaveATiling": 880.0,
+      "WaveBTiling": 3300.0,
+      "WaveCTiling": 14000.0,
+      "SparkleAmount": 0.550000011920929,
+      "WaveStrength": 1.25,
+      "WaterRough": 0.07500000298023224,
+      "WaterSpec": 0.2199999988079071
+    },
+    "vector": {
+      "WaterColor": [
+        0.003000000026077032,
+        0.01600000075995922,
+        0.041999999433755875,
+        1.0
+      ],
+      "ShallowColour": [
+        0.004000000189989805,
+        0.08500000089406967,
+        0.06499999761581421,
+        1.0
+      ],
+      "DeepColour": [
+        0.001500000013038516,
+        0.012000000104308128,
+        0.03500000014901161,
+        1.0
+      ]
+    },
+    "texture": {
+      "WaveA": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+      "WaveB": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+      "WaveC": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal"
+    }
+  },
+  "scope": "Only destination atlas texture differs in copied parent. All accepted wave/colour/scatter logic, parameters, material flags and home atlas exact."
+}

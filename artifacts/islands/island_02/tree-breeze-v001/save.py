@@ -1,0 +1,7 @@
+import json,gzip,runpy,copy,os
+
+def run(N,s,H,content,observe):
+ U=N.U;assert s['selected']=='Breeze' and len(s['target_groups'])==21 and not s.get('saved');assert json.loads((H/'visual-review.json').read_text())['decision']=='retain_working_revision';runpy.run_path(str(H/'rollout.py'))['proof'](N,s,H)
+ prior=json.loads((H.with_name('sediment-mosaic-v001')/'saved-manifest.json').read_text());f=content/'SeaplaneVR/Maps/L_IslandJourney_V1.umap';backup=H/'JourneyBeforeTreeBreeze.umap.rollback';assert not backup.exists();backup.write_bytes(f.read_bytes());assert N.sha(backup)==prior['map_sha256'];assert U.get_editor_subsystem(U.LevelEditorSubsystem).save_current_level();N.clean_world()
+ proof={k:copy.deepcopy(prior[k]) for k in ('map','built_data_sha256','source_file','source_sha256','tree_source_sha256','tree_derivatives','pebbles','reef_stones')};proof.update(result='TREE_BREEZE_SAVED_REOPEN_REQUIRED',pid=os.getpid(),prior_map_sha256=prior['map_sha256'],map_sha256=N.sha(f),new_packages={p.relative_to(content).as_posix():N.sha(p) for p in (content/'SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial').glob('*.uasset')},actors=593,plants=1162,canopy_groups=21,breeze_materials=22,whole_goal_accepted=False)
+ s.update(saved=True,saved_map_sha=proof['map_sha256']);N.write(H/'saved-candidate.json',proof);(H/'world-candidate.json.gz').write_bytes(gzip.compress(json.dumps(observe()).encode(),mtime=0));return {k:v for k,v in proof.items() if k not in ('new_packages','tree_derivatives')}

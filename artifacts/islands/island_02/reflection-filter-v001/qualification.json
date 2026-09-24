@@ -1,0 +1,22 @@
+{
+  "result": "REFLECTION_FILTER01_QUALIFIED_FOR_DELIVERY",
+  "candidate": "ReflectionFilter01",
+  "signature": "76563a07224c43a23c3ead3af7d2c6e3474a28612c9c144c752cb18b3a1137dd",
+  "packages": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.uasset": "020d8935512653f5e9c7d14b6f094eb201febe32629959098d9d622ade88fe70",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/MI_ReflectionFilter01.uasset": "0d504374aeff582425e9cf930f3a1f1abd31b6da07dbaef159d49e88315d1aae"
+  },
+  "compile_errors": [],
+  "statistics": {
+    "num_pixel_shader_instructions": 5085,
+    "num_vertex_shader_instructions": 190,
+    "num_samplers": 16
+  },
+  "visual_review": "Agent selection after matched lagoon/jetty/arch/aerial views, settled home comparison, sampled original/candidate glides and fresh-session view. Less harsh fine reflection detail, broader ripples retained. Not final user acceptance.",
+  "performance": "12 native ABBA profiles,240rows each. Average candidate-original GPU median differences: float -0.047025ms; arch +0.050875ms; aerial +0.238225ms. Editor mono only.",
+  "fresh_editor_pid": 16856,
+  "promoted": false,
+  "package_pending": true,
+  "whole_goal_accepted": false,
+  "next": "Apply this exact candidate binding reversibly, preserve625world except material slot, save/reopen with rollback, verify fresh canonical state, cook/package/launch then select both launchers only after verification. No additional shader variants required by current evidence."
+}

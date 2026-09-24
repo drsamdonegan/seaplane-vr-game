@@ -1,0 +1,54 @@
+{
+  "result": "VALIDATED_LAYER_ALIGNED_WORKING_BASE_ART_INCOMPLETE",
+  "actually_viewed": true,
+  "working_source": "cliff-cage-v045",
+  "production_retained": false,
+  "full_AAA_complete": false,
+  "source_studies_viewed": [
+    "study35-detail",
+    "study35-context",
+    "study75-detail",
+    "study75-context",
+    "remesh-detail",
+    "remesh-context",
+    "quiet-detail",
+    "quiet-context",
+    "bounded-detail",
+    "bounded-context"
+  ],
+  "saved_clays_viewed": [
+    "45-detail",
+    "45-wide",
+    "45-lagoon",
+    "43-detail-baseline"
+  ],
+  "native_views_viewed": [
+    "before-focus",
+    "before-detail",
+    "before-context",
+    "before-wide",
+    "before-join",
+    "after-focus",
+    "after-detail",
+    "after-context",
+    "after-wide",
+    "after-join"
+  ],
+  "comparison": "Fresh native before is canonical production V35, after is temporary45 with matching cameras/material/light. Parent43 source detail was separately compared. Previous43 native focus was inspected at this continuation's start.",
+  "improvements": [
+    "Verified bed-aligned local disk tessellation reduces two-sector triangles by183268 (29.33percent).",
+    "Continuous ledges have less sawtooth aliasing and interior triangle faceting than43.",
+    "Bounded normal fans improve broad face shading while retaining major breaks; intended source and actual native normals verified.",
+    "Complete source/normals/UV provenance and protected822 roots/caps/routes survive."
+  ],
+  "remaining_defects": [
+    "Dark bedding bands remain excessively deep-looking and continuous in actual Unreal focus/detail/join views.",
+    "Layer profiles read like long shelves or planks rather than varied fractured limestone masses.",
+    "Finite vertical joints and preserved boundary strips still show stepped or serrated edges.",
+    "The rectangular treatment boundary is conspicuous in context and whole-lagoon views.",
+    "Adjoining cliffs remain visually inconsistent with the worked patch."
+  ],
+  "decision": "Retain45 as the qualified lower-triangle topology/provenance and bounded-normal working basis. Do not propagate the current relief profile or promote it to the production map. Geometry refinement is still required; no final user visual approval exists.",
+  "next": "Resume saved45. With material/light held fixed, reduce long unbroken shelf profiles using shallower variable bed relief and finite runouts. Retain aligned topology where valid; constrain narrow fracture edges instead of hiding aliasing with more smoothing. Integrate organic transitions without widening into42's failed root/crossing domain. Verify roots, joins, source/native normals and contact/routes after changes, then compare actual matched native views before propagation.",
+  "limits": "Static editor208contacts,7route sweeps and16jetty contacts do not establish played arrival, dynamic water/jetty, performance or VR. Jetty editor water_valid=false. Source crossing screen tested0nonadjacent pairs after exclusions and is not a global proof. Strict package unchanged; foreground-start readiness still unanswered."
+}

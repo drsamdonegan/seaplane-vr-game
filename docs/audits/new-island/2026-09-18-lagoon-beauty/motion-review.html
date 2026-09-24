@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Lagoon trees, beach and water</title>
+<style>body{background:#12282d;color:#f3f1e9;font:16px system-ui;margin:2rem}img{width:100%;max-width:1400px;display:block;margin:1rem 0 2rem}p{max-width:78ch}button{padding:.7rem 1rem}</style>
+<h1>Lagoon trees, beach and water</h1><p>Actual Unreal editor-camera frames at captured timings.43 baseline frames and42 retained final frames. Sparse capture (~3fps) without interpolation; an art comparison, not played flight or a performance test.</p>
+<button onclick="document.querySelectorAll('img').forEach(x=>{let s=x.getAttribute('data-src');x.src='';requestAnimationFrame(()=>x.src=s)})">Restart both sequences</button>
+<h2>Before</h2><img data-src="before-motion.webp" src="before-motion.webp" alt="Baseline lagoon passage toward the beach">
+<h2>Retained pass</h2><img data-src="final-motion.webp" src="final-motion.webp" alt="Clearer turquoise water, greener canopy and warmer beach">
+<p>The cliffs are preserved. Hard water-shadow edges, root grounding and shore dressing still need work. Only frames20 and40 in each sequence were visually inspected. See README.md for the complete scope and remaining work.</p></html>

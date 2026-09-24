@@ -11,9 +11,9 @@ BASE=ROOT/'gates/mcp/cliff-lightmap-fresh-close-1'
 SOURCE=ROOT/'artifacts/environment/cliff-lightmap-lods-v2'
 PACKAGE='SeaplaneVR/Environment/LightmapPilot_V1/'+C.NAME+'.uasset'
 
-def read_lod(mesh,lod,out,S,F,channels=3):
-    d=mesh.get_static_mesh_description(lod);triangles=[]
-    for index in range(d.get_triangle_count()):
+def read_lod(mesh,lod,out,S,F,channels=3,include_source=True):
+    d=mesh.get_static_mesh_description(lod) if include_source else None;triangles=[]
+    for index in range(d.get_triangle_count() if include_source else 0):
         tid=U.TriangleID(id_value=index);S.require(d.is_triangle_valid(tid),'Dense source triangles required');corners=[]
         for c in d.get_triangle_vertex_instances(tid):
             p=d.get_vertex_position(d.get_vertex_instance_vertex(c));v=[p.x,p.y,p.z]

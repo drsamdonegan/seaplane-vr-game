@@ -1,0 +1,155 @@
+{
+  "result": "CROWN_LOD1_ABAB_METRICS_VERIFIED",
+  "run": "aaa15-crown-lod-abab-2",
+  "phases": [
+    {
+      "kind": "baseline",
+      "csv": "aaa15-crown-lod-abab-2-0-baseline.csv",
+      "sha256": "1cde43fbe77def71e74e3c0d8137e6cbe283e57e9d28cdf84f2018c61028babb",
+      "frames": 600,
+      "stats": {
+        "GPUTime": {
+          "median": 21.74745,
+          "p95": 22.1029
+        },
+        "GPU/Basepass": {
+          "median": 8.27805,
+          "p95": 8.4214
+        },
+        "GPU/ShadowDepths": {
+          "median": 5.3053,
+          "p95": 5.377
+        },
+        "FrameTime": {
+          "median": 21.78405,
+          "p95": 22.145
+        },
+        "RHI/DrawCalls": {
+          "median": 822.0,
+          "p95": 823.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 2630.543,
+          "p95": 2630.543
+        }
+      }
+    },
+    {
+      "kind": "candidate",
+      "csv": "aaa15-crown-lod-abab-2-1-candidate.csv",
+      "sha256": "094211032580bd823101b5512860dbb6d2b97c071acfd6f44143a6cae1bbc7d3",
+      "frames": 600,
+      "stats": {
+        "GPUTime": {
+          "median": 21.226149999999997,
+          "p95": 21.7528
+        },
+        "GPU/Basepass": {
+          "median": 8.1849,
+          "p95": 8.3005
+        },
+        "GPU/ShadowDepths": {
+          "median": 4.906,
+          "p95": 4.9602
+        },
+        "FrameTime": {
+          "median": 21.2679,
+          "p95": 21.7177
+        },
+        "RHI/DrawCalls": {
+          "median": 822.0,
+          "p95": 823.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 2630.043,
+          "p95": 2630.043
+        }
+      }
+    },
+    {
+      "kind": "baseline",
+      "csv": "aaa15-crown-lod-abab-2-2-baseline.csv",
+      "sha256": "c068d08404a8fdb95a920e4fe91c1bbf6fcee8c08e6c9c48534869cdfffa1c5d",
+      "frames": 600,
+      "stats": {
+        "GPUTime": {
+          "median": 22.0017,
+          "p95": 22.5013
+        },
+        "GPU/Basepass": {
+          "median": 8.3205,
+          "p95": 8.4357
+        },
+        "GPU/ShadowDepths": {
+          "median": 5.333,
+          "p95": 5.4005
+        },
+        "FrameTime": {
+          "median": 22.0397,
+          "p95": 22.5767
+        },
+        "RHI/DrawCalls": {
+          "median": 822.0,
+          "p95": 823.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 2630.043,
+          "p95": 2630.043
+        }
+      }
+    },
+    {
+      "kind": "candidate",
+      "csv": "aaa15-crown-lod-abab-2-3-candidate.csv",
+      "sha256": "4093d20d72f72b19d9dbb76c2a946cb13cb22faa1900a6e86b213fb8ec578437",
+      "frames": 600,
+      "stats": {
+        "GPUTime": {
+          "median": 21.3138,
+          "p95": 21.7692
+        },
+        "GPU/Basepass": {
+          "median": 8.1828,
+          "p95": 8.2913
+        },
+        "GPU/ShadowDepths": {
+          "median": 4.9049,
+          "p95": 4.9572
+        },
+        "FrameTime": {
+          "median": 21.34955,
+          "p95": 21.8458
+        },
+        "RHI/DrawCalls": {
+          "median": 822.0,
+          "p95": 823.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1990.7656,
+          "p95": 1990.7656
+        }
+      }
+    }
+  ],
+  "csv_system_resolution": [
+    "1920",
+    "1080"
+  ],
+  "camera": {
+    "position_cm": [
+      251920.0,
+      323060.0,
+      7200.0
+    ],
+    "rotation_deg": [
+      -38.23240280151367,
+      76.32868957519531,
+      0.0
+    ]
+  },
+  "paired_gpu_delta_ms": [
+    -0.5213000000000036,
+    -0.6878999999999991
+  ],
+  "scope": "Same monoscopic editor canopy view; four alternating600-frame captures. Native camera readback at each capture start/end. Editor CSV does not provide View/Pos fields. No screenshots during measurements; not standalone/VR/native90Hz or statistical-equivalence acceptance."
+}

@@ -1,0 +1,58 @@
+{
+  "feature_id": "island_02",
+  "source_recipe": "scripts/game/new_island_leaf_clusters_export_v5.json",
+  "export_folder": "export-1",
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V5",
+  "inspection_run": "aaa05-clusters-v5-inspect-1",
+  "verification_run": "aaa05-clusters-v5-import-1",
+  "expected_groups": 1,
+  "expected_instances": 12,
+  "review_close_distance_m": 8,
+  "review_views": [
+    "tree_close"
+  ],
+  "review_isolate_groups": true,
+  "lod_screen_sizes": [
+    1,
+    0.3,
+    0.1,
+    0.025
+  ],
+  "material_sources": {
+    "ClusterBark": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V4/M_Island02_ClusterBark",
+    "LeafClusters": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V4/M_Island02_LeafClusters",
+    "IndividualLeaves": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V4/M_Island02_IndividualLeaves",
+    "ClusterBranches": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V4/M_Island02_ClusterBranches"
+  },
+  "expected_map_sha256": "4957c8170d7b343b19776d979a8b7620c1db57e827b141afb25933a8ccf7e965",
+  "rollout": false,
+  "leaf_cluster_materials": {
+    "atlas_directory": "artifacts/islands/island_02/leaf-clusters-v004",
+    "leaf_tint": [
+      0.5,
+      0.68,
+      0.38,
+      1
+    ],
+    "branch_tint": [
+      0.48,
+      0.42,
+      0.32,
+      1
+    ],
+    "roughness": 0.85,
+    "specular": 0.15,
+    "alpha_clip": 0.333,
+    "leaf_subsurface": 0.3,
+    "reuse_texture_directory": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V4",
+    "preserve_material_graphs": true,
+    "reuse_texture_hashes": {
+      "Base": "a423a3ba4f389d17797bc2be5eabf2392497f32f2c784f0b87a9e0dafd4581cd",
+      "Normal": "4d08b370381507199445a64a632ec0dfcd8e542d0f8ec3b35ecf162973c3e2b2"
+    }
+  },
+  "verdict": "UNASSIGNED_AWAITING_NATIVE_COMPARISON",
+  "review_baseline_directory": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V4",
+  "atlas_source_recipe": "scripts/game/new_island_leaf_clusters_atlas_v4.json",
+  "notes": "Near leaf geometry halved; V4 versus V5 close comparison. Identical core/trunk/branch signatures; unchanged V4 materials and two V4 textures reused. Far geometry unchanged; no repeat distant still needed."
+}

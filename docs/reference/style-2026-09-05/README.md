@@ -41,7 +41,7 @@ since been corrected; current runtime reach and comfort still require verificati
 
 ## Visual acceptance
 
-The product authority is [GAME-PLAN](../../../../Seaplanes/docs/goals/GAME-PLAN.md).
+The product authority is [GAME-PLAN](../../goals/GAME-PLAN.md).
 Review one current build at the beach, pier approach, seated cockpit, taxi waterline,
 departure, island exterior and aerial lagoon. Include moving stereo views, not just stills.
 

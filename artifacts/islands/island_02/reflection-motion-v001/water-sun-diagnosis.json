@@ -1,0 +1,441 @@
+{
+  "defect": "NI-AAA-WATER-SUN156",
+  "status": "VISIBLE_REFERENCE_GAP_WITH_UNPROVEN_CAUSE",
+  "evidence": "Original photo2 plus current packaged glide000/059/060/061/120 and25summary samples",
+  "material": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01",
+  "graph_signature": "76563a07224c43a23c3ead3af7d2c6e3474a28612c9c144c752cb18b3a1137dd",
+  "native_graph_proof_source": "H154 candidate record; H155 saved/fresh/explicit11texture-field verification",
+  "outputs": {
+    "MP_BASE_COLOR": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_23",
+      "output": ""
+    },
+    "MP_NORMAL": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_17",
+      "output": ""
+    },
+    "MP_OPACITY": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_7",
+      "output": ""
+    },
+    "MP_ROUGHNESS": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_31",
+      "output": ""
+    },
+    "MP_SPECULAR": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_29",
+      "output": ""
+    },
+    "MP_WORLD_POSITION_OFFSET": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionMultiply_7",
+      "output": ""
+    },
+    "MP_EMISSIVE_COLOR": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_30",
+      "output": ""
+    },
+    "MP_REFRACTION": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_10",
+      "output": ""
+    }
+  },
+  "relevant_nodes": {
+    "MaterialExpressionCustom_25": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_25",
+      "class": "MaterialExpressionCustom",
+      "properties": {
+        "description": "Baked reflection limited to the destination lagoon",
+        "code": "float2 d=P.xy-float2(243669.6,324892.8);float2 q=float2(.8*d.x-.6*d.y,.6*d.x+.8*d.y);float radius=length(q/float2(9500,10500));return (1-smoothstep(.7,1.15,radius))*(1-saturate(F))*smoothstep(0,12,D.x);"
+      },
+      "input_pin_names": [
+        "P",
+        "F",
+        "D"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionWorldPosition_5",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_6",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_19"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionWorldPosition_5",
+          "output": "XYZ",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_6",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_19",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    },
+    "MaterialExpressionCustom_26": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_26",
+      "class": "MaterialExpressionCustom",
+      "properties": {
+        "description": "Fade built-in specular only inside the baked lagoon",
+        "code": "return S*(1-M);"
+      },
+      "input_pin_names": [
+        "S",
+        "M"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionScalarParameter_8",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_25"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionScalarParameter_8",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_25",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    },
+    "MaterialExpressionCustom_27": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_27",
+      "class": "MaterialExpressionCustom",
+      "properties": {
+        "description": "Offline lit lagoon reflection with local parallax and engine BRDF fit",
+        "code": "[branch] if(M<=0) return E;\nfloat3 V=normalize(Eye-P),n=normalize(N),R=reflect(-V,n);\nfloat3 centre=float3(243669.6,324892.8,100);\nfloat3 d=P-centre;\nfloat3 localP=float3(.8*d.x-.6*d.y,.6*d.x+.8*d.y,d.z);\nfloat3 localR=float3(.8*R.x-.6*R.y,.6*R.x+.8*R.y,R.z);\nfloat3 radii=float3(7500,9500,8000);\nfloat3 q=localP/radii,v=localR/radii;\nfloat a=dot(v,v),b=dot(q,v),c=dot(q,q)-1;\nfloat t=(-b+sqrt(max(b*b-a*c,0)))/max(a,1e-10);\nfloat3 hit=localP+localR*max(t,0);\nfloat3 direction=normalize(float3(.8*hit.x+.6*hit.y,-.6*hit.x+.8*hit.y,hit.z));\ndirection=normalize(lerp(R,direction,1-smoothstep(.95,1.25,length(q.xy))));\nfloat rough=clamp(Rough,0,1),NoV=saturate(dot(n,V));\nfloat4 fit=rough*float4(-1,-.0275,-.572,.022)+float4(1,.0425,1.04,-.04);\nfloat a004=min(fit.x*fit.x,exp2(-9.28*NoV))*fit.x+fit.y;\nfloat2 AB=float2(-1.04,1.04)*a004+fit.zw;\nfloat f0=S*.08;\nfloat brdf=max(f0*AB.x+saturate(50*f0)*AB.y,0);\n// Filter only the local lagoon cubemap by its actual screen footprint.\nuint width,height,levels;Cube.GetDimensions(0,width,height,levels);\nfloat footprint=.5*float(width)*max(length(ddx(direction)),length(ddy(direction)));\nfloat sampleMip=clamp(max(rough*7,log2(max(footprint,1.0))),0,float(levels-1));\nfloat3 reflected=TextureCubeSampleLevel(Cube,CubeSampler,direction,sampleMip).rgb;\nreturn E+reflected*brdf*M;"
+      },
+      "input_pin_names": [
+        "E",
+        "P",
+        "Eye",
+        "N",
+        "M",
+        "Rough",
+        "S",
+        "Cube"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_34",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionWorldPosition_5",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCameraPositionWS_2",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionTransform_0",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_25",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_31",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionScalarParameter_8",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionTextureObject_1"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_34",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionWorldPosition_5",
+          "output": "XYZ",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCameraPositionWS_2",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionTransform_0",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_25",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_31",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionScalarParameter_8",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionTextureObject_1",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    },
+    "MaterialExpressionCustom_28": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_28",
+      "class": "MaterialExpressionCustom",
+      "properties": {
+        "description": "Entrance-only offline reflection coverage",
+        "code": "float2 d=P.xy-float2(234000,312000);float2 q=float2(.8*d.x-.6*d.y,.6*d.x+.8*d.y);float region=(1-smoothstep(11000,16500,abs(q.x)))*smoothstep(-18000,-10000,q.y)*(1-smoothstep(11000,14500,q.y));float3 R=reflect(-normalize(Eye-P),normalize(N));\nfloat3 r=float3(.8*R.x-.6*R.y,.6*R.x+.8*R.y,R.z);\nfloat2 c=(q-float2(0,16116))/float2(12000,11500),v=r.xy/float2(12000,11500);\nfloat aa=dot(v,v),bb=dot(c,v),cc=dot(c,c)-1,disc=bb*bb-aa*cc;\nfloat farT=(-bb+sqrt(max(disc,0)))/max(aa,1e-10);float t=max((-bb-sqrt(max(disc,0)))/max(aa,1e-10),0);\nfloat height=P.z+r.z*max(t,0);\nfloat valid=(disc>0&&farT>0?1:0)*smoothstep(0,2400,farT)*(1-smoothstep(.92,1.0,sqrt(max(dot(c,c)-bb*bb/max(aa,1e-10),0))));\nregion*=valid*(1-smoothstep(3800,6000,height));\nreturn region*(1-M)*(1-saturate(F))*smoothstep(0,12,D.x);"
+      },
+      "input_pin_names": [
+        "P",
+        "M",
+        "F",
+        "D",
+        "Eye",
+        "N"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionWorldPosition_5",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_25",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_6",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_19",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCameraPositionWS_2",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionTransform_0"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionWorldPosition_5",
+          "output": "XYZ",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_25",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_6",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_19",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCameraPositionWS_2",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionTransform_0",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    },
+    "MaterialExpressionCustom_29": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_29",
+      "class": "MaterialExpressionCustom",
+      "properties": {
+        "description": "Preserve engine reflections outside entrance",
+        "code": "return S*(1-M);"
+      },
+      "input_pin_names": [
+        "S",
+        "M"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_26",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_28"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_26",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_28",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    },
+    "MaterialExpressionCustom_30": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_30",
+      "class": "MaterialExpressionCustom",
+      "properties": {
+        "description": "Exterior coast offline reflection with front-face parallax",
+        "code": "[branch] if(M<=0)return E;\nfloat3 V=normalize(Eye-P),n=normalize(N),R=reflect(-V,n);\nfloat3 d=P-float3(234000,312000,0);\nfloat3 p=float3(.8*d.x-.6*d.y,.6*d.x+.8*d.y,d.z);\nfloat3 r=float3(.8*R.x-.6*R.y,.6*R.x+.8*R.y,R.z);\nfloat2 q=(p.xy-float2(0,16116))/float2(12000,11500);\nfloat2 v=r.xy/float2(12000,11500);\nfloat a=dot(v,v),b=dot(q,v),c=dot(q,q)-1,disc=b*b-a*c;\nfloat nearT=(-b-sqrt(max(disc,0)))/max(a,1e-10);\nfloat farT=(-b+sqrt(max(disc,0)))/max(a,1e-10);\nfloat t=max(nearT,0);\nfloat3 hit=p+r*max(t,0)-float3(0,-3500,100);\nfloat3 projected=normalize(float3(.8*hit.x+.6*hit.y,-.6*hit.x+.8*hit.y,hit.z));\nfloat valid=(disc>0&&farT>0?1:0)*smoothstep(0,2400,farT)*(1-smoothstep(.92,1.0,sqrt(max(dot(q,q)-b*b/max(a,1e-10),0))));\nfloat3 direction=normalize(lerp(R,projected,valid));\nfloat rough=clamp(Rough,0,1),NoV=saturate(dot(n,V));\nfloat4 fit=rough*float4(-1,-.0275,-.572,.022)+float4(1,.0425,1.04,-.04);\nfloat a004=min(fit.x*fit.x,exp2(-9.28*NoV))*fit.x+fit.y;\nfloat2 AB=float2(-1.04,1.04)*a004+fit.zw;\nfloat f0=S*.08;float brdf=max(f0*AB.x+saturate(50*f0)*AB.y,0);\nreturn E+TextureCubeSampleLevel(Cube,CubeSampler,direction,rough*7).rgb*brdf*M;"
+      },
+      "input_pin_names": [
+        "E",
+        "P",
+        "Eye",
+        "N",
+        "M",
+        "Rough",
+        "S",
+        "Cube"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_27",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionWorldPosition_5",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCameraPositionWS_2",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionTransform_0",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_28",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_31",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionScalarParameter_8",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionTextureObject_2"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_27",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionWorldPosition_5",
+          "output": "XYZ",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCameraPositionWS_2",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionTransform_0",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_28",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_31",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionScalarParameter_8",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionTextureObject_2",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    },
+    "MaterialExpressionCustom_31": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_31",
+      "class": "MaterialExpressionCustom",
+      "properties": {
+        "description": "Sheltered lagoon reflection roughness",
+        "code": "[branch] if(M<=0)return Old;\nstruct Patch {\n float h(float2 p){float3 q=frac(float3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return frac((q.x+q.y)*q.z);}\n float n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Patch patch;\nfloat calm=patch.n((P.xy-float2(243669.6,324892.8))/1400);\nreturn lerp(Old,lerp(.16,.20,calm),saturate(M));"
+      },
+      "input_pin_names": [
+        "Old",
+        "M",
+        "P"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_9",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_25",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionWorldPosition_5"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_9",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_25",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionWorldPosition_5",
+          "output": "XYZ",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    },
+    "MaterialExpressionCustom_32": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_32",
+      "class": "MaterialExpressionCustom",
+      "properties": {
+        "description": "Cliff occlusion of lagoon volume illumination",
+        "code": "// Static authored daylight: visibility is measured against the actual cliff collision mesh.\nfloat2 d=P.xy-float2(234000,312000);\nfloat2 local=float2(.8*d.x-.6*d.y,.6*d.x+.8*d.y);\nfloat2 uv=(local-float2(-12000,4500))/float2(24000,23000);\nfloat edge=min(min(uv.x,uv.y),min(1-uv.x,1-uv.y));\nfloat mask=saturate(M)*smoothstep(0,.035,edge);\n[branch] if(mask<=0)return Old;\nfloat visibility=Texture2DSample(T,TSampler,uv).r;\n// Preserve diffuse sky contribution in shade; retain all pre-existing reflected radiance.\nreturn Old*lerp(1,lerp(.28,1,visibility),mask);\n"
+      },
+      "input_pin_names": [
+        "Old",
+        "P",
+        "M",
+        "T"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_24",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionWorldPosition_5",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_25",
+        "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionTextureObject_4"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_24",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionWorldPosition_5",
+          "output": "XYZ",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionCustom_25",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/ReflectionFilter_V1Trial/M_ReflectionFilter01.M_ReflectionFilter01:MaterialExpressionTextureObject_4",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    }
+  },
+  "facts": [
+    "MP_SPECULAR is driven by Custom29, S*(1-M), fed from Custom26, also S*(1-M).",
+    "Custom26 suppresses built-in specular under lagoon mask25; Custom29 suppresses it under entrance mask28.",
+    "Custom27 adds the local filtered cubemap reflection to emissive; Custom30 adds entrance reflection.",
+    "Custom32 applies measured sun visibility to lagoon volume illumination."
+  ],
+  "hypothesis": "Suppression of engine specular may also remove wanted directional-light glints. A view/sun-angle difference may instead explain weak glints at this camera. Neither cause is yet proven.",
+  "next": "Read current native directional light and actual water shader light path. Compare sun-facing and off-axis low-angle views with existing material. Only after that, test one localized sun-response candidate if missing direct highlights are demonstrated. Keep graph27 filtering, depth/opacity, all texture bindings, home/exterior and caustics exact; avoid a broad colour/roughness sweep.",
+  "whole_goal_accepted": false
+}

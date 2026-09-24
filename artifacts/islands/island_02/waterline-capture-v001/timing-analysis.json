@@ -1,0 +1,963 @@
+{
+  "result": "WATERLINE_CAPTURE_ABA_VERIFIED",
+  "same_actual_camera_all_frames": true,
+  "total_frames": 4800,
+  "phases": [
+    {
+      "phase": {
+        "name": "benchmark_on_a",
+        "start": 600,
+        "frames": 600,
+        "benchmark": 1
+      },
+      "sha256": "72067127e3842d30e4f2e88c5c99a365db09c4a510f7e93dd9bb788a77effe51",
+      "metadata": {
+        "[HasHeaderRowAtEnd]": "1",
+        "[EventTimestamps]": "1",
+        "[platform]": "Windows",
+        "[config]": "Development",
+        "[buildversion]": "++UE5+Release-5.8-CL-56702186",
+        "[engineversion]": "5.8.2-56702186+++UE5+Release-5.8",
+        "[enginereleaseversion]": "5.8.2",
+        "[os]": "Windows 10 (22H2) [10.0.19045.6466] ",
+        "[cpu]": "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+        "[pgoenabled]": "0",
+        "[pgoprofilingenabled]": "0",
+        "[ltoenabled]": "0",
+        "[asan]": "0",
+        "[mergedmodules]": "0",
+        "[compacttset]": "0",
+        "[loginid]": "f9c6591d46504bec2cccb4b075c4b533",
+        "[llm]": "0",
+        "[zenstreaming]": "0",
+        "[systemresolution.resx]": "1600",
+        "[systemresolution.resy]": "900",
+        "[extradevelopmentmemorymb]": "0",
+        "[verbatimrhiname]": "D3D11",
+        "[rhiname]": "D3D11",
+        "[rhifeaturelevel]": "SM5",
+        "[shaderplatform]": "PCD3D_SM5",
+        "[gpu]": "NVIDIA GeForce RTX 3070",
+        "[gpudriver]": "560.94",
+        "[deviceprofile]": "Windows",
+        "[largeworldcoordinates]": "1",
+        "[raytracing]": "0",
+        "[streamingpoolsizemb]": "1000",
+        "[csvid]": "80ABA1684F0A829ED75103AA32F97014",
+        "[targetframerate]": "60",
+        "[starttimestamp]": "1790105615",
+        "[namedevents]": "0",
+        "[hasgtstalls]": "0",
+        "[vsyncenabled]": "0",
+        "[csvbench_timingstat_ns]": "65.815000",
+        "[csvbench_customstat_ns]": "32.585000",
+        "[csvbench_duration_ms]": "3.936000",
+        "[endtimestamp]": "1790105621",
+        "[captureduration]": "6.086124",
+        "[csvmaxfilebytesreached]": "0",
+        "[commandline]": " -flat -NoHMD -RenderOffscreen -nosound -unattended -nosplash -d3d11 -sm5 -windowed -ResX=1600 -ResY=900 -ForceRes -FORCELOGFLUSH -csvNoProcessingThread -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-waterline-capture-146-1/game.log -userdir=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-waterline-capture-146-1/User -ExecCmds=EXEC C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-waterline-capture-146-1/Binaries/commands.txt\"\""
+      },
+      "full": {
+        "FrameTime": {
+          "median": 10.14245,
+          "p95": 10.4976,
+          "maximum": 15.1034,
+          "maximum_index": 0,
+          "over20ms": 0,
+          "over11_111ms": 3
+        },
+        "GPUTime": {
+          "median": 10.1438,
+          "p95": 10.2318,
+          "maximum": 11.0336,
+          "maximum_index": 302,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GameThreadTime": {
+          "median": 1.6174,
+          "p95": 1.9097,
+          "maximum": 6.7881,
+          "maximum_index": 0,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "RenderThreadTime": {
+          "median": 2.5695,
+          "p95": 3.0883,
+          "maximum": 5.4239,
+          "maximum_index": 480,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "RHIThreadTime": {
+          "median": 1.39125,
+          "p95": 1.6837,
+          "maximum": 4.648,
+          "maximum_index": 480,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/Basepass": {
+          "median": 6.0784,
+          "p95": 6.143,
+          "maximum": 6.4666,
+          "maximum_index": 230,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/ShadowDepths": {
+          "median": 1.837,
+          "p95": 1.8463,
+          "maximum": 2.8499,
+          "maximum_index": 302,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/Postprocessing": {
+          "median": 0.1424,
+          "p95": 0.1546,
+          "maximum": 0.3051,
+          "maximum_index": 41,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "CsvProfiler/NumTimestampsProcessed": {
+          "median": 336.0,
+          "p95": 377.0,
+          "maximum": 80327.0,
+          "maximum_index": 0
+        },
+        "CsvProfiler/ProcessCSVStats": {
+          "median": 0.12985,
+          "p95": 0.1592,
+          "maximum": 1.6722,
+          "maximum_index": 0,
+          "over20ms": 0,
+          "over11_111ms": 0
+        }
+      },
+      "first8": {
+        "FrameTime": [
+          15.1034,
+          7.4729,
+          9.1323,
+          9.5659,
+          9.8976,
+          9.9385,
+          10.2249,
+          10.3676
+        ],
+        "GPUTime": [
+          10.1284,
+          10.497,
+          10.0802,
+          10.1643,
+          10.0854,
+          10.0782,
+          10.0598,
+          10.0956
+        ],
+        "GameThreadTime": [
+          6.7881,
+          3.7949,
+          2.2897,
+          1.6381,
+          1.6329,
+          1.5514,
+          1.6158,
+          1.7228
+        ],
+        "RenderThreadTime": [
+          2.9087,
+          2.9633,
+          2.8414,
+          2.4869,
+          2.6898,
+          2.3054,
+          2.7949,
+          2.5727
+        ],
+        "RHIThreadTime": [
+          1.647,
+          1.6457,
+          1.3159,
+          1.4446,
+          1.2416,
+          1.2712,
+          1.5262,
+          1.3729
+        ],
+        "GPU/Basepass": [
+          6.0652,
+          6.4369,
+          6.0529,
+          6.0744,
+          6.0282,
+          6.058,
+          6.0099,
+          6.0396
+        ],
+        "GPU/ShadowDepths": [
+          1.8258,
+          1.8227,
+          1.8248,
+          1.8278,
+          1.8216,
+          1.8217,
+          1.8238,
+          1.8258
+        ],
+        "GPU/Postprocessing": [
+          0.1556,
+          0.126,
+          0.1271,
+          0.1505,
+          0.1423,
+          0.1238,
+          0.1454,
+          0.1474
+        ],
+        "CsvProfiler/NumTimestampsProcessed": [
+          80327.0,
+          335.0,
+          333.0,
+          293.0,
+          378.0,
+          323.0,
+          346.0,
+          333.0
+        ],
+        "CsvProfiler/ProcessCSVStats": [
+          1.6722,
+          0.2815,
+          0.0534,
+          0.0484,
+          0.0523,
+          0.048,
+          0.0599,
+          0.0472
+        ]
+      },
+      "after_first8": {
+        "FrameTime": {
+          "median": 10.14285,
+          "p95": 10.4976,
+          "maximum": 11.2199,
+          "maximum_index": 473,
+          "over20ms": 0,
+          "over11_111ms": 2
+        },
+        "GPUTime": {
+          "median": 10.1438,
+          "p95": 10.2318,
+          "maximum": 11.0336,
+          "maximum_index": 294,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GameThreadTime": {
+          "median": 1.61685,
+          "p95": 1.8999,
+          "maximum": 2.435,
+          "maximum_index": 495,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "RenderThreadTime": {
+          "median": 2.567,
+          "p95": 3.1014,
+          "maximum": 5.4239,
+          "maximum_index": 472,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "RHIThreadTime": {
+          "median": 1.39125,
+          "p95": 1.6906,
+          "maximum": 4.648,
+          "maximum_index": 472,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/Basepass": {
+          "median": 6.07845,
+          "p95": 6.143,
+          "maximum": 6.4666,
+          "maximum_index": 222,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/ShadowDepths": {
+          "median": 1.837,
+          "p95": 1.8473,
+          "maximum": 2.8499,
+          "maximum_index": 294,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/Postprocessing": {
+          "median": 0.1424,
+          "p95": 0.1546,
+          "maximum": 0.3051,
+          "maximum_index": 33,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "CsvProfiler/NumTimestampsProcessed": {
+          "median": 336.0,
+          "p95": 376.0,
+          "maximum": 384.0,
+          "maximum_index": 146
+        },
+        "CsvProfiler/ProcessCSVStats": {
+          "median": 0.13,
+          "p95": 0.1572,
+          "maximum": 0.2553,
+          "maximum_index": 155,
+          "over20ms": 0,
+          "over11_111ms": 0
+        }
+      },
+      "note": "First8comparison is diagnostic only; full samples and maxima are retained. No discarded hitch/pacing pass."
+    },
+    {
+      "phase": {
+        "name": "benchmark_off",
+        "start": 1600,
+        "frames": 3600,
+        "benchmark": 0
+      },
+      "sha256": "44434063d506459b21eca60041dc209e97d0cc3d868ea2cc7b4fa3a6a5a1d733",
+      "metadata": {
+        "[HasHeaderRowAtEnd]": "1",
+        "[EventTimestamps]": "1",
+        "[platform]": "Windows",
+        "[config]": "Development",
+        "[buildversion]": "++UE5+Release-5.8-CL-56702186",
+        "[engineversion]": "5.8.2-56702186+++UE5+Release-5.8",
+        "[enginereleaseversion]": "5.8.2",
+        "[os]": "Windows 10 (22H2) [10.0.19045.6466] ",
+        "[cpu]": "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+        "[pgoenabled]": "0",
+        "[pgoprofilingenabled]": "0",
+        "[ltoenabled]": "0",
+        "[asan]": "0",
+        "[mergedmodules]": "0",
+        "[compacttset]": "0",
+        "[loginid]": "f9c6591d46504bec2cccb4b075c4b533",
+        "[llm]": "0",
+        "[zenstreaming]": "0",
+        "[systemresolution.resx]": "1600",
+        "[systemresolution.resy]": "900",
+        "[extradevelopmentmemorymb]": "0",
+        "[verbatimrhiname]": "D3D11",
+        "[rhiname]": "D3D11",
+        "[rhifeaturelevel]": "SM5",
+        "[shaderplatform]": "PCD3D_SM5",
+        "[gpu]": "NVIDIA GeForce RTX 3070",
+        "[gpudriver]": "560.94",
+        "[deviceprofile]": "Windows",
+        "[largeworldcoordinates]": "1",
+        "[raytracing]": "0",
+        "[streamingpoolsizemb]": "1000",
+        "[csvid]": "F718A7D54BA1E9A670AA77BA3D27E591",
+        "[targetframerate]": "60",
+        "[starttimestamp]": "1790105625",
+        "[namedevents]": "0",
+        "[hasgtstalls]": "0",
+        "[vsyncenabled]": "0",
+        "[csvbench_timingstat_ns]": "65.815000",
+        "[csvbench_customstat_ns]": "32.585000",
+        "[csvbench_duration_ms]": "3.936000",
+        "[endtimestamp]": "1790105661",
+        "[captureduration]": "36.0547",
+        "[csvmaxfilebytesreached]": "0",
+        "[commandline]": " -flat -NoHMD -RenderOffscreen -nosound -unattended -nosplash -d3d11 -sm5 -windowed -ResX=1600 -ResY=900 -ForceRes -FORCELOGFLUSH -csvNoProcessingThread -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-waterline-capture-146-1/game.log -userdir=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-waterline-capture-146-1/User -ExecCmds=EXEC C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-waterline-capture-146-1/Binaries/commands.txt\"\""
+      },
+      "full": {
+        "FrameTime": {
+          "median": 10.00015,
+          "p95": 10.309,
+          "maximum": 14.2116,
+          "maximum_index": 60,
+          "over20ms": 0,
+          "over11_111ms": 2
+        },
+        "GPUTime": {
+          "median": 9.9922,
+          "p95": 10.1724,
+          "maximum": 11.0264,
+          "maximum_index": 59,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GameThreadTime": {
+          "median": 1.229,
+          "p95": 1.5118,
+          "maximum": 2.1861,
+          "maximum_index": 157,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "RenderThreadTime": {
+          "median": 2.3825000000000003,
+          "p95": 2.7433,
+          "maximum": 10.7765,
+          "maximum_index": 59,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "RHIThreadTime": {
+          "median": 1.1319,
+          "p95": 1.4049,
+          "maximum": 8.831,
+          "maximum_index": 57,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/Basepass": {
+          "median": 5.9863,
+          "p95": 6.101,
+          "maximum": 6.489,
+          "maximum_index": 1013,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/ShadowDepths": {
+          "median": 1.8196,
+          "p95": 1.8412,
+          "maximum": 2.7699,
+          "maximum_index": 572,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/Postprocessing": {
+          "median": 0.1249,
+          "p95": 0.1476,
+          "maximum": 0.469,
+          "maximum_index": 2125,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "CsvProfiler/NumTimestampsProcessed": {
+          "median": 336.0,
+          "p95": 377.0,
+          "maximum": 386.0,
+          "maximum_index": 58
+        },
+        "CsvProfiler/ProcessCSVStats": {
+          "median": 0.1275,
+          "p95": 0.1952,
+          "maximum": 0.3392,
+          "maximum_index": 156,
+          "over20ms": 0,
+          "over11_111ms": 0
+        }
+      },
+      "first8": {
+        "FrameTime": [
+          10.6181,
+          9.7949,
+          10.1705,
+          10.0787,
+          10.2259,
+          10.0333,
+          10.1541,
+          10.1485
+        ],
+        "GPUTime": [
+          10.1796,
+          10.155,
+          10.155,
+          10.155,
+          10.1223,
+          10.1223,
+          10.1745,
+          10.1745
+        ],
+        "GameThreadTime": [
+          1.7196,
+          1.4438,
+          1.3827,
+          1.2789,
+          1.42,
+          1.2885,
+          1.2504,
+          1.2471
+        ],
+        "RenderThreadTime": [
+          2.319,
+          2.1659,
+          2.3491,
+          2.4029,
+          2.3099,
+          2.3055,
+          2.3485,
+          2.1397
+        ],
+        "RHIThreadTime": [
+          1.0805,
+          1.0988,
+          1.1905,
+          1.0821,
+          1.0807,
+          1.0807,
+          1.191,
+          1.1559
+        ],
+        "GPU/Basepass": [
+          6.1154,
+          6.1051,
+          6.1143,
+          6.0775,
+          6.0569,
+          6.0887,
+          6.101,
+          6.1492
+        ],
+        "GPU/ShadowDepths": [
+          1.8391,
+          1.8381,
+          1.837,
+          1.8361,
+          1.8391,
+          1.8371,
+          1.838,
+          1.8371
+        ],
+        "GPU/Postprocessing": [
+          0.1486,
+          0.1259,
+          0.1453,
+          0.1495,
+          0.1259,
+          0.1464,
+          0.1485,
+          0.1259
+        ],
+        "CsvProfiler/NumTimestampsProcessed": [
+          329.0,
+          297.0,
+          340.0,
+          365.0,
+          309.0,
+          377.0,
+          336.0,
+          297.0
+        ],
+        "CsvProfiler/ProcessCSVStats": [
+          0.1834,
+          0.1249,
+          0.0567,
+          0.0622,
+          0.0505,
+          0.0491,
+          0.0507,
+          0.0409
+        ]
+      },
+      "after_first8": {
+        "FrameTime": {
+          "median": 9.9999,
+          "p95": 10.309,
+          "maximum": 14.2116,
+          "maximum_index": 52,
+          "over20ms": 0,
+          "over11_111ms": 2
+        },
+        "GPUTime": {
+          "median": 9.9922,
+          "p95": 10.1724,
+          "maximum": 11.0264,
+          "maximum_index": 51,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GameThreadTime": {
+          "median": 1.22865,
+          "p95": 1.5118,
+          "maximum": 2.1861,
+          "maximum_index": 149,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "RenderThreadTime": {
+          "median": 2.38285,
+          "p95": 2.7448,
+          "maximum": 10.7765,
+          "maximum_index": 51,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "RHIThreadTime": {
+          "median": 1.1319499999999998,
+          "p95": 1.4056,
+          "maximum": 8.831,
+          "maximum_index": 49,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/Basepass": {
+          "median": 5.9863,
+          "p95": 6.1,
+          "maximum": 6.489,
+          "maximum_index": 1005,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/ShadowDepths": {
+          "median": 1.8196,
+          "p95": 1.8412,
+          "maximum": 2.7699,
+          "maximum_index": 564,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/Postprocessing": {
+          "median": 0.1249,
+          "p95": 0.1476,
+          "maximum": 0.469,
+          "maximum_index": 2117,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "CsvProfiler/NumTimestampsProcessed": {
+          "median": 336.0,
+          "p95": 377.0,
+          "maximum": 386.0,
+          "maximum_index": 50
+        },
+        "CsvProfiler/ProcessCSVStats": {
+          "median": 0.1275,
+          "p95": 0.1952,
+          "maximum": 0.3392,
+          "maximum_index": 148,
+          "over20ms": 0,
+          "over11_111ms": 0
+        }
+      },
+      "note": "First8comparison is diagnostic only; full samples and maxima are retained. No discarded hitch/pacing pass."
+    },
+    {
+      "phase": {
+        "name": "benchmark_on_b",
+        "start": 5600,
+        "frames": 600,
+        "benchmark": 1
+      },
+      "sha256": "b9f4f963fae6650769562b7c92dcaa4e46619a071566ebdd285cd15feedd3974",
+      "metadata": {
+        "[HasHeaderRowAtEnd]": "1",
+        "[EventTimestamps]": "1",
+        "[platform]": "Windows",
+        "[config]": "Development",
+        "[buildversion]": "++UE5+Release-5.8-CL-56702186",
+        "[engineversion]": "5.8.2-56702186+++UE5+Release-5.8",
+        "[enginereleaseversion]": "5.8.2",
+        "[os]": "Windows 10 (22H2) [10.0.19045.6466] ",
+        "[cpu]": "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+        "[pgoenabled]": "0",
+        "[pgoprofilingenabled]": "0",
+        "[ltoenabled]": "0",
+        "[asan]": "0",
+        "[mergedmodules]": "0",
+        "[compacttset]": "0",
+        "[loginid]": "f9c6591d46504bec2cccb4b075c4b533",
+        "[llm]": "0",
+        "[zenstreaming]": "0",
+        "[systemresolution.resx]": "1600",
+        "[systemresolution.resy]": "900",
+        "[extradevelopmentmemorymb]": "0",
+        "[verbatimrhiname]": "D3D11",
+        "[rhiname]": "D3D11",
+        "[rhifeaturelevel]": "SM5",
+        "[shaderplatform]": "PCD3D_SM5",
+        "[gpu]": "NVIDIA GeForce RTX 3070",
+        "[gpudriver]": "560.94",
+        "[deviceprofile]": "Windows",
+        "[largeworldcoordinates]": "1",
+        "[raytracing]": "0",
+        "[streamingpoolsizemb]": "1000",
+        "[csvid]": "47B8B0254E26C04C76A488AF6FD1BB79",
+        "[targetframerate]": "60",
+        "[starttimestamp]": "1790105666",
+        "[namedevents]": "0",
+        "[hasgtstalls]": "0",
+        "[vsyncenabled]": "0",
+        "[csvbench_timingstat_ns]": "63.882500",
+        "[csvbench_customstat_ns]": "31.490000",
+        "[csvbench_duration_ms]": "3.815000",
+        "[endtimestamp]": "1790105672",
+        "[captureduration]": "6.069252",
+        "[csvmaxfilebytesreached]": "0",
+        "[commandline]": " -flat -NoHMD -RenderOffscreen -nosound -unattended -nosplash -d3d11 -sm5 -windowed -ResX=1600 -ResY=900 -ForceRes -FORCELOGFLUSH -csvNoProcessingThread -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-waterline-capture-146-1/game.log -userdir=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-waterline-capture-146-1/User -ExecCmds=EXEC C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-waterline-capture-146-1/Binaries/commands.txt\"\""
+      },
+      "full": {
+        "FrameTime": {
+          "median": 10.10445,
+          "p95": 10.3551,
+          "maximum": 14.4364,
+          "maximum_index": 0,
+          "over20ms": 0,
+          "over11_111ms": 1
+        },
+        "GPUTime": {
+          "median": 10.118649999999999,
+          "p95": 10.2277,
+          "maximum": 10.5872,
+          "maximum_index": 326,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GameThreadTime": {
+          "median": 0.9242,
+          "p95": 1.0786,
+          "maximum": 5.2119,
+          "maximum_index": 0,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "RenderThreadTime": {
+          "median": 2.35235,
+          "p95": 2.6717,
+          "maximum": 2.991,
+          "maximum_index": 301,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "RHIThreadTime": {
+          "median": 1.10495,
+          "p95": 1.3736,
+          "maximum": 1.8286,
+          "maximum_index": 412,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/Basepass": {
+          "median": 6.0641,
+          "p95": 6.1461,
+          "maximum": 6.5147,
+          "maximum_index": 325,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/ShadowDepths": {
+          "median": 1.837,
+          "p95": 1.8534,
+          "maximum": 2.1944,
+          "maximum_index": 26,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/Postprocessing": {
+          "median": 0.1259,
+          "p95": 0.1505,
+          "maximum": 0.1628,
+          "maximum_index": 444,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "CsvProfiler/NumTimestampsProcessed": {
+          "median": 336.0,
+          "p95": 340.0,
+          "maximum": 80304.0,
+          "maximum_index": 0
+        },
+        "CsvProfiler/ProcessCSVStats": {
+          "median": 0.13035,
+          "p95": 0.167,
+          "maximum": 1.6078,
+          "maximum_index": 0,
+          "over20ms": 0,
+          "over11_111ms": 0
+        }
+      },
+      "first8": {
+        "FrameTime": [
+          14.4364,
+          7.5854,
+          8.9044,
+          9.8337,
+          10.1872,
+          10.2242,
+          10.2831,
+          10.1035
+        ],
+        "GPUTime": [
+          10.1397,
+          10.1397,
+          10.1294,
+          10.1437,
+          10.2154,
+          10.1878,
+          10.196,
+          10.1693
+        ],
+        "GameThreadTime": [
+          5.2119,
+          2.4436,
+          1.0994,
+          0.8153,
+          0.9191,
+          0.8537,
+          0.8982,
+          0.9424
+        ],
+        "RenderThreadTime": [
+          2.1825,
+          2.3564,
+          2.4673,
+          2.3486,
+          2.2487,
+          2.3654,
+          2.4394,
+          2.2785
+        ],
+        "RHIThreadTime": [
+          1.2422,
+          1.2422,
+          1.2483,
+          1.1178,
+          1.0082,
+          1.0589,
+          1.1228,
+          1.005
+        ],
+        "GPU/Basepass": [
+          6.0774,
+          6.0702,
+          6.0836,
+          6.1297,
+          6.1256,
+          6.1225,
+          6.0887,
+          6.0027
+        ],
+        "GPU/ShadowDepths": [
+          1.8401,
+          1.8401,
+          1.838,
+          1.8381,
+          1.8391,
+          1.8391,
+          1.8401,
+          1.834
+        ],
+        "GPU/Postprocessing": [
+          0.1443,
+          0.1259,
+          0.1413,
+          0.1505,
+          0.1259,
+          0.1465,
+          0.1495,
+          0.1259
+        ],
+        "CsvProfiler/NumTimestampsProcessed": [
+          80304.0,
+          317.0,
+          336.0,
+          338.0,
+          334.0,
+          340.0,
+          334.0,
+          336.0
+        ],
+        "CsvProfiler/ProcessCSVStats": [
+          1.6078,
+          0.2819,
+          0.0675,
+          0.062,
+          0.0595,
+          0.0651,
+          0.0639,
+          0.0589
+        ]
+      },
+      "after_first8": {
+        "FrameTime": {
+          "median": 10.10445,
+          "p95": 10.3551,
+          "maximum": 10.8786,
+          "maximum_index": 294,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPUTime": {
+          "median": 10.11715,
+          "p95": 10.2308,
+          "maximum": 10.5872,
+          "maximum_index": 318,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GameThreadTime": {
+          "median": 0.9242,
+          "p95": 1.0742,
+          "maximum": 2.977,
+          "maximum_index": 290,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "RenderThreadTime": {
+          "median": 2.35235,
+          "p95": 2.6727,
+          "maximum": 2.991,
+          "maximum_index": 293,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "RHIThreadTime": {
+          "median": 1.1047,
+          "p95": 1.3794,
+          "maximum": 1.8286,
+          "maximum_index": 404,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/Basepass": {
+          "median": 6.0631,
+          "p95": 6.147,
+          "maximum": 6.5147,
+          "maximum_index": 317,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/ShadowDepths": {
+          "median": 1.837,
+          "p95": 1.8535,
+          "maximum": 2.1944,
+          "maximum_index": 18,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "GPU/Postprocessing": {
+          "median": 0.1259,
+          "p95": 0.1505,
+          "maximum": 0.1628,
+          "maximum_index": 436,
+          "over20ms": 0,
+          "over11_111ms": 0
+        },
+        "CsvProfiler/NumTimestampsProcessed": {
+          "median": 336.0,
+          "p95": 340.0,
+          "maximum": 356.0,
+          "maximum_index": 233
+        },
+        "CsvProfiler/ProcessCSVStats": {
+          "median": 0.13045,
+          "p95": 0.1669,
+          "maximum": 0.2671,
+          "maximum_index": 585,
+          "over20ms": 0,
+          "over11_111ms": 0
+        }
+      },
+      "note": "First8comparison is diagnostic only; full samples and maxima are retained. No discarded hitch/pacing pass."
+    }
+  ],
+  "scope": "Same delivered waterline camera in one packaged process; benchmark on/off/on. No screenshots/camera movement inside4800captureframes. Same original rendering and synchronous CSV options retained. Tests instrumentation startup, not flight, headset or90Hz.",
+  "whole_goal_accepted": false
+}

@@ -1,0 +1,98 @@
+{
+  "feature_id": "island_02",
+  "stage": "AAA-05_LEAF_CLUSTER_SOURCE_STUDY",
+  "source_blend": "artifacts/islands/island_02/crown-prototype-v001/DriftwoodCove_DenseCrown.blend",
+  "source_sha256": "e6517abd2827001f391e41fb12fb9829815ecac345c36152036611962aa5c15b",
+  "source_object": "SM_Island02_Crown_A",
+  "guide_blend": "artifacts/environment/canopy-normals-v1/cycle-2/Canopy_Normals.blend",
+  "guide_sha256": "1938abe1ae185b834d4c0ee744e25af7ee286e99da148f5748236c2c1dc2ef96",
+  "guide_object": "SM_Veg_broadleaf_a_00",
+  "placement_recipe": "scripts/game/new_island_canopy_v6.json",
+  "source_directory": "artifacts/islands/island_02/leaf-clusters-v004",
+  "blend_name": "DriftwoodCove_LeafClusters.blend",
+  "variants": [
+    {
+      "name": "SM_Island02_LeafClusters_A",
+      "replaces": "SM_Veg_broadleaf_a_00"
+    }
+  ],
+  "atlas": {
+    "size": 2048,
+    "samples": 64,
+    "tile_size_m": 1.0,
+    "leaves_per_tile": 1536,
+    "leaf_length_m": 0.06,
+    "radius_m": 0.35,
+    "depth_m": 0.18,
+    "seed": 13092026
+  },
+  "crown": {
+    "leaf_tint": [
+      0.34,
+      0.55,
+      0.28,
+      1.0
+    ],
+    "core_cards_per_lobe": [
+      8,
+      6,
+      4,
+      3
+    ],
+    "fine_leaves_per_lobe": [
+      20,
+      6,
+      0,
+      0
+    ],
+    "fine_leaf_length_m": 0.14,
+    "card_bend_m": [
+      0.08,
+      0.06,
+      0.04,
+      0.0
+    ],
+    "wood_source_lod": [
+      2,
+      3,
+      3,
+      3
+    ],
+    "bounds_margin": 0.985
+  },
+  "preview": {
+    "directory": "D:/SeaplaneVR-Authoring/new-island/aaa05-leaf-clusters-v004/renders",
+    "resolution": [
+      1536,
+      864
+    ],
+    "samples": 64,
+    "camera_direction": [
+      0,
+      -1,
+      0.18
+    ],
+    "world_colour": [
+      0.25,
+      0.32,
+      0.42,
+      1
+    ],
+    "world_strength": 0.7,
+    "sun_energy": 2.5,
+    "sun_rotation_deg": [
+      25,
+      -30,
+      -35
+    ],
+    "sun_angle_deg": 3,
+    "ground_colour": [
+      0.31,
+      0.29,
+      0.24,
+      1
+    ]
+  },
+  "runtime_rollout": false,
+  "notes": "Leaf-scale experiment: half-length leaves and four times as many in each bouquet to retain projected coverage. Native comparison must hold V3 geometry and other settings fixed."
+}

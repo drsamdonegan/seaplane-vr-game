@@ -1,0 +1,14 @@
+{
+  "variant": "Normals01",
+  "first_material": "M_Leaves06_Response01_Crown01",
+  "strength": 0.6,
+  "center_height": 0.66,
+  "radius_scale": [
+    0.5,
+    0.5,
+    0.34
+  ],
+  "scope": "Blend existing per-leaf normal with a vertex-evaluated crown ellipsoid normal. Inverse-transpose instance transform handles nonuniform scaling. Original tangent contribution keeps its two-sided sign; world normal output is not automatically flipped by UE5.8.",
+  "radial_code": "float3 Size=max(Hi-Lo,float3(1,1,1));\nfloat3 Center=float3((Lo.xy+Hi.xy)*.5,Lo.z+Size.z*.66);\nfloat3 Radius=Size*float3(.50,.50,.34);\nfloat3 Q=(P-Center)/max(Radius*Radius,float3(1,1,1));\nQ+=float3(0,0,1e-6);\nreturn normalize(mul(DFToFloat3x3(GetWorldToInstanceDF(Parameters)),Q));",
+  "blend_code": "return normalize(lerp(normalize(N)*S,normalize(R),0.60));"
+}

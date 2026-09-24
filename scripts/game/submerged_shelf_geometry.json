@@ -1,0 +1,377 @@
+{
+  "stage": "INSPECTED",
+  "baseline": "gates/environment-art-next/native/water-floor-fresh-audit-1",
+  "native_evidence_storage_root": "D:/SeaplaneVR-Authoring/environment-gates/native",
+  "water": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_146.StaticMeshComponent0",
+  "image": "gates/environment-art-next/water-floor-fresh/lagoon-oblique.png",
+  "image_size": [
+    2038,
+    788
+  ],
+  "camera_fov_deg": 90,
+  "rays": [
+    {
+      "pixel": [
+        210,
+        535
+      ],
+      "origin_cm": [
+        0,
+        -6000,
+        7500
+      ],
+      "direction": [
+        -0.3439561678119945,
+        -0.7717646008197592,
+        -0.5348584443996419
+      ]
+    },
+    {
+      "pixel": [
+        300,
+        560
+      ],
+      "origin_cm": [
+        0,
+        -6000,
+        7500
+      ],
+      "direction": [
+        -0.2963906637079786,
+        -0.7643527021522402,
+        -0.5726408308698505
+      ]
+    },
+    {
+      "pixel": [
+        360,
+        580
+      ],
+      "origin_cm": [
+        0,
+        -6000,
+        7500
+      ],
+      "direction": [
+        -0.2624007721706315,
+        -0.7556002932335449,
+        -0.6001783331890925
+      ]
+    },
+    {
+      "pixel": [
+        390,
+        550
+      ],
+      "origin_cm": [
+        0,
+        -6000,
+        7500
+      ],
+      "direction": [
+        -0.23832882887093562,
+        -0.7715735582356558,
+        -0.5898081158822567
+      ]
+    },
+    {
+      "pixel": [
+        460,
+        575
+      ],
+      "origin_cm": [
+        0,
+        -6000,
+        7500
+      ],
+      "direction": [
+        -0.1946645330821279,
+        -0.7576636492177458,
+        -0.6229378092666763
+      ]
+    }
+  ],
+  "AAA_accepted": false,
+  "candidates": [
+    {
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_147.StaticMeshComponent0",
+      "actor_label": "GEN_DeepOcean",
+      "mesh": "/Engine/BasicShapes/Plane.Plane",
+      "materials": [
+        "/Game/SeaplaneVR/Environment/Materials/MI_DeepOcean.MI_DeepOcean"
+      ],
+      "bounds_cm": [
+        [
+          -1000000.0,
+          -1000000.0,
+          -4500.0
+        ],
+        [
+          1000000.0,
+          1000000.0,
+          -4500.0
+        ]
+      ],
+      "rays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "triangles": 2,
+      "sections": 1
+    },
+    {
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_148.StaticMeshComponent0",
+      "actor_label": "SkyDome",
+      "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+      "materials": [
+        "/Game/SeaplaneVR/Environment/Materials/MI_Sky_Island.MI_Sky_Island"
+      ],
+      "bounds_cm": [
+        [
+          -800000.0,
+          -799999.9389648438,
+          -800000.0
+        ],
+        [
+          800000.0,
+          800000.0610351562,
+          800000.0
+        ]
+      ],
+      "rays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "triangles": 960,
+      "sections": 1
+    },
+    {
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_216.StaticMeshComponent0",
+      "actor_label": "NavRuntime_SM_NAV_Beach",
+      "mesh": "/Game/SeaplaneVR/Environment/LightmapPilot_V1/SM_NAV_Beach.SM_NAV_Beach",
+      "materials": [
+        "/Game/SeaplaneVR/Environment/ShallowBed_V2/MI_BeachGravel.MI_BeachGravel"
+      ],
+      "bounds_cm": [
+        [
+          -13440.0,
+          -22990.0,
+          -356.71331787109375
+        ],
+        [
+          13440.0,
+          -520.0,
+          152.23695373535156
+        ]
+      ],
+      "rays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "triangles": 47441,
+      "sections": 1
+    },
+    {
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_219.StaticMeshComponent0",
+      "actor_label": "NavRuntime_SM_NAV_DeepSeabed",
+      "mesh": "/Game/SeaplaneVR/Environment/LagoonCompact_V1/SM_LM_Flat_DeepSeabed.SM_LM_Flat_DeepSeabed",
+      "materials": [
+        "/Game/SeaplaneVR/Environment/ShallowBed_V2/MI_CoastSand.MI_CoastSand"
+      ],
+      "bounds_cm": [
+        [
+          -84000.0,
+          -91940.0,
+          -4567.62255859375
+        ],
+        [
+          84000.0,
+          90060.0,
+          -129.5612030029297
+        ]
+      ],
+      "rays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "triangles": 43825,
+      "sections": 1
+    },
+    {
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_228.StaticMeshComponent0",
+      "actor_label": "NavRuntime_SM_NAV_InteriorCliff_03",
+      "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_03_AboveLL.SM_LM_InteriorCliff_03_AboveLL",
+      "materials": [
+        "/Game/SeaplaneVR/Environment/SubmergedLimestone_V1/MI_CliffFront.MI_CliffFront"
+      ],
+      "bounds_cm": [
+        [
+          -9972.3791015625,
+          -17730.86171875,
+          -25.057220458984375
+        ],
+        [
+          -4051.2065917968753,
+          -11300.0,
+          4305.75244140625
+        ]
+      ],
+      "rays": [
+        0
+      ],
+      "triangles": 2859,
+      "sections": 1
+    },
+    {
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_230.StaticMeshComponent0",
+      "actor_label": "NavRuntime_SM_NAV_LagoonFloor",
+      "mesh": "/Game/SeaplaneVR/Environment/FlatLighting_V1/SM_LM_Flat_LagoonFloor.SM_LM_Flat_LagoonFloor",
+      "materials": [
+        "/Game/SeaplaneVR/Environment/ShallowBed_V2/MI_CoastSand.MI_CoastSand"
+      ],
+      "bounds_cm": [
+        [
+          -10080.0,
+          -19560.043749999997,
+          -2272.188720703125
+        ],
+        [
+          8400.028710937499,
+          -240.0,
+          -163.91766357421875
+        ]
+      ],
+      "rays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "triangles": 30461,
+      "sections": 1
+    },
+    {
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_237.StaticMeshComponent0",
+      "actor_label": "NavRuntime_SM_NAV_OuterShelf",
+      "mesh": "/Game/SeaplaneVR/Environment/FlatLighting_V1/SM_LM_Flat_OuterShelf.SM_LM_Flat_OuterShelf",
+      "materials": [
+        "/Game/SeaplaneVR/Environment/ShallowBed_V2/MI_CoastSand.MI_CoastSand"
+      ],
+      "bounds_cm": [
+        [
+          -36960.0,
+          -44900.0,
+          -1636.4630126953125
+        ],
+        [
+          36960.0,
+          29107.96484375,
+          142.1959228515625
+        ]
+      ],
+      "rays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "triangles": 28002,
+      "sections": 1
+    },
+    {
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_134.StaticMeshComponent0",
+      "actor_label": "LightingSector_SM_LM_InteriorCliff_03_SubmergedLLR",
+      "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_03_SubmergedLLR.SM_LM_InteriorCliff_03_SubmergedLLR",
+      "materials": [
+        "/Game/SeaplaneVR/Environment/SubmergedLimestone_V1/MI_CliffFront.MI_CliffFront"
+      ],
+      "bounds_cm": [
+        [
+          -7000.0,
+          -17570.1625,
+          -4144.60009765625
+        ],
+        [
+          -4270.347265625,
+          -14240.0,
+          17.9315242767334
+        ]
+      ],
+      "rays": [
+        0,
+        1
+      ],
+      "triangles": 1397,
+      "sections": 1
+    },
+    {
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_135.StaticMeshComponent0",
+      "actor_label": "LightingSector_SM_LM_InteriorCliff_03_SubmergedLR",
+      "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_03_SubmergedLR.SM_LM_InteriorCliff_03_SubmergedLR",
+      "materials": [
+        "/Game/SeaplaneVR/Environment/SubmergedLimestone_V1/MI_CliffFront.MI_CliffFront"
+      ],
+      "bounds_cm": [
+        [
+          -14980.0,
+          -25790.0,
+          -4227.85693359375
+        ],
+        [
+          -2252.38740234375,
+          -17179.97265625,
+          19.443408966064453
+        ]
+      ],
+      "rays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "triangles": 2793,
+      "sections": 1
+    },
+    {
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_331.StaticMeshComponent0",
+      "actor_label": "LightingSector_SM_LM_OuterCliff_Rear_L_SubmergedLRRR",
+      "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_SubmergedLRRR.SM_LM_OuterCliff_Rear_L_SubmergedLRRR",
+      "materials": [
+        "/Game/SeaplaneVR/Environment/SubmergedLimestone_V1/MI_CliffFront.MI_CliffFront"
+      ],
+      "bounds_cm": [
+        [
+          -11620.0,
+          -31460.0,
+          -4236.34814453125
+        ],
+        [
+          140.02758941650336,
+          -21800.0,
+          17.800140380859375
+        ]
+      ],
+      "rays": [
+        0
+      ],
+      "triangles": 1324,
+      "sections": 1
+    }
+  ],
+  "read_index": 0
+}

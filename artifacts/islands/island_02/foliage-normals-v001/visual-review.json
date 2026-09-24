@@ -1,0 +1,45 @@
+{
+  "decision": "retain_working_revision",
+  "variant": "Normals01",
+  "viewed": [
+    "aaa31-before-leaf-1/leaf_close.png",
+    "aaa31-before-canopy-1/canopy_detail.png",
+    "aaa31-first-leaf-1/leaf_close.png",
+    "aaa31-normals-canopy-1/canopy_detail.png",
+    "aaa31-normals-leaf-1/leaf_close.png",
+    "aaa31-normals-aerial-1/whole_island.png",
+    "aaa31-before-aerial-1/whole_island.png",
+    "aaa31-before-bowl-1/bowl_waterline.png",
+    "aaa31-normals-bowl-1/bowl_waterline.png",
+    "aaa31-before-motion-1/native-003.png",
+    "aaa31-before-motion-1/native-021.png",
+    "aaa31-before-motion-1/native-040.png",
+    "aaa31-normals-motion-1/native-003.png",
+    "aaa31-normals-motion-1/native-021.png",
+    "aaa31-normals-motion-1/native-040.png",
+    "aaa31-final-bowl-1/bowl_waterline.png"
+  ],
+  "observations": [
+    "Crown ellipsoid normals blended60percent give coherent illuminated foliage masses and clearer aerial canopy relief.",
+    "Close leaf contours and textures retained; some brighter pale green sprays remain visible.",
+    "Matched actual moving camera samples retain coherent crown relief;43frames captured per run, only samples3/21/40 inspected.",
+    "At waterline change is subtler; accepted cliffs and beach remain.",
+    "Fine exposed twigs/noisy edges, shore shelf band, bright submerged stone tops and arch water band remain unresolved."
+  ],
+  "whole_goal_accepted": false,
+  "timing": {
+    "run": "aaa31-perf-abab-1",
+    "baseline_gpu_median_ms": [
+      21.55365,
+      21.8556
+    ],
+    "candidate_gpu_median_ms": [
+      22.2111,
+      22.27855
+    ],
+    "average_delta_ms": 0.5402,
+    "average_delta_percent": 2.49,
+    "draw_calls": 825,
+    "scope": "Same camera native editor ABAB,600frames per phase. Modest cost increase retained for visual improvement; no90Hz or headset acceptance."
+  }
+}

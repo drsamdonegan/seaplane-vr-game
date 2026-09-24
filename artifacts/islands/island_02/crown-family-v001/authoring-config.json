@@ -1,0 +1,94 @@
+{
+  "feature_id": "island_02",
+  "stage": "AAA-05_BROADLEAF_A_NATURAL_FAMILY",
+  "source_blend": "artifacts/islands/island_02/crown-prototype-v002/DriftwoodCove_DenseCrown.blend",
+  "source_sha256": "a93791d8b7a27574cb23a03e37a370948981e4ad23c1decf8d72640b1a210c71",
+  "source_object": "SM_Island02_Crown_A",
+  "source_directory": "artifacts/islands/island_02/crown-family-v001",
+  "blend_name": "DriftwoodCove_CrownFamily.blend",
+  "placement_recipe": "scripts/game/new_island_canopy_v13.json",
+  "provenance": "artifacts/environment/forest-source/island_tree_02/provenance.json",
+  "bounds_margin": 0.985,
+  "fit_yaw_step_deg": 5,
+  "variants": [
+    {
+      "name": "SM_Island02_Crown_A01",
+      "replaces": "SM_Veg_broadleaf_a_01",
+      "yaw_deg": 45
+    },
+    {
+      "name": "SM_Island02_Crown_A02",
+      "replaces": "SM_Veg_broadleaf_a_02",
+      "yaw_deg": 120
+    },
+    {
+      "name": "SM_Island02_Crown_A03",
+      "replaces": "SM_Veg_broadleaf_a_03",
+      "yaw_deg": 185
+    },
+    {
+      "name": "SM_Island02_Crown_A04",
+      "replaces": "SM_Veg_broadleaf_a_04",
+      "yaw_deg": 250
+    },
+    {
+      "name": "SM_Island02_Crown_A05",
+      "replaces": "SM_Veg_broadleaf_a_05",
+      "yaw_deg": 320
+    }
+  ],
+  "preview": {
+    "directory": "D:/SeaplaneVR-Authoring/new-island/aaa05-crown-family-v001/renders",
+    "resolution": [
+      1536,
+      864
+    ],
+    "samples": 64,
+    "camera_direction": [
+      0,
+      -1,
+      0.18
+    ],
+    "world_colour": [
+      0.25,
+      0.32,
+      0.42,
+      1
+    ],
+    "world_strength": 0.7,
+    "sun_energy": 2.5,
+    "sun_rotation_deg": [
+      25,
+      -30,
+      -35
+    ],
+    "sun_angle_deg": 3,
+    "ground_colour": [
+      0.31,
+      0.29,
+      0.24,
+      1
+    ]
+  },
+  "runtime_rollout": false,
+  "notes": "Five natural source variants fit to original prototype envelopes. Trial changes 67 coarse broadleaf_a instances; 12 existing natural trees and 743 other plants remain unchanged. All 822 placements stay exact. No geometry/leaf thinning in this source comparison.",
+  "leaf_scale": 1.6,
+  "leaf_tint": [
+    0.5,
+    0.68,
+    0.38,
+    1
+  ],
+  "branch_tint": [
+    0.48,
+    0.42,
+    0.32,
+    1
+  ],
+  "source_storage_directory": "D:/SeaplaneVR-SourceStorage/island_02/crown-family-v001",
+  "export_material_roles": [
+    "ClusterBark",
+    "IndividualLeaves",
+    "ClusterBranches"
+  ]
+}

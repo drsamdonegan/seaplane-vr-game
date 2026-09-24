@@ -1,0 +1,17 @@
+{
+  "result": "WATER_SUN01_REJECTED",
+  "opened_native_images": {
+    "aaa157-candidate-float-water-1--float_water.png": "a766459ae458e52a72ed42bb367d8f8c169ff4d9426d948c9cdc5a2f89d588ca",
+    "aaa157-candidate-sun-facing-1--sun_facing.png": "e094a3d73b05cf4b683fdba8549d143fde394d3ebdd7f3a107641cdfb30d2d26",
+    "aaa157-candidate-sun-offaxis-1--sun_offaxis.png": "ef69e750d7f06d1d9b80deb566a8cbf8441486603470dff6c54d442d53b231e7",
+    "aaa157-candidate-sun-patch-1--sun_patch.png": "85625683a0a51f6a737bacc647d58259f71cf46f97f909d819e0e4d62c33c04a",
+    "aaa157-original-sun-facing-1--sun_facing.png": "952515fd4e9a8d2d98bcd6f0a6be9b9725d1e894e938dadb1dc26739731e2007",
+    "aaa157-original-sun-offaxis-1--sun_offaxis.png": "d8d620c5403ef0fd593596b438c03f304453ad93315d4ce28de34df90c4ba1a2",
+    "aaa157-original-sun-patch-1--sun_patch.png": "d0d7cee1e1d605c942c823933c09e9e9b869c6d6ca2ce70c8543c69f738c96a8",
+    "aaa157-restored-float-water-1--float_water.png": "66c896fee24cfa2f9281d58440786ac2f43ff0559a39f9df1edf16a69018a8c1"
+  },
+  "finding": "Original sunlight-facing mirror patch has no direct glint. Candidate restores an aligned bright lobe but it is a smooth saturated white patch, not the desired scattered moving facets. Off-axis and float views retain broad reflection/caustic appearance. Restored production float view opened.",
+  "comparison_limit": "Matched cameras, separate capture times; moving water and cliff-caustic phases differ. No pixel-difference or temporal-performance claim.",
+  "next": "Inspect actual normal chain and spatial/mip variation before another sun candidate. Separate filtering/normal-footprint effects from lighting response; do not sweep sun strength or change accepted reflection/opacity.",
+  "whole_goal_accepted": false
+}

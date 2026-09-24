@@ -1,0 +1,1 @@
+Intermediate valid layouts with insufficient hinge/deck texel density. The connected 52-beam LOD2 nets are retained by the metric repack. Formal overlap/padding checks alone did not justify integration. No production binding; use v4/export-channel.

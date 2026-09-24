@@ -1,0 +1,16 @@
+{
+  "build": "new-island-water-exterior-1",
+  "result": "RESOLVED_WITHOUT_ASSET_OR_BUILD_CHANGES",
+  "events": [
+    {
+      "operation": "restore-build-logs.ps1",
+      "first_attempt": "Windows refused overwrite of CookerOpenOrder.log because a user-mapped section was open. The script stopped before launching runtime.",
+      "resolution": "After read-only dependency inspection, the next exact-byte restoration succeeded. All seven saved external build-time files match pre-build hashes. No owner process remained."
+    },
+    {
+      "operation": "verify-cook.py",
+      "first_attempt": "Inherited camp verification incorrectly required the now-unassigned ShorelineForm original water parent and instance to be cooked.",
+      "resolution": "Updated required parent/instance to the actual saved promotion paths, retaining original bathymetry and all graph texture checks plus new entrance cube. Current referenced water dependencies pass. No cooked/source content changed."
+    }
+  ]
+}

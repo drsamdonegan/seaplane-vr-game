@@ -1,0 +1,99 @@
+{
+  "result": "SHORE3_GEOMETRY_VISUAL_REVIEW",
+  "source_sha256": "fe170b9b81e88054bbe2e5c2ef81e037b2f4bfcedb9fd75ce1f54d95524b5df7",
+  "decision": "retain_working_revision",
+  "views": [
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore3-inner-1\\shore_inner.png",
+      "sha256": "fdfe3d80985a06220d0da391cd58bc7cffc10fc29c43c2b5050cbf3752a41085",
+      "actually_inspected": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore3-outer-1\\shore_outer.png",
+      "sha256": "b2bca5642a57e74d30d740d0b99428b3b05b1448a7ef5a807deb2b4e2c548fd9",
+      "actually_inspected": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore3-foot-1\\cliff_foot.png",
+      "sha256": "2af648f0822d96cf05ca4666e515db618714f69202abf24cc9dfa5825ed576e0",
+      "actually_inspected": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore3-overhead-1\\lagoon_overhead.png",
+      "sha256": "80950a8762a5482bdadcaf9b78149b50f2a23f1a1ddb43c58bf743c3e5c67cf7",
+      "actually_inspected": true
+    }
+  ],
+  "source_clays_inspected": true,
+  "reference_paths": [
+    "docs/reference/new-island-2026-09-13/photo-1.jpg",
+    "docs/reference/new-island-compact-arch-2026-09-13/photo-6.jpg"
+  ],
+  "gain": "Continuous inner feet visibly break the formerly smooth waterline strip at the intended scale. No disconnected prop tips. Outer gain is smaller; compact lagoon composition retained.",
+  "defects": {
+    "SF3-V1": "Triangular faceting at the new feet is conspicuous in clay and visible in inner/foot Unreal views; local surface/tessellation needs refinement.",
+    "SF3-V2": "Outer face remains plain and deeper angular shelf persists.",
+    "N70-V1": "Repeated long cliff beds and coarse lips remain.",
+    "N70-V3": "233 prior local root-footprint defects unresolved.",
+    "N70-V5": "Beach/jetty/camp/light/motion/cost and current packaged delivery still unfinished."
+  },
+  "conditions": "Save only after matching optical depth, focused native controls and water/home review. Working shape retention is not final visual or AAA acceptance.",
+  "whole_goal_accepted": false,
+  "production_promoted": false,
+  "water_review": {
+    "decision": "retain_matching_optics",
+    "views": [
+      {
+        "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore3-water-inner-1\\shore_inner.png",
+        "sha256": "3ca060eb3762a01b0f468865d7b86d80cacfb9aadea1e5ec46c77dba424b701d",
+        "actually_inspected": true
+      },
+      {
+        "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore3-water-outer-1\\shore_outer.png",
+        "sha256": "b08a0b98d091dcae6c2c4aa4355abd1d4891ade067a6f726a32a44a8a4f5a87c",
+        "actually_inspected": true
+      },
+      {
+        "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore3-water-foot-1\\cliff_foot.png",
+        "sha256": "57f3eea90ba9a00e2676bd6453491a23fb6805e0e3ae505800b4a90ba40cd259",
+        "actually_inspected": true
+      },
+      {
+        "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore3-water-overhead-1\\lagoon_overhead.png",
+        "sha256": "5c30788f23d16c7cd43df2283423ec1eec5205a4a0e416ef04f3511425f35b7f",
+        "actually_inspected": true
+      },
+      {
+        "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore3-before-water-home-1\\home_water.png",
+        "sha256": "34d633537129f0a7b8834a3cc415fcfd5e9fc554c6f5afc8700b12033508a85b",
+        "actually_inspected": true
+      },
+      {
+        "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore3-water-home-1\\home_water.png",
+        "sha256": "4bf2a92ac07528d2230275fb02b8059f22533a47e47ea29f922c55ee244427ea",
+        "actually_inspected": true
+      }
+    ],
+    "project_material_compile_errors": [],
+    "home": "No evident new water/atlas spill in the matched home view. Aircraft and branch material readiness differ between captures, so no pixel-identity claim. Package/world and graph preservation checked separately.",
+    "lagoon": "New feet remain legible through the water. No evident new water regression in inner/outer/foot/overhead views. SF3-V1 triangular facets, SF3-V2 plain outer cliff and the angular deeper shelf remain visible.",
+    "scope": "1024 R8 source atlas; all1087 changed pixels within two authored patches plus3mfilter margin. Highest filtered depth transition42.6109m is at projected rock: source rays now hit exposed top above water and negative-facing underside below. It is not42m of new usable water depth; not an exhaustive solid/optical proof.",
+    "motion_or_performance_accepted": false
+  },
+  "saved_review": {
+    "all_saved_world_exact": true,
+    "views": [
+      {
+        "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore3-study-overhead-1\\lagoon_overhead.png",
+        "sha256": "a591a0b74cf025079aa3d5324b2140a2bee8935bee7db245d87adacf1e45d209",
+        "actually_inspected": true
+      },
+      {
+        "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore3-study-foot-1\\cliff_foot.png",
+        "sha256": "adf6c16b7dd6d8ab227edf2a36282f363562d2b715e7814041fea4136c203b4e",
+        "actually_inspected": true
+      }
+    ],
+    "scope": "Actual saved-map reopen with separate review handle in the same editor process. Shape, optics and known facets persist; not a cold-restart, package or final visual acceptance."
+  }
+}

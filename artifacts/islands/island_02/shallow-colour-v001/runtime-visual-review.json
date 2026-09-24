@@ -1,0 +1,43 @@
+{
+  "result": "PACKAGED_INTEGRATED_VISUALLY_REVIEWED",
+  "decision": "retain_working_revision",
+  "shots": [
+    {
+      "view": "shore_float",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-shallow-colour-review-1\\shore_float.png",
+      "sha256": "f25ddc1c0456035ad6093666a121095a2303901d118699dc90d191a6032ab172",
+      "visually_inspected": true
+    },
+    {
+      "view": "lagoon_overhead",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-shallow-colour-review-1\\lagoon_overhead.png",
+      "sha256": "8088fdf4f6eb856ff1053e9c8ca13f3290d3a23c794cb512b849f6a319525774",
+      "visually_inspected": true
+    },
+    {
+      "view": "waterline",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-shallow-colour-review-1\\waterline.png",
+      "sha256": "b1a2eaf7b5c638be3676162b37467e9bcbde1c33e5c50b83fea4b7b2431553b7",
+      "visually_inspected": true
+    },
+    {
+      "view": "home_water",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-shallow-colour-review-1\\home_water.png",
+      "sha256": "4e57ec0313aca0242a6b92e54ddf572ddf5d30076d31123b8a3bd2f81e69a37d",
+      "visually_inspected": true
+    }
+  ],
+  "findings": [
+    "Shallow sand transitions through clearer turquoise in the actual packaged shoreline view.",
+    "Lagoon overhead retains its deep blue centre and pale beach.",
+    "Existing flowing cliff caustics are present at the lagoon waterline; sampled shore motion is recorded separately in this pass.",
+    "Home water and normal player/aircraft startup retain their appearance and startup contract."
+  ],
+  "open_items": [
+    "Near-jetty shoreline presentation remains for further reference-led review.",
+    "NI-AAA-PERF-AERIAL131: overhead/whole-island cost and stereo budgets remain open.",
+    "Final played arrival/berthing, stereo performance and user AAA visual approval remain open."
+  ],
+  "scope": "Four1600x900D3D11/SM5 diagnostic camera views. Startup and600frame timing records checked separately. These do not establish physical flight/taxi or VR acceptance.",
+  "whole_goal_accepted": false
+}

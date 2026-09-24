@@ -1,0 +1,44 @@
+{
+  "decision": "retain_soft_fill_candidate",
+  "captures": [
+    {
+      "path": "aaa150-fill-beach-1-beach_to_water.png",
+      "sha256": "95345d681b4e207cd32c61923d027b3d99756a56abb441fcabf98d688597671c",
+      "inspected": true
+    },
+    {
+      "path": "aaa150-fill-waterline-1-waterline.png",
+      "sha256": "95477ee70dd94ba5fe862af5c2e5f640e5b707f4e67c76fe62f7e5f158aefdb6",
+      "inspected": true
+    },
+    {
+      "path": "aaa150-no-fill-beach-1-beach_to_water.png",
+      "sha256": "d74446a44db0110320f65a535f5945f9b86fb605303e274087ea72bf971db454",
+      "inspected": true
+    },
+    {
+      "path": "aaa150-no-fill-waterline-1-waterline.png",
+      "sha256": "4250ff6f89af00b9c8d7be9ca8e06b6090b12820c29b1243d6e2094f1f52f376",
+      "inspected": true
+    },
+    {
+      "path": "aaa150-soft-beach-1-beach_to_water.png",
+      "sha256": "bbcb25765bef6caa3d95c2a943e9d7a32f9bc924935cfb772e97e60c39ac0e2b",
+      "inspected": true
+    },
+    {
+      "path": "aaa150-soft-waterline-1-waterline.png",
+      "sha256": "d7d25f001f299d4158557dc79a96ce1a0921561689356f66899ad640bd199977",
+      "inspected": true
+    }
+  ],
+  "reference": "docs/reference/new-island-compact-arch-2026-09-13/photo-6.jpg",
+  "observations": [
+    "At intensity3 warm fill flattens the shaded right wall in the waterline view.",
+    "Zero fill restores stronger shaded-wall contrast but cools and darkens beach and jetty.",
+    "Intensity0.9 retains some warm bounce with stronger cliff depth and readable beach/jetty. Both native views inspected."
+  ],
+  "scope": "One local light intensity only; not final user approval. Animation phase differs; water/caustic pixel differences are not attributable solely to fill.",
+  "production_promoted": false,
+  "whole_goal_accepted": false
+}

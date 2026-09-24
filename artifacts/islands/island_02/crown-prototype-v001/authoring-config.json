@@ -1,0 +1,28 @@
+{
+  "feature_id": "island_02",
+  "stage": "AAA-05_DENSE_CROWN_SOURCE_COMPARISON",
+  "source_blend": "artifacts/environment/coastal-crown-v1/CoastalCrown.blend",
+  "source_sha256": "8bf55648b16716196eeed66fb7b0212b9443eb93523a464064ddeffc61da0e97",
+  "source_object": "SM_CoastalCrown_02",
+  "source_directory": "artifacts/islands/island_02/crown-prototype-v001",
+  "blend_name": "DriftwoodCove_DenseCrown.blend",
+  "placement_recipe": "scripts/game/new_island_canopy_v6.json",
+  "provenance": "artifacts/environment/forest-source/island_tree_02/provenance.json",
+  "bounds_margin": 0.985,
+  "fit_yaw_step_deg": 5,
+  "variants": [{"name": "SM_Island02_Crown_A", "replaces": "SM_Veg_broadleaf_a_00"}],
+  "preview": {
+    "directory": "D:/SeaplaneVR-Authoring/new-island/aaa05-crown-source-v001/renders",
+    "resolution": [1536, 864],
+    "samples": 64,
+    "camera_direction": [0, -1, 0.18],
+    "world_colour": [0.25, 0.32, 0.42, 1],
+    "world_strength": 0.7,
+    "sun_energy": 2.5,
+    "sun_rotation_deg": [25, -30, -35],
+    "sun_angle_deg": 3,
+    "ground_colour": [0.31, 0.29, 0.24, 1]
+  },
+  "runtime_rollout": false,
+  "notes": "One fuller source crown fitted about the current root and inside current bounds. Preserve original concave leaf outlines, UVs and authored custom normals, using inverse-transpose normal transformation. Keep all four existing geometric LODs for the first quality comparison; cost and distant representation remain unqualified. No historical home builder or impostor rerun."
+}

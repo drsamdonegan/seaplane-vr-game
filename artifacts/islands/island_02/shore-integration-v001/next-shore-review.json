@@ -1,0 +1,23 @@
+{
+  "status": "open",
+  "issue": "Thin elongated transition across the shallow shelf, visible during matched reef camera movement",
+  "current_map": "4ef6a5f552699c44461997704b1f2cff1d43c14e11dc4649715c9043b7a8184e",
+  "current_source": "reef-clusters-v001/DriftwoodCove_ReefClusters01.blend",
+  "terrain_mesh": "/Game/SeaplaneVR/Islands/Island02/BeachFoot_V1Trial/SM_Island02_BeachFoot02",
+  "terrain_actor": "StaticMeshActor_380",
+  "camera_local_m": {"position": [30, 208, 3.2], "target": [37, 217, -1]},
+  "observations": [
+    "Line remains after the retained stone treatment; that treatment changes only reef albedo/specular.",
+    "Water visibility and refraction quality controls did not establish a cause. Both controls were restored before save.",
+    "Do not equate this shelf line with the older arch water band; their causes are not established."
+  ],
+  "next_action": [
+    "Inspect actual native mesh triangle/material boundaries at the line with a bounded diagnostic, restoring view/scene afterwards.",
+    "Compare source vertex positions, normals and material indices against the current native mesh before changing source.",
+    "If a geometry or material boundary is implicated, make one copied local prototype and compare the same moving view.",
+    "Preserve the 19m half-route, 34x31m turn ellipse, existing protected depths and accepted dry beach/cliffs."
+  ],
+  "avoid": ["Repeating visibility/refraction toggles unchanged", "Tiny pigment variations without a structural hypothesis", "Changing accepted cliffs to conceal the line"],
+  "following_priority": "Inspect fine twig silhouettes and LOD continuity against the CrownLOD01 source, then integrated review.",
+  "whole_goal_accepted": false
+}

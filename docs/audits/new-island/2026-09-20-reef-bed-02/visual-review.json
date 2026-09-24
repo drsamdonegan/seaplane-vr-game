@@ -1,0 +1,102 @@
+{
+  "decision": "reject_candidate_restore_production",
+  "revision": "ReefBed02",
+  "source_cycles": 2,
+  "native_visual_cycles": 3,
+  "actually_viewed": [
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa47-original-oblique-1\\interior_oblique.png",
+      "file": "aaa47-original-oblique-1-interior_oblique.png",
+      "sha256": "e2182d319dbdcc0a19f8f68b2cb8602822986b93fa3e4f6d2f99f9de62b0b532",
+      "actually_viewed": true,
+      "role": "baseline"
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa47-original-bed-1\\reef_bed.png",
+      "file": "aaa47-original-bed-1-reef_bed.png",
+      "sha256": "2de85f5246af68e58695971c412348239cb2d21772c4d6751c0b9dab20472c11",
+      "actually_viewed": true,
+      "role": "baseline"
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa47-candidate-oblique-1\\interior_oblique.png",
+      "file": "aaa47-candidate-oblique-1-interior_oblique.png",
+      "sha256": "4f7a31ef7a49748880c13c2593cb4e68826892a5f85c56702733d96f8a5b952f",
+      "actually_viewed": true,
+      "role": "rejected_fill_0.5"
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa47-candidate-bed-1\\reef_bed.png",
+      "file": "aaa47-candidate-bed-1-reef_bed.png",
+      "sha256": "0f30fe0a12007ba54bf19ff45aa4777b57cd03b2d3533bd44fa82ff3810ce270",
+      "actually_viewed": true,
+      "role": "rejected_fill_0.5"
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa47-candidate-near-1\\reef_near.png",
+      "file": "aaa47-candidate-near-1-reef_near.png",
+      "sha256": "1574bd3e3b5628435184122eda4a87d16ae2daa9cd0a43afc96b4a25b53491ef",
+      "actually_viewed": true,
+      "role": "rejected_fill_0.5"
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa47-refined-oblique-1\\interior_oblique.png",
+      "file": "aaa47-refined-oblique-1-interior_oblique.png",
+      "sha256": "f262b4e116fdf33e230f3d89e7cc402442845a2760b9814ed1ecaa914194de95",
+      "actually_viewed": true,
+      "role": "rejected_fill_0.1"
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa47-refined-near-1\\reef_near.png",
+      "file": "aaa47-refined-near-1-reef_near.png",
+      "sha256": "7adf21eb10094eaea10461ce99aeefbd70636607b1d7e7ee7e6636d3775fca09",
+      "actually_viewed": true,
+      "role": "rejected_fill_0.1"
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa47-restored-shelf-1\\shelf_detail.png",
+      "file": "aaa47-restored-shelf-1-shelf_detail.png",
+      "sha256": "25798e8c359e0df5d1381677719ec2940b1468f7d5a65cdcf654a5fa55f573a2",
+      "actually_viewed": true,
+      "role": "restored_production"
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa47-restored-beach-1\\beach_to_water.png",
+      "file": "aaa47-restored-beach-1-beach_to_water.png",
+      "sha256": "1363d42bedbf6eedd37a00556a24a3867b8e9d78c1ec8c61265c49a88391e445",
+      "actually_viewed": true,
+      "role": "restored_production"
+    },
+    {
+      "source": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\reef-bed-v002\\source-preview.png",
+      "file": "reef-bed-v002-source-preview.png",
+      "sha256": "ce0921efb7afc7ad4f254dff546a04519301d238a6d9ce4a73a217c6ba23fbd2",
+      "actually_viewed": true,
+      "role": "source_ungraded_dark"
+    },
+    {
+      "source": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\reef-bed-v002\\source-clay.png",
+      "file": "reef-bed-v002-source-clay.png",
+      "sha256": "ed528784fe163de940ffd4d1398f527af866e564fbc54c104c378ffe8c342ea8",
+      "actually_viewed": true,
+      "role": "source_neutral_clay"
+    }
+  ],
+  "reference_images_actually_viewed": [
+    "docs/reference/new-island-compact-arch-2026-09-13/photo-6.jpg"
+  ],
+  "observations": [
+    "Scanned ledges have convincing broken geometry and sharper relief than rejected ReefBed01 discs.",
+    "At native fill0.5 the20rocks read as bright, isolated decorative clusters on the floor; the pilot does not create naturally connected geology.",
+    "Changing ONLY underwater fill from0.5 to0.1 at identical20poses slightly reduces contrast but does not cure the isolated appearance; reject both native versions.",
+    "Restored shelf view has a coherent turquoise transition and visible sand; do not undo it to compensate for failed rocks.",
+    "Restored beach view has an uninterrupted pale sky, unlike the structured cloud/blue-sky composition of reference6; inspect current sky graph/coverage before proposing a cause or correction."
+  ],
+  "limits": [
+    "Water phase differs; these are matched camera comparisons, not pixel equality tests.",
+    "No new retained art, performance, motion, save/reopen or cook campaign for a failed visual candidate.",
+    "No played, firing, final AAA or headset acceptance."
+  ],
+  "next": "Park disconnected seabed scatter at source2/3 and native3/3; do not relabel/reset or repeat ambient tuning. Inspect visible sky/lagoon composition in restored beach/shelf and home views against compact references1/6. Current SkyDome uses MI_Sky_Island and has no observed cloud actor; inspect its live parent, texture, UV coverage and the historical photographic-sky audit before any change. Determine why sky reads pale/featureless from the new island. Preserve sun/exposure, approved cliff materials, home appearance and all current beach/tree/water bindings. If supported, prepare one isolated sky-composition preview with before/after new-island AND home evidence, measure and retain only an improvement. Do not revive old global water brightness controls. Broader natural seabed geology remains unresolved.",
+  "whole_goal_accepted": false
+}

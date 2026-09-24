@@ -1,0 +1,90 @@
+{
+  "result": "STUDY66_NOT_SELECTED",
+  "actually_viewed": [
+    "continuous-context.png",
+    "continuous-right.png",
+    "continuous-wide.png",
+    "fine-context.png",
+    "fine-right.png",
+    "fine-scanned-context.png",
+    "fine-scanned-right.png",
+    "fine-scanned-wide.png",
+    "fine-wide.png",
+    "scanned-context.png",
+    "scanned-right.png",
+    "scanned-wide.png",
+    "unprojected-context.png",
+    "unprojected-right.png",
+    "unprojected-wide.png"
+  ],
+  "geometry_reviews": [
+    {
+      "variant": "fine",
+      "triangles": 1429448,
+      "topology": {
+        "edges": 2144172,
+        "not_two": 0,
+        "bad_winding": 0
+      },
+      "crossings": 14764,
+      "precision_failures": 2,
+      "native_collapses": 2,
+      "same_xy_supported": 792,
+      "roots_needing_z_change": 805,
+      "maximum_absolute_ground_change_m": 0.20154190063476562
+    },
+    {
+      "variant": "fine-scanned",
+      "triangles": 1429448,
+      "topology": {
+        "edges": 2144172,
+        "not_two": 0,
+        "bad_winding": 0
+      },
+      "crossings": 15068,
+      "precision_failures": 2,
+      "native_collapses": 2,
+      "same_xy_supported": 792,
+      "roots_needing_z_change": 805,
+      "maximum_absolute_ground_change_m": 0.20154190063476562
+    },
+    {
+      "variant": "unprojected",
+      "triangles": 1419308,
+      "topology": {
+        "edges": 2128962,
+        "not_two": 0,
+        "bad_winding": 0
+      },
+      "crossings": 76,
+      "precision_failures": 4,
+      "native_collapses": 2,
+      "same_xy_supported": 788,
+      "roots_needing_z_change": 816,
+      "maximum_absolute_ground_change_m": 0.2165374755859375
+    }
+  ],
+  "visual_findings": {
+    "coarse": "0.35m continuous exterior reduces narrow splits but rounds away limestone ledges; existing broad blank faces and patchwise character persist.",
+    "fine": "0.175m/adaptivity0.25 produces sharper but visibly faceted/chipped walls. Scanned shaping gives broader relief without resolving incoherent cliff character.",
+    "unprojected": "Disabling only volume preservation removes most detected intersections (14764 to76) and some spikes, but rounded ledges, blank upper-left forms and markedly different right-wall treatment remain."
+  },
+  "causal_finding": "Fine baseline already fails before sculpting. At fixed0.175m/adaptivity0.25, disabling volume preservation reduces crossings to76. This establishes a major failure source, not complete validity.",
+  "not_tested": [
+    "coarse continuous/scanned geometry",
+    "unprojected-scanned geometry or previews",
+    "native import",
+    "UV/material transfer",
+    "arch/routes/shore contacts",
+    "moved root placements",
+    "current package or performance"
+  ],
+  "working_base": "cliff-cage-v063",
+  "source63_sha256": "183cb536e5a6e0ba64c95412c33634199f2631ceb375aaa8f0fd3c85ccc1a829",
+  "production": "V35/C26",
+  "source_saved": false,
+  "native_accepted": false,
+  "selected_as_next_working_base": false,
+  "full_AAA_complete": false,
+  "next": "Use unprojected signed-distance remeshing as a possible construction step, not final art. Next isolate adaptive remeshing at a manageable resolution before applying artist-led relief before the final remesh. Do not promote another rounded clay merely for passing topology."
+}

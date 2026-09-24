@@ -2,6 +2,18 @@
 
 Paste this prompt into a new chat opened in `C:/Users/User/Desktop/seaplane-vr-game`.
 
+## User amendment — 2026-09-10
+
+2026-09-12: The user is happy with the current cliffs and directs work onto the water, beach and a smaller lagoon closer to the references. Preserve the accepted cliff treatment; stop further cliff-shape trials. Prioritize the coherent lagoon reduction, beach-to-shallows transition, water colours and motion, and underwater detail. Retain full-scale aircraft and the usable journey/flight routes. Source75/76 scanned-wall trials were rejected and source76 was restored before this direction; they are not part of the saved scene.
+
+After finishing the limestone cliffs, prioritize the shallow water: match the references' lovely clear, teal and deep-blue colours with smooth depth gradients, appropriate salt-water froth, waves and foam, and visible seaweed, coral and rocks beneath the surface. Keep the sheltered lagoon character and usable aircraft routes.
+
+The user also requests a smaller overall lagoon, closer to the references' cosy enclosure. Reduce the horizontal extent of the cove coherently, bringing its surrounding limestone walls closer while retaining substantial cliff heights, full-sized aircraft and a usable beach-to-pier-to-plane journey. Carry terrain, shoreline, vegetation contacts and matching collision together; validate departure and return clearance in the revised layout. Dimensions may change under this explicit authorization.
+
+The user reports that physical PSVR2 testing is complete and instructs the agent to ignore that dependency for this work. Record it as user-reported acceptance, without inventing measured frame times or memory figures. Do not request or repeat headset tests as a prerequisite for fixing the cliffs.
+
+The user explicitly authorizes changing this brief as necessary to fix the limestone cliffs. Prior cliff material, geometry, projection and scan iteration caps are historical records, not blockers to this authorized continuation. Preserve their results and counters; continue evidence-led revisions without repeated approval requests. Review after each meaningful visual change, discard regressions, and change approach when an attempt fails. Keep saved rollback checkpoints and preserve the current aircraft, controls, routes and collision contracts. Do not lower the visual fidelity target or treat another audit as completion. This amendment takes precedence over conflicting cap/headset instructions below and in older planning records.
+
 ## Goal
 
 Create and finish a realistic, beautiful, coherent island, beach and lagoon environment in the actual playable Unreal Engine seaplane game, using the seven reference photographs as the visual direction. Prioritize the experience at human eye height on the beach, beside the cliffs, walking onto the pier, approaching the red seaplane and looking out from its cockpit. The result should withstand close inspection and movement in PSVR2, with the richness, natural materials, lighting, composition and environmental consistency expected of a high-quality AAA game. It must also remain beautiful from the water, during lagoon departure and on an island flyover.
@@ -24,14 +36,14 @@ Quality is judged by the visible result in the game. Technical preparation is va
 - Unreal project: `unreal/SeaplaneVR/SeaplaneVR.uproject`; targets UE 5.8. Verify the installed patch and current renderer before changing settings.
 - Production map: `/Game/SeaplaneVR/Maps/L_IslandJourney_V1`.
 - All seven references: `docs/reference/style-2026-09-05/photo-1.jpg` through `photo-7.jpg`. Open and inspect the actual images and their accompanying README.
-- Shared planning repository: `C:/Users/User/Desktop/Seaplanes`. It contains historical Unity work and shared documents. Unity is not a runtime deliverable.
+- Planning documents: `C:/Users/User/Desktop/seaplane-vr-game/docs/goals`. The user retired the sibling Unity repository on 2026-09-10; its verified backup is under `artifacts/retired-repositories`. Historical look tooling and references remain under `legacy/Seaplanes`. Unity is not a runtime deliverable.
 - Controls/testing task: `01a079f4-9895-73d2-a05f-c2502386fe4c`, titled **Test PSVR2 controls in game**.
 
 Read `AGENTS.md` and `CLAUDE.md` first. Retain the authority split:
 
-1. `../Seaplanes/docs/goals/GAME-PLAN.md`: product outcome, tracks, gates, exits and stop condition.
-2. `../Seaplanes/docs/goals/GAME-RUNBOOK.md`: execution order, commands, verification, cycle caps and fallbacks.
-3. `../Seaplanes/docs/goals/GAME-STATE.md`: current queue, ownership, accepted baseline, parked work and blockers.
+1. `docs/goals/GAME-PLAN.md`: product outcome, tracks, gates, exits and stop condition.
+2. `docs/goals/GAME-RUNBOOK.md`: execution order, commands, verification, cycle caps and fallbacks.
+3. `docs/goals/GAME-STATE.md`: current queue, ownership, accepted baseline, parked work and blockers.
 4. `docs/PSVR2_UNREAL_IMPLEMENTATION_PLAN.md`: runtime contracts. Its historical phase order is superseded by the runbook.
 
 The active pipeline is `scripts/game`. Do not execute the retired `scripts/unity_bridge` or historical `tools/unreal_art` world builders. Revalidate the current checkout, assets and evidence; historical notes and this prompt are not live process status.

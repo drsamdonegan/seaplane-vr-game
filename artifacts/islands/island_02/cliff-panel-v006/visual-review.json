@@ -1,0 +1,78 @@
+{
+  "decision": "reject_working_revision",
+  "native_accepted": false,
+  "whole_goal_accepted": false,
+  "production_promoted": false,
+  "images": [
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa03-panel6-before-panel-1\\panel.png",
+      "sha256": "c010d5f5eed679691c7bab1970ca58b0475948741e632d12557fcc9833bfd985",
+      "actually_inspected": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa03-panel6-before-detail-1\\panel_detail.png",
+      "sha256": "2e84f4cc9bd72e8edd7b3d0148d77aae9d8d01fed32ddecba68a10b57344c0df",
+      "actually_inspected": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa03-panel6-before-context-1\\panel_context.png",
+      "sha256": "71b040c5c1c253f130b061bfbb4ca1359a90f70c1cfef227e022a88d413f1c0d",
+      "actually_inspected": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa03-panel6-before-overhead-1\\lagoon_overhead.png",
+      "sha256": "9833a5b94836706b5b3131b1a6e164ed3b1932b9cd1685518dacd11b6f4dbd3a",
+      "actually_inspected": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa03-panel6-before-arch-1\\arch_passage.png",
+      "sha256": "77e3f4fb867bd225779974285e752bf3aa8228195b01fd152583eff6e300b9cd",
+      "actually_inspected": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa03-panel6-after-panel-1\\panel.png",
+      "sha256": "e1a327a4ebb425aa9eaab846921a2312161817b7be7db23af2731fba0cfcf8bc",
+      "actually_inspected": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa03-panel6-after-detail-1\\panel_detail.png",
+      "sha256": "ac5645bff1a89a356cd743a6f2566b3f31c2f71fabe68204d58fda02dec1de8a",
+      "actually_inspected": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa03-panel6-after-context-1\\panel_context.png",
+      "sha256": "5717977ce5bda9f067859ee4da8ec2d7e06193f419c6172a5da1b9dacc5e5a42",
+      "actually_inspected": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa03-panel6-after-overhead-1\\lagoon_overhead.png",
+      "sha256": "7a030be39ae046064f5ca011d9dfa16ce221addea508b1193cca2d801b900b56",
+      "actually_inspected": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa03-panel6-after-arch-1\\arch_passage.png",
+      "sha256": "50351ad8f2b539784a553f6fceb13211b329ffb18543a4296801331510aedff8",
+      "actually_inspected": true
+    }
+  ],
+  "references": [
+    "original photo2",
+    "original photo3",
+    "compact photo6"
+  ],
+  "gain": "Long oversized shelves are shallower and shorter within the bounded panel; the medium view has more variation.",
+  "failure": "The close native view has dense sharp triangular teeth, diagonal slivers and ragged shelf edges. It reads as displaced triangulated surface, not coherent fractured limestone. The medium view remains horizontally repetitive, and the treatment is visibly local. This does not meet the reference target.",
+  "context": "Cosy enclosure, improved plants, real arch and jetty remain visible. These stills do not establish collision, played flight, performance or moving-image acceptance.",
+  "technical": "Saved source and full native triangle/material/UV correspondence pass. Normal gate remains 8 degrees. Local subdivision adds 266522 triangles (15.96 percent of parent terrain), without solving the close-view defect.",
+  "disposition": "Keep source6, export and five unassigned native packages as rejected diagnostic evidence. Discard unsaved scene binding; restore saved ShoreFoot04 and canonical world. No candidate map saved.",
+  "unrun": [
+    "54 prepared native contact rays",
+    "19 depth samples / 7 route sweeps",
+    "candidate map SaveAs/reopen",
+    "played flight",
+    "cooked performance",
+    "headset",
+    "new package"
+  ],
+  "next": "Resume source4, not source6. Inspect the actual wall triangles/edge orientation against the failed detail view. Rebuild a small coherent patch with topology aligned to a few authored bedding breaks and terminating fracture faces, preserving its boundary and protected roots/shore. Compare clay at the same detail camera before any broader subdivision or native import; reject triangular teeth at source. Do not retry general smoothing, increased noisy displacement, prop cladding or a weaker normal gate."
+}

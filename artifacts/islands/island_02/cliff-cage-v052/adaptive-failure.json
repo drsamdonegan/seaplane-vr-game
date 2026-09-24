@@ -1,0 +1,36 @@
+{
+  "error": "Traceback (most recent call last):\n  File \"C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/cliff-cage-v052/adaptive-study.py\", line 71, in run\n    paired=lib['synchronize'](rows,selected)\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\cliff-cage-v052\\conforming-refine.py\", line 84, in synchronize\n    assert set(maps[0]) == set(maps[1]), 'Shared reference-cap edge topology differs'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Shared reference-cap edge topology differs\n",
+  "history": [
+    {
+      "iteration": 0,
+      "meshes": [
+        {
+          "vertices": 361431,
+          "triangles": 172994,
+          "changed_vertices": 47563,
+          "requested_edges": 15390,
+          "safe_split_edges": 15319,
+          "protected_or_thin_edges": 71,
+          "maximum_edge_error_m": 0.28808021545410156,
+          "maximum_face_error_m": 0.2594566345713509
+        },
+        {
+          "vertices": 267495,
+          "triangles": 235686,
+          "changed_vertices": 83315,
+          "requested_edges": 30146,
+          "safe_split_edges": 29601,
+          "protected_or_thin_edges": 545,
+          "maximum_edge_error_m": 0.28808021545410156,
+          "maximum_face_error_m": 0.2594566345713509
+        }
+      ],
+      "shared": {
+        "paired_edges": 9802,
+        "paired_split_edges": 2169,
+        "paired_vetoed_edges": 0
+      }
+    }
+  ],
+  "pid": 14588
+}

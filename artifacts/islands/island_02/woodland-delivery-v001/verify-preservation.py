@@ -1,0 +1,21 @@
+"""Verify the sole map promotion plus exact prior authored and unrelated files."""
+from pathlib import Path
+import json,hashlib
+H=Path(__file__).parent;R=H.parents[3];B=H.with_name('coastal-boulders-v001')
+def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def sha(p):
+ with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+b=read(H/'baseline.json');rows=read(B/'protected-before.json');mapfile='unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap'
+for row in rows:
+ expected=read(H/'production-manifest.json')['map_sha256'] if row['path']==mapfile else row['sha256'];assert sha(R/row['path'])==expected,row['path']
+for row in b['external_files']:assert sha(R/row['path'])==row['sha256'],row['path']
+for name,digest in b['unrelated'].items():assert sha(R/name)==digest,name
+selected=(H/'launcher-selection.json').exists()
+for row in (read(H/'launcher-selection.json')['selectors'] if selected else b['selectors']):assert sha(Path(row['config']))==row['after_sha256' if selected else 'sha256'],row['config']
+exceptions={'.gitattributes','scripts/game/new_island_rock_patch_native.py','docs/goals/GAME-STATE.md','docs/goals/NEW-ISLAND-PROMPT.md',mapfile};counts={}
+for checkpoint in ('aaa85-boulders-checkpoint/checkpoint-head-verified.json','aaa86-source-checkpoint/head-verified.json','aaa87-native-checkpoint/head-verified.json','aaa88-substrate-checkpoint/head-verified.json','aaa89-camp-checkpoint/head-verified.json','aaa90-camp-checkpoint/head-verified.json','aaa91-woodland-checkpoint/head-verified.json'):
+ previous=read(R/'gates/mcp'/checkpoint)
+ for name,digest in previous['files'].items():
+  if name not in exceptions:assert sha(R/name)==digest,name
+ counts[checkpoint]=len(set(previous['files'])-exceptions)
+r=dict(result='INTEGRATED_PRESERVATION_PASS',pins=len(rows),prior_checkpoint_files=counts,external=len(b['external_files']),unrelated=len(b['unrelated']),selectors=2,selected_new_package=selected,map_sha256=sha(R/mapfile),whole_goal_accepted=False);(H/'preservation.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r))

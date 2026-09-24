@@ -1,0 +1,55 @@
+{
+  "result": "NATIVE_FOUNDATION_VERIFIED_TRIANGULAR_DESIGN_REJECTED_FOR_GAME",
+  "source_sha256": "5c2c4dd518b4420b04c19b322a5de4ad671a8b72553c7b6403d3bb9b55e6dba1",
+  "native_source_geometry_exact": true,
+  "selected_flat_normals": [
+    {
+      "result": "EXPORTED_FLAT_NORMALS_NATIVE_PASS",
+      "matched_triangles": 31193,
+      "matched_corners": 93579,
+      "maximum_angle_degrees": 0.33218025649461946,
+      "threshold_degrees": 1.0,
+      "above_half_degree": [],
+      "scope": "Every explicitly corrected source face corner against native LOD0 imported normal; no claim about other faces or final visual quality."
+    },
+    {
+      "result": "EXPORTED_FLAT_NORMALS_NATIVE_PASS",
+      "matched_triangles": 30399,
+      "matched_corners": 91197,
+      "maximum_angle_degrees": 0.35435466410568217,
+      "threshold_degrees": 1.0,
+      "above_half_degree": [],
+      "scope": "Every explicitly corrected source face corner against native LOD0 imported normal; no claim about other faces or final visual quality."
+    }
+  ],
+  "contacts": 48,
+  "maximum_contact_error_cm": 0.0018136641884125403,
+  "routes": 7,
+  "images": [
+    "before-lit-detail.png",
+    "before-lit-wide.png",
+    "after-lit-detail.png",
+    "after-lit-wide.png",
+    "after-lit-join.png",
+    "before-plain-detail.png",
+    "before-plain-wide.png",
+    "after-plain-detail.png",
+    "after-plain-wide.png"
+  ],
+  "retained_in_game": false,
+  "motion_run": false,
+  "cost_run": false,
+  "played_arrival_run": false,
+  "full_AAA_complete": false,
+  "observations": [
+    "Matched lit detail removes small cubic steps but exposes very large triangular planes and a diagonal lattice.",
+    "Matched whole-lagoon view still shows the changed patch as a distinct under-detailed zone. Untouched margins remain conspicuous.",
+    "Close shared-join image shows no obvious open crack at this view. One still does not establish motion or all-angle continuity.",
+    "The plain white material is bright and masks fine tonal differences; it still clearly exposes the triangular layout. It also replaces shoreline masking, so the white lower fringe is not a retained water result.",
+    "All 38 actually used paired control cells have a designed diagonal crease above one degree (median14.995/max43.506degrees). This is geometry, not incorrect imported normals.",
+    "Reference compact photo6 requires geological panels, unequal connected bedding, fractured masses and weathering; the current triangular control layout is only a technical foundation."
+  ],
+  "next_action": "Replace independent vertex jitter/depth noise with deliberately connected polygonal rock panels. Triangulate coplanarly within each intended broad panel, retaining creases only along planned geological boundaries. Inspect a cheap source clay proof before full refinement/export; then add unequal connected bedding and broken joints. Preserve the fixed chart, crease clipping, conditioning, explicit normals, source/native matching and gameplay guards. Do not repeat the rejected shelf-mask tuning.",
+  "native_trial_archived": true,
+  "canonical_restored": true
+}

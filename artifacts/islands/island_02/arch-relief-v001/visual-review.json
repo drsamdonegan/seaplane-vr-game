@@ -1,0 +1,17 @@
+{
+  "result": "REJECT_ARCH_RELIEF01_FOR_PRODUCTION",
+  "actually_inspected": [
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\new-island\\2026-09-22-arch-relief\\aaa113-before-down-1.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\new-island\\2026-09-22-arch-relief\\aaa113-candidate-down-1.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\new-island\\2026-09-22-arch-relief\\aaa113-before-exit-1.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\new-island\\2026-09-22-arch-relief\\aaa113-candidate-exit-1.png"
+  ],
+  "reference": "docs/reference/new-island-compact-arch-2026-09-13/photo-6.jpg",
+  "findings": [
+    "Candidate changes the submerged wall contour and adds local surface relief, but the large straight support edge remains prominent.",
+    "Matched taxi-height view does not show a convincing improvement sufficient to retain added geometry.",
+    "Current EntranceVolume02 equations and texture bindings are preserved except both references to the measured bathymetry. This comparison includes the updated depth atlas."
+  ],
+  "scope": "Four actual matched stationary views with live waves at different phases; not pixel-difference, motion, performance, fresh candidate, package, full played route or stereo acceptance.",
+  "whole_goal_accepted": false
+}

@@ -3,7 +3,8 @@ param(
     [ValidateSet("Development", "Test", "Shipping")][string]$Configuration = "Development",
     [string]$ArchiveDirectory = "",
     [switch]$SkipTests,
-    [switch]$LooseCookEvidence
+    [switch]$LooseCookEvidence,
+    [switch]$NoUba
 )
 
 . (Join-Path $PSScriptRoot "Common.ps1")
@@ -50,5 +51,6 @@ if ($LooseCookEvidence) {
     # changes cook storage only, not runtime rendering or project defaults.
     $CookArguments += "-AdditionalCookerOptions=-SkipZenStore"
 }
+if ($NoUba) { $CookArguments += "-ubtargs=-NoUBA" }
 Invoke-SeaplaneNative -Executable $RunUat -Arguments $CookArguments
 Write-Host "PACKAGE_WIN64_DONE $Configuration $ArchiveDirectory"

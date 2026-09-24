@@ -1,0 +1,217 @@
+{
+  "feature_id": "island_02",
+  "intent": "Connected inclined limestone outcrops with finite bedding on exposed sides and irregular fragmented top contacts",
+  "baseline": "canopy-v019",
+  "baseline_sha256": "2199fd6b603fe178d826dc1ec92ba9fa709888e74d224b8654b42756e81c53ab",
+  "topology_helper": "artifacts/islands/island_02/rim-v012/geometry.py",
+  "topology_helper_sha256": "cff3e8548fd2d4c36609493e5a1690bd05b3540b2062b7cbf4edefdbdd06f89b",
+  "target": "SM_Island02_Sector_07",
+  "subdivision_cuts": 23,
+  "soil_cut_m": 0.35,
+  "cap_slope": [
+    -0.24,
+    -0.055
+  ],
+  "caps": [
+    {
+      "centre": [
+        25,
+        -260.8
+      ],
+      "raise_m": 0.45,
+      "side_slope": 2.7,
+      "outline": [
+        [
+          -5.5,
+          -2.4
+        ],
+        [
+          -2.1,
+          -5.1
+        ],
+        [
+          2.8,
+          -4.0
+        ],
+        [
+          5.4,
+          -0.9
+        ],
+        [
+          4.0,
+          2.2
+        ],
+        [
+          -1.5,
+          2.0
+        ]
+      ]
+    },
+    {
+      "centre": [
+        13.3,
+        -261.9
+      ],
+      "raise_m": 0.45,
+      "side_slope": 2.4,
+      "outline": [
+        [
+          -3.8,
+          -3.0
+        ],
+        [
+          0.7,
+          -4.5
+        ],
+        [
+          4.7,
+          -2.0
+        ],
+        [
+          4.0,
+          0.9
+        ],
+        [
+          1.6,
+          2.6
+        ],
+        [
+          -3.7,
+          1.7
+        ]
+      ]
+    },
+    {
+      "centre": [
+        20.0,
+        -268.3
+      ],
+      "raise_m": 0.15,
+      "side_slope": 2.8,
+      "outline": [
+        [
+          -4.2,
+          -1.8
+        ],
+        [
+          -1.4,
+          -3.1
+        ],
+        [
+          2.8,
+          -2.7
+        ],
+        [
+          3.9,
+          0.7
+        ],
+        [
+          0.1,
+          2.8
+        ],
+        [
+          -3.6,
+          1.5
+        ]
+      ]
+    }
+  ],
+  "views": {
+    "close": {
+      "position": [
+        26,
+        238,
+        67
+      ],
+      "target": [
+        0,
+        266,
+        45
+      ]
+    },
+    "detail": {
+      "position": [
+        51,
+        210,
+        83
+      ],
+      "target": [
+        0,
+        266,
+        44
+      ]
+    },
+    "aerial": {
+      "position": [
+        110,
+        40,
+        150
+      ],
+      "target": [
+        0,
+        160,
+        22
+      ]
+    }
+  },
+  "horizontal_fov_deg": 90,
+  "render": {
+    "lens_mm": 18,
+    "sensor_width_mm": 36,
+    "resolution": [
+      1280,
+      900
+    ]
+  },
+  "grain_source": "artifacts/islands/island_02/hero-wall-v013/relief-crop.npz",
+  "grain_source_sha256": "07e895404c3fcb030ffdb3e93d2f07d9334cfcf248ea0ea2e4970355ce0ecf0a",
+  "grain_gain": 0.23,
+  "edge_chips_m": 0.11,
+  "joint_depths_m": [
+    0.38,
+    0.22
+  ],
+  "joint_widths_m": [
+    0.22,
+    0.16
+  ],
+  "plate_detail_source": "artifacts/islands/island_02/rim-v007/geometry.py",
+  "plate_detail_gain": 0.48,
+  "bed_depth_input_m": [
+    0,
+    0.2,
+    0.62,
+    0.91,
+    1.25,
+    1.53,
+    1.93,
+    2.25,
+    2.64,
+    2.97,
+    3.48,
+    3.76,
+    4.35,
+    4.7,
+    5.5,
+    6.0
+  ],
+  "bed_depth_output_m": [
+    0,
+    0.16,
+    0.8,
+    0.8,
+    1.45,
+    1.45,
+    2.1,
+    2.1,
+    2.95,
+    2.95,
+    3.7,
+    3.7,
+    4.55,
+    4.55,
+    5.5,
+    6.0
+  ],
+  "plate_detail_source_sha256": "5b0cf6f1810243edf24af2e638166a8506003866e81bd30cf2320abb24d98fb8"
+}

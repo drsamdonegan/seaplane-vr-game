@@ -1,0 +1,136 @@
+{
+  "result": "NATIVE_TRIANGLE_LOSS_DIAGNOSED",
+  "source_sha256": "5af91b866e7927c02617f02af43d6e03561b92735968ee31635a139b2808c29f",
+  "native_payload_sha256": "b2569a8bb1dffefbea5c1d9ccde0f83749a2373c01aa0f0719ad68b920eadac1",
+  "source_triangles": 386448,
+  "native_triangles": 386446,
+  "missing_faces": [
+    {
+      "face": 38501,
+      "source_vertices": [
+        176205,
+        176206,
+        40930
+      ],
+      "duplicate_pair": [
+        176205,
+        176206
+      ],
+      "source_positions_m": [
+        [
+          46.900821685791016,
+          -173.65634155273438,
+          17.37801742553711
+        ],
+        [
+          46.90081787109375,
+          -173.65635681152344,
+          17.37801742553711
+        ],
+        [
+          46.90085220336914,
+          -173.6562042236328,
+          17.37810707092285
+        ]
+      ],
+      "native_positions_cm": [
+        [
+          4690.08203125,
+          17365.634765625,
+          1737.8017578125
+        ],
+        [
+          4690.08203125,
+          17365.634765625,
+          1737.8017578125
+        ],
+        [
+          4690.08544921875,
+          17365.62109375,
+          1737.8106689453125
+        ]
+      ]
+    },
+    {
+      "face": 38502,
+      "source_vertices": [
+        41940,
+        176206,
+        176205
+      ],
+      "duplicate_pair": [
+        176206,
+        176205
+      ],
+      "source_positions_m": [
+        [
+          46.87357711791992,
+          -173.77207946777344,
+          17.30194664001465
+        ],
+        [
+          46.90081787109375,
+          -173.65635681152344,
+          17.37801742553711
+        ],
+        [
+          46.900821685791016,
+          -173.65634155273438,
+          17.37801742553711
+        ]
+      ],
+      "native_positions_cm": [
+        [
+          4687.35791015625,
+          17377.20703125,
+          1730.1947021484375
+        ],
+        [
+          4690.08203125,
+          17365.634765625,
+          1737.8017578125
+        ],
+        [
+          4690.08203125,
+          17365.634765625,
+          1737.8017578125
+        ]
+      ]
+    }
+  ],
+  "unexpected_native_triangles": 0,
+  "cause": "Two distinct source points round to the same centimetre float32 position, collapsing their two connecting faces. Unreal removes exactly those zero-area faces.",
+  "proposal": {
+    "applied": false,
+    "vertex": 176206,
+    "coordinate": "Blender X",
+    "before": [
+      46.90081787109375,
+      -173.65635681152344,
+      17.37801742553711
+    ],
+    "after": [
+      46.900814056396484,
+      -173.65635681152344,
+      17.37801742553711
+    ],
+    "float32_nextafter_steps": 1,
+    "displacement_m": 3.814697265625e-06,
+    "affected_faces": [
+      38501,
+      38502,
+      38503,
+      38510,
+      38511,
+      38512
+    ],
+    "all_source_areas_above1e10": true,
+    "all_native_areas_positive": true,
+    "minimum_proposed_source_area_m2": 3.8555710633203183e-10,
+    "minimum_proposed_native_area_cm2": 3.984270685495695e-06,
+    "affected_face_winding_preserved": true,
+    "original_y_z_exact": true,
+    "shared_cap_untouched": true
+  },
+  "next": "Author a fresh successor through Blender MCP with bounded source X conditioning before custom normals. Save/reopen, repeat affected source/export/native checks and actual comparisons. Do not lower triangle or normal gates."
+}

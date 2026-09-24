@@ -1,0 +1,17 @@
+{
+  "result": "ONLY_SAND_SLOPE_BLEND_CODE_CHANGED",
+  "changes": [
+    [
+      "MATERIAL:MaterialExpressionCustom_9",
+      {
+        "description": "Fine sand only on gentle ground",
+        "code": "float2 d=P.xy-float2(234000,312000);float2 local=float2(d.x*0.8+d.y*-0.6,-d.x*-0.6+d.y*0.8)*.01;float beach=1-smoothstep(0.65,1,length((local-float2(0,232))/float2(75,55)));return beach*smoothstep(0.55,0.85,N.z);"
+      },
+      {
+        "description": "Fine sand only on gentle ground",
+        "code": "float2 d=P.xy-float2(234000,312000);float2 local=float2(d.x*0.8+d.y*-0.6,-d.x*-0.6+d.y*0.8)*.01;float beach=1-smoothstep(0.65,1,length((local-float2(0,232))/float2(75,55)));return beach*smoothstep(0.30,0.55,N.z);"
+      }
+    ]
+  ],
+  "scope": "Observed graph settings, outputs, nodes, input routing and reported properties; graph proof does not enumerate all Unreal internal graph semantics."
+}

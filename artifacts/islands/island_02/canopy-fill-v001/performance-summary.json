@@ -1,0 +1,180 @@
+{
+  "result": "CANOPY_FILL_ABAB_SUMMARIZED",
+  "scope": "Mono editor fixed-camera CSV,600frames per phase. ABAB toggles the saved baseline and canopy trial maps. All other groups and appearance settings remain unchanged. Not VR or played acceptance.",
+  "phases": [
+    {
+      "phase": "Baseline",
+      "frames": 600,
+      "csv": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Profiling\\CSV\\aaa64-canopy-fill-perf-1-0.csv",
+      "csv_sha256": "de2732b65fd61043dfada7bbce46eccd74c86980c9c6e7e29beaaa2f86b94261",
+      "metrics": {
+        "GPUTime": {
+          "median": 13.7902,
+          "p95": 15.9375,
+          "maximum": 44.4785
+        },
+        "FrameTime": {
+          "median": 13.806149999999999,
+          "p95": 14.1278,
+          "maximum": 67.8273
+        },
+        "RHI/DrawCalls": {
+          "median": 844.0,
+          "p95": 845.0,
+          "maximum": 845.0
+        },
+        "GPU/Basepass": {
+          "median": 4.8159,
+          "p95": 4.8702,
+          "maximum": 4.9009
+        },
+        "GPU/ShadowDepths": {
+          "median": 2.7167,
+          "p95": 2.7464,
+          "maximum": 2.7607
+        },
+        "GPU/Prepass": {
+          "median": 1.7336,
+          "p95": 1.7551,
+          "maximum": 1.9395
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1621.0195,
+          "p95": 1621.0195,
+          "maximum": 1624.0195
+        }
+      }
+    },
+    {
+      "phase": "CanopyFill01",
+      "frames": 600,
+      "csv": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Profiling\\CSV\\aaa64-canopy-fill-perf-1-1.csv",
+      "csv_sha256": "eb87ee0369f7095b16829bf83758b55059d131a45e62ca7ce42ddce0b3983236",
+      "metrics": {
+        "GPUTime": {
+          "median": 14.66215,
+          "p95": 14.9811,
+          "maximum": 17.2421
+        },
+        "FrameTime": {
+          "median": 14.69285,
+          "p95": 14.9675,
+          "maximum": 18.2779
+        },
+        "RHI/DrawCalls": {
+          "median": 844.0,
+          "p95": 845.0,
+          "maximum": 845.0
+        },
+        "GPU/Basepass": {
+          "median": 5.0954,
+          "p95": 5.1548,
+          "maximum": 5.2224
+        },
+        "GPU/ShadowDepths": {
+          "median": 3.0444,
+          "p95": 3.0709,
+          "maximum": 3.1468
+        },
+        "GPU/Prepass": {
+          "median": 1.9733,
+          "p95": 1.9938,
+          "maximum": 2.0367
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1621.0195,
+          "p95": 1621.0195,
+          "maximum": 1624.3945
+        }
+      }
+    },
+    {
+      "phase": "Baseline",
+      "frames": 600,
+      "csv": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Profiling\\CSV\\aaa64-canopy-fill-perf-1-2.csv",
+      "csv_sha256": "b854d942b86fa560c8ffa0b1270006da3fe00869c0c8e618603255805c684392",
+      "metrics": {
+        "GPUTime": {
+          "median": 13.8066,
+          "p95": 15.9847,
+          "maximum": 17.406
+        },
+        "FrameTime": {
+          "median": 13.82915,
+          "p95": 14.3207,
+          "maximum": 17.492
+        },
+        "RHI/DrawCalls": {
+          "median": 844.0,
+          "p95": 845.0,
+          "maximum": 845.0
+        },
+        "GPU/Basepass": {
+          "median": 4.7913,
+          "p95": 4.8333,
+          "maximum": 4.8548
+        },
+        "GPU/ShadowDepths": {
+          "median": 2.708,
+          "p95": 2.7228,
+          "maximum": 2.7362
+        },
+        "GPU/Prepass": {
+          "median": 1.7264,
+          "p95": 1.7419,
+          "maximum": 1.7541
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1622.082,
+          "p95": 1622.082,
+          "maximum": 1622.082
+        }
+      }
+    },
+    {
+      "phase": "CanopyFill01",
+      "frames": 600,
+      "csv": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Profiling\\CSV\\aaa64-canopy-fill-perf-1-3.csv",
+      "csv_sha256": "693ffe26b4ff8cfc9ab30a556489182af5e4365ca6667839ac2296c63cc101cb",
+      "metrics": {
+        "GPUTime": {
+          "median": 14.70515,
+          "p95": 16.8356,
+          "maximum": 146.7085
+        },
+        "FrameTime": {
+          "median": 14.73025,
+          "p95": 15.181,
+          "maximum": 173.2417
+        },
+        "RHI/DrawCalls": {
+          "median": 844.0,
+          "p95": 845.0,
+          "maximum": 845.0
+        },
+        "GPU/Basepass": {
+          "median": 5.0852,
+          "p95": 5.1323,
+          "maximum": 5.1712
+        },
+        "GPU/ShadowDepths": {
+          "median": 3.0372,
+          "p95": 3.0638,
+          "maximum": 3.245
+        },
+        "GPU/Prepass": {
+          "median": 1.9671,
+          "p95": 1.9845,
+          "maximum": 2.0061
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1621.0195,
+          "p95": 1621.0195,
+          "maximum": 1624.1445
+        }
+      }
+    }
+  ],
+  "full_restoration": true,
+  "stereo_or_packaged_acceptance": false
+}

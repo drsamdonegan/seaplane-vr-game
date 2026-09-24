@@ -1,0 +1,222 @@
+{
+  "result": "RETAINED_DEPTH_GRAPH_CHAIN_REVIEWED",
+  "source": "artifacts\\islands\\island_02\\shallow-colour-v001\\inspection.json",
+  "source_sha256": "6cca40951edd6f5855e5fb92e2aae03b90adee7c43942ecbaed01a479eea8986",
+  "signature": "34d10774b7c45b3090e8181d9fd535cd6680238c007e22a350694a509abb91ce",
+  "nodes": [
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionConstant3Vector_0",
+      "class": "MaterialExpressionConstant3Vector",
+      "properties": {
+        "constant": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "input_pin_names": [],
+      "output_names": [
+        "",
+        "R",
+        "G",
+        "B"
+      ],
+      "input_nodes_in_native_order": [],
+      "input_source_outputs": []
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionDivide_0",
+      "class": "MaterialExpressionDivide",
+      "properties": {
+        "const_a": 1.0,
+        "const_b": 2.0
+      },
+      "input_pin_names": [
+        "A",
+        "B"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionMultiply_5",
+        "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionScalarParameter_6"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionMultiply_5",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionScalarParameter_6",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionLinearInterpolate_1",
+      "class": "MaterialExpressionLinearInterpolate",
+      "properties": {
+        "const_a": 0.0,
+        "const_b": 1.0,
+        "const_alpha": 0.5
+      },
+      "input_pin_names": [
+        "A",
+        "B",
+        "Alpha"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionConstant3Vector_0",
+        "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionVectorParameter_1",
+        "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionSaturate_0"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionConstant3Vector_0",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionVectorParameter_1",
+          "output": "RGB",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionSaturate_0",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionLinearInterpolate_2",
+      "class": "MaterialExpressionLinearInterpolate",
+      "properties": {
+        "const_a": 0.0,
+        "const_b": 1.0,
+        "const_alpha": 0.5
+      },
+      "input_pin_names": [
+        "A",
+        "B",
+        "Alpha"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionMultiply_6",
+        "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionVectorParameter_2",
+        "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionPower_1"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionMultiply_6",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionVectorParameter_2",
+          "output": "RGB",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionPower_1",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionMultiply_6",
+      "class": "MaterialExpressionMultiply",
+      "properties": {
+        "const_a": 0.0,
+        "const_b": 1.0
+      },
+      "input_pin_names": [
+        "A",
+        "B"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionMultiply_4",
+        "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionLinearInterpolate_1"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionMultiply_4",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionLinearInterpolate_1",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionPower_1",
+      "class": "MaterialExpressionPower",
+      "properties": {
+        "const_exponent": 2.0
+      },
+      "input_pin_names": [
+        "Base",
+        "Exp"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionSaturate_1",
+        "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionScalarParameter_9"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionSaturate_1",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionScalarParameter_9",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionSaturate_0",
+      "class": "MaterialExpressionSaturate",
+      "properties": {},
+      "input_pin_names": [
+        "None"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionDivide_0"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/M_MineralBeachScanned02.M_MineralBeachScanned02:MaterialExpressionDivide_0",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    }
+  ],
+  "equation": "Absorption tint lerps white to SandAbsorbColor using saturate(depth/160cm), then multiplies the textured bed colour. Deep colour blending uses saturate(depth/850cm)^1.3.",
+  "scope": "Retained source graph inspection linked to the delivered material; current effective scalars were freshly read in depth-inspection.json. The absorption tint does not directly replace the bed texture: it multiplies it. Do not claim texture erasure as the diagnosed cause."
+}

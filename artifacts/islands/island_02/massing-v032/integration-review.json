@@ -1,0 +1,41 @@
+{
+  "decision": "RETAIN_QUALIFIED_SHORE_TRANSITION",
+  "images": {
+    "flank": {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-retention-flank-1\\shore_flank.png",
+      "sha256": "b5ed52149fd3395f932024943a6ea38d725273537954542af1b6d815c1fa3c18",
+      "bytes": 1804053,
+      "viewed": true
+    },
+    "beach": {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-retention-beach-1\\beach_to_water.png",
+      "sha256": "641bb4df3466a61c854171fa5975ae286680a16a1b46b96ece207d04bd1696b0",
+      "bytes": 1622337,
+      "viewed": true
+    },
+    "aerial": {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-retention-aerial-1\\whole_island.png",
+      "sha256": "1c03839a3d060ea6b7d190da8ff824d0c35ec190e831dccbbe52969fd8eb9bfc",
+      "bytes": 1696716,
+      "viewed": true
+    },
+    "home": {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-retention-home-1\\home_water.png",
+      "sha256": "244ec722aa525517867849bc1f9cc798c73159cce3f0257eb4aceba05d73b861",
+      "bytes": 2300220,
+      "viewed": true
+    }
+  },
+  "findings": [
+    "Flank preserves the reviewed removal of the submerged pale strip and connected cliff foot. Broad smooth panels and remaining pale banks still need art work.",
+    "Beach view retains barrel jetty and open arch with coherent local shallow colour.",
+    "Aerial retains the compact enclosed island and all replacement plants. Repeated beds and smooth rim banks remain conspicuous.",
+    "Home shore, red seaplane and water appear intact; full numeric home protection also passed."
+  ],
+  "qualification": "Complete world observation equals previous qualified preview after only canonical mesh paths/tags are normalized. Actual render geometry has the separately pinned finite tangent delta.",
+  "native_shading_delta": "Sector04 rock section: only tangent X at one underwater vertex differs by one packed step at eight corners. Positions/normals/UV0/winding/other tangent components exact. No source tolerance change.",
+  "new_cost_run": false,
+  "prior_cost": "artifacts/islands/island_02/shore-transition-v001/cost-analysis.json",
+  "full_AAA_complete": false,
+  "current_package": false
+}

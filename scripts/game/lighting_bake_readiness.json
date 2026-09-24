@@ -1,16 +1,16 @@
 {
-  "stage": "BEACH_FOUR_LOD_NATIVE_PILOT_VERIFIED_REMAINING_PREPARATION",
+  "stage": "C_L1_PARKED_FALLBACK_SAVED",
   "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
-  "inspection": "gates/mcp/lighting-readiness-1/result.json",
+  "inspection": "gates/mcp/pier-distance-fresh-audit-1/result.json",
   "affected_components": "gates/lighting-readiness/affected.json",
-  "unbuilt_lights": 1,
-  "unbuilt_primitives": 92,
-  "affected_unique_meshes": 41,
-  "effective_lightmap_resolution_all_affected": 4,
-  "affected_single_uv_meshes": 10,
+  "unbuilt_lights": 0,
+  "unbuilt_primitives": 0,
+  "affected_unique_meshes": 166,
+  "effective_lightmap_resolution_all_affected": null,
+  "affected_single_uv_meshes": 0,
   "minimum_cliff_texels_per_metre": 4,
   "original_bake_cycle_cap": 3,
-  "bake_attempted_in_this_inspection": false,
+  "bake_attempted_in_this_inspection": true,
   "bake_history_reconciliation_required": false,
   "preconditions": [
     "Measure current sector surface areas, assigned lightmap UV coverage, overlap and padding; select density from the existing plan requirement.",
@@ -36,14 +36,14 @@
   ],
   "density_report": "gates/lightmap-preflight/density.json",
   "historical_attempts_identified": 2,
-  "bake_attempts_remaining_conservatively": 1,
+  "bake_attempts_remaining_conservatively": 0,
   "historical_evidence": [
     "tools/unreal_art/out/do_bake.json",
     "tools/unreal_art/out/bake2.json",
     "docs/ART_MATCH_GOAL.md"
   ],
-  "history_note": "Two retired L_Island attempts are counted conservatively against the original cap3. Their booleans do not prove a usable bake; the second script ignores the build method return and reports savedFalse. No current-map bake has been attempted.",
-  "uv_repair_priority": "Prepare remaining lightmap-invalid pier/shore/cliff meshes and importance/VLM coverage, starting with wrapping/collapsed pier layouts. Beach four-LOD pilot saved and fresh-verified but unbound; production allocations/exceptions and cliff memory strategy still unresolved. Preserve geometry/routes, cliff density gate and all caps. No bake until prerequisites pass.",
+  "history_note": "Two retired L_Island attempts plus the current-map attempt exhaust cap3. Current attempt manually aborted for sustained host resource pressure, native exit1; no native OOM or completed bake was observed. No fourth attempt.",
+  "uv_repair_priority": "Preparation is retained. C-L1 is exhausted; the documented movable sun/sky fallback is saved and fresh verified. Continue visible art and current runtime review; no further bake.",
   "cliff_pilot": {
     "source": "artifacts/environment/cliff-lightmap-lods-v2/CliffLightmapLODs.blend",
     "lod0_export": "artifacts/environment/cliff-lightmap-uv-v4/export-v2/SM_NAV_InteriorCliff_02_A.fbx",
@@ -104,7 +104,7 @@
     ],
     "allocation_or_VR_memory_accepted": false
   },
-  "current_baseline": "gates/mcp/beach-lm-fresh-close-1/result.json",
+  "current_baseline": "gates/mcp/lighting-coverage-save-1/result.json",
   "allocation_review": "docs/audits/2026-09-09-beach-lightmap-source/README.md",
   "beach_source": {
     "path": "artifacts\\environment\\beach-lightmap-uv-v1",
@@ -115,5 +115,47 @@
     "native_asset": "/Game/SeaplaneVR/Environment/LightmapPilot_V1/SM_NAV_Beach",
     "native_integration": "gates/beach-lightmap-native/integration.json",
     "fresh_verification": "gates/beach-lightmap-native/fresh-verification.json"
+  },
+  "pier_native": {
+    "production_bound": true,
+    "directory": "/Game/SeaplaneVR/Environment/PierLightmap_V1",
+    "base_resolutions": [
+      256,
+      128,
+      512,
+      512
+    ],
+    "audit": "docs/audits/2026-09-09-pier-lightmap/README.md"
+  },
+  "scene_policy": {
+    "movable_coastal_trees": 15,
+    "movable_water": true,
+    "native": "gates/mcp/lighting-policy-save-1/result.json",
+    "coverage": "gates/mcp/lighting-coverage-save-1/result.json",
+    "importance_volumes": 1,
+    "density_volumes": 4,
+    "baked_coverage_verified": false,
+    "physical_VR_or_performance_accepted": false,
+    "deep_ocean_native": "gates/mcp/deep-ocean-policy-save-1/result.json"
+  },
+  "current_prebake_report": "gates/lightmap-allocation/final-prebake-readiness.json",
+  "current_saved_baseline": "gates/mcp/pier-distance-fresh-audit-1",
+  "current_bake": {
+    "pid": 12484,
+    "status": "MANUALLY_ABORTED_RESOURCE_PRESSURE",
+    "conservative_cycle": 3,
+    "run": "gates/lighting-bake/cl1-current-map-1",
+    "outcome": "gates/lighting-bake/cl1-current-map-1/outcome.json"
+  },
+  "fallback": {
+    "status": "SAVED_FRESH_VERIFIED_INTERIM",
+    "native": "gates/mcp/bake-fallback-fresh-audit-1/result.json",
+    "sun_and_sky_mobility": "Movable",
+    "effective_shadow_distance_cm": 120000,
+    "existing_material_and_cavity_data_preserved": true,
+    "baked_indirect_present": false,
+    "unbuilt_lights": 0,
+    "unbuilt_primitives": 0,
+    "AAA_accepted": false
   }
 }

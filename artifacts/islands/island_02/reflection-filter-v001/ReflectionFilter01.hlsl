@@ -1,0 +1,25 @@
+[branch] if(M<=0) return E;
+float3 V=normalize(Eye-P),n=normalize(N),R=reflect(-V,n);
+float3 centre=float3(243669.6,324892.8,100);
+float3 d=P-centre;
+float3 localP=float3(.8*d.x-.6*d.y,.6*d.x+.8*d.y,d.z);
+float3 localR=float3(.8*R.x-.6*R.y,.6*R.x+.8*R.y,R.z);
+float3 radii=float3(7500,9500,8000);
+float3 q=localP/radii,v=localR/radii;
+float a=dot(v,v),b=dot(q,v),c=dot(q,q)-1;
+float t=(-b+sqrt(max(b*b-a*c,0)))/max(a,1e-10);
+float3 hit=localP+localR*max(t,0);
+float3 direction=normalize(float3(.8*hit.x+.6*hit.y,-.6*hit.x+.8*hit.y,hit.z));
+direction=normalize(lerp(R,direction,1-smoothstep(.95,1.25,length(q.xy))));
+float rough=clamp(Rough,0,1),NoV=saturate(dot(n,V));
+float4 fit=rough*float4(-1,-.0275,-.572,.022)+float4(1,.0425,1.04,-.04);
+float a004=min(fit.x*fit.x,exp2(-9.28*NoV))*fit.x+fit.y;
+float2 AB=float2(-1.04,1.04)*a004+fit.zw;
+float f0=S*.08;
+float brdf=max(f0*AB.x+saturate(50*f0)*AB.y,0);
+// Filter only the local lagoon cubemap by its actual screen footprint.
+uint width,height,levels;Cube.GetDimensions(0,width,height,levels);
+float footprint=.5*float(width)*max(length(ddx(direction)),length(ddy(direction)));
+float sampleMip=clamp(max(rough*7,log2(max(footprint,1.0))),0,float(levels-1));
+float3 reflected=TextureCubeSampleLevel(Cube,CubeSampler,direction,sampleMip).rgb;
+return E+reflected*brdf*M;

@@ -1,0 +1,239 @@
+{
+  "result": "SOURCE_CANDIDATE",
+  "sources": {
+    "artifacts/environment/continuation/cliff-mass-v49/CliffMass.blend": "ab1a6341b6902f4445abb5567d0d5b67ce448a4a6bfb607559fc13418680e0f7",
+    "artifacts/environment/cliff-mass-v38/CliffMass.blend": "8350f3d5959a2ae00d7ab3c230f3544e358fb0833f0eecb8fab8d3e5f61e49c1",
+    "artifacts/environment/lagoon-reshape-v1/LagoonReshape.blend": "ce5d3d8bb1fade00d722bfd34b61cc5261be2aaea8084495796ee2fdf3f0423a",
+    "artifacts/environment/cliff-mass-v35/CliffMass.blend": "5301e538f469641d53cb1130f0a2a83264fec3b1356f84198114df31a4c53f94"
+  },
+  "meshes": [
+    {
+      "previous": "SM_CliffMass_EntranceUpper_SupportPrevious",
+      "candidate": "SM_CliffMass_EntranceUpper_Support",
+      "vertices": 141169,
+      "triangles": 280571,
+      "uv_channels": 2,
+      "changed_vertices": 46407,
+      "max_displacement_m": 12.024332233818768,
+      "minimum_sampled_y_derivative": 0.03496513299410253,
+      "preserved_ceiling_m": 55,
+      "preserved_floor_m": -12,
+      "positions_outside_height_band_preserved": true
+    },
+    {
+      "previous": "SM_CliffMass_OuterFront_R_SupportPrevious",
+      "candidate": "SM_CliffMass_OuterFront_R_Support",
+      "vertices": 394829,
+      "triangles": 787471,
+      "uv_channels": 2,
+      "changed_vertices": 193700,
+      "max_displacement_m": 12.024332486583432,
+      "minimum_sampled_y_derivative": 0.034965129114539195,
+      "preserved_ceiling_m": 55,
+      "preserved_floor_m": -12,
+      "positions_outside_height_band_preserved": true
+    },
+    {
+      "previous": "SM_NAV_Plateau_R_SupportPrevious",
+      "candidate": "SM_NAV_Plateau_R_Support",
+      "vertices": 113324,
+      "triangles": 225052,
+      "uv_channels": 2,
+      "changed_vertices": 53985,
+      "max_displacement_m": 12.024332425381772,
+      "minimum_sampled_y_derivative": 0.03496512969434207,
+      "preserved_ceiling_m": 55,
+      "preserved_floor_m": -12,
+      "positions_outside_height_band_preserved": true
+    },
+    {
+      "previous": "SM_CliffMass_Cave_R_SupportPrevious",
+      "candidate": "SM_CliffMass_Cave_R_Support",
+      "vertices": 320568,
+      "triangles": 639441,
+      "uv_channels": 2,
+      "changed_vertices": 32961,
+      "max_displacement_m": 12.024321173508724,
+      "minimum_sampled_y_derivative": 0.034965830192845715,
+      "preserved_ceiling_m": 55,
+      "preserved_floor_m": -12,
+      "positions_outside_height_band_preserved": true
+    }
+  ],
+  "scope": "Refine rejected51 with the same continuous column deformation through the cliff foot, including accepted Cave_R35. Underwater fade-12m to0m; upper fade45m to55m. Inland return narrows from20-60m to12-32m behind the measured front contour. Four separate terrain meshes and affected visible tree-ground heights must migrate together; source silhouette and shared-boundary repair/review required.",
+  "scan_missing_filled": 1690,
+  "normal_repair_source": "artifacts\\environment\\continuation\\cliff-mass-v52",
+  "normal_repair_source_sha256": "dfe68afb8947bb1c6d06bdeb35c9e3c41769f5298ef90563213b3d426333b3f8",
+  "normal_repairs": [
+    {
+      "mesh": "SM_NAV_Plateau_R_Support",
+      "bad_corners": 11,
+      "vertices": [
+        26442
+      ],
+      "sharp_edges": [
+        52280,
+        73055,
+        101367,
+        149186,
+        154668,
+        154669,
+        259682,
+        259688,
+        259691,
+        285407,
+        333620
+      ],
+      "geometry_unchanged": true,
+      "uvs_unchanged": true
+    }
+  ],
+  "seam_source": "artifacts\\environment\\continuation\\cliff-mass-v53",
+  "seam_source_sha256": "11867c9a2ea404f52e16d6b48d6b8af3f6b7a208220e15f70525f45edfee0a66",
+  "seam_repairs": [
+    {
+      "vertex": 150588,
+      "before_gap_m": 0.0343172587454319,
+      "after_gap_m": 8.14819668448763e-06,
+      "delta_y_m": 0.0585479736328125
+    },
+    {
+      "vertex": 151042,
+      "before_gap_m": 0.010600126348435879,
+      "after_gap_m": 0.0,
+      "delta_y_m": 0.01153564453125
+    },
+    {
+      "vertex": 152394,
+      "before_gap_m": 0.013264871202409267,
+      "after_gap_m": 8.067571798164863e-06,
+      "delta_y_m": -0.0156707763671875
+    },
+    {
+      "vertex": 152833,
+      "before_gap_m": 0.004306089133024216,
+      "after_gap_m": 0.0,
+      "delta_y_m": 0.0043182373046875
+    },
+    {
+      "vertex": 157396,
+      "before_gap_m": 0.0016808222280815244,
+      "after_gap_m": 7.152557373046875e-06,
+      "delta_y_m": -0.0020599365234375
+    },
+    {
+      "vertex": 157821,
+      "before_gap_m": 0.0046151732094585896,
+      "after_gap_m": 3.104938514297828e-05,
+      "delta_y_m": 0.0047149658203125
+    },
+    {
+      "vertex": 159128,
+      "before_gap_m": 0.009948219172656536,
+      "after_gap_m": 0.0,
+      "delta_y_m": 0.017791748046875
+    },
+    {
+      "vertex": 159569,
+      "before_gap_m": 0.018443558365106583,
+      "after_gap_m": 0.0,
+      "delta_y_m": 0.0186767578125
+    },
+    {
+      "vertex": 218484,
+      "before_gap_m": 0.008261979557573795,
+      "after_gap_m": 3.5762786865234375e-07,
+      "delta_y_m": -0.014925954920727236
+    },
+    {
+      "vertex": 218525,
+      "before_gap_m": 0.0030121144372969866,
+      "after_gap_m": 0.0,
+      "delta_y_m": 0.02682536696107718
+    },
+    {
+      "vertex": 218591,
+      "before_gap_m": 0.014434339478611946,
+      "after_gap_m": 1.1920928955078125e-06,
+      "delta_y_m": -0.033310872478637066
+    },
+    {
+      "vertex": 218618,
+      "before_gap_m": 0.0031024927739053965,
+      "after_gap_m": 0.0,
+      "delta_y_m": 0.024598648126300304
+    },
+    {
+      "vertex": 218863,
+      "before_gap_m": 0.011168209835886955,
+      "after_gap_m": 2.384185791015625e-07,
+      "delta_y_m": -0.02298145775955618
+    },
+    {
+      "vertex": 218893,
+      "before_gap_m": 0.00017834491154644638,
+      "after_gap_m": 0.0,
+      "delta_y_m": 0.0015577360736642731
+    },
+    {
+      "vertex": 218967,
+      "before_gap_m": 0.00043339599505998194,
+      "after_gap_m": 1.430511474609375e-06,
+      "delta_y_m": 0.004379733868404401
+    },
+    {
+      "vertex": 218990,
+      "before_gap_m": 0.0019419677555561066,
+      "after_gap_m": 7.864199687901419e-06,
+      "delta_y_m": 0.011978706749005141
+    },
+    {
+      "vertex": 219840,
+      "before_gap_m": 0.011935249902307987,
+      "after_gap_m": 7.76234628574457e-06,
+      "delta_y_m": -0.02354197313837858
+    },
+    {
+      "vertex": 219881,
+      "before_gap_m": 0.000407457904657349,
+      "after_gap_m": 1.430511474609375e-06,
+      "delta_y_m": 0.00388893554037395
+    },
+    {
+      "vertex": 219947,
+      "before_gap_m": 0.005039008799940348,
+      "after_gap_m": 2.384185791015625e-07,
+      "delta_y_m": -0.012634225099134255
+    },
+    {
+      "vertex": 219974,
+      "before_gap_m": 0.0012551354011520743,
+      "after_gap_m": 2.1457672119140625e-06,
+      "delta_y_m": 0.008650856604390356
+    },
+    {
+      "vertex": 220219,
+      "before_gap_m": 0.00455336133018136,
+      "after_gap_m": 2.384185791015625e-07,
+      "delta_y_m": 0.046845927224353545
+    },
+    {
+      "vertex": 220249,
+      "before_gap_m": 0.0029567971359938383,
+      "after_gap_m": 1.6689300537109375e-06,
+      "delta_y_m": -0.007310624103297414
+    },
+    {
+      "vertex": 220323,
+      "before_gap_m": 0.0020775783341377974,
+      "after_gap_m": 2.384185791015625e-07,
+      "delta_y_m": -0.004760838839615644
+    },
+    {
+      "vertex": 220346,
+      "before_gap_m": 0.0030867536552250385,
+      "after_gap_m": 7.76234628574457e-06,
+      "delta_y_m": 0.01640346647957358
+    }
+  ]
+}

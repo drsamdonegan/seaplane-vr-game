@@ -1,0 +1,37 @@
+{
+  "result": "CURRENT_DEPTH_PARAMETERS_INSPECTED",
+  "mode": "INSPECT_DEPTH",
+  "pid": 8828,
+  "whole_goal_accepted": false,
+  "rows": [
+    {
+      "slot": 1,
+      "material": "/Game/SeaplaneVR/Islands/Island02/ShallowColour_V1Trial/MI_Absorption01Beach.MI_Absorption01Beach",
+      "values": {
+        "SandAbsorbDepth": 160.0,
+        "SandDeepDepth": 850.0,
+        "SandDeepCurve": 1.2999999523162842
+      }
+    },
+    {
+      "slot": 3,
+      "material": "/Game/SeaplaneVR/Islands/Island02/ShallowColour_V1Trial/MI_Absorption01Beach.MI_Absorption01Beach",
+      "values": {
+        "SandAbsorbDepth": 160.0,
+        "SandDeepDepth": 850.0,
+        "SandDeepCurve": 1.2999999523162842
+      }
+    },
+    {
+      "slot": 4,
+      "material": "/Game/SeaplaneVR/Islands/Island02/ShallowColour_V1Trial/MI_Absorption01Volume.MI_Absorption01Volume",
+      "values": {
+        "SandAbsorbDepth": 160.0,
+        "SandDeepDepth": 850.0,
+        "SandDeepCurve": 1.2999999523162842
+      }
+    }
+  ],
+  "api": "x.create_dynamic_material_instance(element_index, source_material=None, optional_name=\"None\") -> MaterialInstanceDynamic\r\nCreates a Dynamic Material Instance for the specified element index, optionally from the supplied material.\r\n\r\nArgs:\r\n    element_index (int32): The index of the skin to replace the material for.  If invalid, the material is unchanged and NULL is returned.\r\n    source_material (MaterialInterface): \r\n    optional_name (Name): \r\n\r\nReturns:\r\n    MaterialInstanceDynamic:",
+  "dynamic_api": "x.set_scalar_parameter_value(parameter_name, value) -> None\r\nSet a MID scalar (float) parameter value\r\n\r\nArgs:\r\n    parameter_name (Name): \r\n    value (float):"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "packaged_build": "D:\\SeaplaneVR-Builds\\new-island-reef-shelf-1\\archive\\Windows",
+  "renderer": "D:\\SeaplaneVR-Builds\\new-island-reef-shelf-1\\archive\\Windows\\SeaplaneVR\\Binaries\\Win64\\SeaplaneVR.exe",
+  "pixel_density": 0.7,
+  "stereo_pixel_fraction": 0.48999999999999994,
+  "msaa_samples": 4,
+  "log": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\tools\\psvr2\\.local\\aaa26-dryrun\\game.log",
+  "user_directory": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\tools\\psvr2\\.local\\aaa26-dryrun\\User",
+  "busy_processes": [],
+  "performance_acceptance_eligible": false,
+  "note": "A launch profile is not a measured performance pass. Verify active headset and full route separately.",
+  "engine_ini": "[SystemSettings]\r\n; UE 5.8 uses this setting; the removed vr.PixelDensity cvar silently does nothing.\r\n; Scale both eye dimensions; 70 renders about 49% of the original pixels.\r\nxr.SecondaryScreenPercentage.HMDRenderTarget=70.0\r\n; Preserve geometry, lighting, materials and MSAA unless explicitly changed.\r\nr.MSAACount=4",
+  "input_ini": "[/Script/EnhancedInput.EnhancedInputDeveloperSettings]\r\n; This packaged player checks raw XR key release. Keep the engine raw-key path.\r\nbEnableDefaultMappingContexts=False"
+}

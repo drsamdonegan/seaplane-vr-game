@@ -1,0 +1,51 @@
+{
+  "decision": "retain_working_revision",
+  "candidate": "CrestWaves",
+  "rationale": "Compared same-camera bowl, arch and shelf stills and samples3/21/40 from original41/candidate42 native moving frames. Candidate breaks long straight reflection strokes into curved crossing crests; modest water-surface improvement, not a distant arch-band fix.",
+  "scope": "Only local Custom14 wavelet code and one sea material binding. Accepted cliffs, canopy, beach, physics and all source geometry unchanged.",
+  "rejected": [
+    "Reflection and NoManual are diagnostic controls only",
+    "Filtered: softer highlights; arch strip remains",
+    "ColumnNormals02: arch strip remains",
+    "ColumnOptics: changes colour but does not fix strip",
+    "StableOptics and StableNoManual: boundary remains, avoid broad optical change",
+    "WaterContrast: insufficient visual benefit",
+    "WaveDetail: smaller two-packet change, superseded by CrestWaves"
+  ],
+  "home": "Original-home-1 under-streamed, excluded. Settled original-home-2 and crestwaves-home-1 inspected; no visible aircraft/tree shading regression. Water phases differ.",
+  "performance": "4x600 mono editor frames; GPU medians11.7404/11.6843/11.68005/11.70995ms. No consistent large total cost increase observed. Phase3 named GPU subpass counters include zeros; do not use those medians as timing evidence. Not90Hz/stereo acceptance.",
+  "unresolved": [
+    "Distant smooth arch reflection/optical boundary",
+    "Static approximate parallax reflection does not include moving actors",
+    "Canopy card noise and integrated close beach/camp review"
+  ],
+  "whole_goal_accepted": false,
+  "viewed": [
+    "aaa27-filter-before-water-1/water_detail.png",
+    "aaa27-filter-reflection-water-1/water_detail.png",
+    "aaa27-filter-nomanual-water-1/water_detail.png",
+    "aaa27-filter-filtered-water-1/water_detail.png",
+    "aaa27-filter-columnnormals-water-2/water_detail.png",
+    "aaa27-filter-columnoptics-water-1/water_detail.png",
+    "aaa27-filter-stableoptics-water-1/water_detail.png",
+    "aaa27-filter-stablenomanual-water-1/water_detail.png",
+    "aaa27-filter-stableoptics-bowl-1/bowl_waterline.png",
+    "aaa27-filter-stableoptics-shelf-1/shelf_detail.png",
+    "aaa27-filter-watercontrast-bowl-1/bowl_waterline.png",
+    "aaa27-filter-original-bowl-2/bowl_waterline.png",
+    "aaa27-filter-wavedetail-bowl-1/bowl_waterline.png",
+    "aaa27-filter-crestwaves-bowl-1/bowl_waterline.png",
+    "aaa27-filter-crestwaves-shelf-1/shelf_detail.png",
+    "aaa27-filter-crestwaves-water-1/water_detail.png",
+    "aaa27-filter-original-home-1/home_water.png",
+    "aaa27-filter-original-home-2/home_water.png",
+    "aaa27-filter-crestwaves-home-1/home_water.png",
+    "aaa27-filter-crestwaves-motion-1/native-003.png",
+    "aaa27-filter-crestwaves-motion-1/native-021.png",
+    "aaa27-filter-crestwaves-motion-1/native-040.png",
+    "aaa27-filter-original-motion-1/native-003.png",
+    "aaa27-filter-original-motion-1/native-021.png",
+    "aaa27-filter-original-motion-1/native-040.png"
+  ],
+  "diagnostic_limit": "NoManual removes Custom27 manual cube only. Lit fallback specular remains. The rectangle cannot be attributed exclusively to optical depth from that control."
+}

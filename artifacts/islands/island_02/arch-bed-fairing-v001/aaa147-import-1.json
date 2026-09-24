@@ -1,0 +1,7 @@
+{
+  "result": "FAIL",
+  "mode": "IMPORT",
+  "pid": 25008,
+  "whole_goal_accepted": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\arch-bed-fairing-v001\\native-pilot.py\", line 36, in main\n    elif mode=='IMPORT':r.update(runpy.run_path(str(H/'native-import.py'))['run'](N,s,H))\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\arch-bed-fairing-v001\\native-import.py\", line 19, in run\n    mesh=U.load_asset(DEST+'/'+e['mesh']);assert isinstance(mesh,U.StaticMesh)\n                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

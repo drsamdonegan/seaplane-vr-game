@@ -1,0 +1,24 @@
+{
+  "result": "FRESH_EXTERIOR04_EDITOR_REVIEWED",
+  "decision": "retain_working_revision",
+  "candidate": "Exterior04Live",
+  "native_revision": 4,
+  "new_art_candidates_this_stage": 0,
+  "viewed_pairs": ["home", "arch", "aerial", "oblique", "exit"],
+  "invalid_first_capture": "aaa58-freshpairs-exterior04live-home/home_water.png: water shader not ready, excluded from comparison; warmed repeat restores normal water",
+  "home_repeats": ["aaa58-home04-warm-1/home_water.png", "aaa58-home-original-warm-2/home_water.png"],
+  "motion": [
+    {"run": "aaa58-04-orbit-1", "frames": 89, "viewed": [8,28,48,68,84]},
+    {"run": "aaa58-04-approach-1", "frames": 61, "viewed": [16,29,40,55]}
+  ],
+  "findings": [
+    "Entrance cliff reflection replaces pale engine-sky strip in frontal approach; original waves and material graph retained.",
+    "Warmed home views match in water appearance. First original home frame also had unsettled texture mips; warm repeats are authoritative.",
+    "Inspected aerial/oblique/orbit samples do not introduce the rejected old cubemap sky ghost. Existing side-coast pale shelf and rectangular turquoise shelf boundaries remain in both versions.",
+    "Approach samples cross the proxy boundary without the prior Exterior03 cutoff.",
+    "NI-V57-EXIT-01: rectangular interior sky reflection remains; the candidate adds a dark wedge outside the opening. This is a limitation, not final water acceptance.",
+    "NI-V56-CANOPY-01 dotted foliage edges and pale slopes remain. NI-V56-BED-01 connected seabed work remains."
+  ],
+  "performance": "600-frame ABAB entrance GPU medians 14.4766/14.39205/14.3964/14.5249 ms; 830 median draws each. Translucency 0.2336/0.2457/0.2335/0.2468 ms. GPUMem 1009.1641 MB each with both materials already loaded: not an incremental residency measurement or VR/90Hz pass.",
+  "whole_goal_accepted": false
+}

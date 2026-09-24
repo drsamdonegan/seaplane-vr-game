@@ -1,0 +1,29 @@
+{
+  "result": "V28_BATHYMETRY_EXACT_ON_V29",
+  "arrays": [
+    {
+      "array": "depth_cm",
+      "exact": true,
+      "differing_values": 0,
+      "max_difference": 0.0
+    },
+    {
+      "array": "filtered_depth_cm",
+      "exact": true,
+      "differing_values": 0,
+      "max_difference": 0.0
+    },
+    {
+      "array": "coverage",
+      "exact": true,
+      "differing_values": 0,
+      "max_difference": 0.0
+    }
+  ],
+  "source_sha256": "883d7db87e27571f05c0b4b3c22f6af692327e8126b4fdcb89ee0730352b4de6",
+  "previous_image_sha256": "a74a4bfe0c77efdde661b9ebb11a25c03324b998bc8d722220ca45e025a7886f",
+  "candidate_image_sha256": "a74a4bfe0c77efdde661b9ebb11a25c03324b998bc8d722220ca45e025a7886f",
+  "previous_manifest_sha256": "614fcf30b487e289898c290ac18c45c7f62c521b92f7e48ac66f8148c6b3f1e1",
+  "candidate_manifest_sha256": "60e5e2c8bcf63922fde942c32072332b59df3636b7897a8530dd58007061c149",
+  "reason": "Complete unchanged 1024px optical raster process proves exact depth, filtered depth, coverage and encoded PNG. Only the upper07 shoulder changed. No water assets changed."
+}

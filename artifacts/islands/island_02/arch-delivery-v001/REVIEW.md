@@ -1,0 +1,15 @@
+# AAA170: deliver the continuous arch-foot terrain
+
+The tested H168 terrain and H169 specialized wet material are now saved in the canonical island map. Production map7566bdb0 and its complete625-actor observation reopened exactly. Independent world-difference.json identifies only three changed component fields: terrain mesh, effective materials and override materials. The first five production material bindings stay intact; wet slots5/6 are appended. BuiltData148e438f is unchanged; rollback preserves map1a1251f9.
+
+The authoritative geometry source is H168 DriftwoodCove_ArchContinuity01.blend9d67657d, FBXf0270d68 and native mesh997982fc. The three verified LODs and collision remain unchanged; H169 graph71e2f717 provides the optimized continuous blend.30selected/default dependency packages are recorded. The prior ShoreGrade source remains intact as history. H168 source/export/render fidelity,64affected rays and648staticarchsweeps, plus H169 matched/moving review and ABAB savings remain the focused qualification evidence. No new mesh/material variation was introduced during delivery.
+
+Native20628 verified assets and explicit texture fields before saving. Fresh15856 reopened the complete new world and checked mesh import metadata/LODs, shader graph, both instance parameter sets and explicit texture bindings against H168. The four settled native frame20 captures passed position/rotation/FOV checks; the final2038x788 original was opened and retains the smooth submerged join and cliff lighting. Both editors closed normally.
+
+The native package build completed with exit0 and0 cook errors. Five warnings were retained: unavailable HMD usage in this flat build, the MCP license notice and three slow-cache reads. All direct world/selected graph dependencies were found in the cook and IoStore response. The complete source, cook, staging and archive inventory passed again after runtime review.
+
+The packaged process exited normally. All four original1600x900 views (frame20, inside, down, home_water) were opened; exact findings are in runtime-visual-review.json. All2400 CSV rows and camera poses were checked. GPU medians: frame20 11.16 ms; inside 9.53 ms; down 13.54 ms; home_water 12.64 ms. These stationary monoD3D11 samples do not establish headset or90Hz performance. Normal player/aircraft/gangway startup and rival initialization passed; no new combat or played-flight claim.
+
+Both launchers now select D:\SeaplaneVR-Builds\new-island-arch-continuity-1\archive\Windows. Previous archive51 payload files, historical source, all prior/current assets,19 unrelated files and31 external files were preserved. All79 raw evidence files were archived and individually rehashed. See preservation.json, launcher-selection.json and native-evidence-manifest.json.
+
+Remaining work: separate water-reflection boundary and beach appearance, user visual review, played arrival/taxi/berthing/escape and stereo performance. The broad NI-AAA goal remains active. All native owners are closed; no task is running in the background.

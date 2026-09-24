@@ -1,0 +1,76 @@
+{
+  "feature_id": "island_02",
+  "inspection_run": "aaa05-bough6-inspect-1",
+  "prototype_packages": {
+    "M_Island02_ClusterBark.uasset": "89e599247a61504a0b3bed1ce3263e301ff9711d80a2148e3a94f98d29708ef3",
+    "M_Island02_ClusterBranches.uasset": "3d13a82e1cb021388e96b46cd6028813d063f6f0fc3d1e8966cb3f4634a8548b",
+    "M_Island02_IndividualLeaves.uasset": "3fd4f1859c15795db739b2dcf913a2001e83b8c42e1a7e1268bf3d7fc5263bb7",
+    "M_Island02_LeafClusters.uasset": "1119c93a4af89b73236adf1c9fe203e922160cb3b93a2d7c10b9e8062cdf745e",
+    "SM_Island02_Crown_A01.uasset": "b9a83c42608f799bae883c26f01d6cf836fe04ead151ade2341e71d02b3b456d"
+  },
+  "distances_m": [
+    35,
+    65
+  ],
+  "camera_heights_m": [
+    25,
+    24
+  ],
+  "target_height_m": 4,
+  "warmup_seconds": 4,
+  "travel_seconds": 28,
+  "motion_seconds": 36,
+  "capture_frames": 240,
+  "watchdog_seconds": 180,
+  "cost_order": [
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "runs": {
+    "VIEWS": "aaa05-bough6-lod-diagnostic-1",
+    "MOTION_CANDIDATE": "aaa05-bough6-motion-1",
+    "COST_CLOSE": "aaa05-bough6-cost-close-1"
+  },
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "canopy_config": "scripts/game/new_island_canopy_v13.json",
+  "comparison": "V5 linear-input rebake overshot native near colour. Artist LOD colour compensation from matched unlit crown ROIs: cluster RGB multiplier [.5,.48,.77]; near tint unchanged. This is an empirical appearance match, not proof that ImageCore gamma interpretation alone was the root cause. Geometry, alpha, normals, poses and screen sizes unchanged.",
+  "bounds_refresh_required": true,
+  "bounds_settle_seconds": 1.0,
+  "bounds_settle_timeout_seconds": 12.0,
+  "restore_timeout_seconds": 20.0,
+  "view_warmup_seconds": 6.0,
+  "view_order": [
+    {
+      "condition": "candidate",
+      "view": "tree_distance",
+      "force_lod": 0,
+      "lighting": 0
+    },
+    {
+      "condition": "candidate",
+      "view": "tree_distance",
+      "force_lod": 1,
+      "lighting": 0
+    },
+    {
+      "condition": "candidate",
+      "view": "tree_distance",
+      "force_lod": 0,
+      "lighting": -1
+    },
+    {
+      "condition": "candidate",
+      "view": "tree_distance",
+      "force_lod": 1,
+      "lighting": -1
+    }
+  ],
+  "motion_orbit_degrees": [
+    -25,
+    35
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"error\",\n  \"message\": \"Traceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\.runtime_logs\\\\blender-mcp-user\\\\extensions\\\\user_default\\\\mcp\\\\mcp_to_blender_server.py\\\", line 230, in _execute_code\\n    exec(code, namespace)\\n    ~~~~^^^^^^^^^^^^^^^^^\\n  File \\\"<string>\\\", line 2, in <module>\\n  File \\\"C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/bedrock-surface-v001/source.py\\\", line 109, in clean_pair\\n    assert ar.min()>1e-8 and not np.any(count>2),'Clean diagnostic mesh must have no nonmanifold edges'\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: Clean diagnostic mesh must have no nonmanifold edges\\n\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "error",
+    "message": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\.runtime_logs\\blender-mcp-user\\extensions\\user_default\\mcp\\mcp_to_blender_server.py\", line 230, in _execute_code\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 2, in <module>\n  File \"C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/bedrock-surface-v001/source.py\", line 109, in clean_pair\n    assert ar.min()>1e-8 and not np.any(count>2),'Clean diagnostic mesh must have no nonmanifold edges'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Clean diagnostic mesh must have no nonmanifold edges\n"
+  },
+  "isError": false
+}

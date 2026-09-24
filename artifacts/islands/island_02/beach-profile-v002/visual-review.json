@@ -1,0 +1,46 @@
+{
+  "result": "BEACH_PROFILE2_VISUAL_REVIEW_RETAIN_SHELF",
+  "source_sha256": "a09a9a7b1c93ed268773eb9e866c6c9b38aae1bd1b7076e76ed8a061da601078",
+  "paired_views": [
+    "camp_arrival",
+    "shore_detail",
+    "lagoon_overhead"
+  ],
+  "observations": [
+    "Camp: smoother and slightly broader sand-to-water edge beside the jetty, without changing accepted cliff composition.",
+    "Close shore: reduced abrupt slope break and continuous shallows; pale triangular sand patch persists.",
+    "Overhead: compact lagoon/canopy/arch composition preserved; new shelf local to the rear beach."
+  ],
+  "remaining": [
+    "Natural shoreline detail and wet-sand variation",
+    "Isolated pale triangular patch on dry sand",
+    "Flat distant arch reflection",
+    "Leaf-card appearance and canopy cost",
+    "Close barrel facets"
+  ],
+  "decision": "Retain local shelf and coherent optical atlas, subject to save/reopen/package verification. Does not finish beach/water/tree art or NI-AAA.",
+  "native_source_contacts": {
+    "result": "BEACH_PROFILE2_NATIVE_SURFACES_PASS",
+    "source_sha256": "a09a9a7b1c93ed268773eb9e866c6c9b38aae1bd1b7076e76ed8a061da601078",
+    "rays": 1325,
+    "maximum_surface_error_m": 6.0678001286174066e-05,
+    "tolerance_m": 0.005,
+    "scope": "Actual complex collision against exact source BVH samples. Accepted cliff and all other actors ignored only for this surface-fidelity comparison; separate full-world route sweeps cover clearance."
+  },
+  "whole_goal_accepted": false,
+  "packaged_views_inspected": [
+    "camp_arrival",
+    "beach_detail",
+    "shore_detail",
+    "beach_to_water",
+    "lagoon_overhead",
+    "canopy_detail",
+    "arch_passage"
+  ],
+  "packaged_findings": [
+    "Gentler shelf persists in actual game; sand/water edge remains visually plain and a faint scalloped band is visible along the shaded shoreline in camp/beach detail. Treat this as an open wet-shore/shading issue, not final polish.",
+    "Isolated pale dry-sand triangle persists in shore detail.",
+    "Trees, compact enclosure and arch remain; distant arch reflection and conspicuous leaf cards still need refinement."
+  ],
+  "packaged_visual_decision": "Retain local geometric improvement and coherent atlas; further shoreline/material work remains."
+}

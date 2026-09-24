@@ -1,0 +1,937 @@
+{
+  "result": "CLIFF_RELIEF_STUDY_CHECKPOINT",
+  "review": {
+    "reviewed_all_images": true,
+    "retained": false,
+    "full_AAA_complete": false,
+    "decision": "REVISE_CONTINUOUS_BED_EXPOSURE",
+    "summary": "V7 removes the rectangular masonry pattern and most triangular teeth, but creates broad smooth faces with long shelf edges. V8's finite fracture cuts interrupt some of those edges; in the actual matched views they remain small accents on the same dominant smooth shelves. Neither pilot is ready for production. Canonical V35/c26 remains saved and intact.",
+    "findings": [
+      "Twelve fresh native images were inspected: detail, water-height flank and whole lagoon, before and after each trial. Lighting, materials and camera definitions match; animated water differs.",
+      "V7's connected radial strata improve the former block-grid defect. The close view nevertheless shows extensive smooth sloping areas and dark, long horizontal gaps; the water-height and wide views still read as continuous shelves.",
+      "V8 adds some visible short angled cuts and interrupts several ledges compared with V7. The change is modest at lagoon distance and does not establish the irregular, fractured limestone masses and varied exposures in compact reference6 and original2.",
+      "Unmodified perimeter strips and the transition to untouched neighbouring sectors remain conspicuous. Exact cap preservation is a pilot constraint; it is not a finished whole-wall join.",
+      "The paired source-field diagnostic samples 23 bed transitions along a65m interval. V8 reduces the longest sampled relief-jump run from27.60m to17.05m, but66.62%of V7's strong transition samples remain unchanged within2cm. These are field measurements before composition/fades, not visible ledge lengths or an art score.",
+      "The new cuts therefore have a measurable effect, but sparse clipping of a full-chart bed model leaves the dominant exposure pattern intact. Another increase in random cut count or surface noise would not address how beds terminate and fracture into larger masses.",
+      "Source and native checks pass for both pilots: two closed solids, unchanged822approved plants,48contacts,7routes, jetty and home preservation. These checks do not override the visible defects. Both temporary worlds were restored exactly and both editors closed normally."
+    ],
+    "limits": "No production geometry was promoted. The twelve saved trial packages are unbound. Maximum sampled edge error is approximately6.025cm, not a global bound or a2cm pass. No new motion, performance, gameplay, package, headset or user visual acceptance is claimed. Earlier tree replacement remains complete; the full NI-AAA environment goal remains active.",
+    "next_action": "Continue AAA-03 from canonical V35/c26. Keep the stable pre-composition chart and conforming refinement, but replace globally continuous exposure of every bed with a hierarchy of fracture-bounded outcrop regions. Author a few larger, tilted faces spanning several beds; terminate or taper individual ledges at those fractures, with irregular partial bedding exposures between them. Preserve connected rock rather than recessed borders around a rectangular cell grid; do not simply enlarge smooth hexagonal cuts or add noise. First compare a two-sector pilot at the existing detail/flank/wide cameras against compactref6/original2. Preserve plants, Z, low shore and cap perimeters for that pilot, then verify source/native contacts and closed winding. Only after visual improvement, qualify cost/motion and solve curved shared closures and boundary fades for seamless full-wall propagation.",
+    "sources": {
+      "7": {
+        "sha256": "2a7dd782f95990b2e946f46f4b35a90ed43434855be5452757c0abf0d41f813f",
+        "triangles": 208294,
+        "added_vertices": 36291,
+        "maximum_displacement_m": 2.7128984928131104,
+        "final_maximum_sample_error_m": 0.06024930997564837
+      },
+      "8": {
+        "sha256": "4ce1ce1cbee449f6f53c195a5484ba429635f752620f18303e6e4d70cd6cc45c",
+        "triangles": 222142,
+        "added_vertices": 43215,
+        "maximum_displacement_m": 2.843254566192627,
+        "final_maximum_sample_error_m": 0.06024930997564837
+      }
+    },
+    "checks": {
+      "7": {
+        "shore_contacts": 48,
+        "maximum_shore_contact_error_cm": 0.001113497268349414,
+        "route_sweeps": 7,
+        "plant_changes": 0,
+        "preservation": {
+          "home_actors": 529,
+          "unchanged_home_packages": 1697,
+          "destination_actors": 41
+        }
+      },
+      "8": {
+        "shore_contacts": 48,
+        "maximum_shore_contact_error_cm": 0.000720834818648556,
+        "route_sweeps": 7,
+        "plant_changes": 0,
+        "preservation": {
+          "home_actors": 529,
+          "unchanged_home_packages": 1697,
+          "destination_actors": 41
+        }
+      }
+    },
+    "images": [
+      {
+        "label": "v7-before-detail",
+        "run": "aaa03-relief7-before-detail-1",
+        "sha256": "5366e21389bf3277dfb61b3c59266a4771b03e765b29933c56093f6aa939f1ae",
+        "camera": {
+          "position": [
+            30,
+            174,
+            10
+          ],
+          "target": [
+            55,
+            189,
+            21
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "v7-before-flank",
+        "run": "aaa03-relief7-before-flank-1",
+        "sha256": "069da90d23e66b31f0af7329071361ede04850b9a561ff2f0b4d8d8c470c5e4e",
+        "camera": {
+          "position": [
+            18,
+            175,
+            2
+          ],
+          "target": [
+            55,
+            169,
+            6
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "v7-before-wide",
+        "run": "aaa03-relief7-before-wide-1",
+        "sha256": "49ff41f6cbdf9973ab9eb98b87382362b40bc1e689c3080ec486dc220de3105f",
+        "camera": {
+          "position": [
+            0,
+            113,
+            3.2
+          ],
+          "target": [
+            0,
+            232,
+            27
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "v7-after-detail",
+        "run": "aaa03-relief7-after-detail-1",
+        "sha256": "2d4e14d3ac8810c7250dd7b85967f0f17c31ec8a184fb32e0177e56a1fcca204",
+        "camera": {
+          "position": [
+            30,
+            174,
+            10
+          ],
+          "target": [
+            55,
+            189,
+            21
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "v7-after-flank",
+        "run": "aaa03-relief7-after-flank-1",
+        "sha256": "30a8ee2ffa19dee0b4b8c703170e0a5ef22538f43366202a83b5181da1435ef4",
+        "camera": {
+          "position": [
+            18,
+            175,
+            2
+          ],
+          "target": [
+            55,
+            169,
+            6
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "v7-after-wide",
+        "run": "aaa03-relief7-after-wide-1",
+        "sha256": "ec08a563572a001f2e00f7035a0d4a2224587c055d891268447051e7ad204794",
+        "camera": {
+          "position": [
+            0,
+            113,
+            3.2
+          ],
+          "target": [
+            0,
+            232,
+            27
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "v8-before-detail",
+        "run": "aaa03-relief8-before-detail-1",
+        "sha256": "a3234b41c6b7a6196b362d8630cb17625e49b5752826c5d398571b24a994c8c3",
+        "camera": {
+          "position": [
+            30,
+            174,
+            10
+          ],
+          "target": [
+            55,
+            189,
+            21
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "v8-before-flank",
+        "run": "aaa03-relief8-before-flank-1",
+        "sha256": "1c29f476fce4be0f5fe308aff5633030198e12f7c560d77a536ee0c5e31491df",
+        "camera": {
+          "position": [
+            18,
+            175,
+            2
+          ],
+          "target": [
+            55,
+            169,
+            6
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "v8-before-wide",
+        "run": "aaa03-relief8-before-wide-1",
+        "sha256": "4ff159639f8965c4988a09951b908c3a33fb9ec88714f351a4433f66a20e42db",
+        "camera": {
+          "position": [
+            0,
+            113,
+            3.2
+          ],
+          "target": [
+            0,
+            232,
+            27
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "v8-after-detail",
+        "run": "aaa03-relief8-after-detail-1",
+        "sha256": "99399d054a1934170c3ad5bd1f3ff5cf0a431fe53777574d87a300e24874c5e9",
+        "camera": {
+          "position": [
+            30,
+            174,
+            10
+          ],
+          "target": [
+            55,
+            189,
+            21
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "v8-after-flank",
+        "run": "aaa03-relief8-after-flank-1",
+        "sha256": "cc13765e74ff217d13864f025770bfd52937d9daeb5f65e3184ce6706a99852b",
+        "camera": {
+          "position": [
+            18,
+            175,
+            2
+          ],
+          "target": [
+            55,
+            169,
+            6
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "v8-after-wide",
+        "run": "aaa03-relief8-after-wide-1",
+        "sha256": "899037d3b4c7399d69bac0dc065643441a09cc022ff3cc5dfe90a3100fe8ab87",
+        "camera": {
+          "position": [
+            0,
+            113,
+            3.2
+          ],
+          "target": [
+            0,
+            232,
+            27
+          ]
+        },
+        "viewed": true
+      }
+    ],
+    "field_diagnosis": {
+      "result": "FINITE_FRACTURE_FIELD_DIFFERENCE_MEASURED",
+      "source_sha256": "4ce1ce1cbee449f6f53c195a5484ba429635f752620f18303e6e4d70cd6cc45c",
+      "cuts": 180,
+      "identical_base_chart_and_filtered_surface": true,
+      "sampled_field_size": [
+        363,
+        401
+      ],
+      "nonnegative_recess": true,
+      "maximum_additional_recess_m": 1.8982260244899019,
+      "coverage_over2cm_fraction": 0.23184463084712462,
+      "coverage_over20cm_fraction": 0.1785000309144494,
+      "scope": "Radial field samples before canonical source fades/composition; not rendered coverage, a physical-contact bound or an art pass."
+    },
+    "ledge_diagnosis": {
+      "result": "BED_TRANSITION_PERSISTENCE_MEASURED",
+      "sampling": {
+        "u_range_m": [
+          -30,
+          35
+        ],
+        "u_step_m": 0.05,
+        "bed_boundary_z_range_m": [
+          8,
+          38
+        ],
+        "samples_per_bed": 1301,
+        "beds": 23,
+        "strong_jump_m": 0.3,
+        "unchanged_tolerance_m": 0.02
+      },
+      "V7_strong_fraction": 0.6192560906326238,
+      "V8_strong_fraction": 0.5459679844935335,
+      "strong_V7_unchanged_fraction": 0.6661629789530491,
+      "V7_longest_strong_run_m": 27.6,
+      "V8_longest_strong_run_m": 17.05,
+      "rows": [
+        {
+          "bed": 8,
+          "chart_boundary_z_m": 8.57455312105667,
+          "V7_strong_fraction": 0.7109915449654112,
+          "V8_strong_fraction": 0.638739431206764,
+          "V7_longest_strong_run_m": 17.05,
+          "V8_longest_strong_run_m": 17.05,
+          "strong_V7_unchanged_fraction": 0.6475675675675676
+        },
+        {
+          "bed": 9,
+          "chart_boundary_z_m": 10.09580442903025,
+          "V7_strong_fraction": 0.6410453497309762,
+          "V8_strong_fraction": 0.5303612605687933,
+          "V7_longest_strong_run_m": 27.6,
+          "V8_longest_strong_run_m": 9.9,
+          "strong_V7_unchanged_fraction": 0.5203836930455635
+        },
+        {
+          "bed": 10,
+          "chart_boundary_z_m": 10.563571600434807,
+          "V7_strong_fraction": 0.6894696387394312,
+          "V8_strong_fraction": 0.6233666410453498,
+          "V7_longest_strong_run_m": 18.05,
+          "V8_longest_strong_run_m": 11.700000000000001,
+          "strong_V7_unchanged_fraction": 0.6064659977703456
+        },
+        {
+          "bed": 11,
+          "chart_boundary_z_m": 11.184238465124508,
+          "V7_strong_fraction": 0.528055342044581,
+          "V8_strong_fraction": 0.5257494235203689,
+          "V7_longest_strong_run_m": 10.600000000000001,
+          "V8_longest_strong_run_m": 7.6000000000000005,
+          "strong_V7_unchanged_fraction": 0.8326055312954876
+        },
+        {
+          "bed": 12,
+          "chart_boundary_z_m": 13.454083172805259,
+          "V7_strong_fraction": 0.49269792467332824,
+          "V8_strong_fraction": 0.5257494235203689,
+          "V7_longest_strong_run_m": 12.8,
+          "V8_longest_strong_run_m": 12.8,
+          "strong_V7_unchanged_fraction": 0.7987519500780031
+        },
+        {
+          "bed": 13,
+          "chart_boundary_z_m": 14.799930436443447,
+          "V7_strong_fraction": 0.5103766333589547,
+          "V8_strong_fraction": 0.5126825518831668,
+          "V7_longest_strong_run_m": 10.05,
+          "V8_longest_strong_run_m": 10.05,
+          "strong_V7_unchanged_fraction": 0.9503012048192772
+        },
+        {
+          "bed": 14,
+          "chart_boundary_z_m": 17.031491903254846,
+          "V7_strong_fraction": 0.7317448116833205,
+          "V8_strong_fraction": 0.5910837817063798,
+          "V7_longest_strong_run_m": 15.450000000000001,
+          "V8_longest_strong_run_m": 10.350000000000001,
+          "strong_V7_unchanged_fraction": 0.6859243697478992
+        },
+        {
+          "bed": 15,
+          "chart_boundary_z_m": 18.567806239255788,
+          "V7_strong_fraction": 0.6249039200614912,
+          "V8_strong_fraction": 0.2905457340507302,
+          "V7_longest_strong_run_m": 9.9,
+          "V8_longest_strong_run_m": 6.5,
+          "strong_V7_unchanged_fraction": 0.26814268142681424
+        },
+        {
+          "bed": 16,
+          "chart_boundary_z_m": 20.06603577359192,
+          "V7_strong_fraction": 0.4796310530361261,
+          "V8_strong_fraction": 0.4957724827056111,
+          "V7_longest_strong_run_m": 9.75,
+          "V8_longest_strong_run_m": 9.75,
+          "strong_V7_unchanged_fraction": 0.7355769230769231
+        },
+        {
+          "bed": 17,
+          "chart_boundary_z_m": 20.906854800604833,
+          "V7_strong_fraction": 0.8224442736356649,
+          "V8_strong_fraction": 0.7770945426594927,
+          "V7_longest_strong_run_m": 16.900000000000002,
+          "V8_longest_strong_run_m": 16.900000000000002,
+          "strong_V7_unchanged_fraction": 0.7532710280373832
+        },
+        {
+          "bed": 18,
+          "chart_boundary_z_m": 22.460679226466073,
+          "V7_strong_fraction": 0.5749423520368947,
+          "V8_strong_fraction": 0.5011529592621061,
+          "V7_longest_strong_run_m": 11.100000000000001,
+          "V8_longest_strong_run_m": 8.05,
+          "strong_V7_unchanged_fraction": 0.6564171122994652
+        },
+        {
+          "bed": 19,
+          "chart_boundary_z_m": 23.98154152493944,
+          "V7_strong_fraction": 0.6302843966179862,
+          "V8_strong_fraction": 0.5080707148347425,
+          "V7_longest_strong_run_m": 11.950000000000001,
+          "V8_longest_strong_run_m": 13.05,
+          "strong_V7_unchanged_fraction": 0.5060975609756098
+        },
+        {
+          "bed": 20,
+          "chart_boundary_z_m": 25.627223657457126,
+          "V7_strong_fraction": 0.6894696387394312,
+          "V8_strong_fraction": 0.5864719446579554,
+          "V7_longest_strong_run_m": 19.25,
+          "V8_longest_strong_run_m": 13.15,
+          "strong_V7_unchanged_fraction": 0.7369007803790413
+        },
+        {
+          "bed": 21,
+          "chart_boundary_z_m": 26.46266567089324,
+          "V7_strong_fraction": 0.5465026902382782,
+          "V8_strong_fraction": 0.4665641813989239,
+          "V7_longest_strong_run_m": 11.9,
+          "V8_longest_strong_run_m": 11.9,
+          "strong_V7_unchanged_fraction": 0.7383966244725738
+        },
+        {
+          "bed": 22,
+          "chart_boundary_z_m": 26.967229064378536,
+          "V7_strong_fraction": 0.40737893927747887,
+          "V8_strong_fraction": 0.39123750960799386,
+          "V7_longest_strong_run_m": 7.7,
+          "V8_longest_strong_run_m": 5.95,
+          "strong_V7_unchanged_fraction": 0.7358490566037735
+        },
+        {
+          "bed": 23,
+          "chart_boundary_z_m": 28.31990287084982,
+          "V7_strong_fraction": 0.6418139892390469,
+          "V8_strong_fraction": 0.5972328977709455,
+          "V7_longest_strong_run_m": 10.950000000000001,
+          "V8_longest_strong_run_m": 9.4,
+          "strong_V7_unchanged_fraction": 0.8203592814371258
+        },
+        {
+          "bed": 24,
+          "chart_boundary_z_m": 29.896341214098356,
+          "V7_strong_fraction": 0.7463489623366641,
+          "V8_strong_fraction": 0.6041506533435819,
+          "V7_longest_strong_run_m": 21.8,
+          "V8_longest_strong_run_m": 11.55,
+          "strong_V7_unchanged_fraction": 0.6498455200823893
+        },
+        {
+          "bed": 25,
+          "chart_boundary_z_m": 31.174445425412706,
+          "V7_strong_fraction": 0.6272098385857033,
+          "V8_strong_fraction": 0.49116064565718676,
+          "V7_longest_strong_run_m": 17.95,
+          "V8_longest_strong_run_m": 16.35,
+          "strong_V7_unchanged_fraction": 0.6764705882352942
+        },
+        {
+          "bed": 26,
+          "chart_boundary_z_m": 31.650903694361478,
+          "V7_strong_fraction": 0.633358954650269,
+          "V8_strong_fraction": 0.584934665641814,
+          "V7_longest_strong_run_m": 24.05,
+          "V8_longest_strong_run_m": 16.0,
+          "strong_V7_unchanged_fraction": 0.7949029126213593
+        },
+        {
+          "bed": 27,
+          "chart_boundary_z_m": 33.0009585692671,
+          "V7_strong_fraction": 0.4019984627209839,
+          "V8_strong_fraction": 0.45349730976172176,
+          "V7_longest_strong_run_m": 12.950000000000001,
+          "V8_longest_strong_run_m": 11.15,
+          "strong_V7_unchanged_fraction": 0.8221797323135756
+        },
+        {
+          "bed": 28,
+          "chart_boundary_z_m": 34.041355529140134,
+          "V7_strong_fraction": 0.6372021521906226,
+          "V8_strong_fraction": 0.6218293620292084,
+          "V7_longest_strong_run_m": 12.350000000000001,
+          "V8_longest_strong_run_m": 12.3,
+          "strong_V7_unchanged_fraction": 0.6924004825090471
+        },
+        {
+          "bed": 29,
+          "chart_boundary_z_m": 34.81035748898358,
+          "V7_strong_fraction": 0.7248270561106841,
+          "V8_strong_fraction": 0.5503458877786318,
+          "V7_longest_strong_run_m": 25.950000000000003,
+          "V8_longest_strong_run_m": 7.050000000000001,
+          "strong_V7_unchanged_fraction": 0.3944856839872747
+        },
+        {
+          "bed": 30,
+          "chart_boundary_z_m": 36.161257356552966,
+          "V7_strong_fraction": 0.7501921598770177,
+          "V8_strong_fraction": 0.6894696387394312,
+          "V7_longest_strong_run_m": 16.25,
+          "V8_longest_strong_run_m": 7.45,
+          "strong_V7_unchanged_fraction": 0.548155737704918
+        }
+      ],
+      "scope": "Paired field values outside bed transition bevels, before source fades, radial composition or renderer. A run is a sampled relief jump, not a measured visible ledge. No art or collision acceptance implied.",
+      "inputs": {
+        "config.json": "4d1e0fed8c6946990e1c5ff475506adfc620fba3cefcabbd90a0947fbac3d470",
+        "strata-field.py": "5a5fa24ae43f3ddd41ebc5a61c45f72a73728c932b7c6916129ce5333e842c56",
+        "spalled-field.py": "c96568d48280c8f25ca0e197d4c3ec373e613528b25a50eb09fdee2f7dfc86c6"
+      }
+    }
+  },
+  "files": {
+    "artifacts/islands/island_02/cliff-relief-v008/art-decision.json": {
+      "sha256": "a32820bc5580f1ded1fd3cde7c4034b78952a3b41d8a9a3143a31cab3d12d19e",
+      "bytes": 3561
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/author.py": {
+      "sha256": "038da70dc1ecd64684d8710c5ef704c1d5831ddd7b343861348fc3485790e236",
+      "bytes": 7717
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/candidate-native.py": {
+      "sha256": "40ff40115ae79d89c439139764c24ca3e40667736d97227012b4bab79562132c",
+      "bytes": 11981
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/checkpoint.py": {
+      "sha256": "d0a3abb780012cbddefade9fff8b6f6b6a87cb55a47e367930664241913b1c86",
+      "bytes": 6171
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/closure.py": {
+      "sha256": "300ca21506e2f530716983b5082a3bf592704b2beb65270e4593ac9f9c323aae",
+      "bytes": 3897
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/config.json": {
+      "sha256": "4d1e0fed8c6946990e1c5ff475506adfc620fba3cefcabbd90a0947fbac3d470",
+      "bytes": 2964
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/contact-rays.py": {
+      "sha256": "d22cf6d078752e0f4ce4e8ed48aed20f39b212a1a24dec2c4f771ad873e3a799",
+      "bytes": 2777
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/DECISIONS.md": {
+      "sha256": "3edb76247abf39173c436f47055e4e7ae9a24727cdaa3f72e67b264ef328ed0d",
+      "bytes": 1426
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/DriftwoodCove_CliffRelief.blend": {
+      "sha256": "4ce1ce1cbee449f6f53c195a5484ba429635f752620f18303e6e4d70cd6cc45c",
+      "bytes": 315648035
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/evaluator.py": {
+      "sha256": "ec2b3bd0957653aae0466d0286e9a4272342347339511e2357728cf8e62a56c3",
+      "bytes": 1765
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/export-manifest.json": {
+      "sha256": "4428c5795ae486833c2103cb5fbf3082ca71595b176a5a375793a40716301b1a",
+      "bytes": 1786
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/export.py": {
+      "sha256": "91bb7b451eaa183b7d0b6eb23aa10eff530e2832a41e6c4784af06893bacef09",
+      "bytes": 3543
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/field-provenance.json": {
+      "sha256": "83f0490a3dbf2faf7cabde41d5c3ebaa7f1231053be7d5a3eb8a5a779fd808a1",
+      "bytes": 920
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/field.py": {
+      "sha256": "3a75bd56e219494fcf3ee81a9dc54eff75f4ee127818ea079db8a2b2b54d092c",
+      "bytes": 4461
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/fragment-layout.json": {
+      "sha256": "0a03c5be25e2801beb8e53b4a0fdf1bcfe8a5ebc80c5962ab491e478f8577d0d",
+      "bytes": 254711
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/geometry-review.json": {
+      "sha256": "a8ae4b6678cf45acdc2cf090e1819127647f96ffd89ab96221b3755e6f2c034b",
+      "bytes": 906
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/geometry-review.py": {
+      "sha256": "76229f6267035bec882e7e5e7e362d71a9b565cc8f5ee2c4a4b99ebab7cceb54",
+      "bytes": 3092
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/inspect-source.py": {
+      "sha256": "7b0074cae260c5bcb520ae82a85afef1ab5d1cde7cf02fa89cdcae68d713269d",
+      "bytes": 2503
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/ledge-diagnosis.json": {
+      "sha256": "e822ecce5519f1b8cef3de3746386b57ab660122a20575ad85654575e010823d",
+      "bytes": 8580
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/ledge-diagnosis.py": {
+      "sha256": "bd842dd9760f6b9a51182bb1934a08dd866d7d06b28159f6531e09b1dda7409c",
+      "bytes": 2881
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/manifest.json": {
+      "sha256": "78a121f27caf04e2cd00f9c130765cceade351fc70ed215ac32b51b5dd61db93",
+      "bytes": 7048
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/native-config.json": {
+      "sha256": "e09f641779983b131e5be075b225f12272238ede4d54eadf18def3117afea366",
+      "bytes": 948
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/native-expectations.json": {
+      "sha256": "600add4dc7bc042ace271daddb4b33cd1dbb893f877445173b0abbce20310a1e",
+      "bytes": 5568839
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/native-pilot.py": {
+      "sha256": "f6b0d7e50f569b550886dc4f89c33f944bd846dc0cf19e9d8badf90dfc366977",
+      "bytes": 162
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/prepare-checkpoint.py": {
+      "sha256": "d14f2973b668da09dfe0178e09c789097f2f65aa59090e7bbf1a2f7ffff31c8f",
+      "bytes": 1445
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/prepare-native.py": {
+      "sha256": "d8e75a5498a90159370894764a3f3e833ef6c5b6385ac67dc9a5308101befc85",
+      "bytes": 1532
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/prepare.py": {
+      "sha256": "d94ca11c1f2812fa6f9bd96f422fc07d7cc3ad881c279174fc6bd9d5f6072c8c",
+      "bytes": 3215
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/record-comparison.py": {
+      "sha256": "47b2b0a7eb841c2826b8f98c6881c945c6814f31158d944caaff51ccf2ab12e7",
+      "bytes": 4728
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/refine.py": {
+      "sha256": "c011749e58838c956cc043f1bdc2de07dec3d7c24b640d22ca57a55f95b3ea60",
+      "bytes": 4714
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/scope-roots.py": {
+      "sha256": "42f0b7452981254ebe58aa5b8a94f49a77fc34dd92fa458a98907610deb7d035",
+      "bytes": 3042
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/SM_Island02_Sector_04.fbx": {
+      "sha256": "a22ed2e8d5cb10484cbabad909f00fe947181cab51bc518983c5394b2e3e3e9d",
+      "bytes": 6669196
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/SM_Island02_Sector_04.npz": {
+      "sha256": "1c98b4163b764a6824d3a4dbe456b67bc8b7a30cd52bf64e4c369aa6e33cefda",
+      "bytes": 2888273
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/SM_Island02_Sector_05.fbx": {
+      "sha256": "87297f863937660fda9b41cd0b8c37f9136d5d9258933fa1705bc6cae62e0cbf",
+      "bytes": 9048732
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/SM_Island02_Sector_05.npz": {
+      "sha256": "f2b1ab612bef6210b88dec98f0ca930ff47eab8e5208be96c1197fecf73e9233",
+      "bytes": 3953474
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/source-before.json": {
+      "sha256": "9064d534ba9f240caad040d0f2d94d302b6d8c453677ff2fc6c43a666190433f",
+      "bytes": 1406669
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/source-contact-rays.json": {
+      "sha256": "a5b6eb06fba701bbe217bb22c30980905b492a14dfbc5872950886e267057097",
+      "bytes": 24351
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/source-inspection.json": {
+      "sha256": "141153fd4d837a9763108c54c09a8e6705097877ffbedf4cf72131882cc9adbc",
+      "bytes": 3279
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/source-readback.json": {
+      "sha256": "4630bb811e313c0bed99234550c23c5cfd443e3271bf4379e80872d2195f8c92",
+      "bytes": 1406670
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/source-scope-root-review.json": {
+      "sha256": "c660783624c2521bf2307752849a8b0595e39a3cd286856c953d56b9e11477dd",
+      "bytes": 177264
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/spall-diagnosis.json": {
+      "sha256": "45c5ea31e8842afde94b8bd68a1d311707adaaf8e603323e24f6d0e1957c8cff",
+      "bytes": 607
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/spall-diagnosis.py": {
+      "sha256": "33b23e14e553996940b1de3f58b38bdbe94bc8b9ab4c39b53d39461f9291ec3f",
+      "bytes": 1171
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/spalled-field.py": {
+      "sha256": "c96568d48280c8f25ca0e197d4c3ec373e613528b25a50eb09fdee2f7dfc86c6",
+      "bytes": 2004
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/strata-field.py": {
+      "sha256": "5a5fa24ae43f3ddd41ebc5a61c45f72a73728c932b7c6916129ce5333e842c56",
+      "bytes": 3653
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/visual-review.json": {
+      "sha256": "6bc77abd3a4fe588e8a81b3724294d504adadedf3624e34c53bd13f856278bd6",
+      "bytes": 19178
+    },
+    "artifacts/islands/island_02/cliff-relief-v008/wall-field.npz": {
+      "sha256": "8591fffb6712407f8bf331afcb1ce286bfc46f5d139c3ac50a6dd4f5945a7ae4",
+      "bytes": 2921668
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/author.py": {
+      "sha256": "038da70dc1ecd64684d8710c5ef704c1d5831ddd7b343861348fc3485790e236",
+      "bytes": 7717
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/candidate-native.py": {
+      "sha256": "8d6412f1409d5d496b6dd728a79db9d85576a81a89dbbf892883104ef2026806",
+      "bytes": 11981
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/checkpoint.py": {
+      "sha256": "25790d52d51bbabea3a5703be3875062d2d81cf4f4a8b2971258d667b20bb13c",
+      "bytes": 5257
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/closure.py": {
+      "sha256": "300ca21506e2f530716983b5082a3bf592704b2beb65270e4593ac9f9c323aae",
+      "bytes": 3897
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/config.json": {
+      "sha256": "9c8d292d60d526d029c1d781a4165d1abf54ad72dfadc9691010c53931afcbee",
+      "bytes": 2463
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/contact-rays.py": {
+      "sha256": "d22cf6d078752e0f4ce4e8ed48aed20f39b212a1a24dec2c4f771ad873e3a799",
+      "bytes": 2777
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/DECISIONS.md": {
+      "sha256": "284f5dd47aa794ccf6108026cec633289b61a7f706bc4ab8500bf6e6c1c03f73",
+      "bytes": 1349
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/DriftwoodCove_CliffRelief.blend": {
+      "sha256": "2a7dd782f95990b2e946f46f4b35a90ed43434855be5452757c0abf0d41f813f",
+      "bytes": 315200538
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/evaluator.py": {
+      "sha256": "ec2b3bd0957653aae0466d0286e9a4272342347339511e2357728cf8e62a56c3",
+      "bytes": 1765
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/export-manifest.json": {
+      "sha256": "86232cc524e5e92c60022019e8fdc2e8658c3dfa81caf87a02e4b0297fe2637b",
+      "bytes": 1786
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/export.py": {
+      "sha256": "96270a7bed4e061963497fdbcc0de44f15cf5b51afa692994e514bd3379c2677",
+      "bytes": 3543
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/field-provenance.json": {
+      "sha256": "4fe8993708c71f02b8983b5af783262be976d7ebd4370419a47243032ba17085",
+      "bytes": 827
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/field.py": {
+      "sha256": "960e6e1e205481041b97b8a0c8c7318232adc10f94b7c5c8ed7a62062243cf23",
+      "bytes": 4460
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/fragment-layout.json": {
+      "sha256": "5bda037c081e2529ac2c0eb898fcefbe385258513e05502e0a02e3d157eeae4e",
+      "bytes": 69890
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/geometry-review.json": {
+      "sha256": "7a750559dca153073db2d78cbeeabc1303de8e0381e82340849c161e2cc577bc",
+      "bytes": 906
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/geometry-review.py": {
+      "sha256": "76229f6267035bec882e7e5e7e362d71a9b565cc8f5ee2c4a4b99ebab7cceb54",
+      "bytes": 3092
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/inspect-source.py": {
+      "sha256": "7b0074cae260c5bcb520ae82a85afef1ab5d1cde7cf02fa89cdcae68d713269d",
+      "bytes": 2503
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/manifest.json": {
+      "sha256": "ecc00f53a8161448e5912826db529096a3c82e04fcc8bb8ba3824f4d02845776",
+      "bytes": 7044
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/native-config.json": {
+      "sha256": "c1761d6daecf94810102cffe695a86a9cfb4c3f75ee5075c33f2f7f99992e7e8",
+      "bytes": 948
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/native-expectations.json": {
+      "sha256": "82ca8f77f813b27b077af0df990338fb5c03751c2ff8adfad2ae5d1a40577220",
+      "bytes": 5220777
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/native-pilot.py": {
+      "sha256": "f6b0d7e50f569b550886dc4f89c33f944bd846dc0cf19e9d8badf90dfc366977",
+      "bytes": 162
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/prepare-checkpoint.py": {
+      "sha256": "f59d180c072b18fc198b8d0e1a282829d4f295a0522b00d6658625195a9c6063",
+      "bytes": 1901
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/prepare-native.py": {
+      "sha256": "21a219a201b2942156890c03e8601027bde97110fc39d91e3d0957619dd3bfa4",
+      "bytes": 1501
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/prepare.py": {
+      "sha256": "bc850a30cbdccf1a5c8d9ffae1da9635d0f72d3021203cb02420757e90ffd76e",
+      "bytes": 3373
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/refine.py": {
+      "sha256": "c011749e58838c956cc043f1bdc2de07dec3d7c24b640d22ca57a55f95b3ea60",
+      "bytes": 4714
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/scope-roots.py": {
+      "sha256": "42f0b7452981254ebe58aa5b8a94f49a77fc34dd92fa458a98907610deb7d035",
+      "bytes": 3042
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/SM_Island02_Sector_04.fbx": {
+      "sha256": "ec1540ad7065a91a4b30d5eac53ae4e341283edc51a57c94e77a811fcbc532cb",
+      "bytes": 6532732
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/SM_Island02_Sector_04.npz": {
+      "sha256": "7f40971eb5a6af141cca12c2d782dc85a754220a0472726fabac79a4a70f821b",
+      "bytes": 2832723
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/SM_Island02_Sector_05.fbx": {
+      "sha256": "a31728c4c6e0694adf110e6b8076b876ed674388606b66a9de5dd6f680317fc1",
+      "bytes": 8290940
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/SM_Island02_Sector_05.npz": {
+      "sha256": "cb55f1ae432f184cb11ab4f87b577a0537e7985e84f9acf2dff834dfb71bdb48",
+      "bytes": 3624214
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/source-before.json": {
+      "sha256": "9064d534ba9f240caad040d0f2d94d302b6d8c453677ff2fc6c43a666190433f",
+      "bytes": 1406669
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/source-contact-rays.json": {
+      "sha256": "d2f4adece8a9fca693dc059fc4d15a355bb0f5719dfeb3c90bef9254746a6c52",
+      "bytes": 24370
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/source-inspection.json": {
+      "sha256": "7ab53b4a6565137652c5139a604334fc1e82b0cb05b41621285fb1d16f6d15cf",
+      "bytes": 3279
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/source-readback.json": {
+      "sha256": "3f19332f65076d2de39d98ab57e7db29aeb0b40257743facfab3cd41db059135",
+      "bytes": 1406670
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/source-scope-root-review.json": {
+      "sha256": "c2fd3958c087e656b093aab81435135aba3ebed0c341028cc0d210f5953ccbcc",
+      "bytes": 177264
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/strata-field.py": {
+      "sha256": "5a5fa24ae43f3ddd41ebc5a61c45f72a73728c932b7c6916129ce5333e842c56",
+      "bytes": 3653
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/visual-review.json": {
+      "sha256": "6bc77abd3a4fe588e8a81b3724294d504adadedf3624e34c53bd13f856278bd6",
+      "bytes": 19178
+    },
+    "artifacts/islands/island_02/cliff-relief-v007/wall-field.npz": {
+      "sha256": "fe1f8c43091b1577a35b4dd6a5061e33a42fa07c8323ef9db5f6786df1599c75",
+      "bytes": 2923763
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V7/Island02_ground.uasset": {
+      "sha256": "bb00fa02bd9bd412627487ec74db43319c4bf9ac2f452352bd1fdd60710f24a4",
+      "bytes": 63554
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V7/Island02_rock.uasset": {
+      "sha256": "53fbbef762efc4e5c139460c1db6d6f940b6035109d713a19670c90342d809d8",
+      "bytes": 63520
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V7/Island02_sand.uasset": {
+      "sha256": "13469a7ec1b2c5b3c6a7141e9c52d8f5d6b5992637e80a909616008da1dd8cf1",
+      "bytes": 63520
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V7/Island02_seabed.uasset": {
+      "sha256": "3e452fdacdb93321a3ca3e846d99da93745de0672e17903be58505508f505fff",
+      "bytes": 63554
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V7/SM_Island02_CliffReliefV7_Sector_04.uasset": {
+      "sha256": "241ca6bda0d74af359166b869704f893b9f9c48e881b07cae63d9a55e401d709",
+      "bytes": 3964781
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V7/SM_Island02_CliffReliefV7_Sector_05.uasset": {
+      "sha256": "f446d92b98328dee2f73daa1840415abea70adef9b5aee3b36807e87876741c1",
+      "bytes": 5162530
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V8/Island02_ground.uasset": {
+      "sha256": "a1b8507a8b3740b0a5047f4890e24977d4f53957d0c788b93d95a53cb0c99eca",
+      "bytes": 63554
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V8/Island02_rock.uasset": {
+      "sha256": "ef5dcc59ab700b62fc78757308a19abf8b2f90df2a5835e99ff2e61567d9bc1a",
+      "bytes": 63520
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V8/Island02_sand.uasset": {
+      "sha256": "b3a3ac04f5aa21f590e1eaca501e24d76ed49a3515f06d67618ff965183e3d4c",
+      "bytes": 63520
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V8/Island02_seabed.uasset": {
+      "sha256": "7965b4f6ce657534400578d93824ae1c9f21fa9fdb97999a96ff912b9d85ee2b",
+      "bytes": 63554
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V8/SM_Island02_CliffReliefV8_Sector_04.uasset": {
+      "sha256": "c444b8d1ca1bc50a6bbd36166d1b53bb2835d9128cefea4c56562f0a49a6ad8d",
+      "bytes": 4090508
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V8/SM_Island02_CliffReliefV8_Sector_05.uasset": {
+      "sha256": "298d4395e915faa3b44ba06122d8e25608a8229fb5f50073f632bba3b6824a52",
+      "bytes": 5709972
+    }
+  },
+  "raw": {
+    "files": 266,
+    "sha256": "741a99352e0c309b9905412fe07276ecf8663e694e5b50c13ab08b9ff527d778"
+  },
+  "all_previous_packages_exact": 2754,
+  "new_unbound_packages": {
+    "SeaplaneVR/Islands/Island02/CliffRelief_V7/Island02_ground.uasset": "bb00fa02bd9bd412627487ec74db43319c4bf9ac2f452352bd1fdd60710f24a4",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V7/Island02_rock.uasset": "53fbbef762efc4e5c139460c1db6d6f940b6035109d713a19670c90342d809d8",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V7/Island02_sand.uasset": "13469a7ec1b2c5b3c6a7141e9c52d8f5d6b5992637e80a909616008da1dd8cf1",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V7/Island02_seabed.uasset": "3e452fdacdb93321a3ca3e846d99da93745de0672e17903be58505508f505fff",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V7/SM_Island02_CliffReliefV7_Sector_04.uasset": "241ca6bda0d74af359166b869704f893b9f9c48e881b07cae63d9a55e401d709",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V7/SM_Island02_CliffReliefV7_Sector_05.uasset": "f446d92b98328dee2f73daa1840415abea70adef9b5aee3b36807e87876741c1",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V8/Island02_ground.uasset": "a1b8507a8b3740b0a5047f4890e24977d4f53957d0c788b93d95a53cb0c99eca",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V8/Island02_rock.uasset": "ef5dcc59ab700b62fc78757308a19abf8b2f90df2a5835e99ff2e61567d9bc1a",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V8/Island02_sand.uasset": "b3a3ac04f5aa21f590e1eaca501e24d76ed49a3515f06d67618ff965183e3d4c",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V8/Island02_seabed.uasset": "7965b4f6ce657534400578d93824ae1c9f21fa9fdb97999a96ff912b9d85ee2b",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V8/SM_Island02_CliffReliefV8_Sector_04.uasset": "c444b8d1ca1bc50a6bbd36166d1b53bb2835d9128cefea4c56562f0a49a6ad8d",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V8/SM_Island02_CliffReliefV8_Sector_05.uasset": "298d4395e915faa3b44ba06122d8e25608a8229fb5f50073f632bba3b6824a52"
+  },
+  "all822_approved_plants_exact": true,
+  "full_AAA_complete": false,
+  "canonical_retained": false,
+  "new_playable_package": false
+}

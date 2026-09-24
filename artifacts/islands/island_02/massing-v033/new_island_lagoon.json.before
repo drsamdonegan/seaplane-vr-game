@@ -1,0 +1,25 @@
+{
+  "feature_id": "island_02",
+  "revision": 1,
+  "terrain_config": "../../artifacts/islands/island_02/massing-v032/runtime-config.json",
+  "inspection": "D:/SeaplaneVR-Authoring/new-island/art-native/aaa04-lagoon-inspect-1",
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/Lagoon_V1",
+  "source_material": "/Game/SeaplaneVR/Environment/ShallowBed_V2/MI_CoastSand.MI_CoastSand",
+  "materials": {
+    "sand": {
+      "name": "MI_Island02_ShoreSand",
+      "scalars": {}
+    },
+    "seabed": {
+      "name": "MI_Island02_Seabed",
+      "scalars": {}
+    }
+  },
+  "intent": "First island-only depth-darkened textured sand and gravel pass. Preserve shared water, Z0, geometry, collision, jetty support and home materials. Judge actual overhead, waterline and beach views before further refinement.",
+  "shore_detail": "artifacts/islands/island_02/water-boundary-v001",
+  "shore_detail_roles": [
+    "sand",
+    "seabed"
+  ],
+  "local_shore_transition_config": "scripts/game/new_island_shore_transition.json"
+}

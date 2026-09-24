@@ -1,0 +1,3778 @@
+{
+  "result": "DIAGNOSTIC_MATERIAL_SAVED_UNASSIGNED",
+  "material": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/MI_CoherentVolume01.MI_CoherentVolume01",
+  "parent": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01",
+  "signature": "3fd9bf258ebe65e6e833c2779fb2f0dc2d474ce659ce7ccc18217a1ecefb2cad",
+  "graph": {
+    "material": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01",
+    "settings": {
+      "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+      "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+      "two_sided": true,
+      "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING: 5>",
+      "translucency_pass": "<MaterialTranslucencyPass.MTP_BEFORE_DOF: 0>",
+      "refraction_method": "<RefractionMode.RM_PIXEL_NORMAL_OFFSET: 1>",
+      "tangent_space_normal": true,
+      "disable_depth_test": false,
+      "output_translucent_velocity": false,
+      "use_material_attributes": false
+    },
+    "outputs": {
+      "MP_BASE_COLOR": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_23",
+        "output": ""
+      },
+      "MP_NORMAL": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_17",
+        "output": ""
+      },
+      "MP_OPACITY": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_7",
+        "output": ""
+      },
+      "MP_ROUGHNESS": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_31",
+        "output": ""
+      },
+      "MP_SPECULAR": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_29",
+        "output": ""
+      },
+      "MP_WORLD_POSITION_OFFSET": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_7",
+        "output": ""
+      },
+      "MP_EMISSIVE_COLOR": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_30",
+        "output": ""
+      },
+      "MP_REFRACTION": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_10",
+        "output": ""
+      }
+    },
+    "nodes": [
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionAdd_0",
+        "class": "MaterialExpressionAdd",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSampleParameter2D_0",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSampleParameter2D_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSampleParameter2D_0",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSampleParameter2D_1",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionAdd_1",
+        "class": "MaterialExpressionAdd",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionAdd_0",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_3"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionAdd_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionAdd_2",
+        "class": "MaterialExpressionAdd",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionDotProduct_0",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_5"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionDotProduct_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_5",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_0",
+        "class": "MaterialExpressionCameraPositionWS",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_1",
+        "class": "MaterialExpressionCameraPositionWS",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_2",
+        "class": "MaterialExpressionCameraPositionWS",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCollectionParameter_0",
+        "class": "MaterialExpressionCollectionParameter",
+        "properties": {
+          "collection": "/Game/SeaplaneVR/Water/MPC_Water.MPC_Water",
+          "parameter_name": "WaveDir"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCollectionParameter_1",
+        "class": "MaterialExpressionCollectionParameter",
+        "properties": {
+          "collection": "/Game/SeaplaneVR/Water/MPC_Water.MPC_Water",
+          "parameter_name": "WaveSpeed"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCollectionParameter_2",
+        "class": "MaterialExpressionCollectionParameter",
+        "properties": {
+          "collection": "/Game/SeaplaneVR/Water/MPC_Water.MPC_Water",
+          "parameter_name": "Time"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCollectionParameter_3",
+        "class": "MaterialExpressionCollectionParameter",
+        "properties": {
+          "collection": "/Game/SeaplaneVR/Water/MPC_Water.MPC_Water",
+          "parameter_name": "WaveLength"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCollectionParameter_4",
+        "class": "MaterialExpressionCollectionParameter",
+        "properties": {
+          "collection": "/Game/SeaplaneVR/Water/MPC_Water.MPC_Water",
+          "parameter_name": "WaveAmplitude"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionComponentMask_0",
+        "class": "MaterialExpressionComponentMask",
+        "properties": {
+          "r": true,
+          "g": true,
+          "b": false,
+          "a": false
+        },
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_0",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionComponentMask_1",
+        "class": "MaterialExpressionComponentMask",
+        "properties": {
+          "r": true,
+          "g": true,
+          "b": false,
+          "a": false
+        },
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCollectionParameter_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCollectionParameter_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_0",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_1",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            0.014000000432133675,
+            0.11999999731779099,
+            0.09000000357627869,
+            1.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_2",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            0.004000000189989805,
+            0.10499999672174454,
+            0.0949999988079071,
+            1.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_3",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            0.001500000013038516,
+            0.017000000923871994,
+            0.054999999701976776,
+            1.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_4",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            0.014000000432133675,
+            0.11999999731779099,
+            0.09000000357627869,
+            1.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_5",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            0.004000000189989805,
+            0.10499999672174454,
+            0.0949999988079071,
+            1.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_6",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            0.001500000013038516,
+            0.017000000923871994,
+            0.054999999701976776,
+            1.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_7",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            0.4300000071525574,
+            0.4699999988079071,
+            0.4399999976158142,
+            1.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant_0",
+        "class": "MaterialExpressionConstant",
+        "properties": {
+          "r": 1.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant_1",
+        "class": "MaterialExpressionConstant",
+        "properties": {
+          "r": 42.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_0",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Vertical depth and underwater ray length",
+          "code": "float delta=max(Scene-Pixel,0);float ray=delta*distance(Eye,P)/max(Pixel,1);float vertical=delta*abs(Eye.z-P.z)/max(Pixel,1);return float2(clamp(vertical,0,100000),clamp(ray,0,100000));"
+        },
+        "input_pin_names": [
+          "Scene",
+          "Pixel",
+          "Eye",
+          "P"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionSceneDepth_0",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionPixelDepth_0",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_0",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionSceneDepth_0",
+            "output": "R",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionPixelDepth_0",
+            "output": "R",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_1",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_1",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Depth colour with underwater path absorption",
+          "code": "float shore=smoothstep(25,260,D.x);float deep=smoothstep(300,1000,D.x);float path=1-exp(-D.y/1600);float3 local=lerp(lerp(float3(0.012,0.19,0.13),float3(0.003,0.16,0.14),shore),float3(0.0015,0.015,0.055),deep);return lerp(local,float3(0.0015,0.015,0.055),path);"
+        },
+        "input_pin_names": [
+          "D",
+          "Clear",
+          "Teal",
+          "Deep"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_0",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_1",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_2",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_3"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_10",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Restrained ripple refraction",
+          "code": "return 1+0.018*(1-F)*smoothstep(8,100,D.x);"
+        },
+        "input_pin_names": [
+          "F",
+          "D"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_3"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_11",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Coverage-weighted water and foam colour",
+          "code": "float a=saturate(A),f=saturate(F);float combined=a+f*(1-a);return (Water*a*(1-f)+Foam*f)/max(combined,0.0001);"
+        },
+        "input_pin_names": [
+          "Water",
+          "Foam",
+          "A",
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_20",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_7",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_22",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_20",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_7",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_22",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_12",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Sheltered ripple patches",
+          "code": "struct Field {\nfloat h(float2 q){return frac(sin(dot(q,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 q){float2 i=floor(q),f=frac(q);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\nfloat2 q=P.xy/1200.0+float2(T*0.012,T*0.012*.37);\nfloat shelter=smoothstep(.20,.76,field.n(q)*.72+field.n(q*2.31+float2(17.3,9.1))*.28);\nfloat strength=lerp(0.35,1.0,shelter);\nreturn normalize(float3(N.xy*strength,N.z));"
+        },
+        "input_pin_names": [
+          "N",
+          "P",
+          "T"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_8",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_3",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_2"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_8",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_3",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_13",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Shallow ambient optical scattering",
+          "code": "float depth=smoothstep(30,160,D.x)*(1-smoothstep(600,1600,D.x));float path=(1-exp(-D.y/900))*exp(-D.y/1800);float region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));return lerp(float3(0.01,0.17,0.14)*0.55,float3(0.012,0.19,0.18)*1.1,region)*depth*path*(1-saturate(F));"
+        },
+        "input_pin_names": [
+          "D",
+          "F",
+          "P"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_33",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_33",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_14",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Crossing sheltered wavelets",
+          "code": "struct Waves {\nfloat h(float2 p){float3 q=frac(float3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return frac((q.x+q.y)*q.z);}\nfloat3 noise(float2 p){\n float2 i=floor(p),f=frac(p),u=f*f*(3-2*f),du=6*f*(1-f);\n float a=h(i),b=h(i+float2(1,0)),c=h(i+float2(0,1)),d=h(i+1);\n return float3(lerp(lerp(a,b,u.x),lerp(c,d,u.x),u.y),du.x*lerp(b-a,d-c,u.y),du.y*lerp(c-a,d-b,u.x));\n}\nfloat2 gradient(float2 P,float T,float2 d,float wavelength,float slope,float speed,float offset){\n float k=6.28318530718/wavelength;\n float3 warp=noise(P/(wavelength*1.25)+float2(offset*3.7,offset*8.1)+T*.008);\n float phase=dot(P,d)*k-T*speed*k+3.2*(warp.x-.5)+offset;\n float packet=.25+.75*noise(P/(wavelength*3.6)+float2(offset*8.9,offset*5.1)+T*.011).x;\n float footprint=length(float2(ddx(phase),ddy(phase)));\n float filter=1-smoothstep(.8,2.8,footprint);\n return (d+warp.yz*(3.2/(6.28318530718*1.25)))*cos(phase)*slope*packet*filter;\n}\n};Waves waves;\nfloat region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));\nfloat3 localN=float3(0,0,1);\n[branch] if(region>0) {\n float2 q=P.xy-float2(243669.6,324892.8);\n float2 local=float2(.8*q.x-.6*q.y,.6*q.x+.8*q.y);\n float shelter=1-smoothstep(.75,1.15,length(local/float2(9500,10500)));\n float2 g=float2(0,0);\n g+=waves.gradient(q,T,float2(.8,-.6),lerp(190,360,shelter),lerp(0.075,0.035,shelter),lerp(38,35,shelter),1.3);\n g+=waves.gradient(q,T,float2(.342,.9397),lerp(137,190,shelter),lerp(0.06,0.026,shelter),lerp(32,28,shelter),4.7);\n g+=waves.gradient(q,T,float2(.9397,.342),lerp(91,110,shelter),lerp(0.055,0.019,shelter),lerp(26,23,shelter),2.1);\n g+=waves.gradient(q,T,float2(-.7071,.7071),lerp(64,70,shelter),lerp(0.045,0.012,shelter),lerp(22,19,shelter),5.8);\n g+=waves.gradient(q,T,float2(.2588,.9659),lerp(43,43,shelter),lerp(0.035,0.006,shelter),lerp(18,17,shelter),3.4);\n g+=waves.gradient(q,T,float2(.7071,-.7071),lerp(29,29,shelter),lerp(0.025,0.003,shelter),lerp(15,15,shelter),7.2);\n // Resolved fine lagoon facets share the surface/reflection/sun normal.\n g+=waves.gradient(q,T,float2(0.927183854567,0.374606593416),9,0.032,18,1.1)*shelter;\n g+=waves.gradient(q,T,float2(0.224951054344,0.974370064785),14,0.0256,23,5.2)*shelter;\n g+=waves.gradient(q,T,float2(-0.754709580223,0.656059028991),21,0.0192,28,8.6)*shelter;\n localN=normalize(float3(N.xy/max(N.z,.1)*lerp(.08,.035,shelter)+g*lerp(1.5,1.4,shelter)*smoothstep(12,lerp(90,180,shelter),D.x)*(1-saturate(F)),1));\n [branch] if(region>=1) return localN;\n}\nfloat2 gradient=float2(0,0);\ngradient+=waves.gradient(P.xy,T,float2(0.9396926207859084,0.3420201433256687),88,0.085,39.36,0);\ngradient+=waves.gradient(P.xy,T,float2(0.25881904510252074,0.9659258262890683),67,0.075,31.98,1.7);\ngradient+=waves.gradient(P.xy,T,float2(-0.7071067811865475,0.7071067811865476),51,0.06,25.42,4.1);\ngradient+=waves.gradient(P.xy,T,float2(0.7071067811865476,-0.7071067811865476),39,0.045,22.96,2.3);\ngradient+=waves.gradient(P.xy,T,float2(0.984807753012208,0.17364817766693033),27,0.032,19.68,5.7);\ngradient+=waves.gradient(P.xy,T,float2(-0.1736481776669303,0.984807753012208),21,0.022,15.58,7.9);\nfloat shallow=smoothstep(12,90,D.x);\nfloat3 originalN=normalize(float3(N.xy/max(N.z,.1)*0.55+gradient*shallow*(1-saturate(F)),1));\n[branch] if(region<=0) return originalN;\nreturn normalize(lerp(originalN,localN,region));"
+        },
+        "input_pin_names": [
+          "N",
+          "P",
+          "T",
+          "D",
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_12",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_4",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_3",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_3",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_12",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_4",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_15",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Native bed atlas world coordinates",
+          "code": "return (P.xy-float2(-30000.0,-39250.0))/float2(60000.0,57000.0);"
+        },
+        "input_pin_names": [
+          "P"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_16",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Native column depth and bounded optical path",
+          "code": "float depth=max(B.r*B.r*5000,0);\nfloat cosine=max(abs(normalize(Eye-P).z),.12);\nfloat2 stable=float2(min(D.x,depth),min(D.y,depth/cosine));\nfloat edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));\nreturn lerp(D,stable,smoothstep(0,.02,edge));"
+        },
+        "input_pin_names": [
+          "B",
+          "D",
+          "Eye",
+          "P",
+          "UV"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSample_0",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_3",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_2",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_15"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSample_0",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_15",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_17",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Gentle waves arriving at the shore",
+          "code": "// Exterior-only wave groups: each spatial frequency is filtered independently.\nfloat2 seaQ=P.xy-float2(243669.6,324892.8);\nfloat2 seaLocal=float2(.8*seaQ.x-.6*seaQ.y,.6*seaQ.x+.8*seaQ.y);\nfloat seaMask=smoothstep(1.12,1.45,length(seaLocal/float2(9500,10500)))*(1-smoothstep(180000,300000,length(seaQ)));\nstruct Waves {\nfloat h(float2 p){float3 q=frac(float3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return frac((q.x+q.y)*q.z);}\nfloat3 noise(float2 p){\n float2 i=floor(p),f=frac(p),u=f*f*(3-2*f),du=6*f*(1-f);\n float a=h(i),b=h(i+float2(1,0)),c=h(i+float2(0,1)),d=h(i+1);\n return float3(lerp(lerp(a,b,u.x),lerp(c,d,u.x),u.y),du.x*lerp(b-a,d-c,u.y),du.y*lerp(c-a,d-b,u.x));\n}\nfloat2 gradient(float2 P,float T,float2 d,float wavelength,float slope,float speed,float offset){\n float k=6.28318530718/wavelength;\n float3 warp=noise(P/(wavelength*1.25)+float2(offset*3.7,offset*8.1)+T*.008);\n float phase=dot(P,d)*k-T*speed*k+3.2*(warp.x-.5)+offset;\n float packet=.25+.75*noise(P/(wavelength*3.6)+float2(offset*8.9,offset*5.1)+T*.011).x;\n float footprint=length(float2(ddx(phase),ddy(phase)));\n float filter=1-smoothstep(.8,2.8,footprint);\n return (d+warp.yz*(3.2/(6.28318530718*1.25)))*cos(phase)*slope*packet*filter;\n}\n};Waves waves;\nfloat2 macroSlope=float2(0,0);\n[branch] if(seaMask>0) {\n macroSlope+=waves.gradient(seaQ,T,float2(.8,-.6),350,.065,65,1.3);\n macroSlope+=waves.gradient(seaQ,T,float2(.9397,.342),650,.060,85,4.7);\n macroSlope+=waves.gradient(seaQ,T,float2(.7071,-.7071),1250,.048,110,2.1);\n macroSlope+=waves.gradient(seaQ,T,float2(.342,.9397),2400,.030,150,5.8);\n macroSlope+=waves.gradient(seaQ,T,float2(.9659,-.2588),4500,.012,190,3.4);\n macroSlope*=seaMask*smoothstep(100,500,D.x)*(1-saturate(F));\n}\n// Filter normal detail when its world footprint exceeds resolved wave scales.\nfloat footprint=max(length(ddx(P.xy)),length(ddy(P.xy)));\nfloat horizonDetail=1-smoothstep(150.0,600.0,footprint);\n[branch] if(horizonDetail<=0)return normalize(float3(macroSlope,1));\nfloat phase=D.x/65.0+T/6.5+0.13*sin(P.x/230+sin(P.y/310));\nfloat shore=smoothstep(0,3,D.x)*(1-smoothstep(25,100,D.x));\n\n// Reconstruct the local shore direction from screen derivatives of world position.\nfloat2 x=ddx(P.xy),y=ddy(P.xy);float det=x.x*y.y-x.y*y.x;\nfloat safeDet=abs(det)>1e-7?det:(det<0?-1e-7:1e-7);\nfloat2 slope=float2(ddx(D.x)*y.y-ddy(D.x)*x.y,ddy(D.x)*x.x-ddx(D.x)*y.x)/safeDet;\nfloat2 direction=slope/max(length(slope),.0001);\nfloat filter=1-smoothstep(.15,.45,length(float2(ddx(phase),ddy(phase))));\nfloat rolling=sin(phase*6.28318530718)*0.075*shore*filter;\nfloat region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));return normalize(float3((N.xy/max(N.z,.1)+direction*rolling*(1-saturate(F)))*lerp(1,.72,region)*horizonDetail+macroSlope,1));\n"
+        },
+        "input_pin_names": [
+          "N",
+          "P",
+          "T",
+          "D",
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_14",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_6",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_4",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_3",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_14",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_6",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_18",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Island02 optical atlas world coordinates",
+          "code": "float2 d=P.xy-float2(234000,312000);float2 local=float2(d.x*0.80000000000000004+d.y*-0.59999999999999998,-d.x*-0.59999999999999998+d.y*0.80000000000000004);return (local-float2(-25000,-8000))/float2(50000,50000);"
+        },
+        "input_pin_names": [
+          "P"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_19",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Island02 local column depth",
+          "code": "float2 local=UV*50000+float2(-25000,-8000);float inside=1-smoothstep(.85,1.1,length((local-float2(0,16116))/float2(9000,8500)));float passage=(1-smoothstep(1200,2800,abs(local.x)))*smoothstep(-2000,1000,local.y)*(1-smoothstep(11000,14000,local.y));float coverage=max(inside,passage);float depth=max(B.r*B.r*5000,0);\nfloat cosine=max(abs(normalize(Eye-P).z),0.12);\nfloat2 stable=float2(min(Old.x,depth),Old.y);\nfloat edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));\nreturn lerp(Old,stable,smoothstep(0,0.02,edge)*coverage);"
+        },
+        "input_pin_names": [
+          "B",
+          "Old",
+          "Eye",
+          "P",
+          "UV"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSample_1",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_16",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_2",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_18"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSample_1",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_16",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_18",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_2",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Clear shallow transmission with restrained grazing opacity",
+          "code": "float absorption=1-exp(-D.y/1900);float opacity=0.075+0.875*absorption;opacity=lerp(opacity,min(opacity+0.12,0.98),F);return saturate(opacity)*smoothstep(0,12,D.x);"
+        },
+        "input_pin_names": [
+          "D",
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_0",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionFresnel_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionFresnel_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_20",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Island02 clear teal colour",
+          "code": "float edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));float region=smoothstep(0,0.12,edge)*(1-smoothstep(1800,3200,D.x));\nfloat2 lagoonLocal=UV*float2(50000,50000)+float2(-25000,-8000);float lagoonRadius=length((lagoonLocal-float2(0,16116))/float2(9500,10500));region*=1-smoothstep(0.7,1.15,lagoonRadius);\nfloat shore=smoothstep(25,260,D.x);\nfloat deep=smoothstep(800,2400,D.x);\nfloat path=1-exp(-D.y/6500);\nfloat3 local=lerp(lerp(float3(0.018,0.255,0.21),float3(0.004,0.225,0.215),shore),float3(0.002,0.035,0.085),deep);\nfloat3 original=lerp(Old,lerp(local,float3(0.002,0.035,0.085),path),region*0.85);float t=1-exp(-max(D.y,0)/1100);float3 optical=lerp(float3(.008,.145,.115),float3(.002,.027,.061),t);float2 sharedUV=UV;float sharedDepth=max(Bed*Bed*5000,0);float sharedEdge=min(min(sharedUV.x,sharedUV.y),min(1-sharedUV.x,1-sharedUV.y));float sharedWeight=smoothstep(0,.12,sharedEdge)*smoothstep(650,1100,sharedDepth)*(1-smoothstep(1800,3200,sharedDepth));return lerp(original,optical,sharedWeight);"
+        },
+        "input_pin_names": [
+          "Old",
+          "D",
+          "UV",
+          "Bed"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_4",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_33",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_18",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSample_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_33",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_18",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSample_1",
+            "output": "R",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_21",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Island02 clear lagoon transmission",
+          "code": "float edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));float region=smoothstep(0,0.12,edge)*(1-smoothstep(1800,3200,D.x));\nfloat2 lagoonLocal=UV*float2(50000,50000)+float2(-25000,-8000);float lagoonRadius=length((lagoonLocal-float2(0,16116))/float2(9500,10500));region*=1-smoothstep(0.7,1.15,lagoonRadius);\nfloat absorption=1-exp(-D.y/6000);\nfloat opacity=0.055+0.88*absorption;\nopacity=lerp(opacity,min(opacity+0.12,0.98),F);\nopacity=lerp(opacity,1,smoothstep(1800,3200,D.x));\nreturn lerp(Old,saturate(opacity)*smoothstep(0,12,D.x),region);"
+        },
+        "input_pin_names": [
+          "Old",
+          "D",
+          "UV",
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_5",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_19",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_18",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionFresnel_2"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_5",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_19",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_18",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionFresnel_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_22",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Island02 deep ray extinction",
+          "code": "float2 local=UV*50000+float2(-25000,-8000);float inside=1-smoothstep(.85,1.1,length((local-float2(0,16116))/float2(9000,8500)));float passage=(1-smoothstep(1200,2800,abs(local.x)))*smoothstep(-2000,1000,local.y)*(1-smoothstep(11000,14000,local.y));float coverage=max(inside,passage);float edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));float mask=smoothstep(0,0.02,edge);float depth=lerp(Raw.x,max(Bed*Bed*5000,0),mask*coverage);float extinction=max(smoothstep(1800,3200,depth),coverage*smoothstep(1500,2600,Raw.y)*smoothstep(150,350,Raw.x));float original=lerp(A,1,extinction*mask);float column=max(Bed*Bed*5000,0);\nfloat deepWater=smoothstep(450,1100,column);\nfloat transmissionPath=max(Actual.y,0);\nfloat absorptionLength=lerp(2400,800,deepWater);\nfloat optical=(.035+.965*(1-exp(-transmissionPath/absorptionLength)))*smoothstep(0,12,Raw.x);float2 sharedUV=UV;float sharedDepth=max(Bed*Bed*5000,0);float sharedEdge=min(min(sharedUV.x,sharedUV.y),min(1-sharedUV.x,1-sharedUV.y));float sharedWeight=smoothstep(0,.12,sharedEdge)*smoothstep(650,1100,sharedDepth)*(1-smoothstep(1800,3200,sharedDepth));return lerp(original,optical,sharedWeight);"
+        },
+        "input_pin_names": [
+          "A",
+          "Raw",
+          "UV",
+          "Bed",
+          "Actual"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_21",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_3",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_18",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSample_1",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_21",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_18",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSample_1",
+            "output": "R",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_23",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Custom",
+          "code": "float region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));float water=region*(1-saturate(F));return C*lerp(1,.18,water);"
+        },
+        "input_pin_names": [
+          "C",
+          "P",
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_11",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_11",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_24",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Custom",
+          "code": "float2 d=P.xy-float2(234000,312000);float2 local=float2(.8*d.x-.6*d.y,.6*d.x+.8*d.y);// Use the same refracted depth as colour/scattering inside the entrance.\nD=lerp(D,Measured,(1-smoothstep(4500,6500,abs(local.x)))*smoothstep(-2000,0,local.y)*(1-smoothstep(15500,18500,local.y)));\nfloat inside=1-smoothstep(.85,1.1,length((local-float2(0,16116))/float2(9000,8500)));float passage=(1-smoothstep(1200,2800,abs(local.x)))*smoothstep(-2000,1000,local.y)*(1-smoothstep(11000,14000,local.y));float coverage=max(inside,passage);float region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));float volume=smoothstep(10,110,D.x)*(1-exp(-max(D.y,0)/2000));float3 original=E+C*lerp(.85,.50,coverage*smoothstep(1500,2600,D.y)*smoothstep(150,350,D.x))*volume*region*(1-saturate(F));float3 optical=(E*.35+C*.65)*smoothstep(0,80,D.x)*(1-saturate(F));float2 sharedUV=(local-float2(-25000,-8000))/50000;float sharedDepth=max(Bed*Bed*5000,0);float sharedEdge=min(min(sharedUV.x,sharedUV.y),min(1-sharedUV.x,1-sharedUV.y));float sharedWeight=smoothstep(0,.12,sharedEdge)*smoothstep(650,1100,sharedDepth)*(1-smoothstep(1800,3200,sharedDepth));return lerp(original,optical,sharedWeight);"
+        },
+        "input_pin_names": [
+          "E",
+          "C",
+          "D",
+          "P",
+          "F",
+          "Bed",
+          "Measured"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_13",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_20",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_3",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSample_1",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_33"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_13",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_20",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSample_1",
+            "output": "R",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_33",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_25",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Baked reflection limited to the destination lagoon",
+          "code": "float2 d=P.xy-float2(243669.6,324892.8);float2 q=float2(.8*d.x-.6*d.y,.6*d.x+.8*d.y);float radius=length(q/float2(9500,10500));return (1-smoothstep(.7,1.15,radius))*(1-saturate(F))*smoothstep(0,12,D.x);"
+        },
+        "input_pin_names": [
+          "P",
+          "F",
+          "D"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_19"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_19",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_26",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Fade built-in specular only inside the baked lagoon",
+          "code": "return S*(1-M);"
+        },
+        "input_pin_names": [
+          "S",
+          "M"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_8",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_25"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_8",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_25",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_27",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Offline lit lagoon reflection with local parallax and engine BRDF fit",
+          "code": "[branch] if(M<=0) return E;\nfloat3 V=normalize(Eye-P),n=normalize(N),R=reflect(-V,n);\nfloat3 centre=float3(243669.6,324892.8,100);\nfloat3 d=P-centre;\nfloat3 localP=float3(.8*d.x-.6*d.y,.6*d.x+.8*d.y,d.z);\nfloat3 localR=float3(.8*R.x-.6*R.y,.6*R.x+.8*R.y,R.z);\nfloat3 radii=float3(7500,9500,8000);\nfloat3 q=localP/radii,v=localR/radii;\nfloat a=dot(v,v),b=dot(q,v),c=dot(q,q)-1;\nfloat t=(-b+sqrt(max(b*b-a*c,0)))/max(a,1e-10);\nfloat3 hit=localP+localR*max(t,0);\nfloat3 direction=normalize(float3(.8*hit.x+.6*hit.y,-.6*hit.x+.8*hit.y,hit.z));\ndirection=normalize(lerp(R,direction,1-smoothstep(.95,1.25,length(q.xy))));\nfloat rough=clamp(Rough,0,1),NoV=saturate(dot(n,V));\nfloat4 fit=rough*float4(-1,-.0275,-.572,.022)+float4(1,.0425,1.04,-.04);\nfloat a004=min(fit.x*fit.x,exp2(-9.28*NoV))*fit.x+fit.y;\nfloat2 AB=float2(-1.04,1.04)*a004+fit.zw;\nfloat f0=S*.08;\nfloat brdf=max(f0*AB.x+saturate(50*f0)*AB.y,0);\n// Filter only the local lagoon cubemap by its actual screen footprint.\nuint width,height,levels;Cube.GetDimensions(0,width,height,levels);\nfloat footprint=.5*float(width)*max(length(ddx(direction)),length(ddy(direction)));\nfloat sampleMip=clamp(max(rough*7,log2(max(footprint,1.0))),0,float(levels-1));\nfloat3 reflected=TextureCubeSampleLevel(Cube,CubeSampler,direction,sampleMip).rgb;\n// Restore only the direct daylight response suppressed by the lagoon specular mask.\n// Existing filtered cubemap, normal, roughness, volume and opacity stay unchanged.\nfloat3 L=normalize(float3(-0.473146789256,0.473146789256,0.743144825477));\nfloat3 Hsun=normalize(V+L);\nfloat NoL=saturate(dot(n,L)),NoH=saturate(dot(n,Hsun)),VoH=saturate(dot(V,Hsun));\nfloat3 nx=ddx(n),ny=ddy(n);\nfloat normalVariance=.25*(dot(nx,nx)+dot(ny,ny));\nfloat a2=max(pow(rough,4),2.30370471674e-05+normalVariance);\nfloat denom=NoH*NoH*(a2-1)+1;\nfloat distribution=a2/(3.14159265359*denom*denom);\nfloat smith=.5/max(NoL*sqrt(NoV*NoV*(1-a2)+a2)+NoV*sqrt(NoL*NoL*(1-a2)+a2),1e-5);\nfloat fresnel=f0+(saturate(50*f0)-f0)*pow(1-VoH,5);\nfloat2 island=P.xy-float2(234000,312000);\nfloat2 sunUV=(float2(.8*island.x-.6*island.y,.6*island.x+.8*island.y)-float2(-12000,4500))/float2(24000,23000);\nfloat uvEdge=min(min(sunUV.x,sunUV.y),min(1-sunUV.x,1-sunUV.y));\nfloat visible=Texture2DSample(SunVisibility,SunVisibilitySampler,sunUV).r*smoothstep(0,.035,uvEdge);\nfloat3 direct=float3(11.1070692539,9.75198984146,9.19530630112)*distribution*smith*fresnel*NoL*visible;\nreturn E+(reflected*brdf+direct)*M;\n"
+        },
+        "input_pin_names": [
+          "E",
+          "P",
+          "Eye",
+          "N",
+          "M",
+          "Rough",
+          "S",
+          "Cube",
+          "SunVisibility"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_34",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_2",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTransform_0",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_25",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_31",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_8",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_1",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_4"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_34",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTransform_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_25",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_31",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_8",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_28",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Entrance-only offline reflection coverage",
+          "code": "float2 d=P.xy-float2(234000,312000);float2 q=float2(.8*d.x-.6*d.y,.6*d.x+.8*d.y);float region=(1-smoothstep(11000,16500,abs(q.x)))*smoothstep(-18000,-10000,q.y)*(1-smoothstep(11000,14500,q.y));float3 R=reflect(-normalize(Eye-P),normalize(N));\nfloat3 r=float3(.8*R.x-.6*R.y,.6*R.x+.8*R.y,R.z);\nfloat2 c=(q-float2(0,16116))/float2(12000,11500),v=r.xy/float2(12000,11500);\nfloat aa=dot(v,v),bb=dot(c,v),cc=dot(c,c)-1,disc=bb*bb-aa*cc;\nfloat farT=(-bb+sqrt(max(disc,0)))/max(aa,1e-10);float t=max((-bb-sqrt(max(disc,0)))/max(aa,1e-10),0);\nfloat height=P.z+r.z*max(t,0);\nfloat valid=(disc>0&&farT>0?1:0)*smoothstep(0,2400,farT)*(1-smoothstep(.92,1.0,sqrt(max(dot(c,c)-bb*bb/max(aa,1e-10),0))));\nregion*=valid*(1-smoothstep(3800,6000,height));\nreturn region*(1-M)*(1-saturate(F))*smoothstep(0,12,D.x);"
+        },
+        "input_pin_names": [
+          "P",
+          "M",
+          "F",
+          "D",
+          "Eye",
+          "N"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_25",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_19",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_2",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTransform_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_25",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_19",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTransform_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_29",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Preserve engine reflections outside entrance",
+          "code": "return S*(1-M);"
+        },
+        "input_pin_names": [
+          "S",
+          "M"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_26",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_28"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_26",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_28",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_3",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Vertical depth and underwater ray length",
+          "code": "float2 local=UV*50000+float2(-25000,-8000);float inside=1-smoothstep(.85,1.1,length((local-float2(0,16116))/float2(9000,8500)));float passage=(1-smoothstep(1200,2800,abs(local.x)))*smoothstep(-2000,1000,local.y)*(1-smoothstep(11000,14000,local.y));float coverage=max(inside,passage);float delta=max(Scene-Pixel,0);float ray=delta*distance(Eye,P)/max(Pixel,1);float vertical=delta*abs(Eye.z-P.z)/max(Pixel,1);float2 raw=float2(clamp(vertical,0,100000),clamp(ray,0,100000));float edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));float depth=max(B*B*5000,0);float cosine=max(abs(normalize(Eye-P).z),0.12);float2 actual=raw;float2 measured=float2(min(raw.x,depth),raw.y);raw.x=lerp(raw.x,depth,smoothstep(0,0.02,edge)*(1-coverage));float2 original=lerp(raw,float2(depth,depth/cosine),smoothstep(0,0.02,edge)*coverage*smoothstep(20,150,raw.x));float2 prior=lerp(original,measured,smoothstep(0,0.02,min(min(UV.x,UV.y),min(1-UV.x,1-UV.y))));\nfloat atlasMask=smoothstep(0,.02,edge);\n[branch] if(atlasMask<=0) return prior;\nfloat3 R=refract(normalize(P-Eye),float3(0,0,1),1.0/1.333);\nfloat2 dUV=float2(.8*R.x-.6*R.y,.6*R.x+.8*R.y)/50000;\nfloat dz=max(-R.z,.1),lo=0,hi=6500;\n[loop] for(int i=1;i<=16;i++) {\n float q=(float)i/16,t=6500*q*q;\n float b=Texture2DSampleLevel(BedTex,BedTexSampler,UV+dUV*t,0).r;\n float bed=b*b*5000;\n if(t*dz>=bed) {hi=t;break;}\n lo=t;\n}\n[unroll] for(int j=0;j<5;j++) {\n float mid=(lo+hi)*.5;\n float b=Texture2DSampleLevel(BedTex,BedTexSampler,UV+dUV*mid,0).r;\n if(mid*dz>=b*b*5000)hi=mid;else lo=mid;\n}\nfloat optical=(lo+hi)*.5;\n// Very shallow contacts retain actual foreground-object intersection.\noptical=lerp(min(optical,measured.y),optical,smoothstep(20,80,measured.x));\nfloat2 sharedUV=UV;float sharedDepth=max(B*B*5000,0);float sharedEdge=min(min(sharedUV.x,sharedUV.y),min(1-sharedUV.x,1-sharedUV.y));float sharedWeight=smoothstep(0,.12,sharedEdge)*smoothstep(650,1100,sharedDepth)*(1-smoothstep(1800,3200,sharedDepth));return lerp(original,actual,sharedWeight);\n"
+        },
+        "input_pin_names": [
+          "Scene",
+          "Pixel",
+          "Eye",
+          "P",
+          "B",
+          "UV",
+          "BedTex"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionSceneDepth_1",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionPixelDepth_1",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_1",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_2",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSample_1",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_18",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_3"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionSceneDepth_1",
+            "output": "R",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionPixelDepth_1",
+            "output": "R",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_2",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSample_1",
+            "output": "R",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_18",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_30",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Exterior coast offline reflection with front-face parallax",
+          "code": "[branch] if(M<=0)return E;\nfloat3 V=normalize(Eye-P),n=normalize(N),R=reflect(-V,n);\nfloat3 d=P-float3(234000,312000,0);\nfloat3 p=float3(.8*d.x-.6*d.y,.6*d.x+.8*d.y,d.z);\nfloat3 r=float3(.8*R.x-.6*R.y,.6*R.x+.8*R.y,R.z);\nfloat2 q=(p.xy-float2(0,16116))/float2(12000,11500);\nfloat2 v=r.xy/float2(12000,11500);\nfloat a=dot(v,v),b=dot(q,v),c=dot(q,q)-1,disc=b*b-a*c;\nfloat nearT=(-b-sqrt(max(disc,0)))/max(a,1e-10);\nfloat farT=(-b+sqrt(max(disc,0)))/max(a,1e-10);\nfloat t=max(nearT,0);\nfloat3 hit=p+r*max(t,0)-float3(0,-3500,100);\nfloat3 projected=normalize(float3(.8*hit.x+.6*hit.y,-.6*hit.x+.8*hit.y,hit.z));\nfloat valid=(disc>0&&farT>0?1:0)*smoothstep(0,2400,farT)*(1-smoothstep(.92,1.0,sqrt(max(dot(q,q)-b*b/max(a,1e-10),0))));\nfloat3 direction=normalize(lerp(R,projected,valid));\nfloat rough=clamp(Rough,0,1),NoV=saturate(dot(n,V));\nfloat4 fit=rough*float4(-1,-.0275,-.572,.022)+float4(1,.0425,1.04,-.04);\nfloat a004=min(fit.x*fit.x,exp2(-9.28*NoV))*fit.x+fit.y;\nfloat2 AB=float2(-1.04,1.04)*a004+fit.zw;\nfloat f0=S*.08;float brdf=max(f0*AB.x+saturate(50*f0)*AB.y,0);\nreturn E+TextureCubeSampleLevel(Cube,CubeSampler,direction,rough*7).rgb*brdf*M;"
+        },
+        "input_pin_names": [
+          "E",
+          "P",
+          "Eye",
+          "N",
+          "M",
+          "Rough",
+          "S",
+          "Cube"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_27",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_2",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTransform_0",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_28",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_31",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_8",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_2"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_27",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTransform_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_28",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_31",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_8",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_31",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Sheltered lagoon reflection roughness",
+          "code": "[branch] if(M<=0)return Old;\nstruct Patch {\n float h(float2 p){float3 q=frac(float3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return frac((q.x+q.y)*q.z);}\n float n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Patch patch;\nfloat calm=patch.n((P.xy-float2(243669.6,324892.8))/1400);\nreturn lerp(Old,lerp(.16,.20,calm),saturate(M));"
+        },
+        "input_pin_names": [
+          "Old",
+          "M",
+          "P"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_9",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_25",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_9",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_25",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_32",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Cliff occlusion of lagoon volume illumination",
+          "code": "// Static authored daylight: visibility is measured against the actual cliff collision mesh.\nfloat2 d=P.xy-float2(234000,312000);\nfloat2 local=float2(.8*d.x-.6*d.y,.6*d.x+.8*d.y);\nfloat2 uv=(local-float2(-12000,4500))/float2(24000,23000);\nfloat edge=min(min(uv.x,uv.y),min(1-uv.x,1-uv.y));\nfloat mask=saturate(M)*smoothstep(0,.035,edge);\n[branch] if(mask<=0)return Old;\nfloat visibility=Texture2DSample(T,TSampler,uv).r;\n// Preserve diffuse sky contribution in shade; retain all pre-existing reflected radiance.\nreturn Old*lerp(1,lerp(.28,1,visibility),mask);\n"
+        },
+        "input_pin_names": [
+          "Old",
+          "P",
+          "M",
+          "T"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_24",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_25",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_4"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_24",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_25",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_33",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Measured refracted entrance depth for volume radiance only",
+          "code": "// Entrance volume radiance only. Preserve original contact/transparency elsewhere.\nfloat2 local=UV*50000+float2(-25000,-8000);\nfloat column=max(Bed.r*Bed.r*5000,0);\nfloat edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));\nfloat regionalWeight=smoothstep(0,.12,edge)*smoothstep(650,1100,column)*(1-smoothstep(1800,3200,column));\nfloat entrance=(1-smoothstep(1800,4500,abs(local.x)))*smoothstep(0,2500,local.y)*(1-smoothstep(10500,14500,local.y));\nfloat mask=smoothstep(0,.12,edge)*(1-smoothstep(4500,6500,abs(local.x)))*smoothstep(-2000,0,local.y)*(1-smoothstep(15500,18500,local.y));\n[branch] if(mask<=0)return Old;\nfloat3 R=refract(normalize(P-Eye),float3(0,0,1),1.0/1.333);\nfloat2 dUV=float2(.8*R.x-.6*R.y,.6*R.x+.8*R.y)/50000;\nfloat dz=max(-R.z,.1),lo=0,hi=6500;\n[loop] for(int i=1;i<=16;i++) {\n float q=(float)i/16,t=6500*q*q;\n float b=Texture2DSampleLevel(BedTex,BedTexSampler,UV+dUV*t,0).r;\n if(t*dz>=b*b*5000) {hi=t;break;}\n lo=t;\n}\n[unroll] for(int j=0;j<5;j++) {\n float mid=(lo+hi)*.5;\n float b=Texture2DSampleLevel(BedTex,BedTexSampler,UV+dUV*mid,0).r;\n if(mid*dz>=b*b*5000)hi=mid;else lo=mid;\n}\nfloat path=(lo+hi)*.5;\n// Preserve foreground contact in the first eighty centimetres.\npath=lerp(min(path,Old.y),path,smoothstep(20,80,Old.x));\nreturn lerp(Old,float2(min(column,path*dz),path),mask);\n"
+        },
+        "input_pin_names": [
+          "Old",
+          "UV",
+          "Bed",
+          "BedTex",
+          "Eye",
+          "P"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_19",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_18",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSample_1",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_3",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_2",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_19",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_18",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSample_1",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCameraPositionWS_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_34",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Measured arch occlusion for entrance water radiance",
+          "code": "// Preserve old lagoon illumination outside the entrance; original texture stays exact.\nfloat2 d=P.xy-float2(234000,312000);\nfloat2 local=float2(.8*d.x-.6*d.y,.6*d.x+.8*d.y);\nfloat entrance=(1-smoothstep(1800,4500,abs(local.x)))*smoothstep(0,2500,local.y)*(1-smoothstep(10500,14500,local.y));\n[branch] if(entrance<=0)return Old;\nfloat2 uv=(local-float2(-6000,-2000))/float2(12000,16500);\n// Both data textures use the same linear/clamp state; reuse it to stay within SM5.\nfloat visibility=Texture2DSample(Arch,ExistingSampler,uv).r;\nreturn lerp(Old,Volume*lerp(.28,1,visibility),entrance);\n"
+        },
+        "input_pin_names": [
+          "Old",
+          "Volume",
+          "P",
+          "Existing",
+          "Arch"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_32",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_24",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_4",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_5"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_32",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_24",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_5",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_4",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Depth colour with underwater path absorption",
+          "code": "float shore=smoothstep(25,260,D.x);float deep=smoothstep(300,1000,D.x);float path=1-exp(-D.y/1600);float3 local=lerp(lerp(float3(0.012,0.19,0.13),float3(0.003,0.16,0.14),shore),float3(0.0015,0.015,0.055),deep);return lerp(local,float3(0.0015,0.015,0.055),path);"
+        },
+        "input_pin_names": [
+          "D",
+          "Clear",
+          "Teal",
+          "Deep"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_19",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_4",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_5",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_19",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_5",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_5",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Clear shallow transmission with restrained grazing opacity",
+          "code": "float region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));float absorption=1-exp(-D.y/lerp(1900,3200,region));float opacity=lerp(0.075,0.045,region)+lerp(0.875,0.905,region)*absorption;opacity=lerp(opacity,min(opacity+0.12,0.98),F);opacity=lerp(opacity,1,smoothstep(1800,3200,D.x));return saturate(opacity)*smoothstep(0,12,D.x);"
+        },
+        "input_pin_names": [
+          "D",
+          "F",
+          "P"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_19",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionFresnel_2",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_19",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionFresnel_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Broken shallow shoreline froth",
+          "code": "struct Field {\nfloat h(float2 p){float3 q=frac(float3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return frac((q.x+q.y)*q.z);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\nfloat phase=D.x/65.0+T/6.5+0.13*sin(P.x/230+sin(P.y/310));\nfloat shore=smoothstep(0,3,D.x)*(1-smoothstep(25,100,D.x));\n\n// Increasing time carries each crest towards decreasing depth, into the beach.\nfloat d=abs(frac(phase+.5)-.5);\nfloat aa=min(fwidth(phase),.12);\nfloat crest=1-smoothstep(0.022,0.075+aa,d);\nfloat trail=(1-smoothstep(.10,.30,frac(phase)))*.16;\nfloat film=(1-smoothstep(4,16,D.x))*(.35+.65*crest)*0.025;\nfloat2 uv=P.xy/128.0+float2(T*.003,T*.0018);\nfloat2 dx=ddx(uv),dy=ddy(uv);float e=.2/128;\nfloat centre=Texture2DSampleGrad(Froth,FrothSampler,uv,dx,dy).r;\nfloat nearHole=min(min(Texture2DSampleGrad(Froth,FrothSampler,uv+float2(e,0),dx,dy).r,Texture2DSampleGrad(Froth,FrothSampler,uv-float2(e,0),dx,dy).r),min(Texture2DSampleGrad(Froth,FrothSampler,uv+float2(0,e),dx,dy).r,Texture2DSampleGrad(Froth,FrothSampler,uv-float2(0,e),dx,dy).r));\nfloat bubbles=centre*(1-nearHole);\nbubbles=lerp(bubbles,.12,smoothstep(1.5,4,max(length(dx),length(dy))*1024));\nfloat breaks=smoothstep(0.4,0.72,field.n(P.xy/145+float2(T*.018,T*.009)));\nfloat lace=.30+.70*field.n(P.xy/14+float2(T*.032,T*.017));\nreturn saturate(shore*((crest+trail)*breaks*lace*(.32+bubbles*.68)*0.65+film));\n"
+        },
+        "input_pin_names": [
+          "P",
+          "D",
+          "T",
+          "Froth"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_2",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_3",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_1",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_2",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_7",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Surface foam coverage",
+          "code": "return saturate(A)+saturate(F)*(1-saturate(A));"
+        },
+        "input_pin_names": [
+          "A",
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_22",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_22",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_8",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Sheltered small surface ripples",
+          "code": "return normalize(float3(N.xy*0.62*(1-.7*F),N.z));"
+        },
+        "input_pin_names": [
+          "N",
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_4",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_9",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Water and foam roughness",
+          "code": "return lerp(0.13,.65,F);"
+        },
+        "input_pin_names": [
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionDepthFade_0",
+        "class": "MaterialExpressionDepthFade",
+        "properties": {},
+        "input_pin_names": [
+          "Opacity",
+          "FadeDistance"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionDepthFade_1",
+        "class": "MaterialExpressionDepthFade",
+        "properties": {},
+        "input_pin_names": [
+          "Opacity",
+          "FadeDistance"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionDivide_0",
+        "class": "MaterialExpressionDivide",
+        "properties": {
+          "const_a": 1.0,
+          "const_b": 2.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionAdd_2",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMax_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionAdd_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMax_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionDotProduct_0",
+        "class": "MaterialExpressionDotProduct",
+        "properties": {},
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionComponentMask_0",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionComponentMask_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionComponentMask_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionComponentMask_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionFresnel_0",
+        "class": "MaterialExpressionFresnel",
+        "properties": {
+          "exponent": 4.0,
+          "base_reflect_fraction": 0.03999999910593033
+        },
+        "input_pin_names": [
+          "ExponentIn",
+          "BaseReflectFractionIn",
+          "Normal"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionFresnel_1",
+        "class": "MaterialExpressionFresnel",
+        "properties": {
+          "exponent": 5.0,
+          "base_reflect_fraction": 0.020400000736117363
+        },
+        "input_pin_names": [
+          "ExponentIn",
+          "BaseReflectFractionIn",
+          "Normal"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionFresnel_2",
+        "class": "MaterialExpressionFresnel",
+        "properties": {
+          "exponent": 5.0,
+          "base_reflect_fraction": 0.020400000736117363
+        },
+        "input_pin_names": [
+          "ExponentIn",
+          "BaseReflectFractionIn",
+          "Normal"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionLinearInterpolate_0",
+        "class": "MaterialExpressionLinearInterpolate",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0,
+          "const_alpha": 0.5
+        },
+        "input_pin_names": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_0",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_1",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionFresnel_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionFresnel_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionLinearInterpolate_1",
+        "class": "MaterialExpressionLinearInterpolate",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0,
+          "const_alpha": 0.5
+        },
+        "input_pin_names": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionVectorParameter_1",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionVectorParameter_2",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionDepthFade_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionVectorParameter_1",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionVectorParameter_2",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionDepthFade_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionLinearInterpolate_2",
+        "class": "MaterialExpressionLinearInterpolate",
+        "properties": {
+          "const_a": 0.3799999952316284,
+          "const_b": 1.0,
+          "const_alpha": 0.5
+        },
+        "input_pin_names": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null,
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionDepthFade_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionDepthFade_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionLinearInterpolate_3",
+        "class": "MaterialExpressionLinearInterpolate",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0,
+          "const_alpha": 0.5
+        },
+        "input_pin_names": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionLinearInterpolate_2",
+          null,
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionFresnel_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionLinearInterpolate_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionFresnel_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionLinearInterpolate_4",
+        "class": "MaterialExpressionLinearInterpolate",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0,
+          "const_alpha": 0.5
+        },
+        "input_pin_names": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_4",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_7",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_7",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMax_0",
+        "class": "MaterialExpressionMax",
+        "properties": {},
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCollectionParameter_3",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCollectionParameter_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_0",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureCoordinate_0",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_2"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureCoordinate_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_1",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureCoordinate_1",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_3"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureCoordinate_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_2",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureCoordinate_2",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_4"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureCoordinate_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_3",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSampleParameter2D_2",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_5"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSampleParameter2D_2",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_5",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_4",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionAdd_1",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionAdd_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_5",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCollectionParameter_1",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCollectionParameter_2"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCollectionParameter_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCollectionParameter_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_6",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionSine_0",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCollectionParameter_4"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionSine_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCollectionParameter_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_7",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_0",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionConstant3Vector_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_8",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionLinearInterpolate_3",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionDepthFade_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionLinearInterpolate_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionDepthFade_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionPanner_0",
+        "class": "MaterialExpressionPanner",
+        "properties": {
+          "speed_x": 0.009999999776482582,
+          "speed_y": 0.006000000052154064,
+          "const_coordinate": 0,
+          "fractional_part": false
+        },
+        "input_pin_names": [
+          "Coordinate",
+          "Time",
+          "Speed"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_0",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_0",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionPanner_1",
+        "class": "MaterialExpressionPanner",
+        "properties": {
+          "speed_x": -0.017000000923871994,
+          "speed_y": 0.012000000104308128,
+          "const_coordinate": 0,
+          "fractional_part": false
+        },
+        "input_pin_names": [
+          "Coordinate",
+          "Time",
+          "Speed"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_1",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_0",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionPanner_2",
+        "class": "MaterialExpressionPanner",
+        "properties": {
+          "speed_x": 0.029999999329447746,
+          "speed_y": -0.02199999988079071,
+          "const_coordinate": 0,
+          "fractional_part": false
+        },
+        "input_pin_names": [
+          "Coordinate",
+          "Time",
+          "Speed"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_2",
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_0",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionMultiply_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionPixelDepth_0",
+        "class": "MaterialExpressionPixelDepth",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          "R"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionPixelDepth_1",
+        "class": "MaterialExpressionPixelDepth",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          "R"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_0",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "OpacityFlat",
+          "default_value": 0.3799999952316284,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_1",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "OpacityEdge",
+          "default_value": 0.8500000238418579,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_2",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "WaveATiling",
+          "default_value": 3000.0,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_3",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "WaveBTiling",
+          "default_value": 9000.0,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_4",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "WaveCTiling",
+          "default_value": 26000.0,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_5",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SparkleAmount",
+          "default_value": 0.550000011920929,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_6",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "WaveStrength",
+          "default_value": 0.550000011920929,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_7",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "WaterRough",
+          "default_value": 0.04500000178813934,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionScalarParameter_8",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "WaterSpec",
+          "default_value": 0.30000001192092896,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionSceneDepth_0",
+        "class": "MaterialExpressionSceneDepth",
+        "properties": {},
+        "input_pin_names": [
+          "UVs"
+        ],
+        "output_names": [
+          "R"
+        ],
+        "input_nodes_in_native_order": [
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionSceneDepth_1",
+        "class": "MaterialExpressionSceneDepth",
+        "properties": {},
+        "input_pin_names": [
+          "UVs"
+        ],
+        "output_names": [
+          "R"
+        ],
+        "input_nodes_in_native_order": [
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionSine_0",
+        "class": "MaterialExpressionSine",
+        "properties": {
+          "period": 1.0
+        },
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionDivide_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionDivide_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureCoordinate_0",
+        "class": "MaterialExpressionTextureCoordinate",
+        "properties": {
+          "coordinate_index": 0,
+          "u_tiling": 1.0,
+          "v_tiling": 1.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureCoordinate_1",
+        "class": "MaterialExpressionTextureCoordinate",
+        "properties": {
+          "coordinate_index": 0,
+          "u_tiling": 1.0,
+          "v_tiling": 1.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureCoordinate_2",
+        "class": "MaterialExpressionTextureCoordinate",
+        "properties": {
+          "coordinate_index": 0,
+          "u_tiling": 1.0,
+          "v_tiling": 1.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_0",
+        "class": "MaterialExpressionTextureObject",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_1",
+        "class": "MaterialExpressionTextureObject",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_2",
+        "class": "MaterialExpressionTextureObject",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_3",
+        "class": "MaterialExpressionTextureObject",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_4",
+        "class": "MaterialExpressionTextureObject",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureObject_5",
+        "class": "MaterialExpressionTextureObject",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSampleParameter2D_0",
+        "class": "MaterialExpressionTextureSampleParameter2D",
+        "properties": {
+          "parameter_name": "WaveA",
+          "texture": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionPanner_0",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionPanner_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSampleParameter2D_1",
+        "class": "MaterialExpressionTextureSampleParameter2D",
+        "properties": {
+          "parameter_name": "WaveB",
+          "texture": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionPanner_1",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionPanner_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSampleParameter2D_2",
+        "class": "MaterialExpressionTextureSampleParameter2D",
+        "properties": {
+          "parameter_name": "WaveC",
+          "texture": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionPanner_2",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionPanner_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSample_0",
+        "class": "MaterialExpressionTextureSample",
+        "properties": {
+          "texture": "/Game/SeaplaneVR/Environment/LagoonDepthWater_V1/T_LagoonBathymetry.T_LagoonBathymetry",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE: 7>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_15",
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_15",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTextureSample_1",
+        "class": "MaterialExpressionTextureSample",
+        "properties": {
+          "texture": "/Game/SeaplaneVR/Islands/Island02/ShoreGradeWater_V1Trial/T_ShoreGrade01_Bathymetry.T_ShoreGrade01_Bathymetry",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE: 7>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_18",
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_18",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_0",
+        "class": "MaterialExpressionTime",
+        "properties": {
+          "ignore_pause": false,
+          "override_period": false,
+          "period": 0.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_1",
+        "class": "MaterialExpressionTime",
+        "properties": {
+          "ignore_pause": false,
+          "override_period": false,
+          "period": 0.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_2",
+        "class": "MaterialExpressionTime",
+        "properties": {
+          "ignore_pause": false,
+          "override_period": false,
+          "period": 0.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_3",
+        "class": "MaterialExpressionTime",
+        "properties": {
+          "ignore_pause": false,
+          "override_period": false,
+          "period": 0.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTime_4",
+        "class": "MaterialExpressionTime",
+        "properties": {
+          "ignore_pause": false,
+          "override_period": false,
+          "period": 0.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionTransform_0",
+        "class": "MaterialExpressionTransform",
+        "properties": {},
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_17"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionCustom_17",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionVectorParameter_0",
+        "class": "MaterialExpressionVectorParameter",
+        "properties": {
+          "parameter_name": "WaterColor",
+          "default_value": [
+            0.009999999776482582,
+            0.054999999701976776,
+            0.06199999898672104,
+            1.0
+          ],
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionVectorParameter_1",
+        "class": "MaterialExpressionVectorParameter",
+        "properties": {
+          "parameter_name": "ShallowColour",
+          "default_value": [
+            0.006000000052154064,
+            0.1899999976158142,
+            0.14499999582767487,
+            1.0
+          ],
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionVectorParameter_2",
+        "class": "MaterialExpressionVectorParameter",
+        "properties": {
+          "parameter_name": "DeepColour",
+          "default_value": [
+            0.0020000000949949026,
+            0.024000000208616257,
+            0.06199999898672104,
+            1.0
+          ],
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_0",
+        "class": "MaterialExpressionWorldPosition",
+        "properties": {
+          "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "XYZ",
+          "XY",
+          "Z"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_1",
+        "class": "MaterialExpressionWorldPosition",
+        "properties": {
+          "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "XYZ",
+          "XY",
+          "Z"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_2",
+        "class": "MaterialExpressionWorldPosition",
+        "properties": {
+          "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "XYZ",
+          "XY",
+          "Z"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_3",
+        "class": "MaterialExpressionWorldPosition",
+        "properties": {
+          "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "XYZ",
+          "XY",
+          "Z"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_4",
+        "class": "MaterialExpressionWorldPosition",
+        "properties": {
+          "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "XYZ",
+          "XY",
+          "Z"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_5",
+        "class": "MaterialExpressionWorldPosition",
+        "properties": {
+          "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "XYZ",
+          "XY",
+          "Z"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.M_CoherentVolume01:MaterialExpressionWorldPosition_6",
+        "class": "MaterialExpressionWorldPosition",
+        "properties": {
+          "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "XYZ",
+          "XY",
+          "Z"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      }
+    ],
+    "exact_all_graph_semantics_verified": false
+  },
+  "changes": {
+    "MaterialExpressionCustom_33": "// Entrance volume radiance only. Preserve original contact/transparency elsewhere.\nfloat2 local=UV*50000+float2(-25000,-8000);\nfloat column=max(Bed.r*Bed.r*5000,0);\nfloat edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));\nfloat regionalWeight=smoothstep(0,.12,edge)*smoothstep(650,1100,column)*(1-smoothstep(1800,3200,column));\nfloat entrance=(1-smoothstep(1800,4500,abs(local.x)))*smoothstep(0,2500,local.y)*(1-smoothstep(10500,14500,local.y));\nfloat mask=smoothstep(0,.12,edge)*(1-smoothstep(4500,6500,abs(local.x)))*smoothstep(-2000,0,local.y)*(1-smoothstep(15500,18500,local.y));\n[branch] if(mask<=0)return Old;\nfloat3 R=refract(normalize(P-Eye),float3(0,0,1),1.0/1.333);\nfloat2 dUV=float2(.8*R.x-.6*R.y,.6*R.x+.8*R.y)/50000;\nfloat dz=max(-R.z,.1),lo=0,hi=6500;\n[loop] for(int i=1;i<=16;i++) {\n float q=(float)i/16,t=6500*q*q;\n float b=Texture2DSampleLevel(BedTex,BedTexSampler,UV+dUV*t,0).r;\n if(t*dz>=b*b*5000) {hi=t;break;}\n lo=t;\n}\n[unroll] for(int j=0;j<5;j++) {\n float mid=(lo+hi)*.5;\n float b=Texture2DSampleLevel(BedTex,BedTexSampler,UV+dUV*mid,0).r;\n if(mid*dz>=b*b*5000)hi=mid;else lo=mid;\n}\nfloat path=(lo+hi)*.5;\n// Preserve foreground contact in the first eighty centimetres.\npath=lerp(min(path,Old.y),path,smoothstep(20,80,Old.x));\nreturn lerp(Old,float2(min(column,path*dz),path),mask);\n",
+    "MaterialExpressionCustom_24": "float2 d=P.xy-float2(234000,312000);float2 local=float2(.8*d.x-.6*d.y,.6*d.x+.8*d.y);// Use the same refracted depth as colour/scattering inside the entrance.\nD=lerp(D,Measured,(1-smoothstep(4500,6500,abs(local.x)))*smoothstep(-2000,0,local.y)*(1-smoothstep(15500,18500,local.y)));\nfloat inside=1-smoothstep(.85,1.1,length((local-float2(0,16116))/float2(9000,8500)));float passage=(1-smoothstep(1200,2800,abs(local.x)))*smoothstep(-2000,1000,local.y)*(1-smoothstep(11000,14000,local.y));float coverage=max(inside,passage);float region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));float volume=smoothstep(10,110,D.x)*(1-exp(-max(D.y,0)/2000));float3 original=E+C*lerp(.85,.50,coverage*smoothstep(1500,2600,D.y)*smoothstep(150,350,D.x))*volume*region*(1-saturate(F));float3 optical=(E*.35+C*.65)*smoothstep(0,80,D.x)*(1-saturate(F));float2 sharedUV=(local-float2(-25000,-8000))/50000;float sharedDepth=max(Bed*Bed*5000,0);float sharedEdge=min(min(sharedUV.x,sharedUV.y),min(1-sharedUV.x,1-sharedUV.y));float sharedWeight=smoothstep(0,.12,sharedEdge)*smoothstep(650,1100,sharedDepth)*(1-smoothstep(1800,3200,sharedDepth));return lerp(original,optical,sharedWeight);"
+  },
+  "compile_errors": [],
+  "texture_bindings": {
+    "MaterialExpressionTextureSampleParameter2D_0": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+    "MaterialExpressionTextureSampleParameter2D_1": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+    "MaterialExpressionTextureSampleParameter2D_2": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+    "MaterialExpressionTextureObject_0": "/Game/SeaplaneVR/Environment/ShallowFoam_V1/T_ShallowFroth.T_ShallowFroth",
+    "MaterialExpressionTextureSample_0": "/Game/SeaplaneVR/Environment/LagoonDepthWater_V1/T_LagoonBathymetry.T_LagoonBathymetry",
+    "MaterialExpressionTextureSample_1": "/Game/SeaplaneVR/Islands/Island02/ShoreGradeWater_V1Trial/T_ShoreGrade01_Bathymetry.T_ShoreGrade01_Bathymetry",
+    "MaterialExpressionTextureObject_1": "/Game/SeaplaneVR/Islands/Island02/FoliageNormals_V1Trial/T_LagoonReflection10.T_LagoonReflection10",
+    "MaterialExpressionTextureObject_2": "/Game/SeaplaneVR/Islands/Island02/WaterBand_V1Trial/T_Entrance01.T_Entrance01",
+    "MaterialExpressionTextureObject_3": "/Game/SeaplaneVR/Islands/Island02/ShoreGradeWater_V1Trial/T_ShoreGrade01_Bathymetry.T_ShoreGrade01_Bathymetry",
+    "MaterialExpressionTextureObject_4": "/Game/SeaplaneVR/Islands/Island02/LagoonSunlight_V1Trial/T_LagoonSunVisibility01.T_LagoonSunVisibility01",
+    "MaterialExpressionTextureObject_5": "/Game/SeaplaneVR/Islands/Island02/EntranceFields_V1Trial/T_ArchSunVisibility01.T_ArchSunVisibility01"
+  },
+  "instance_parameters": {
+    "scalar_parameter_values": [
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"OpacityFlat\",Association=GlobalParameter,Index=-1),ParameterValue=0.440000,ExpressionGUID=004463834531FD2BE0D456B8A99C00E4)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"OpacityEdge\",Association=GlobalParameter,Index=-1),ParameterValue=0.940000,ExpressionGUID=A66C096E42587052699A94BA9A2275EA)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"WaveATiling\",Association=GlobalParameter,Index=-1),ParameterValue=880.000000,ExpressionGUID=A5A0B3864C1B3888DA80ABB884E78C00)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"WaveBTiling\",Association=GlobalParameter,Index=-1),ParameterValue=3300.000000,ExpressionGUID=317250C747EA443A939A90B3EE8B3E1A)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"WaveCTiling\",Association=GlobalParameter,Index=-1),ParameterValue=14000.000000,ExpressionGUID=4F053D6A432EFAC5E2AF0793E5B6DEC8)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"SparkleAmount\",Association=GlobalParameter,Index=-1),ParameterValue=0.550000,ExpressionGUID=0F40A1A8433AC2EB9AB9E396F280CCDC)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"WaveStrength\",Association=GlobalParameter,Index=-1),ParameterValue=1.250000,ExpressionGUID=D346A58349F184F1F0E5B0AA0C3FEF07)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"WaterRough\",Association=GlobalParameter,Index=-1),ParameterValue=0.075000,ExpressionGUID=FEE3CB9548A10FE3283E40A3ACF9BD52)",
+      "(AtlasData=(bIsUsedAsAtlasPosition=False,Curve=None,Atlas=None),ParameterInfo=(Name=\"WaterSpec\",Association=GlobalParameter,Index=-1),ParameterValue=0.220000,ExpressionGUID=F3B3BB944C1BCACF512D55B180E29868)"
+    ],
+    "vector_parameter_values": [
+      "(ParameterInfo=(Name=\"WaterColor\",Association=GlobalParameter,Index=-1),ParameterValue=(R=0.003000,G=0.016000,B=0.042000,A=1.000000),ExpressionGUID=949ED5284E76B8D8478D1CB58E257FA1)",
+      "(ParameterInfo=(Name=\"ShallowColour\",Association=GlobalParameter,Index=-1),ParameterValue=(R=0.004000,G=0.085000,B=0.065000,A=1.000000),ExpressionGUID=A11D05D54559EA35A2CC6AA2FF952330)",
+      "(ParameterInfo=(Name=\"DeepColour\",Association=GlobalParameter,Index=-1),ParameterValue=(R=0.001500,G=0.012000,B=0.035000,A=1.000000),ExpressionGUID=C05A61014E78217FAE1B5C83D64A95CF)"
+    ],
+    "texture_parameter_values": [
+      "(ParameterInfo=(Name=\"WaveA\",Association=GlobalParameter,Index=-1),ParameterValue=\"/Script/Engine.Texture2D'/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal'\",ExpressionGUID=008A93064FB2FB2470EFA897E6A12A0E)",
+      "(ParameterInfo=(Name=\"WaveB\",Association=GlobalParameter,Index=-1),ParameterValue=\"/Script/Engine.Texture2D'/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal'\",ExpressionGUID=8C9F8B624BFB048D888F2AA5654019BA)",
+      "(ParameterInfo=(Name=\"WaveC\",Association=GlobalParameter,Index=-1),ParameterValue=\"/Script/Engine.Texture2D'/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal'\",ExpressionGUID=3698E1A34896974E6D128398E3B131EB)"
+    ]
+  },
+  "packages": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/M_CoherentVolume01.uasset": "5eb85ef8a0bba158975f931682bb40fc82b7e8b081408a681cd62ef1fedccc74",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ArchTransmission_V1Trial/MI_CoherentVolume01.uasset": "03f3b251e882f3b381e7c87760d39b3e6b7751ffc6bc986ffe70027d01310bb7"
+  },
+  "production_accepted": false,
+  "scope": "Unqualified candidate: a locally continuous measured Snell path feeds volume colour/scattering/contact weighting. Custom33 uses a world-space entrance mask instead of depth-dependent partial fallback; Custom24 gains one Measured input. Opacity/refraction/normals/reflection/terrain remain exact; preserve original outputs outside the mask. Must inspect native images; not production acceptance.",
+  "new_inputs": [
+    {
+      "target": "MaterialExpressionCustom_24",
+      "pin": "Measured",
+      "source": "MaterialExpressionCustom_33",
+      "output": ""
+    }
+  ]
+}

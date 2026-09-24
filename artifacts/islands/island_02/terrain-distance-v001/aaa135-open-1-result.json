@@ -1,0 +1,83 @@
+{
+  "result": "TERRAIN_DISTANCE_CURRENT_INSPECTED",
+  "mode": "OPEN",
+  "pid": 15324,
+  "whole_goal_accepted": false,
+  "actors": 625,
+  "terrain": {
+    "path": "/Game/SeaplaneVR/Islands/Island02/BeachRemesh_V1Trial/SM_Island02_BeachRemesh01.SM_Island02_BeachRemesh01",
+    "triangles": [
+      3028866
+    ],
+    "screen_sizes": [
+      2.0
+    ],
+    "bounds": {
+      "min_cm": [
+        -13922.431640625,
+        3536.64697265625,
+        -5000.59716796875
+      ],
+      "max_cm": [
+        11806.7763671875,
+        30133.41015625,
+        8133.24755859375
+      ],
+      "size_cm": [
+        25729.2080078125,
+        26596.76318359375,
+        13133.8447265625
+      ],
+      "centre_cm": [
+        -1057.82763671875,
+        16835.028564453125,
+        1566.3251953125
+      ]
+    },
+    "collision": {
+      "simple_count": 0,
+      "convex_count": 0,
+      "non_convex_shape_counts": {
+        "sphere": 0,
+        "box": 0,
+        "capsule": 0,
+        "tapered_capsule": 0,
+        "level_set": 0,
+        "skinned_level_set": 0,
+        "ml_level_set": 0,
+        "skinned_triangle_mesh": 0
+      },
+      "convex_bounds": [],
+      "complexity": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>"
+    },
+    "collision_lod": 0,
+    "body_flags": {
+      "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>",
+      "double_sided_geometry": "True"
+    },
+    "build": [
+      "(bUseMikkTSpace=True,bRecomputeNormals=False,bRecomputeTangents=False,bComputeWeightedNormals=True,bRemoveDegenerates=True,bBuildReversedIndexBuffer=False,bUseHighPrecisionTangentBasis=False,bUseFullPrecisionUVs=True,bUseBackwardsCompatibleF16TruncUVs=False,bGenerateLightmapUVs=False,bGenerateDistanceFieldAsIfTwoSided=False,bSupportFaceRemap=False,MinLightmapResolution=64,SrcLightmapIndex=0,DstLightmapIndex=1,BuildScale3D=(X=1.000000,Y=1.000000,Z=1.000000),DistanceFieldResolutionScale=1.000000,DistanceFieldReplacementMesh=None,MaxLumenMeshCards=12)"
+    ],
+    "materials": [
+      "/Game/SeaplaneVR/Islands/Island02/LagoonShore_V1Trial/MI_LagoonShore01.MI_LagoonShore01",
+      "/Game/SeaplaneVR/Islands/Island02/ShoreFinish_V1Trial/MI_ShoreFinish03.MI_ShoreFinish03",
+      "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_RockyRidge.MI_Island02_RockyRidge",
+      "/Game/SeaplaneVR/Islands/Island02/ShoreFinish_V1Trial/MI_ShoreFinish03.MI_ShoreFinish03",
+      "/Game/SeaplaneVR/Islands/Island02/BeachFoot_V1Trial/MI_BeachContactBlend01.MI_BeachContactBlend01"
+    ],
+    "material_slots": [
+      "Island02_rock",
+      "Island02_sand",
+      "Island02_ground",
+      "Island02_seabed",
+      "Island02_beach_contact"
+    ],
+    "sections": [
+      5
+    ],
+    "uv_channels": [
+      1
+    ],
+    "nanite_enabled": false
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "result": "FAIL",
+  "mode": "PROBE",
+  "pid": 25052,
+  "whole_goal_accepted": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\passage-slope-native-v001\\native-pilot.py\", line 58, in main\n    elif mode=='PROBE':r.update(runpy.run_path(str(H/'collision.py'))['run'](N,s,H))\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\passage-slope-native-v001\\collision.py\", line 14, in run\n    for a,b in zip(*paired):V.C.equal(stable(a),stable(b),'Central route and jetty controls exact')\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\navigation_scene_contract.py\", line 92, in equal\n    equal(actual[key], expected[key], label + \".\" + key)\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\navigation_scene_contract.py\", line 98, in equal\n    require(isinstance(actual, (int, float)) and not isinstance(actual, bool) and math.isfinite(actual)\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\navigation_scene_contract.py\", line 33, in require\n    raise ValueError(message)\nValueError: Central route and jetty controls exact.time: numeric value differs\n"
+}

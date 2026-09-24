@@ -1,0 +1,49 @@
+{
+  "logs": [
+    {
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\aaa74-leaf-silhouette-native-1\\editor.log",
+      "material_compile_failures": [
+        {
+          "line": 2302,
+          "text": "[2026.09.20-22.43.26:321][673]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2473,
+          "text": "[2026.09.20-22.45.57:995][540]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2736,
+          "text": "[2026.09.20-22.50.32:706][ 69]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 2790,
+          "text": "[2026.09.20-22.51.39:524][450]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 3088,
+          "text": "[2026.09.20-22.56.05:584][700]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 3145,
+          "text": "[2026.09.20-23.00.24:848][590]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        },
+        {
+          "line": 3386,
+          "text": "[2026.09.20-23.04.24:200][923]LogShaderCompilers: Warning: Failed to compile Material /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits for platform PCD3D_SM5, Default Material will be used in game."
+        }
+      ],
+      "fatal": []
+    },
+    {
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\aaa74-leaf-silhouette-native-2\\editor.log",
+      "material_compile_failures": [],
+      "fatal": []
+    }
+  ],
+  "notes": [
+    "Existing D3D11 CustomDepthWorldUnits debug shader failure retained. All 20 new material compile calls returned no errors.",
+    "Verification recompilation dirtied new trial materials. SAVE_COMPILED explicitly saved only those 20, retained prior/new hashes, then fresh read-only verification passed.",
+    "Motion clients returned cleanup202 after successful restoration; subsequent official MCP worked.",
+    "Evidence archive filled C drive; scoped source/audit/new-material directories moved to verified D-backed junctions. Failed partial archive retained outside checkpoint."
+  ]
+}

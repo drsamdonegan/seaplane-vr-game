@@ -56,12 +56,33 @@ try:
     refuse("mixed archive root", lambda: C.platform_archive(archive_root))
     platform = archive_root / "Windows"
     for name in ("SeaplaneVR.exe", "SeaplaneVR/Binaries/Win64/SeaplaneVR.exe",
-                 "Manifest_UFSFiles_Win64.txt", "SeaplaneVR/Content/Paks/game.pak",
-                 "SeaplaneVR/Content/Paks/game.utoc", "SeaplaneVR/Content/Paks/game.ucas"):
+                 "Manifest_UFSFiles_Win64.txt", "SeaplaneVR/Content/Paks/SeaplaneVR-Windows.pak",
+                 "SeaplaneVR/Content/Paks/SeaplaneVR-Windows.utoc", "SeaplaneVR/Content/Paks/SeaplaneVR-Windows.ucas"):
         path = platform / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(b"package fixture")
+    manifest = platform / "Manifest_NonUFSFiles_Win64.txt"
+    manifest.write_text("SeaplaneVR.exe\t2026-09-10\n", encoding="utf-8")
     baseline = C.package_inventory(platform)
+    # A valid global container must not hide a missing game container.
+    for suffix in (".utoc", ".ucas"):
+        (platform / ("SeaplaneVR/Content/Paks/global"+suffix)).write_bytes(b"global fixture")
+    game_data = platform / "SeaplaneVR/Content/Paks/SeaplaneVR-Windows.ucas"
+    game_data.unlink()
+    refuse("game UCAS missing despite global UCAS", lambda: C.package_inventory(platform))
+    game_data.write_bytes(b"package fixture")
+    manifest.write_text("missing.dll\t2026-09-10\n", encoding="utf-8")
+    refuse("missing manifested runtime DLL", lambda: C.package_inventory(platform))
+    manifest.write_text("SeaplaneVR.exe\t2026-09-10\n", encoding="utf-8")
+    baseline = C.package_inventory(platform)
+    staged = C.relative_inventory(platform, baseline)
+    pass_case("complete staged archive copy", lambda: C.check_archive_copy(platform, baseline, staged))
+    changed = deepcopy(staged); changed["SeaplaneVR.exe"]["sha256"] = "0"*64
+    refuse("same-length copy corruption", lambda: C.check_archive_copy(platform, baseline, changed))
+    changed = deepcopy(staged); changed["missing.dll"] = dict(bytes=1,sha256="0"*64)
+    refuse("missing staged file", lambda: C.check_archive_copy(platform, baseline, changed))
+    for marker in ["SafeCopyFile Exception", "Failed to copy game.ucas", "There is not enough space on the disk."]:
+        refuse("archive failure " + marker, lambda: C.clean_log(marker))
     runtime_manifest = platform / "Engine/Saved/Config/Windows/Manifest.ini"
     runtime_manifest.parent.mkdir(parents=True)
     runtime_manifest.write_bytes(b"generated config cache")
@@ -83,7 +104,7 @@ try:
         capsule_overlap=False, floor_component="native-floor-fixture", movement_mode=0, journey_state=6,
         fade_amount=1, prompt_text="Native prompt fixture", physics_faults=0, sea_level_cm=0,
         water_provider="native-flat-fixture", water_provider_class="/Script/SeaplaneVR.FlatWaterProvider",
-        shore_start_location_cm=[7965.000152587891, -19000., 211.09999465942383],
+        shore_start_location_cm=[3581.6251525878906, -19000., 214.28243942558765],
         shore_start_rotation_xyzw=[0., 0., math.sqrt(.5), math.sqrt(.5)],
         shore_start_forward=[0., 1., 0.], shore_start_right=[-1., 0., 0.], shore_start_up=[0., 0., 1.],
         floor_impact_normal=[0., 0., 1.], walkable_floor_z=.7,

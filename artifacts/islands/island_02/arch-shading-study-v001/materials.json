@@ -1,0 +1,20 @@
+{
+  "result": "NEUTRAL_CONTROLS_SAVED_UNASSIGNED",
+  "materials": [
+    {
+      "asset": "/Game/SeaplaneVR/Islands/Island02/ArchShadingStudy_V1Trial/M_ArchNeutral01.M_ArchNeutral01",
+      "compile_errors": [],
+      "face_normal_code": null,
+      "pixel_instructions": 824,
+      "samplers": 3
+    },
+    {
+      "asset": "/Game/SeaplaneVR/Islands/Island02/ArchShadingStudy_V1Trial/M_ArchFace01.M_ArchFace01",
+      "compile_errors": [],
+      "face_normal_code": "float3 n=normalize(cross(ddy(P),ddx(P))); return dot(n,V)<0 ? -n : n;",
+      "pixel_instructions": 833,
+      "samplers": 3
+    }
+  ],
+  "scope": "Diagnostic only. No geometry, production material or world save."
+}

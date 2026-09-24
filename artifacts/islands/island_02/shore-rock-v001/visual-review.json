@@ -1,0 +1,14 @@
+{
+  "decision": "DO_NOT_IMPORT_OR_RETAIN_FAILED_GEOMETRY",
+  "retained": false,
+  "native_imported": false,
+  "source_sha256": "c17e9c5347e35871e1d29cced3ae7d02c6de7bb5d3f5d9147865f6dac1a340dd",
+  "reviewed": ["before-shore_flank-cpu.png", "after-shore_flank-cpu.png"],
+  "comparison_context": "Actual retained V31 Unreal flank and beach images were also inspected, but this candidate has no Unreal render. CPU comparison uses neutral material, hidden plants and an opaque plane at waterZ0.",
+  "finding": "Extending existing rock through waterZ0 brings some fractures down to the water, while a broad smooth lower face remains. These neutral previews do not establish the final wet edge or refraction. The source geometry review fails: 106 crossing pairs in sector03 and93 in sector04; baseline classification identifies102/86 inherited pairs and4/7 new pairs. Do not call this qualified or roll it out around the lagoon.",
+  "failure_resolution": "The first author attempt moved39 lagoon-floor shared controls by small amounts and was not saved. Beginning the deformation at -6.4m corrected that failure without weakening the9269 exact shared-control check. Candidate saved/reopened and independent source/root review passed all822 roots and838 unchanged objects. Geometry crossings remain unresolved.",
+  "repair_probes": "Read-only local diagonal repair through12m stalls at67647/67714 on sector03 end cap. A monotone negative-area variant stalls at67646/67647/67714. inspect-stuck-cap.py records exact intermediate triangles and neighbor areas. The only eligible neighbors form nonconvex patches; raising a height bound alone is not supported by this evidence. No probe mesh was saved and the candidate was reopened after every probe.",
+  "next": "Repair a bounded connected region of the cap at the sector03/04 shared11-degree join, following its actual concave boundary and preserving the exterior face fans and normal guard. Use stuck-cap.npz and stuck-cap-analysis.json to design it. Do not repeat the failed full-cap/custom-normal reconstruction or unchanged local flip probes. Then recheck source intersections, shared controls and roots before any native comparison of this shoreline direction.",
+  "unrun": ["export.py", "native import or preview", "optical depth atlas update", "motion or cost measurement", "package or played arrival", "user visual approval"],
+  "retained_baseline": "V31/canopy-v022/SurfaceV8/ShoreDetailV1/LagoonV1/WaterV5; all822 approved natural plants remain retained. Production map unchanged."
+}

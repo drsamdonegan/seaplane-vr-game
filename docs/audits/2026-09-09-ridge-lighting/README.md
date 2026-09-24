@@ -1,0 +1,13 @@
+# Rear-ridge lighting integrated
+
+The saved rear ridge now retains its27,164 original triangles across11 lighting sections. The new UV2 channel corrects face3491's diagnosed584.7:1 distortion; original geometry, winding, full shading basis, material UV0/UV1 and vertex colours remain exact in native render data. All11 new layouts pass overlap, collapse, unit bounds, four-pixel padding and minimum4texels/m at1024; actual minimum4.200. UV3 remains an unused weld guard.
+
+Blender MCP source authoring, fresh reopen, layout validation and independent11-FBX verification pass. The first export request correctly stopped before output because the source layout receipt was missing; that failure is retained, followed by source verification and successful export. Source file `artifacts/environment/ridge-lighting-v1/RidgeLighting.blend`, SHAcfd6ade50941bdb55af09bd17f841f2f6f85a8eea7c74f982f46ed01f328bd6a. Restore the archived `gates/lightmap-allocation/rear-ridge-isolated-uv-1` inputs to reproduce the source adapter.
+
+Six240-frame native samples each at beach/aerial show a maximum paired GPU increase0.02715ms; zero additional beach draws and31aerial draws. This bounds the11-section LOD0 exception only. Whole-scene aerial GPU medians remain16.95–17.08ms mono, with no headset acceptance. Full-mip coefficient-pair scenarios14.67/29.33MiB exclude final atlas overhead, other layers, VLM and actual residency.
+
+Actual beach, cliff-foot and aerial before/preview PNGs were inspected. Fresh beach/aerial were also inspected; no new surface, material, contact or silhouette regression was visible. Broad dark cliff bands, regular terraces, weak grazing-water detail, plain pier and canopy repetition remain unresolved. This is integrated lighting preparation, not AAA visual acceptance.
+
+Save/fresh checks pass415actors/1393packages, mapSHA974141e59498a0a46fa40efdffd0a68df1dbb4303ca66dbde2c0d615d21a8efb. Exactly11new mesh packages; all1382 prior non-map packages unchanged, preserving the straight-nose aircraft and cove/shore/beach/pier preparation. Fresh editor6928 verified all11 asset metadata records and closed cleanly. Final receipt `gates/mcp/ridge-lm-scene-fresh-close-1` supplies packages and compressed world snapshot.
+
+[Native proof](native-verification.json), [cost](cost-review.json), [visual review](scene-review.json), [raw evidence](evidence.zip) and [hash index](evidence-index.json). No bake consumed; one C-L1 remains and all parked art caps remain. Current final package, moving stereo, target PSVR2 performance and fullAAA completion remain unproven. GPU is being handed to controls for the user's cockpit-rim fit correction.

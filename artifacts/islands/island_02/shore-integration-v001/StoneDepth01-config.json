@@ -1,0 +1,29 @@
+{
+  "name": "StoneDepth01",
+  "purpose": "Give standalone submerged limestone the same depth-dependent irradiance and specular reduction used by the surrounding mineral seabed; natural warm limestone palette before attenuation replaces constant green tint.",
+  "materials": {
+    "/Game/SeaplaneVR/Islands/Island02/ReefShelf_V1Trial/M_ReefStone01.M_ReefStone01": {
+      "patches": [
+        {
+          "node": "MaterialExpressionCustom_5",
+          "property": "code",
+          "before": "float lum=dot(C,float3(.2126,.7152,.0722));float3 tone=R<.86?lerp(float3(0.15,0.19,0.16),float3(0.24,0.27,0.22),saturate(R/.86)):float3(0.065,0.09,0.075);return tone*clamp(.42+lum*.95,.45,1.1);",
+          "after": "float lum=dot(C,float3(.2126,.7152,.0722));float3 tone=R<.86?lerp(float3(.42,.37,.29),float3(.50,.46,.395),saturate(R/.86)):float3(.27,.255,.225);return tone*clamp(.42+lum*.95,.45,1.1)*.38*exp(-max(-P.z,0)/float3(280,850,1250));",
+          "inputs": [
+            {
+              "name": "P",
+              "source": "MaterialExpressionWorldPosition_0",
+              "output": "XYZ"
+            }
+          ]
+        },
+        {
+          "node": "MaterialExpressionConstant_1",
+          "property": "r",
+          "before": 0.2199999988079071,
+          "after": 0.0264
+        }
+      ]
+    }
+  }
+}

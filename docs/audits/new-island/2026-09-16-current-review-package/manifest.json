@@ -1,0 +1,45 @@
+{
+  "result": "BUILD_PASS_FOREGROUND_STARTUP_PENDING",
+  "archive": "D:\\SeaplaneVR-Builds\\new-island-v35-c26-review-1\\archive\\Windows",
+  "source_head": "105a04d101c5e40811fd29904a9a98c017e0875b",
+  "map_sha256": "cc4247d59d88dc66250384b1c9ede7dadb7f3549a4b2ee64668ca9acf9df6ae1",
+  "package_files": 51,
+  "package_bytes": 2810266792,
+  "cook_contract": {
+    "journey_input_packages": 27,
+    "package_count": 1703,
+    "required_map_count": 9,
+    "teleport_preview_packages": 3
+  },
+  "native_boot_result": "FAIL",
+  "false_native_checks": [
+    "real_focused_1280x720_viewport",
+    "native_desktop_prompt",
+    "observed_completed_physics_advance"
+  ],
+  "window_helper_error": "failed to write kernel assets: The system cannot find the path specified. (os error 3); initialization failed again after JS kernel reset",
+  "selectors_unchanged": [
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\tools\\psvr2\\.local\\machine.json",
+      "sha256": "1c9be4328d1857899acc49ae47199bcfbbad729d1d2e15f32d766b6034fa6513",
+      "value": {
+        "packaged_build": "D:/SeaplaneVR-Builds/lagoon-ripples1-1/archive/Windows"
+      }
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-playtest\\tools\\psvr2\\.local\\machine.json",
+      "sha256": "1c9be4328d1857899acc49ae47199bcfbbad729d1d2e15f32d766b6034fa6513",
+      "value": {
+        "packaged_build": "D:/SeaplaneVR-Builds/lagoon-ripples1-1/archive/Windows"
+      }
+    }
+  ],
+  "raw": {
+    "files": 34,
+    "sha256": "04a5eb1aefe952353ec6e32c0b84654a5bbe8d92702d7cb53b34ccb0660d2e57"
+  },
+  "next": "Await user readiness to foreground the owned boot-new-island-v35-c26-review-2 window. No blind boot retry. After actual PASS inspect screenshot, run select-package.ps1, refresh closed-readback and archive-review.py. Do not mutate source/config/content before strict package revalidation.",
+  "full_AAA_complete": false,
+  "packaged_arrival_proven": false,
+  "psvr2_acceptance": false
+}

@@ -1,0 +1,164 @@
+{
+  "result": "COARSE_BOUNDARY_PROVENANCE_INSPECTED",
+  "removed_faces": [
+    10142,
+    11456,
+    12685,
+    17490,
+    17649
+  ],
+  "new_boundary_edges": [
+    [
+      5717,
+      6441
+    ],
+    [
+      5717,
+      7006
+    ],
+    [
+      5897,
+      6184
+    ],
+    [
+      5897,
+      7854
+    ],
+    [
+      5951,
+      6431
+    ],
+    [
+      5951,
+      7985
+    ],
+    [
+      6023,
+      8573
+    ],
+    [
+      6023,
+      9968
+    ],
+    [
+      6184,
+      7854
+    ],
+    [
+      6431,
+      7985
+    ],
+    [
+      6441,
+      7006
+    ],
+    [
+      7657,
+      9163
+    ],
+    [
+      7657,
+      10200
+    ],
+    [
+      8573,
+      9968
+    ],
+    [
+      9163,
+      10200
+    ]
+  ],
+  "new_boundary_count": 15,
+  "original_boundary_count": 1048,
+  "later_boundary_count": 1063,
+  "new_edges_all_from_removed_faces": true,
+  "removed_face_areas_m2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "new_boundary_edge_midpoints_m": [
+    [
+      -13.860651016235352,
+      86.00389862060547,
+      -9.002342224121094
+    ],
+    [
+      -13.817893981933594,
+      85.34567642211914,
+      -9.047843933105469
+    ],
+    [
+      -14.18896770477295,
+      88.15943908691406,
+      -11.871947288513184
+    ],
+    [
+      -14.226612567901611,
+      88.71066284179688,
+      -11.869482517242432
+    ],
+    [
+      -14.03075885772705,
+      86.1441421508789,
+      -11.830132484436035
+    ],
+    [
+      -13.993113994598389,
+      85.59292221069336,
+      -11.832597255706787
+    ],
+    [
+      18.485015869140625,
+      105.1281509399414,
+      -11.689397811889648
+    ],
+    [
+      18.94624900817871,
+      104.88007736206055,
+      -11.68990421295166
+    ],
+    [
+      -14.151322841644287,
+      87.60821533203125,
+      -11.874412059783936
+    ],
+    [
+      -14.068403720855713,
+      86.69536209106445,
+      -11.827667713165283
+    ],
+    [
+      -13.90340805053711,
+      86.6621208190918,
+      -8.956840515136719
+    ],
+    [
+      -12.129581451416016,
+      84.09928131103516,
+      -9.332012176513672
+    ],
+    [
+      -12.136372566223145,
+      83.42248153686523,
+      -9.365486145019531
+    ],
+    [
+      18.02378273010254,
+      105.37622451782227,
+      -11.688891410827637
+    ],
+    [
+      -12.122790336608887,
+      84.77608108520508,
+      -9.298538208007812
+    ]
+  ],
+  "original_nonmanifold_edges": 0,
+  "later_nonmanifold_edges": 0,
+  "scope": "Five removed degenerate/near-degenerate coarse triangles account for these additional boundary edges. They are not evidence of equivalent holes in current full-resolution production terrain. Do not carry the coarse topology defect claim into production without a source check.",
+  "retained_host_failure": "First in-memory serialization attempt failed because edge IDs were numpy.int32; no source or output artifact changed. This script converts IDs to native int."
+}

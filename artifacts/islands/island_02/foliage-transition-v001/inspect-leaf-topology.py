@@ -1,0 +1,6 @@
+from pathlib import Path
+import numpy as np,json
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
+H=Path('artifacts/islands/island_02/foliage-transition-v001');P=H.with_name('twig-continuity-v001')/'SM_Island02_Crown_A01/export-1/LOD0/SM_Island02_Twig01_Crown_A01.npz';d=np.load(P);f=d['faces'][d['material_indices']==1];xyz=d['vertices_cm'];pts=xyz[f].reshape(-1,3);unique,inverse=np.unique(pts,axis=0,return_inverse=True);fi=inverse.reshape(-1,3);sortedfaces=np.sort(fi,axis=1);_,counts=np.unique(sortedfaces,axis=0,return_counts=True);edges=np.concatenate([fi[:,[0,1]],fi[:,[1,2]],fi[:,[2,0]]]);adj=coo_matrix((np.ones(len(edges)),(edges[:,0],edges[:,1])),shape=(len(unique),len(unique)));n,lab=connected_components(adj,directed=False);facecomponent=lab[fi[:,0]];_,sizes=np.unique(facecomponent,return_counts=True);uv=d['corner_uvs'][d['material_indices']==1];norm=d['corner_normals'][d['material_indices']==1]
+r=dict(leaf_triangles=len(fi),unique_leaf_positions=len(unique),exact_duplicate_triangles=int((counts-1).sum()),component_count=n,component_face_histogram={int(a):int(b) for a,b in zip(*np.unique(sizes,return_counts=True))},uv_bounds=[uv.min(axis=(0,1)).tolist(),uv.max(axis=(0,1)).tolist()]);(H/'leaf-topology-inspection.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r))

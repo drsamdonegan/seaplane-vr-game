@@ -1,0 +1,74 @@
+{
+  "feature_id": "island_02",
+  "inspection_run": "aaa05-bough-inspect-1",
+  "prototype_packages": {
+    "M_Island02_ClusterBark.uasset": "a9897bc0e6d57c64258b0f8d0fd94cdd0800d056e0db74ed68d8f9d170b66496",
+    "M_Island02_ClusterBranches.uasset": "c67cae3af2e691b6daffb1e3d305f0bc3eaf1525617b640ace85ba3ad32171c5",
+    "M_Island02_IndividualLeaves.uasset": "7c1ddb74292ca10e1185a39335048f282916026b52fbf28dd47b05426fd337a2",
+    "M_Island02_LeafClusters.uasset": "878b9be30e1ace890bb258a0ca810b9e832a334648e89aeb64ebd7555fbcee52",
+    "SM_Island02_Crown_A01.uasset": "10fa49395c0f8bf32a637f2b0bd1d1a97a7ccc02687dc86bb6d725f54ac828ee",
+    "T_Island02_LeafCluster_Base.uasset": "023458c763afacd9dbd7cccb73d533eea2315865c194d2b9dae37b5e0946aad4",
+    "T_Island02_LeafCluster_Normal.uasset": "f640b8c5c944bec669c7480a7c1e280f05a85ef30f6af74895fdf74e78abf4f5"
+  },
+  "distances_m": [
+    35,
+    65
+  ],
+  "camera_heights_m": [
+    25,
+    24
+  ],
+  "target_height_m": 4,
+  "warmup_seconds": 4,
+  "travel_seconds": 28,
+  "motion_seconds": 36,
+  "capture_frames": 240,
+  "watchdog_seconds": 180,
+  "cost_order": [
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "runs": {
+    "VIEWS": "aaa05-bough-views-1",
+    "COST_AERIAL": "aaa05-bough-cost-aerial-1",
+    "COST_CLOSE": "aaa05-bough-cost-close-1"
+  },
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "canopy_config": "scripts/game/new_island_canopy_v13.json",
+  "comparison": "One source-derived bough crown versus the 17 original coarse A01 trees. All 822 plants stay visible and keep exact placements. No runtime retention yet.",
+  "bounds_refresh_required": true,
+  "bounds_settle_seconds": 1.0,
+  "bounds_settle_timeout_seconds": 12.0,
+  "restore_timeout_seconds": 20.0,
+  "view_warmup_seconds": 6.0,
+  "view_order": [
+    {
+      "condition": "baseline",
+      "view": "whole_island"
+    },
+    {
+      "condition": "candidate",
+      "view": "whole_island"
+    },
+    {
+      "condition": "baseline",
+      "view": "inner_wall"
+    },
+    {
+      "condition": "candidate",
+      "view": "inner_wall"
+    },
+    {
+      "condition": "baseline",
+      "view": "tree_close"
+    },
+    {
+      "condition": "candidate",
+      "view": "tree_close"
+    }
+  ]
+}

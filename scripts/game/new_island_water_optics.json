@@ -1,0 +1,86 @@
+{
+  "feature_id": "island_02",
+  "stage": "SAVED_REOPEN_VERIFIED",
+  "input_parent": "/Game/SeaplaneVR/Islands/Island02/Water_V2/M_Island02_Water",
+  "input_material": "/Game/SeaplaneVR/Islands/Island02/Water_V2/MI_Island02_Water",
+  "destination": "/Game/SeaplaneVR/Islands/Island02/Water_V3",
+  "candidate_parent": "/Game/SeaplaneVR/Islands/Island02/Water_V3/M_Island02_Water",
+  "candidate_material": "/Game/SeaplaneVR/Islands/Island02/Water_V3/MI_Island02_Water",
+  "atlas_edge_blend_uv": 0.12,
+  "local_depth_fade_cm": [
+    1800,
+    3200
+  ],
+  "shore_transition_cm": [
+    25,
+    260
+  ],
+  "deep_transition_cm": [
+    800,
+    2400
+  ],
+  "shallow_colour": [
+    0.012,
+    0.22,
+    0.15
+  ],
+  "teal_colour": [
+    0.003,
+    0.19,
+    0.17
+  ],
+  "deep_colour": [
+    0.0015,
+    0.022,
+    0.06
+  ],
+  "colour_absorption_cm": 4500,
+  "opacity_absorption_cm": 4000,
+  "minimum_opacity": 0.055,
+  "absorption_opacity": 0.88,
+  "intent": "Clearer teal optical response around the compact lagoon. Original depth-only colour and opacity remain explicit inputs and are returned outside the bounded region. Original waves, foam, normals, refraction, scattering and physical water remain unchanged.",
+  "source_signature": "db2dcf7a2717e8a6d791c1f0c7817ef0ee6a2df38aa12d53da8858ab285e0cd4",
+  "graph_signature": "d9bbbca00e3f1cbef89ebda4771faa504a52b2f557c622ddbdff86ebc271b353",
+  "colour_code": "float edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));float region=smoothstep(0,0.12,edge)*(1-smoothstep(1800,3200,D.x));\nfloat2 lagoonLocal=UV*float2(50000,50000)+float2(-25000,-8000);float lagoonRadius=length((lagoonLocal-float2(0,16116))/float2(9500,10500));region*=1-smoothstep(0.7,1.15,lagoonRadius);\nfloat shore=smoothstep(25,260,D.x);\nfloat deep=smoothstep(800,2400,D.x);\nfloat path=1-exp(-D.y/4500);\nfloat3 local=lerp(lerp(float3(0.012,0.22,0.15),float3(0.003,0.19,0.17),shore),float3(0.0015,0.022,0.06),deep);\nreturn lerp(Old,lerp(local,float3(0.0015,0.022,0.06),path),region*0.55);",
+  "opacity_code": "float edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));float region=smoothstep(0,0.12,edge)*(1-smoothstep(1800,3200,D.x));\nfloat2 lagoonLocal=UV*float2(50000,50000)+float2(-25000,-8000);float lagoonRadius=length((lagoonLocal-float2(0,16116))/float2(9500,10500));region*=1-smoothstep(0.7,1.15,lagoonRadius);\nfloat absorption=1-exp(-D.y/4000);\nfloat opacity=0.055+0.88*absorption;\nopacity=lerp(opacity,min(opacity+0.12,0.98),F);\nopacity=lerp(opacity,1,smoothstep(1800,3200,D.x));\nreturn lerp(Old,saturate(opacity)*smoothstep(0,12,D.x),region);",
+  "authoring_config": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-water-v3-optics-prepare-1\\authoring-config.json",
+  "authoring_config_sha256": "9ca5e5edba2b646a7ea63f4cf8829dc5014b579a733809c2927a38755de52558",
+  "packages": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V3/M_Island02_Water.uasset": "4da00ceaf05c857ba585b70b3ba5585632faf2854a354af1dccb957833db73d2",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V3/MI_Island02_Water.uasset": "2df82cd53dad65431ef45811604a2629ab45b8ebc0c5ff3432d28f25a8417ae7"
+  },
+  "rollback_water_config": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-water-v3-optics-preview-1\\water-before-config.json",
+  "colour_strength": 0.55,
+  "applied_colour_strength": 0.55,
+  "revision": 3,
+  "saved_map_sha256": "4957c8170d7b343b19776d979a8b7620c1db57e827b141afb25933a8ccf7e965",
+  "lagoon_region": {
+    "center_local_cm": [
+      0,
+      16116
+    ],
+    "radii_cm": [
+      9500,
+      10500
+    ],
+    "fade_radius": [
+      0.7,
+      1.15
+    ]
+  },
+  "applied_lagoon_region": {
+    "center_local_cm": [
+      0,
+      16116
+    ],
+    "radii_cm": [
+      9500,
+      10500
+    ],
+    "fade_radius": [
+      0.7,
+      1.15
+    ]
+  },
+  "reopen_receipt": "aaa04-water-v3-reopen-audit-2"
+}

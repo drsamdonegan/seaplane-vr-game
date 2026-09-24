@@ -1,0 +1,544 @@
+{
+  "parent": "artifacts/islands/island_02/canopy-v024/DriftwoodCove_Canopy.blend",
+  "parent_sha256": "dabdc1180c4144ec8874b89126b108939223cada7fb3feb1ee9f969f4a8d4a81",
+  "candidate": "DriftwoodCove_LagoonButtress.blend",
+  "sectors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "centre_xy_m": [
+    0,
+    161.16
+  ],
+  "chart_angle_deg": -28.5,
+  "chart_radius_m": 75,
+  "angular_fade_degrees": [
+    -28.5,
+    -20,
+    200,
+    208.5
+  ],
+  "lower_fade_m": [
+    3,
+    10
+  ],
+  "top_fade_below_m": [
+    8,
+    2
+  ],
+  "shell_distance_fade_m": [
+    0.15,
+    3.0
+  ],
+  "z_max_m": 90,
+  "z_sample_m": 0.125,
+  "smoothing_sigma_z_m": 2.5,
+  "smoothing_sigma_u_m": 3.5,
+  "old_relief_fraction": 0.18,
+  "maximum_displacement_m": 12,
+  "new_fracture_sharp_angle_deg": 58,
+  "intent": "First establish the large lagoon composition from named projecting buttresses, broad intervening recesses and a few discontinuous ledges. No rectangle fragment grid, repeated bed rows or closed polygon fractures. Compare plain and production materials in the whole lagoon before adding fine strata.",
+  "protected_roots": [
+    {
+      "id": 156,
+      "location_m": [
+        -39.46329613159894,
+        239.2824917165943,
+        54.65389526367188
+      ],
+      "core_radius_m": 2.2,
+      "outer_radius_m": 5.0,
+      "vertical_scale": 0.45
+    },
+    {
+      "id": 456,
+      "location_m": [
+        -59.125007368362404,
+        132.9813161325083,
+        16.602930908203124
+      ],
+      "core_radius_m": 2.2,
+      "outer_radius_m": 5.0,
+      "vertical_scale": 0.45
+    },
+    {
+      "id": 513,
+      "location_m": [
+        -19.034234175748423,
+        249.56318527151765,
+        48.538775329589846
+      ],
+      "core_radius_m": 2.2,
+      "outer_radius_m": 5.0,
+      "vertical_scale": 0.45
+    },
+    {
+      "id": 565,
+      "location_m": [
+        7.333524507326274,
+        251.00427284697355,
+        36.321108703613284
+      ],
+      "core_radius_m": 2.2,
+      "outer_radius_m": 5.0,
+      "vertical_scale": 0.45
+    }
+  ],
+  "buttresses": [
+    {
+      "name": "east_split_promontory",
+      "angle": -7,
+      "left_width": 11,
+      "right_width": 8,
+      "z": [
+        3,
+        8,
+        15,
+        24,
+        32,
+        38
+      ],
+      "depth": [
+        0,
+        -3.5,
+        -6,
+        -4.2,
+        -2,
+        0
+      ],
+      "bend": [
+        2,
+        1,
+        0,
+        -2,
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "east_sloping_shoulder",
+      "angle": 39,
+      "left_width": 9,
+      "right_width": 14,
+      "z": [
+        3,
+        11,
+        21,
+        30,
+        42
+      ],
+      "depth": [
+        0,
+        -3,
+        -4.5,
+        -3.8,
+        0
+      ],
+      "bend": [
+        -3,
+        -2,
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "beach_right_buttress",
+      "angle": 69,
+      "left_width": 14,
+      "right_width": 9,
+      "z": [
+        3,
+        8,
+        17,
+        28,
+        38,
+        46
+      ],
+      "depth": [
+        0,
+        -5.5,
+        -7,
+        -4.5,
+        -2,
+        0
+      ],
+      "bend": [
+        1,
+        0,
+        1,
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "name": "high_wall_buttress",
+      "angle": 116,
+      "left_width": 10,
+      "right_width": 17,
+      "z": [
+        3,
+        12,
+        25,
+        39,
+        51,
+        66
+      ],
+      "depth": [
+        0,
+        -3,
+        -7.5,
+        -8,
+        -4,
+        0
+      ],
+      "bend": [
+        -3,
+        -2,
+        0,
+        3,
+        5,
+        3
+      ]
+    },
+    {
+      "name": "west_diagonal_shoulder",
+      "angle": 151,
+      "left_width": 17,
+      "right_width": 11,
+      "z": [
+        3,
+        9,
+        23,
+        38,
+        52,
+        63
+      ],
+      "depth": [
+        0,
+        -2,
+        -6,
+        -5,
+        -2,
+        0
+      ],
+      "bend": [
+        4,
+        4,
+        2,
+        -1,
+        -4,
+        -6
+      ]
+    },
+    {
+      "name": "west_low_buttress",
+      "angle": 187,
+      "left_width": 9,
+      "right_width": 13,
+      "z": [
+        3,
+        8,
+        17,
+        29,
+        39,
+        46
+      ],
+      "depth": [
+        0,
+        -3.5,
+        -5,
+        -3.8,
+        -1,
+        0
+      ],
+      "bend": [
+        -2,
+        -1,
+        0,
+        -2,
+        1,
+        2
+      ]
+    }
+  ],
+  "recesses": [
+    {
+      "name": "east_recess",
+      "angle": 20,
+      "left_width": 18,
+      "right_width": 15,
+      "z": [
+        3,
+        10,
+        20,
+        31,
+        43
+      ],
+      "depth": [
+        0,
+        1.6,
+        3,
+        1.8,
+        0
+      ],
+      "bend": [
+        0,
+        1,
+        2,
+        1,
+        -1
+      ]
+    },
+    {
+      "name": "sheltered_beach_recess",
+      "angle": 96,
+      "left_width": 20,
+      "right_width": 18,
+      "z": [
+        3,
+        8,
+        20,
+        36,
+        50
+      ],
+      "depth": [
+        0,
+        2.5,
+        3.5,
+        2.5,
+        0
+      ],
+      "bend": [
+        0,
+        -2,
+        -2,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "west_cleft_recess",
+      "angle": 170,
+      "left_width": 15,
+      "right_width": 13,
+      "z": [
+        3,
+        14,
+        27,
+        39,
+        52
+      ],
+      "depth": [
+        0,
+        2.5,
+        2,
+        1,
+        0
+      ],
+      "bend": [
+        2,
+        1,
+        -1,
+        -2,
+        -2
+      ]
+    }
+  ],
+  "ledges": [
+    {
+      "name": "east_falling_ledge",
+      "angle": [
+        -22,
+        -15,
+        -3,
+        7,
+        14
+      ],
+      "z": [
+        19,
+        20,
+        18.6,
+        17.2,
+        15.7
+      ],
+      "depth": [
+        0,
+        -0.9,
+        -1.15,
+        -0.65,
+        0
+      ],
+      "below": 0.65,
+      "above": 2.8
+    },
+    {
+      "name": "east_high_shelf",
+      "angle": [
+        15,
+        25,
+        34,
+        43,
+        51
+      ],
+      "z": [
+        32,
+        32.4,
+        31.1,
+        29.2,
+        30
+      ],
+      "depth": [
+        0,
+        -0.7,
+        -1,
+        -0.55,
+        0
+      ],
+      "below": 0.5,
+      "above": 2.0
+    },
+    {
+      "name": "right_beach_shelf",
+      "angle": [
+        43,
+        54,
+        63,
+        75,
+        84
+      ],
+      "z": [
+        12,
+        13,
+        11.8,
+        12.3,
+        10
+      ],
+      "depth": [
+        0,
+        -1.1,
+        -1.4,
+        -0.6,
+        0
+      ],
+      "below": 0.8,
+      "above": 3.2
+    },
+    {
+      "name": "back_low_shelf",
+      "angle": [
+        82,
+        93,
+        107,
+        116,
+        125
+      ],
+      "z": [
+        8,
+        8.5,
+        10.4,
+        11.7,
+        10.1
+      ],
+      "depth": [
+        0,
+        -0.8,
+        -1.2,
+        -0.6,
+        0
+      ],
+      "below": 0.5,
+      "above": 2.4
+    },
+    {
+      "name": "high_broken_shelf",
+      "angle": [
+        96,
+        104,
+        114,
+        127,
+        137
+      ],
+      "z": [
+        40,
+        41.2,
+        39.7,
+        42.3,
+        43
+      ],
+      "depth": [
+        0,
+        -0.8,
+        -1.25,
+        -0.9,
+        0
+      ],
+      "below": 0.55,
+      "above": 2.3
+    },
+    {
+      "name": "west_long_ledge",
+      "angle": [
+        129,
+        137,
+        151,
+        162,
+        171
+      ],
+      "z": [
+        25,
+        25.8,
+        26.5,
+        24.1,
+        24
+      ],
+      "depth": [
+        0,
+        -0.75,
+        -1.2,
+        -0.7,
+        0
+      ],
+      "below": 0.7,
+      "above": 3.0
+    },
+    {
+      "name": "west_low_ledge",
+      "angle": [
+        170,
+        182,
+        191,
+        201
+      ],
+      "z": [
+        12,
+        11.2,
+        13,
+        14
+      ],
+      "depth": [
+        0,
+        -0.95,
+        -0.8,
+        0
+      ],
+      "below": 0.65,
+      "above": 2.1
+    }
+  ],
+  "shoulder_profile_exponents": [
+    1.25,
+    1.8
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "result": "PACKAGED_CAMERA_MOTION_VERIFIED",
+  "sequences": [
+    {
+      "kind": "waterline",
+      "frames": 1200,
+      "distinct_verified_poses": 150,
+      "position_error_cm": 0.01558770949486643,
+      "direction_error": 4.979236056501524e-05,
+      "statistics": {
+        "FrameTime": {
+          "median": 7.0877,
+          "p95": 12.9389,
+          "maximum": 249.6462
+        },
+        "GameThreadTime": {
+          "median": 0.8907,
+          "p95": 6.8011,
+          "maximum": 244.1606
+        },
+        "RenderThreadTime": {
+          "median": 2.27895,
+          "p95": 2.6618,
+          "maximum": 3.6864
+        },
+        "GPUTime": {
+          "median": 7.1972000000000005,
+          "p95": 15.0456,
+          "maximum": 238.424
+        },
+        "RHI/DrawCalls": {
+          "median": 436.0,
+          "p95": 439.0,
+          "maximum": 442.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 2254.7227,
+          "p95": 2254.7227,
+          "maximum": 2254.7227
+        },
+        "PhysicalUsedMB": {
+          "median": 2565.79495,
+          "p95": 2589.6211,
+          "maximum": 2594.6406
+        }
+      },
+      "csv_sha256": "5fb3bd92a1308f11a098d954c47e147ec439440d2b33c2c85f2472aa1a17bdd1"
+    }
+  ],
+  "scope": "Packaged monoscopic debug-camera sequence:180discrete poses along the beach-facing waterline path with240frames of initial post-teleport settling and19image samples each. Chained small EXEC batches keep only a few deferred commands pending. No player/aircraft/input changes, flown route, stereo or full temporal acceptance. Native1200frame telemetry/path verifies positions and directions. Selected image samples are reviewed separately; frame timings include deferred command overhead.",
+  "whole_goal_accepted": false
+}

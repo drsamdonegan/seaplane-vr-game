@@ -1,0 +1,33 @@
+{
+  "feature_id": "island_02",
+  "defect": "NI-AAA-GROUND-STREAKS",
+  "terrain_config": "new_island_massing_v25.json",
+  "canopy_config": "new_island_canopy_v17.json",
+  "expected_map_sha256": "e0ae7e0827999860ffbc2d94464d7f0741b4d06e0cc861e81283b134df464503",
+  "material": "/Game/SeaplaneVR/Islands/Island02/Surface_V6/MI_Island02_RockyRidge.MI_Island02_RockyRidge",
+  "parent": "/Game/SeaplaneVR/Islands/Island02/Surface_V6/M_Island02_RockyRidge.M_Island02_RockyRidge",
+  "inspection_run": "aaa05-ground-streak-inspect-4",
+  "diagnostic_directory": "/Game/SeaplaneVR/Islands/Island02/GroundDiagnostic_V1",
+  "prepare_run": "aaa05-ground-streak-prepare-1",
+  "edge_source_config": "new_island_ground_feather_v1.json",
+  "edge_directory": "/Game/SeaplaneVR/Islands/Island02/GroundFeather_V1",
+  "edge_prepare_run": "aaa05-ground-feather-prepare-1",
+  "retention_inspection_run": "aaa05-ground-feather-retain-inspect-1",
+  "view": "cliff_crown_transition",
+  "runtime_runs": {
+    "MOTION_START": "aaa05-ground-feather-motion-1",
+    "COST_START": "aaa05-ground-feather-cost-1"
+  },
+  "motion": {
+    "start": [-11.94842693999172, 140.04260879449666, 57.0871533203125],
+    "end": [16.05157306000828, 140.04260879449666, 57.0871533203125],
+    "target": [-44.14214389081275, 83.57523247072525, 37.0871533203125]
+  },
+  "runs": {
+    "NO_LITTER": "aaa05-ground-streak-no-litter-1",
+    "NO_SLOPE": "aaa05-ground-streak-no-slope-1",
+    "EDGE": "aaa05-ground-feather-view-1",
+    "EDGE_AERIAL": "aaa05-ground-feather-aerial-1"
+  },
+  "intent": "Inspect current ground material graph, parameters and native ground sections without changing assets or bindings. Diagnose brown rectangular streaks seen in the retained rim motion before choosing a correction."
+}

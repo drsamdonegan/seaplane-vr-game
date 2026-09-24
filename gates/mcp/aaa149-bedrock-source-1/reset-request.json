@@ -1,0 +1,1 @@
+{"tool": "execute_blender_code", "arguments": {"code": "import runpy,bpy\ns=runpy.run_path('C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/bedrock-surface-v001/source.py')\nassert s['sha'](s['P'])==s['BASE']\nresult={'result':'UNSAVED_ATTEMPT_RESTORED','source_unchanged':True}\nbpy.ops.wm.open_mainfile(filepath=str(s['P']),use_scripts=False,load_ui=False)"}}

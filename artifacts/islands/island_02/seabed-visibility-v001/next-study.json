@@ -1,0 +1,41 @@
+{
+  "objective": "Create a reference-led continuous limestone bedrock patch with sand channels in the existing lagoon floor, avoiding detached decorative rock scatter.",
+  "source": "artifacts/islands/island_02/shore-grade-v001/DriftwoodCove_ShoreGrade01.blend",
+  "source_sha256": "bbca346d9916202c9fd87ce4a704aac984cd56eab0568c979f3dde7954885127",
+  "candidate_search_local_m": {
+    "x": [
+      -61,
+      -38
+    ],
+    "y": [
+      151,
+      195
+    ]
+  },
+  "selection": "Inspect actual source first. Only submerged seabed faces with suitable upward normals; domain bounds are a survey window, not authority to change cliffs.",
+  "constraints": {
+    "minimum_final_submergence_m": 3.1,
+    "maximum_initial_relief_m": 0.55,
+    "preserve_whole_faces_in_route": true,
+    "route_half_width_m": 19,
+    "turn_centre_m": [
+      0,
+      181
+    ],
+    "turn_radii_m": [
+      34,
+      31
+    ],
+    "dry_cliffs_jetty_beach_home_exact": true
+  },
+  "steps": [
+    "Use Blender MCP to inspect current source and survey selected floor. Retain current mesh/UV/material/colour authority.",
+    "Construct a coarse matched connected surface prototype: fractured shallow bedrock ribs, irregular sand channels, exact unchanged perimeter. No enlarged pebble or disconnected ledge instances.",
+    "Inspect neutral source cross-sections, topology and boundary normals before native import. Preserve full route/turn/berth volumes and enforce depth.",
+    "Compare source/control in actual Unreal broad, oblique and close views using an unassigned versioned pair. Do not infer water/material success from neutral geometry.",
+    "Only after visible improvement, develop coherent limestone/sand transitions and full source/collision/bathymetry derivatives. Then save/reopen, affected regressions, performance and playable package."
+  ],
+  "prior_trials": "AAA46/47 rejected scatter; source2/3 native3/3 history retained. This proposes a different connected-surface mechanism based on AAA148 visibility evidence, not renewed scatter or a counter reset.",
+  "status": "PROPOSED_NOT_AUTHORED",
+  "whole_goal_accepted": false
+}

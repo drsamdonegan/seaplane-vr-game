@@ -1,0 +1,48 @@
+{
+  "result": "CLIFF_LIGHT_COVERAGE_REVIEWED_SAVED_NOT_PRODUCTION",
+  "parent": "1d11b2ddff6e29d1419974528d8f043885488f28",
+  "previous_turn": "progress",
+  "goal_status": "active",
+  "current_production": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\beach-delivery-v001\\production-manifest.json",
+  "current_map_sha256": "e7c640e1abe1941eeec0f031665d9753bcd20ed21cbacc0dd1b6b2977a191156",
+  "current_package_sha256": "91fbe53fbdbecb6e67ac7944402d7e7e35ec958aa589af9f696e8335fd2425ca",
+  "candidate": "/Game/SeaplaneVR/Islands/Island02/LightCoverage_V1Trial/MI_Coverage01.MI_Coverage01",
+  "candidate_graph": "4970b7c7ada30475fedaba1d046954a22276553a2f5bd83aa3112a73eb7eef20",
+  "candidate_packages": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/LightCoverage_V1Trial/M_Coverage01.uasset": "6ba4e32ab832d87d25472cb655477ff099454629141819667fb9b5a7640deea2",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/LightCoverage_V1Trial/MI_Coverage01.uasset": "95526165787b3212a012a973747cc84f8358a351eef0cb321d65a35dfb121a4e"
+  },
+  "review_map": {
+    "result": "REVIEW_MAP_SAVED_REOPENED",
+    "map": "/Game/SeaplaneVR/Islands/Island02/LightCoverage_V1Trial/L_CoverageReview01",
+    "map_sha256": "48fa228aaad4fb150925e53883dee4977c31c1d3d6fe31258865f1049669f59b",
+    "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Islands\\Island02\\LightCoverage_V1Trial\\L_CoverageReview01.umap",
+    "material": "/Game/SeaplaneVR/Islands/Island02/LightCoverage_V1Trial/MI_Coverage01.MI_Coverage01",
+    "actors": 625,
+    "scope": "Uncooked diagnostic map only; not production or selected packaged delivery."
+  },
+  "movies": {
+    "control": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\cliff-light-coverage-v001\\control-review.mp4",
+      "frames": 420,
+      "fps": 30,
+      "seconds": 14.0,
+      "sha256": "d47dc43ff9c82baabe5387a45c0e67147fd6f72519c1291ae6526c2341d6fc01",
+      "scope": "Native consecutive frames encoded H264/YUV420p for convenient playback. No generated imagery, interpolated frames, speed remapping or grading. Fixed-timestep offline camera, not real-time input-driven gameplay."
+    },
+    "trial": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\cliff-light-coverage-v001\\trial-review.mp4",
+      "frames": 420,
+      "fps": 30,
+      "seconds": 14.0,
+      "sha256": "b0d0e0e41814c928c479e964d2cf1009bed2758ddec6f29c3781865c2eb73fc8",
+      "scope": "Native consecutive frames encoded H264/YUV420p for convenient playback. No generated imagery, interpolated frames, speed remapping or grading. Fixed-timestep offline camera, not real-time input-driven gameplay."
+    }
+  },
+  "native_owners": [],
+  "reviewed_candidate_ready_for_integration": true,
+  "production_changed": false,
+  "launchers_changed": false,
+  "next": "Integrate reviewed Coverage01 into production terrain material slot0 only, with map rollback and exact world diff. Save/reopen, update full production manifest from H176, cook a new current package, run matched cliff/arch/beach/home views and normal-zero-exit startup/continuous motion verification before changing launcher selectors. Preserve all other slots, geometry/collision, water, underwater caustics, beach/jetty/canopy/home/controls. Keep NI-AAA active; then resume deeper bank and remaining art/playability/performance work.",
+  "whole_goal_accepted": false
+}

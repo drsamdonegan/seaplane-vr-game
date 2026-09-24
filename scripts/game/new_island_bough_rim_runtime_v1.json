@@ -1,0 +1,81 @@
+{
+  "feature_id": "island_02",
+  "inspection_run": "aaa05-bough-rim-inspect-1",
+  "prototype_packages": {
+    "M_Island02_ClusterBark.uasset": "86a3357eecb5e16e11e96908abab5d75dff831dde6b05da5a9c932f0a7306571",
+    "M_Island02_ClusterBranches.uasset": "e9fcf6e5fcb8a7d77145bffbd77bc4565353aae04b5cc8bd39216d9c79ce8071",
+    "M_Island02_IndividualLeaves.uasset": "2a160b66a167d26eacf67715743af768d10480c57d43fa0d6466d77061b576e8",
+    "M_Island02_LeafClusters.uasset": "6a166a9e65b04b35cb7b038fecfe9c4bf09534db41dd7dde2fe7f96ff4ca1c98",
+    "SM_Island02_Crown_R00.uasset": "f46872dd45d094fb1b84e1f629fcccf3b12341a084f7c45945095cb21e4e958b",
+    "SM_Island02_Crown_R01.uasset": "d270673c5b0e41b016c5b4c073a02f512c1004fecf4b095c1d69d330e7e03fc0",
+    "SM_Island02_Crown_R02.uasset": "71a506a837986ac2047d782bc708a1840d0a785d0e5fde2c823aad6635497e21",
+    "SM_Island02_Crown_R03.uasset": "1289b3ddac5977ea158655acfe73a63ff75e4f99d5ddf6304f94a4bff1a54cff",
+    "SM_Island02_Crown_R04.uasset": "f218f02d2b7294c780ae3e336aac8088883ad69a755e7a384fe839ad3bd9a0a6",
+    "SM_Island02_Crown_R05.uasset": "20ef8aafe9012cde8a0a1bfe8670dc5cd1cbf09f9e4032c457eaaacc0aa83130"
+  },
+  "distances_m": [
+    35,
+    65
+  ],
+  "camera_heights_m": [
+    25,
+    24
+  ],
+  "target_height_m": 4,
+  "warmup_seconds": 4,
+  "travel_seconds": 28,
+  "motion_seconds": 36,
+  "capture_frames": 240,
+  "watchdog_seconds": 180,
+  "cost_order": [
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "runs": {
+    "VIEWS": "aaa05-bough-rim-views-1",
+    "COST_AERIAL": "aaa05-bough-rim-cost-aerial-1",
+    "MOTION_CANDIDATE": "aaa05-bough-rim-motion-1"
+  },
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "canopy_config": "scripts/game/new_island_canopy_v16.json",
+  "comparison": "Six rim crowns with varied spread, twist and lean, followed by upper-crown filling within original envelopes. Same smooth fields across all four LODs; all roots preserved before fitting and lower quarter fixed during fill. Targets63 coarse rim trees;170 retained crowns and all822poses preserved. Actual native appearance, motion and affected cost required before retention.",
+  "bounds_refresh_required": true,
+  "bounds_settle_seconds": 1.0,
+  "bounds_settle_timeout_seconds": 12.0,
+  "restore_timeout_seconds": 20.0,
+  "view_warmup_seconds": 6.0,
+  "view_order": [
+    {
+      "condition": "baseline",
+      "view": "whole_island"
+    },
+    {
+      "condition": "candidate",
+      "view": "whole_island"
+    },
+    {
+      "condition": "baseline",
+      "view": "inner_wall"
+    },
+    {
+      "condition": "candidate",
+      "view": "inner_wall"
+    },
+    {
+      "condition": "baseline",
+      "view": "tree_distance"
+    },
+    {
+      "condition": "candidate",
+      "view": "tree_distance"
+    }
+  ],
+  "motion_orbit_degrees": [
+    -25,
+    35
+  ]
+}

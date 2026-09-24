@@ -1,0 +1,13 @@
+"""Record the four original packaged images actually opened for this delivery."""
+from pathlib import Path
+import json,hashlib
+H=Path(__file__).parent;R=H.parents[3];run=R/'gates/journey-package/runtime-arch-continuity-review-1'
+def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+m=read(run/'metrics.json');assert m['result']=='PACKAGED_FIXED_CAMERA_METRICS_VERIFIED'
+notes=dict(frame20='Pale branching caustics remain prominent on the lower cliff and visible below water. The arch-foot rock blends smoothly into the teal submerged bed without the former serrated bright material strip. Fine surface ripples and broader reflection shapes remain visible; the lower wall still reads as a broad light band.',inside='The natural arch and distant home island remain visible. The near support has a continuous submerged transition and the right wall retains the caustic pattern. A conspicuous rectangular pale water-reflection boundary below the opening remains a separate existing issue; not claimed fixed by this terrain delivery.',down='The steep view shows the rounded submerged corner blending into the seabed without an abrupt serrated material strip. Small underwater rocks remain visible to the right. Dark arch reflection and pale wall band remain; no claim that this resolves all water or shoreline appearance.',home_water='Red seaplane, home jetty, pale beach, foreground leaves and grasses remain present. Clear shallows and regular small surface ripples remain visible. No new missing surface or obvious home-environment regression observed.')
+assert set(notes)=={v['view']['name'] for v in m['views']}
+r=dict(result='PACKAGED_INTEGRATED_VISUALLY_REVIEWED',opened_frames={n:dict(sha256=sha(run/(n+'.png')),finding=v) for n,v in notes.items()},package_sha256=m['package_sha256'],map_sha256=m['map_sha256'],scope='Four actual1600x900mono packaged originals opened. These are stationary diagnostic cameras; H168 contains sampled camera movement and three-LOD/collision qualification; H169 contains shader motion and paired GPU qualification. Not played/stereo/final user acceptance.',whole_goal_accepted=False)
+(run/'visual-review.json').write_text(json.dumps(r,indent=2)+'\n')
+t=dict(result='CURRENT_FOUR_VIEW_TIMINGS_RECORDED',frames_per_view=600,views={v['view']['name']:{k:v['statistics'][k] for k in ('GPUTime','FrameTime')} for v in m['views']},scope='All2400stationary rows retained and camera pose verified. MonoD3D11SM5; no paired performance improvement claim or VR90 pass. No concurrent GPU editor or profiling workload during capture.',whole_goal_accepted=False)
+(H/'timing-review.json').write_text(json.dumps(t,indent=2)+'\n');print(r['result'])

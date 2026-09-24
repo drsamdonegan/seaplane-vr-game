@@ -1,0 +1,5286 @@
+{
+  "result": "ROOT03_ALL_LOD_DISPLACEMENT_WITHIN_CURRENT_NATIVE_CLAMPS",
+  "source_sha256": "780ee20a27f733a51e39fe620b9f62bdbf21ebade6d2209a9ce3525d7dbfb7ea",
+  "engine_source": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Shaders\\Private\\MaterialTemplate.ush",
+  "engine_sha256": "8c7b52a86a98c9b923f4fd8fc4186432e2398df0d89ee372e2972ab4b6a57e04",
+  "array_dependencies": {
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_R04\\export-1\\LOD0\\SM_Island02_Twig01_Crown_R04.npz": "62716c34c3619729d4e1f5c838d06369c9813d3a8055ec8a79bb7ae5a4f899d8",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_R04\\export-1\\LOD1\\SM_Island02_Twig01_Crown_R04.npz": "7db118fb05de5421a9a02cbb545e89a538d6ce10168d37eaff5f819484460bb1",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_R04\\export-1\\LOD2\\SM_Island02_Twig01_Crown_R04.npz": "bcc74c4f39734348cb769bc10b49ea7c7aad84062d50c802b60a46c68bad91d8",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_R04\\export-1\\LOD3\\SM_Island02_Twig01_Crown_R04.npz": "bcc74c4f39734348cb769bc10b49ea7c7aad84062d50c802b60a46c68bad91d8",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_A03\\export-1\\LOD0\\SM_Island02_Twig01_Crown_A03.npz": "fc16857aeb38670ce637967a600e449e074f801f5143b4fc944074b501a7bb57",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_A03\\export-1\\LOD1\\SM_Island02_Twig01_Crown_A03.npz": "9e641e120c89b4c30f052ac44cdeca46b4c7a222f76e7c9238e25d16b96abd2f",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_A03\\export-1\\LOD2\\SM_Island02_Twig01_Crown_A03.npz": "304ebec7cc7b51839c0c766df34e5f0a69c77db279b8c398798abb462cca8e26",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_A03\\export-1\\LOD3\\SM_Island02_Twig01_Crown_A03.npz": "304ebec7cc7b51839c0c766df34e5f0a69c77db279b8c398798abb462cca8e26",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_R01\\export-1\\LOD0\\SM_Island02_Twig01_Crown_R01.npz": "1e806aaf2e651c04c6e2c44ca7043265883ae04bfc31f0d55ece7ec4c3e874a9",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_R01\\export-1\\LOD1\\SM_Island02_Twig01_Crown_R01.npz": "11e22ef57505797db1821bfbd01ca22efe77c7ff5b2e908bd170266d432e3888",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_R01\\export-1\\LOD2\\SM_Island02_Twig01_Crown_R01.npz": "1657394ebd46b5f79f81b8be52593e5bce71524b3862c7fcc6cba6f36b0228f3",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_R01\\export-1\\LOD3\\SM_Island02_Twig01_Crown_R01.npz": "1657394ebd46b5f79f81b8be52593e5bce71524b3862c7fcc6cba6f36b0228f3",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_B02\\export-1\\LOD0\\SM_Island02_Twig01_Crown_B02.npz": "2a3e0f919347604fe1c9e2fc13d9fbdcc1058b726b4e7353af13652c47fc1a09",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_B02\\export-1\\LOD1\\SM_Island02_Twig01_Crown_B02.npz": "89cee20dc260aea38cd1ac5f2f158b12299680f48c64897864408f5915d9870e",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_B02\\export-1\\LOD2\\SM_Island02_Twig01_Crown_B02.npz": "d941b9c69d958a6faff2e6d01ba54f5d3f6e28ba09a3233c705913a442d11539",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_B02\\export-1\\LOD3\\SM_Island02_Twig01_Crown_B02.npz": "d941b9c69d958a6faff2e6d01ba54f5d3f6e28ba09a3233c705913a442d11539",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_B04\\export-1\\LOD0\\SM_Island02_Twig01_Crown_B04.npz": "bfa9255f247d5637bb00992d2f18ba4ee06108c161b2231cab8e0be32e9537bb",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_B04\\export-1\\LOD1\\SM_Island02_Twig01_Crown_B04.npz": "e981b509a834049df1851dfd89ae6bce9a125cda2c0b708b774157fb4ee4fd8b",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_B04\\export-1\\LOD2\\SM_Island02_Twig01_Crown_B04.npz": "185d863dfbb36da43e9fd6d257722029f2cc324eb407a9bc150682a8dd61024b",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_B04\\export-1\\LOD3\\SM_Island02_Twig01_Crown_B04.npz": "185d863dfbb36da43e9fd6d257722029f2cc324eb407a9bc150682a8dd61024b",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_A05\\export-1\\LOD0\\SM_Island02_Twig01_Crown_A05.npz": "c85c5fa32eb99f6ee6d29006adf965890026d4e93e873ee0ed4d3fdb0e7cdb7a",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_A05\\export-1\\LOD1\\SM_Island02_Twig01_Crown_A05.npz": "faeb83a17130728c5976671c5cf34a16ade81d41d6cb3bb72cd3070e101debe7",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_A05\\export-1\\LOD2\\SM_Island02_Twig01_Crown_A05.npz": "e4a9ac55b278dc85c79d7e1af9aae460d54aa64d9d3ed6f646d7605c8fb88362",
+    "artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_A05\\export-1\\LOD3\\SM_Island02_Twig01_Crown_A05.npz": "e4a9ac55b278dc85c79d7e1af9aae460d54aa64d9d3ed6f646d7605c8fb88362"
+  },
+  "scope": "All actual source vertices of all4LODs, world-axis absolute root displacement plus conservative10cm breeze; actual engine clamps each world axis.",
+  "rows": [
+    {
+      "index": 0,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          30.000000645588543
+        ],
+        [
+          0.0,
+          0.0,
+          30.000000645588543
+        ],
+        [
+          0.0,
+          0.0,
+          30.000000645588543
+        ],
+        [
+          0.0,
+          0.0,
+          30.000000645588543
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 30.000000645588543,
+      "conservative_with_breeze_cm": 40.00000064558854,
+      "fits": true
+    },
+    {
+      "index": 1,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          35.595173047828744,
+          31.9365987186275,
+          29.999999781925524
+        ],
+        [
+          35.79383439476898,
+          31.9365987186275,
+          29.999999781925524
+        ],
+        [
+          36.02977918458873,
+          31.9365987186275,
+          29.999999781925524
+        ],
+        [
+          36.02977918458873,
+          31.9365987186275,
+          29.999999781925524
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 36.02977918458873,
+      "conservative_with_breeze_cm": 46.02977918458873,
+      "fits": true
+    },
+    {
+      "index": 2,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          49.99999931613101
+        ],
+        [
+          0.0,
+          0.0,
+          49.99999931613101
+        ],
+        [
+          0.0,
+          0.0,
+          49.99999931613101
+        ],
+        [
+          0.0,
+          0.0,
+          49.99999931613101
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 49.99999931613101,
+      "conservative_with_breeze_cm": 59.99999931613101,
+      "fits": true
+    },
+    {
+      "index": 3,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          11.262541871161499,
+          13.514268842057598,
+          30.000000381077882
+        ],
+        [
+          11.262541871161499,
+          13.62411827978457,
+          30.000000381077882
+        ],
+        [
+          11.262541871161499,
+          13.62411827978457,
+          30.000000381077882
+        ],
+        [
+          11.262541871161499,
+          13.62411827978457,
+          30.000000381077882
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 30.000000381077882,
+      "conservative_with_breeze_cm": 40.00000038107788,
+      "fits": true
+    },
+    {
+      "index": 4,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          22.620453658583664,
+          18.609523716462043,
+          29.99999851275827
+        ],
+        [
+          22.78979700963115,
+          18.587375700157928,
+          29.99999851275827
+        ],
+        [
+          22.78979700963115,
+          18.587375700157928,
+          29.99999851275827
+        ],
+        [
+          22.78979700963115,
+          18.587375700157928,
+          29.99999851275827
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 29.99999851275827,
+      "conservative_with_breeze_cm": 39.99999851275827,
+      "fits": true
+    },
+    {
+      "index": 5,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          15.000000137902113
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000137902113
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000137902113
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000137902113
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 15.000000137902113,
+      "conservative_with_breeze_cm": 25.000000137902113,
+      "fits": true
+    },
+    {
+      "index": 6,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 7,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          14.999999511481194
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999511481194
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999511481194
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999511481194
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 14.999999511481194,
+      "conservative_with_breeze_cm": 24.999999511481192,
+      "fits": true
+    },
+    {
+      "index": 8,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          20.163706101225277,
+          18.085590661221794,
+          74.99999938901249
+        ],
+        [
+          20.05778523760533,
+          18.085590661221794,
+          74.99999938901249
+        ],
+        [
+          20.00526157513656,
+          18.071117559598044,
+          74.99999938901249
+        ],
+        [
+          20.00526157513656,
+          18.071117559598044,
+          74.99999938901249
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 74.99999938901249,
+      "conservative_with_breeze_cm": 84.99999938901249,
+      "fits": true
+    },
+    {
+      "index": 9,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          29.999999894278428
+        ],
+        [
+          0.0,
+          0.0,
+          29.999999894278428
+        ],
+        [
+          0.0,
+          0.0,
+          29.999999894278428
+        ],
+        [
+          0.0,
+          0.0,
+          29.999999894278428
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 29.999999894278428,
+      "conservative_with_breeze_cm": 39.99999989427843,
+      "fits": true
+    },
+    {
+      "index": 10,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          49.99999854389978
+        ],
+        [
+          0.0,
+          0.0,
+          49.99999854389978
+        ],
+        [
+          0.0,
+          0.0,
+          49.99999854389978
+        ],
+        [
+          0.0,
+          0.0,
+          49.99999854389978
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 49.99999854389978,
+      "conservative_with_breeze_cm": 59.99999854389978,
+      "fits": true
+    },
+    {
+      "index": 11,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 12,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          75.14205219128594,
+          67.5105240650527,
+          30.00000090407285
+        ],
+        [
+          75.54958633593097,
+          67.5105240650527,
+          30.00000090407285
+        ],
+        [
+          75.80087207186486,
+          67.5105240650527,
+          30.00000090407285
+        ],
+        [
+          75.80087207186486,
+          67.5105240650527,
+          30.00000090407285
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 75.80087207186486,
+      "conservative_with_breeze_cm": 85.80087207186486,
+      "fits": true
+    },
+    {
+      "index": 13,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          15.000000092809472
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000092809472
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000092809472
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000092809472
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 15.000000092809472,
+      "conservative_with_breeze_cm": 25.000000092809472,
+      "fits": true
+    },
+    {
+      "index": 14,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          27.853526827354884,
+          33.4041888852338,
+          29.999998426619523
+        ],
+        [
+          27.8771750203421,
+          33.616918078542355,
+          29.999998426619523
+        ],
+        [
+          27.8771750203421,
+          33.616918078542355,
+          29.999998426619523
+        ],
+        [
+          27.8771750203421,
+          33.616918078542355,
+          29.999998426619523
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 33.616918078542355,
+      "conservative_with_breeze_cm": 43.616918078542355,
+      "fits": true
+    },
+    {
+      "index": 15,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          17.438455093597483,
+          15.632266865918849,
+          29.99999950950995
+        ],
+        [
+          17.53755792380443,
+          15.632266865918849,
+          29.99999950950995
+        ],
+        [
+          17.690081982542086,
+          15.632266865918849,
+          29.99999950950995
+        ],
+        [
+          17.690081982542086,
+          15.632266865918849,
+          29.99999950950995
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 29.99999950950995,
+      "conservative_with_breeze_cm": 39.99999950950995,
+      "fits": true
+    },
+    {
+      "index": 16,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          28.968753280179463,
+          33.81631878867359,
+          29.999999160768283
+        ],
+        [
+          28.99289671715293,
+          33.96487210692403,
+          29.999999160768283
+        ],
+        [
+          28.99289671715293,
+          33.96487210692403,
+          29.999999160768283
+        ],
+        [
+          28.99289671715293,
+          33.96487210692403,
+          29.999999160768283
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 33.96487210692403,
+      "conservative_with_breeze_cm": 43.96487210692403,
+      "fits": true
+    },
+    {
+      "index": 17,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          50.46887011962867,
+          42.36775408175469,
+          49.99999949391225
+        ],
+        [
+          50.76559975049732,
+          42.40357434168894,
+          49.99999949391225
+        ],
+        [
+          50.76559975049732,
+          42.40357434168894,
+          49.99999949391225
+        ],
+        [
+          50.76559975049732,
+          42.40357434168894,
+          49.99999949391225
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 50.76559975049732,
+      "conservative_with_breeze_cm": 60.76559975049732,
+      "fits": true
+    },
+    {
+      "index": 18,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          14.999999966044435
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999966044435
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999966044435
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999966044435
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 14.999999966044435,
+      "conservative_with_breeze_cm": 24.999999966044435,
+      "fits": true
+    },
+    {
+      "index": 19,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          15.000000570834189
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000570834189
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000570834189
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000570834189
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 15.000000570834189,
+      "conservative_with_breeze_cm": 25.00000057083419,
+      "fits": true
+    },
+    {
+      "index": 20,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          24.982523469009752,
+          30.366505872974074,
+          30.000000949579686
+        ],
+        [
+          24.952763801310507,
+          30.593723983372335,
+          30.000000949579686
+        ],
+        [
+          24.952763801310507,
+          30.593723983372335,
+          30.000000949579686
+        ],
+        [
+          24.952763801310507,
+          30.593723983372335,
+          30.000000949579686
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 30.593723983372335,
+      "conservative_with_breeze_cm": 40.593723983372335,
+      "fits": true
+    },
+    {
+      "index": 21,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 22,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          13.66411561454701,
+          16.499453558641495,
+          14.999999787758378
+        ],
+        [
+          13.675771548266644,
+          16.61263805939935,
+          14.999999787758378
+        ],
+        [
+          13.675771548266644,
+          16.61263805939935,
+          14.999999787758378
+        ],
+        [
+          13.675771548266644,
+          16.61263805939935,
+          14.999999787758378
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 16.61263805939935,
+      "conservative_with_breeze_cm": 26.61263805939935,
+      "fits": true
+    },
+    {
+      "index": 23,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          47.833102101530315,
+          42.77123728087096,
+          30.000000950793016
+        ],
+        [
+          48.08169045807949,
+          42.77123728087096,
+          30.000000950793016
+        ],
+        [
+          48.70903925869686,
+          42.77123728087096,
+          30.000000950793016
+        ],
+        [
+          48.70903925869686,
+          42.77123728087096,
+          30.000000950793016
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 48.70903925869686,
+      "conservative_with_breeze_cm": 58.70903925869686,
+      "fits": true
+    },
+    {
+      "index": 24,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 25,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 26,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          11.16013700754872,
+          12.378171335614592,
+          30.00000094483564
+        ],
+        [
+          11.182010248816644,
+          12.501519765611354,
+          30.00000094483564
+        ],
+        [
+          11.182010248816644,
+          12.501519765611354,
+          30.00000094483564
+        ],
+        [
+          11.182010248816644,
+          12.501519765611354,
+          30.00000094483564
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 30.00000094483564,
+      "conservative_with_breeze_cm": 40.00000094483564,
+      "fits": true
+    },
+    {
+      "index": 27,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          30.00000041559246
+        ],
+        [
+          0.0,
+          0.0,
+          30.00000041559246
+        ],
+        [
+          0.0,
+          0.0,
+          30.00000041559246
+        ],
+        [
+          0.0,
+          0.0,
+          30.00000041559246
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 30.00000041559246,
+      "conservative_with_breeze_cm": 40.00000041559246,
+      "fits": true
+    },
+    {
+      "index": 28,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          30.000000346125304
+        ],
+        [
+          0.0,
+          0.0,
+          30.000000346125304
+        ],
+        [
+          0.0,
+          0.0,
+          30.000000346125304
+        ],
+        [
+          0.0,
+          0.0,
+          30.000000346125304
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 30.000000346125304,
+      "conservative_with_breeze_cm": 40.000000346125304,
+      "fits": true
+    },
+    {
+      "index": 29,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          30.000001624473157
+        ],
+        [
+          0.0,
+          0.0,
+          30.000001624473157
+        ],
+        [
+          0.0,
+          0.0,
+          30.000001624473157
+        ],
+        [
+          0.0,
+          0.0,
+          30.000001624473157
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 30.000001624473157,
+      "conservative_with_breeze_cm": 40.00000162447316,
+      "fits": true
+    },
+    {
+      "index": 30,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          61.02979685179796,
+          61.35549681750446,
+          74.99999960685751
+        ],
+        [
+          61.01982156400137,
+          61.29891398057466,
+          74.99999960685751
+        ],
+        [
+          61.66938844486313,
+          61.29891398057466,
+          74.99999960685751
+        ],
+        [
+          61.66938844486313,
+          61.29891398057466,
+          74.99999960685751
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 74.99999960685751,
+      "conservative_with_breeze_cm": 84.99999960685751,
+      "fits": true
+    },
+    {
+      "index": 31,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          21.02432773455272,
+          18.778848574455555,
+          15.000000339722986
+        ],
+        [
+          21.230130620394004,
+          18.815424825166705,
+          15.000000339722986
+        ],
+        [
+          21.230130620394004,
+          18.815424825166705,
+          15.000000339722986
+        ],
+        [
+          21.230130620394004,
+          18.815424825166705,
+          15.000000339722986
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 21.230130620394004,
+      "conservative_with_breeze_cm": 31.230130620394004,
+      "fits": true
+    },
+    {
+      "index": 32,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          15.000000454230612
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000454230612
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000454230612
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000454230612
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 15.000000454230612,
+      "conservative_with_breeze_cm": 25.000000454230612,
+      "fits": true
+    },
+    {
+      "index": 33,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          23.361746061344643,
+          19.770814604333744,
+          50.00000102948869
+        ],
+        [
+          23.560029075228336,
+          19.770814604333744,
+          50.00000102948869
+        ],
+        [
+          23.560029075228336,
+          19.770814604333744,
+          50.00000102948869
+        ],
+        [
+          23.560029075228336,
+          19.770814604333744,
+          50.00000102948869
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 50.00000102948869,
+      "conservative_with_breeze_cm": 60.00000102948869,
+      "fits": true
+    },
+    {
+      "index": 34,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          37.99737004472563,
+          32.28871053385801,
+          50.00000026090399
+        ],
+        [
+          38.32354288349918,
+          32.28871053385801,
+          50.00000026090399
+        ],
+        [
+          38.32354288349918,
+          32.28871053385801,
+          50.00000026090399
+        ],
+        [
+          38.32354288349918,
+          32.28871053385801,
+          50.00000026090399
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 50.00000026090399,
+      "conservative_with_breeze_cm": 60.00000026090399,
+      "fits": true
+    },
+    {
+      "index": 35,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 36,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          36.422331294619354,
+          32.46931888235657,
+          29.999999181320558
+        ],
+        [
+          36.52224420623604,
+          32.46931888235657,
+          29.999999181320558
+        ],
+        [
+          37.044807077963306,
+          32.46931888235657,
+          29.999999181320558
+        ],
+        [
+          37.044807077963306,
+          32.46931888235657,
+          29.999999181320558
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 37.044807077963306,
+      "conservative_with_breeze_cm": 47.044807077963306,
+      "fits": true
+    },
+    {
+      "index": 37,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          19.88768391951641,
+          20.93301080104454,
+          30.000000211909676
+        ],
+        [
+          19.934818770034674,
+          20.913709489628175,
+          30.000000211909676
+        ],
+        [
+          20.14509792591372,
+          20.913709489628175,
+          30.000000211909676
+        ],
+        [
+          20.14509792591372,
+          20.913709489628175,
+          30.000000211909676
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 30.000000211909676,
+      "conservative_with_breeze_cm": 40.00000021190968,
+      "fits": true
+    },
+    {
+      "index": 38,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          19.32201064070171,
+          21.888769810242895,
+          14.9999996518574
+        ],
+        [
+          19.32201064070171,
+          21.93119011981039,
+          14.9999996518574
+        ],
+        [
+          19.32201064070171,
+          22.176606640072997,
+          14.9999996518574
+        ],
+        [
+          19.32201064070171,
+          22.176606640072997,
+          14.9999996518574
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 22.176606640072997,
+      "conservative_with_breeze_cm": 32.176606640073,
+      "fits": true
+    },
+    {
+      "index": 39,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          18.941867034851448,
+          22.751655030855638,
+          30.00000033281058
+        ],
+        [
+          18.95797338528877,
+          22.899078710525643,
+          30.00000033281058
+        ],
+        [
+          18.95797338528877,
+          22.899078710525643,
+          30.00000033281058
+        ],
+        [
+          18.95797338528877,
+          22.899078710525643,
+          30.00000033281058
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 30.00000033281058,
+      "conservative_with_breeze_cm": 40.00000033281058,
+      "fits": true
+    },
+    {
+      "index": 40,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          59.62142618074855,
+          71.23811637172524,
+          14.999999549809692
+        ],
+        [
+          59.67193939889757,
+          71.67268775730277,
+          14.999999549809692
+        ],
+        [
+          59.67193939889757,
+          71.67268775730277,
+          14.999999549809692
+        ],
+        [
+          59.67193939889757,
+          71.67268775730277,
+          14.999999549809692
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 71.67268775730277,
+      "conservative_with_breeze_cm": 81.67268775730277,
+      "fits": true
+    },
+    {
+      "index": 41,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 42,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          11.032867391745171,
+          12.06552399291405,
+          29.9999990071581
+        ],
+        [
+          11.05934447279522,
+          12.054403577518233,
+          29.9999990071581
+        ],
+        [
+          11.175020861249036,
+          12.054403577518233,
+          29.9999990071581
+        ],
+        [
+          11.175020861249036,
+          12.054403577518233,
+          29.9999990071581
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 29.9999990071581,
+      "conservative_with_breeze_cm": 39.999999007158095,
+      "fits": true
+    },
+    {
+      "index": 43,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          14.999999775961033
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999775961033
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999775961033
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999775961033
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 14.999999775961033,
+      "conservative_with_breeze_cm": 24.999999775961033,
+      "fits": true
+    },
+    {
+      "index": 44,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          49.99999849828505
+        ],
+        [
+          0.0,
+          0.0,
+          49.99999849828505
+        ],
+        [
+          0.0,
+          0.0,
+          49.99999849828505
+        ],
+        [
+          0.0,
+          0.0,
+          49.99999849828505
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 49.99999849828505,
+      "conservative_with_breeze_cm": 59.99999849828505,
+      "fits": true
+    },
+    {
+      "index": 45,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 46,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          58.033461284574095,
+          64.62864933480992,
+          30.00000131296115
+        ],
+        [
+          58.033461284574095,
+          64.89691302226545,
+          30.00000131296115
+        ],
+        [
+          58.033461284574095,
+          65.01149111149418,
+          30.00000131296115
+        ],
+        [
+          58.033461284574095,
+          65.01149111149418,
+          30.00000131296115
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 65.01149111149418,
+      "conservative_with_breeze_cm": 75.01149111149418,
+      "fits": true
+    },
+    {
+      "index": 47,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 48,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          29.9999995890018
+        ],
+        [
+          0.0,
+          0.0,
+          29.9999995890018
+        ],
+        [
+          0.0,
+          0.0,
+          29.9999995890018
+        ],
+        [
+          0.0,
+          0.0,
+          29.9999995890018
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 29.9999995890018,
+      "conservative_with_breeze_cm": 39.9999995890018,
+      "fits": true
+    },
+    {
+      "index": 49,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          13.517630529944656,
+          15.909061631991078,
+          15.000000421320877
+        ],
+        [
+          13.528959788133514,
+          15.98854650560694,
+          15.000000421320877
+        ],
+        [
+          13.528959788133514,
+          15.98854650560694,
+          15.000000421320877
+        ],
+        [
+          13.528959788133514,
+          15.98854650560694,
+          15.000000421320877
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 15.98854650560694,
+      "conservative_with_breeze_cm": 25.98854650560694,
+      "fits": true
+    },
+    {
+      "index": 50,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          49.999999428030954
+        ],
+        [
+          0.0,
+          0.0,
+          49.999999428030954
+        ],
+        [
+          0.0,
+          0.0,
+          49.999999428030954
+        ],
+        [
+          0.0,
+          0.0,
+          49.999999428030954
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 49.999999428030954,
+      "conservative_with_breeze_cm": 59.999999428030954,
+      "fits": true
+    },
+    {
+      "index": 51,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 52,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          20.558443831538625,
+          17.76719265671075,
+          50.00000036193864
+        ],
+        [
+          20.635271308886136,
+          17.781915659619813,
+          50.00000036193864
+        ],
+        [
+          20.635271308886136,
+          17.781915659619813,
+          50.00000036193864
+        ],
+        [
+          20.635271308886136,
+          17.781915659619813,
+          50.00000036193864
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 50.00000036193864,
+      "conservative_with_breeze_cm": 60.00000036193864,
+      "fits": true
+    },
+    {
+      "index": 53,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          41.76913334387946,
+          46.48057016230039,
+          75.00000099122263
+        ],
+        [
+          41.76913334387946,
+          46.731483411164106,
+          75.00000099122263
+        ],
+        [
+          41.76913334387946,
+          46.86249094338066,
+          75.00000099122263
+        ],
+        [
+          41.76913334387946,
+          46.86249094338066,
+          75.00000099122263
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 75.00000099122263,
+      "conservative_with_breeze_cm": 85.00000099122263,
+      "fits": true
+    },
+    {
+      "index": 54,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          20.70211837222263,
+          17.3491805311202,
+          29.99999985487887
+        ],
+        [
+          20.82642380140734,
+          17.363866114791303,
+          29.99999985487887
+        ],
+        [
+          20.82642380140734,
+          17.363866114791303,
+          29.99999985487887
+        ],
+        [
+          20.82642380140734,
+          17.363866114791303,
+          29.99999985487887
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 29.99999985487887,
+      "conservative_with_breeze_cm": 39.999999854878865,
+      "fits": true
+    },
+    {
+      "index": 55,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 56,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          21.83230606108548,
+          24.800887435816566,
+          50.000001522756406
+        ],
+        [
+          21.83230606108548,
+          24.84784036575283,
+          50.000001522756406
+        ],
+        [
+          21.83230606108548,
+          25.099822179576346,
+          50.000001522756406
+        ],
+        [
+          21.83230606108548,
+          25.099822179576346,
+          50.000001522756406
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 50.000001522756406,
+      "conservative_with_breeze_cm": 60.000001522756406,
+      "fits": true
+    },
+    {
+      "index": 57,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          15.000000372607133
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000372607133
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000372607133
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000372607133
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 15.000000372607133,
+      "conservative_with_breeze_cm": 25.000000372607133,
+      "fits": true
+    },
+    {
+      "index": 58,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          25.310292488564734,
+          21.716835782980894,
+          74.9999990180128
+        ],
+        [
+          25.418474006879386,
+          21.73492119847238,
+          74.9999990180128
+        ],
+        [
+          25.418474006879386,
+          21.73492119847238,
+          74.9999990180128
+        ],
+        [
+          25.418474006879386,
+          21.73492119847238,
+          74.9999990180128
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 74.9999990180128,
+      "conservative_with_breeze_cm": 84.9999990180128,
+      "fits": true
+    },
+    {
+      "index": 59,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          30.67988784004417,
+          26.035650351212464,
+          29.999999824991125
+        ],
+        [
+          30.835984913016247,
+          26.057489559125482,
+          29.999999824991125
+        ],
+        [
+          30.835984913016247,
+          26.057489559125482,
+          29.999999824991125
+        ],
+        [
+          30.835984913016247,
+          26.057489559125482,
+          29.999999824991125
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 30.835984913016247,
+      "conservative_with_breeze_cm": 40.83598491301625,
+      "fits": true
+    },
+    {
+      "index": 60,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          30.000001110007332
+        ],
+        [
+          0.0,
+          0.0,
+          30.000001110007332
+        ],
+        [
+          0.0,
+          0.0,
+          30.000001110007332
+        ],
+        [
+          0.0,
+          0.0,
+          30.000001110007332
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 30.000001110007332,
+      "conservative_with_breeze_cm": 40.00000111000733,
+      "fits": true
+    },
+    {
+      "index": 61,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          22.617768881418638,
+          19.58915035003815,
+          29.999999284512448
+        ],
+        [
+          22.822202474368133,
+          19.58915035003815,
+          29.999999284512448
+        ],
+        [
+          22.822202474368133,
+          19.58915035003815,
+          29.999999284512448
+        ],
+        [
+          22.822202474368133,
+          19.58915035003815,
+          29.999999284512448
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 29.999999284512448,
+      "conservative_with_breeze_cm": 39.99999928451245,
+      "fits": true
+    },
+    {
+      "index": 62,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          23.73080997392861,
+          20.192500915696,
+          29.999998646083515
+        ],
+        [
+          23.846877087771087,
+          20.20940734580269,
+          29.999998646083515
+        ],
+        [
+          23.846877087771087,
+          20.20940734580269,
+          29.999998646083515
+        ],
+        [
+          23.846877087771087,
+          20.20940734580269,
+          29.999998646083515
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 29.999998646083515,
+      "conservative_with_breeze_cm": 39.99999864608351,
+      "fits": true
+    },
+    {
+      "index": 63,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          37.13547563243744,
+          33.31842226702103,
+          15.000000238842011
+        ],
+        [
+          36.91970257135973,
+          33.31842226702103,
+          15.000000238842011
+        ],
+        [
+          36.91970257135973,
+          33.3150446198722,
+          15.000000238842011
+        ],
+        [
+          36.91970257135973,
+          33.3150446198722,
+          15.000000238842011
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 37.13547563243744,
+      "conservative_with_breeze_cm": 47.13547563243744,
+      "fits": true
+    },
+    {
+      "index": 64,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          15.602856009293358,
+          17.796678075311874,
+          30.000000409365054
+        ],
+        [
+          15.602856009293358,
+          17.829196973908644,
+          30.000000409365054
+        ],
+        [
+          15.602856009293358,
+          17.982464260367838,
+          30.000000409365054
+        ],
+        [
+          15.602856009293358,
+          17.982464260367838,
+          30.000000409365054
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 30.000000409365054,
+      "conservative_with_breeze_cm": 40.00000040936506,
+      "fits": true
+    },
+    {
+      "index": 65,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 66,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          49.99999828275374
+        ],
+        [
+          0.0,
+          0.0,
+          49.99999828275374
+        ],
+        [
+          0.0,
+          0.0,
+          49.99999828275374
+        ],
+        [
+          0.0,
+          0.0,
+          49.99999828275374
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 49.99999828275374,
+      "conservative_with_breeze_cm": 59.99999828275374,
+      "fits": true
+    },
+    {
+      "index": 67,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          14.999999696961408
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999696961408
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999696961408
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999696961408
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 14.999999696961408,
+      "conservative_with_breeze_cm": 24.99999969696141,
+      "fits": true
+    },
+    {
+      "index": 68,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          83.08373727064631,
+          93.67151351018046,
+          30.00000040090366
+        ],
+        [
+          83.08373727064631,
+          94.57256100145517,
+          30.00000040090366
+        ],
+        [
+          83.08373727064631,
+          94.57256100145517,
+          30.00000040090366
+        ],
+        [
+          83.08373727064631,
+          94.57256100145517,
+          30.00000040090366
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 94.57256100145517,
+      "conservative_with_breeze_cm": 104.57256100145517,
+      "fits": true
+    },
+    {
+      "index": 69,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          26.410171414004925,
+          29.419880893902075,
+          29.999999152997116
+        ],
+        [
+          26.469857610171474,
+          29.35468770196441,
+          29.999999152997116
+        ],
+        [
+          26.745627912160217,
+          29.35468770196441,
+          29.999999152997116
+        ],
+        [
+          26.745627912160217,
+          29.35468770196441,
+          29.999999152997116
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 29.999999152997116,
+      "conservative_with_breeze_cm": 39.99999915299712,
+      "fits": true
+    },
+    {
+      "index": 70,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          14.999999966714784
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999966714784
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999966714784
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999966714784
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 14.999999966714784,
+      "conservative_with_breeze_cm": 24.999999966714782,
+      "fits": true
+    },
+    {
+      "index": 71,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          15.943567117869206,
+          13.26839308049892,
+          15.000000220831405
+        ],
+        [
+          16.047344995915267,
+          13.27967920774074,
+          15.000000220831405
+        ],
+        [
+          16.047344995915267,
+          13.27967920774074,
+          15.000000220831405
+        ],
+        [
+          16.047344995915267,
+          13.27967920774074,
+          15.000000220831405
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 16.047344995915267,
+      "conservative_with_breeze_cm": 26.047344995915267,
+      "fits": true
+    },
+    {
+      "index": 72,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 73,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          25.512196173331674,
+          21.596396629221182,
+          49.999998696346246
+        ],
+        [
+          25.64666471173899,
+          21.614549405782853,
+          49.999998696346246
+        ],
+        [
+          25.64666471173899,
+          21.614549405782853,
+          49.999998696346246
+        ],
+        [
+          25.64666471173899,
+          21.614549405782853,
+          49.999998696346246
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 49.999998696346246,
+      "conservative_with_breeze_cm": 59.999998696346246,
+      "fits": true
+    },
+    {
+      "index": 74,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 75,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          62.12966425255998,
+          52.42701119633707,
+          29.999999965034768
+        ],
+        [
+          62.47155357258307,
+          52.47117911291507,
+          29.999999965034768
+        ],
+        [
+          62.47155357258307,
+          52.47117911291507,
+          29.999999965034768
+        ],
+        [
+          62.47155357258307,
+          52.47117911291507,
+          29.999999965034768
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 62.47155357258307,
+      "conservative_with_breeze_cm": 72.47155357258308,
+      "fits": true
+    },
+    {
+      "index": 76,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          29.99999954363191
+        ],
+        [
+          0.0,
+          0.0,
+          29.99999954363191
+        ],
+        [
+          0.0,
+          0.0,
+          29.99999954363191
+        ],
+        [
+          0.0,
+          0.0,
+          29.99999954363191
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 29.99999954363191,
+      "conservative_with_breeze_cm": 39.99999954363191,
+      "fits": true
+    },
+    {
+      "index": 77,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 78,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 79,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          49.83512618165801,
+          60.50892906413289,
+          14.999999495086286
+        ],
+        [
+          49.69825021289749,
+          60.96788823106531,
+          14.999999495086286
+        ],
+        [
+          49.69825021289749,
+          60.96788823106531,
+          14.999999495086286
+        ],
+        [
+          49.69825021289749,
+          60.96788823106531,
+          14.999999495086286
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 60.96788823106531,
+      "conservative_with_breeze_cm": 70.9678882310653,
+      "fits": true
+    },
+    {
+      "index": 80,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          46.32259790489789,
+          52.15270796428591,
+          75.00000133392876
+        ],
+        [
+          46.32259790489789,
+          52.25904247583614,
+          75.00000133392876
+        ],
+        [
+          46.32259790489789,
+          52.96733511579999,
+          75.00000133392876
+        ],
+        [
+          46.32259790489789,
+          52.96733511579999,
+          75.00000133392876
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 75.00000133392876,
+      "conservative_with_breeze_cm": 85.00000133392876,
+      "fits": true
+    },
+    {
+      "index": 81,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          13.1737744727087,
+          15.747572681514816,
+          30.00000028761697
+        ],
+        [
+          13.184934718809911,
+          15.844141123590113,
+          30.00000028761697
+        ],
+        [
+          13.184934718809911,
+          15.844141123590113,
+          30.00000028761697
+        ],
+        [
+          13.184934718809911,
+          15.844141123590113,
+          30.00000028761697
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 30.00000028761697,
+      "conservative_with_breeze_cm": 40.00000028761697,
+      "fits": true
+    },
+    {
+      "index": 82,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          29.99999942456775
+        ],
+        [
+          0.0,
+          0.0,
+          29.99999942456775
+        ],
+        [
+          0.0,
+          0.0,
+          29.99999942456775
+        ],
+        [
+          0.0,
+          0.0,
+          29.99999942456775
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 29.99999942456775,
+      "conservative_with_breeze_cm": 39.99999942456775,
+      "fits": true
+    },
+    {
+      "index": 83,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          23.717832316544047,
+          20.085034336473566,
+          30.000000376443243
+        ],
+        [
+          23.842184134116845,
+          20.101906548348794,
+          30.000000376443243
+        ],
+        [
+          23.842184134116845,
+          20.101906548348794,
+          30.000000376443243
+        ],
+        [
+          23.842184134116845,
+          20.101906548348794,
+          30.000000376443243
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 30.000000376443243,
+      "conservative_with_breeze_cm": 40.00000037644324,
+      "fits": true
+    },
+    {
+      "index": 84,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          13.498657366161186,
+          13.609727841002735,
+          30.000000602462475
+        ],
+        [
+          13.486209152201218,
+          13.589448879144406,
+          30.000000602462475
+        ],
+        [
+          13.486209152201218,
+          13.734471184248099,
+          30.000000602462475
+        ],
+        [
+          13.486209152201218,
+          13.734471184248099,
+          30.000000602462475
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 30.000000602462475,
+      "conservative_with_breeze_cm": 40.00000060246248,
+      "fits": true
+    },
+    {
+      "index": 85,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 86,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          23.377558548938786,
+          20.852693702631974,
+          50.00000017853661
+        ],
+        [
+          23.452836390417364,
+          20.852693702631974,
+          50.00000017853661
+        ],
+        [
+          23.782644467619118,
+          20.852693702631974,
+          50.00000017853661
+        ],
+        [
+          23.782644467619118,
+          20.852693702631974,
+          50.00000017853661
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 50.00000017853661,
+      "conservative_with_breeze_cm": 60.00000017853661,
+      "fits": true
+    },
+    {
+      "index": 87,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          17.789835644160895,
+          21.29189460898687,
+          49.99999953580455
+        ],
+        [
+          17.804919737391486,
+          21.424378337894687,
+          49.99999953580455
+        ],
+        [
+          17.804919737391486,
+          21.424378337894687,
+          49.99999953580455
+        ],
+        [
+          17.804919737391486,
+          21.424378337894687,
+          49.99999953580455
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 49.99999953580455,
+      "conservative_with_breeze_cm": 59.99999953580455,
+      "fits": true
+    },
+    {
+      "index": 88,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          13.48093633658841,
+          15.4643731116903,
+          29.999998930622603
+        ],
+        [
+          13.4843996085722,
+          15.512761757290377,
+          29.999998930622603
+        ],
+        [
+          13.4843996085722,
+          15.586740147455494,
+          29.999998930622603
+        ],
+        [
+          13.4843996085722,
+          15.586740147455494,
+          29.999998930622603
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 29.999998930622603,
+      "conservative_with_breeze_cm": 39.9999989306226,
+      "fits": true
+    },
+    {
+      "index": 89,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          13.591433999679946,
+          11.862356783185353,
+          29.9999994521615
+        ],
+        [
+          13.716808846575852,
+          11.862356783185353,
+          29.9999994521615
+        ],
+        [
+          13.716808846575852,
+          11.862356783185353,
+          29.9999994521615
+        ],
+        [
+          13.716808846575852,
+          11.862356783185353,
+          29.9999994521615
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 29.9999994521615,
+      "conservative_with_breeze_cm": 39.999999452161504,
+      "fits": true
+    },
+    {
+      "index": 90,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 91,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          23.715003674508633,
+          21.084672431761273,
+          29.999999139753633
+        ],
+        [
+          23.763738849046987,
+          21.084672431761273,
+          29.999999139753633
+        ],
+        [
+          24.09479520971011,
+          21.084672431761273,
+          29.999999139753633
+        ],
+        [
+          24.09479520971011,
+          21.084672431761273,
+          29.999999139753633
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 29.999999139753633,
+      "conservative_with_breeze_cm": 39.99999913975363,
+      "fits": true
+    },
+    {
+      "index": 92,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          14.044222132316435,
+          13.827739724976606,
+          30.000000727012623
+        ],
+        [
+          14.022662790538156,
+          13.81498810674957,
+          30.000000727012623
+        ],
+        [
+          14.163029974794803,
+          13.81498810674957,
+          30.000000727012623
+        ],
+        [
+          14.163029974794803,
+          13.81498810674957,
+          30.000000727012623
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 30.000000727012623,
+      "conservative_with_breeze_cm": 40.00000072701262,
+      "fits": true
+    },
+    {
+      "index": 93,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 94,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 95,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          11.911285981425435,
+          13.437150343257521,
+          15.000000210281312
+        ],
+        [
+          11.911285981425435,
+          13.464109844399516,
+          15.000000210281312
+        ],
+        [
+          11.911285981425435,
+          13.636343271068643,
+          15.000000210281312
+        ],
+        [
+          11.911285981425435,
+          13.636343271068643,
+          15.000000210281312
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 15.000000210281312,
+      "conservative_with_breeze_cm": 25.000000210281314,
+      "fits": true
+    },
+    {
+      "index": 96,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          39.904701798926794,
+          32.852801318973235,
+          49.99999796567426
+        ],
+        [
+          40.19747099905435,
+          32.85575290120184,
+          49.99999796567426
+        ],
+        [
+          40.19747099905435,
+          32.85575290120184,
+          49.99999796567426
+        ],
+        [
+          40.19747099905435,
+          32.85575290120184,
+          49.99999796567426
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 49.99999796567426,
+      "conservative_with_breeze_cm": 59.99999796567426,
+      "fits": true
+    },
+    {
+      "index": 97,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          34.64167472287799,
+          31.06420113291825,
+          50.00000082096388
+        ],
+        [
+          34.8371843918744,
+          31.06420113291825,
+          50.00000082096388
+        ],
+        [
+          35.11187720814377,
+          31.06420113291825,
+          50.00000082096388
+        ],
+        [
+          35.11187720814377,
+          31.06420113291825,
+          50.00000082096388
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 50.00000082096388,
+      "conservative_with_breeze_cm": 60.00000082096388,
+      "fits": true
+    },
+    {
+      "index": 98,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          64.06484799485916,
+          57.49777127896705,
+          15.000000184593356
+        ],
+        [
+          64.42013344595584,
+          57.49777127896705,
+          15.000000184593356
+        ],
+        [
+          64.79757016136098,
+          57.49777127896705,
+          15.000000184593356
+        ],
+        [
+          64.79757016136098,
+          57.49777127896705,
+          15.000000184593356
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 64.79757016136098,
+      "conservative_with_breeze_cm": 74.79757016136098,
+      "fits": true
+    },
+    {
+      "index": 99,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          33.52134185804563,
+          27.603069555265698,
+          30.000000314555773
+        ],
+        [
+          33.76587090951578,
+          27.616135202822136,
+          30.000000314555773
+        ],
+        [
+          33.76587090951578,
+          27.616135202822136,
+          30.000000314555773
+        ],
+        [
+          33.76587090951578,
+          27.616135202822136,
+          30.000000314555773
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 33.76587090951578,
+      "conservative_with_breeze_cm": 43.76587090951578,
+      "fits": true
+    },
+    {
+      "index": 100,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          15.825790827660976,
+          18.35454999538895,
+          14.999999846945103
+        ],
+        [
+          15.838925997634066,
+          18.42632183052458,
+          14.999999846945103
+        ],
+        [
+          15.838925997634066,
+          18.42632183052458,
+          14.999999846945103
+        ],
+        [
+          15.838925997634066,
+          18.42632183052458,
+          14.999999846945103
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 18.42632183052458,
+      "conservative_with_breeze_cm": 28.42632183052458,
+      "fits": true
+    },
+    {
+      "index": 101,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          15.726412743224001,
+          13.713065752461622,
+          14.999999810867038
+        ],
+        [
+          15.775433770913084,
+          13.715074348266196,
+          14.999999810867038
+        ],
+        [
+          15.853610939177273,
+          13.715074348266196,
+          14.999999810867038
+        ],
+        [
+          15.853610939177273,
+          13.715074348266196,
+          14.999999810867038
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 15.853610939177273,
+      "conservative_with_breeze_cm": 25.853610939177273,
+      "fits": true
+    },
+    {
+      "index": 102,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          14.336106877838983,
+          17.08942293419384,
+          15.00000051389881
+        ],
+        [
+          14.336106877838983,
+          17.230950200692035,
+          15.00000051389881
+        ],
+        [
+          14.336106877838983,
+          17.230950200692035,
+          15.00000051389881
+        ],
+        [
+          14.336106877838983,
+          17.230950200692035,
+          15.00000051389881
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 17.230950200692035,
+      "conservative_with_breeze_cm": 27.230950200692035,
+      "fits": true
+    },
+    {
+      "index": 103,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          54.852738891403156,
+          64.61587621858718,
+          14.999999870706551
+        ],
+        [
+          54.89873862226799,
+          64.94306241254604,
+          14.999999870706551
+        ],
+        [
+          54.89873862226799,
+          64.94306241254604,
+          14.999999870706551
+        ],
+        [
+          54.89873862226799,
+          64.94306241254604,
+          14.999999870706551
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 64.94306241254604,
+      "conservative_with_breeze_cm": 74.94306241254604,
+      "fits": true
+    },
+    {
+      "index": 104,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          34.534592607183356,
+          28.86899426608131,
+          29.999999012844597
+        ],
+        [
+          34.74820639707433,
+          28.893463253709438,
+          29.999999012844597
+        ],
+        [
+          34.74820639707433,
+          28.893463253709438,
+          29.999999012844597
+        ],
+        [
+          34.74820639707433,
+          28.893463253709438,
+          29.999999012844597
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 34.74820639707433,
+      "conservative_with_breeze_cm": 44.74820639707433,
+      "fits": true
+    },
+    {
+      "index": 105,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          29.689837126115588,
+          33.40674862132464,
+          30.000000245778182
+        ],
+        [
+          29.689837126115588,
+          33.47518618891453,
+          30.000000245778182
+        ],
+        [
+          29.689837126115588,
+          33.93654102898997,
+          30.000000245778182
+        ],
+        [
+          29.689837126115588,
+          33.93654102898997,
+          30.000000245778182
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 33.93654102898997,
+      "conservative_with_breeze_cm": 43.93654102898997,
+      "fits": true
+    },
+    {
+      "index": 106,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          25.405453049476506,
+          21.62464609264458,
+          15.0000003537956
+        ],
+        [
+          25.529092063055852,
+          21.64275451642454,
+          15.0000003537956
+        ],
+        [
+          25.529092063055852,
+          21.64275451642454,
+          15.0000003537956
+        ],
+        [
+          25.529092063055852,
+          21.64275451642454,
+          15.0000003537956
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 25.529092063055852,
+      "conservative_with_breeze_cm": 35.529092063055856,
+      "fits": true
+    },
+    {
+      "index": 107,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          13.86853839671137,
+          15.535940559768191,
+          30.00000004562419
+        ],
+        [
+          13.86853839671137,
+          15.59550745750935,
+          30.00000004562419
+        ],
+        [
+          13.86853839671137,
+          15.809898241382081,
+          30.00000004562419
+        ],
+        [
+          13.86853839671137,
+          15.809898241382081,
+          30.00000004562419
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 30.00000004562419,
+      "conservative_with_breeze_cm": 40.00000004562419,
+      "fits": true
+    },
+    {
+      "index": 108,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          30.00000156650429
+        ],
+        [
+          0.0,
+          0.0,
+          30.00000156650429
+        ],
+        [
+          0.0,
+          0.0,
+          30.00000156650429
+        ],
+        [
+          0.0,
+          0.0,
+          30.00000156650429
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 30.00000156650429,
+      "conservative_with_breeze_cm": 40.000001566504295,
+      "fits": true
+    },
+    {
+      "index": 109,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          99.3701739593736,
+          86.60188524295395,
+          49.99999987008855
+        ],
+        [
+          99.68231893250342,
+          86.63363397133695,
+          49.99999987008855
+        ],
+        [
+          100.13897759353236,
+          86.63363397133695,
+          49.99999987008855
+        ],
+        [
+          100.13897759353236,
+          86.63363397133695,
+          49.99999987008855
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 100.13897759353236,
+      "conservative_with_breeze_cm": 110.13897759353236,
+      "fits": true
+    },
+    {
+      "index": 110,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          29.999999888295665
+        ],
+        [
+          0.0,
+          0.0,
+          29.999999888295665
+        ],
+        [
+          0.0,
+          0.0,
+          29.999999888295665
+        ],
+        [
+          0.0,
+          0.0,
+          29.999999888295665
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 29.999999888295665,
+      "conservative_with_breeze_cm": 39.99999988829566,
+      "fits": true
+    },
+    {
+      "index": 111,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          55.256557645143744,
+          61.80357764385984,
+          29.999998988977264
+        ],
+        [
+          55.256557645143744,
+          62.11853445065895,
+          29.999998988977264
+        ],
+        [
+          55.256557645143744,
+          62.93224487456204,
+          29.999998988977264
+        ],
+        [
+          55.256557645143744,
+          62.93224487456204,
+          29.999998988977264
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 62.93224487456204,
+      "conservative_with_breeze_cm": 72.93224487456203,
+      "fits": true
+    },
+    {
+      "index": 112,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          57.26562385472013,
+          57.861699601218405,
+          15.000000156231833
+        ],
+        [
+          57.21280390755258,
+          57.76330562220731,
+          15.000000156231833
+        ],
+        [
+          57.21280390755258,
+          58.379975646535065,
+          15.000000156231833
+        ],
+        [
+          57.21280390755258,
+          58.379975646535065,
+          15.000000156231833
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 58.379975646535065,
+      "conservative_with_breeze_cm": 68.37997564653506,
+      "fits": true
+    },
+    {
+      "index": 113,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          14.999999649894509
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999649894509
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999649894509
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999649894509
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 14.999999649894509,
+      "conservative_with_breeze_cm": 24.99999964989451,
+      "fits": true
+    },
+    {
+      "index": 114,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          15.000000082707727
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000082707727
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000082707727
+        ],
+        [
+          0.0,
+          0.0,
+          15.000000082707727
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 15.000000082707727,
+      "conservative_with_breeze_cm": 25.00000008270773,
+      "fits": true
+    },
+    {
+      "index": 115,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          49.999998671929866
+        ],
+        [
+          0.0,
+          0.0,
+          49.999998671929866
+        ],
+        [
+          0.0,
+          0.0,
+          49.999998671929866
+        ],
+        [
+          0.0,
+          0.0,
+          49.999998671929866
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 49.999998671929866,
+      "conservative_with_breeze_cm": 59.999998671929866,
+      "fits": true
+    },
+    {
+      "index": 116,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          26.784748312760097,
+          31.383356103138855,
+          119.00000451265623
+        ],
+        [
+          26.784748312760097,
+          31.65599329636521,
+          119.00000451265623
+        ],
+        [
+          26.784748312760097,
+          31.65599329636521,
+          119.00000451265623
+        ],
+        [
+          26.784748312760097,
+          31.65599329636521,
+          119.00000451265623
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 119.00000451265623,
+      "conservative_with_breeze_cm": 129.00000451265623,
+      "fits": true
+    },
+    {
+      "index": 117,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 118,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          30.000000232021552
+        ],
+        [
+          0.0,
+          0.0,
+          30.000000232021552
+        ],
+        [
+          0.0,
+          0.0,
+          30.000000232021552
+        ],
+        [
+          0.0,
+          0.0,
+          30.000000232021552
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 30.000000232021552,
+      "conservative_with_breeze_cm": 40.00000023202155,
+      "fits": true
+    },
+    {
+      "index": 119,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          48.23043958505416,
+          42.57530910538178,
+          50.00000162061402
+        ],
+        [
+          48.323919327421095,
+          42.57530910538178,
+          50.00000162061402
+        ],
+        [
+          48.86491789147432,
+          42.57530910538178,
+          50.00000162061402
+        ],
+        [
+          48.86491789147432,
+          42.57530910538178,
+          50.00000162061402
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 50.00000162061402,
+      "conservative_with_breeze_cm": 60.00000162061402,
+      "fits": true
+    },
+    {
+      "index": 120,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          74.35212138784318,
+          65.15371309647432,
+          15.0000001729168
+        ],
+        [
+          74.48737850020471,
+          65.15371309647432,
+          15.0000001729168
+        ],
+        [
+          75.11354050910042,
+          65.15371309647432,
+          15.0000001729168
+        ],
+        [
+          75.11354050910042,
+          65.15371309647432,
+          15.0000001729168
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 75.11354050910042,
+      "conservative_with_breeze_cm": 85.11354050910042,
+      "fits": true
+    },
+    {
+      "index": 121,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          39.46260173109155,
+          46.20305233210838,
+          75.00000120206252
+        ],
+        [
+          39.4955676020008,
+          46.41617713536823,
+          75.00000120206252
+        ],
+        [
+          39.4955676020008,
+          46.41617713536823,
+          75.00000120206252
+        ],
+        [
+          39.4955676020008,
+          46.41617713536823,
+          75.00000120206252
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 75.00000120206252,
+      "conservative_with_breeze_cm": 85.00000120206252,
+      "fits": true
+    },
+    {
+      "index": 122,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          15.00000013467024
+        ],
+        [
+          0.0,
+          0.0,
+          15.00000013467024
+        ],
+        [
+          0.0,
+          0.0,
+          15.00000013467024
+        ],
+        [
+          0.0,
+          0.0,
+          15.00000013467024
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 15.00000013467024,
+      "conservative_with_breeze_cm": 25.000000134670238,
+      "fits": true
+    },
+    {
+      "index": 123,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          46.12321777710606,
+          41.282422315114864,
+          49.999998725241205
+        ],
+        [
+          46.39355030088045,
+          41.282422315114864,
+          49.999998725241205
+        ],
+        [
+          46.96803610617478,
+          41.282422315114864,
+          49.999998725241205
+        ],
+        [
+          46.96803610617478,
+          41.282422315114864,
+          49.999998725241205
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 49.999998725241205,
+      "conservative_with_breeze_cm": 59.999998725241205,
+      "fits": true
+    },
+    {
+      "index": 124,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          50.119836824610125,
+          44.92358810507609,
+          50.00000193037398
+        ],
+        [
+          50.071316473880664,
+          44.92358810507609,
+          50.00000193037398
+        ],
+        [
+          50.01835110143158,
+          44.83465311487657,
+          50.00000193037398
+        ],
+        [
+          50.01835110143158,
+          44.83465311487657,
+          50.00000193037398
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 50.119836824610125,
+      "conservative_with_breeze_cm": 60.119836824610125,
+      "fits": true
+    },
+    {
+      "index": 125,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          14.999999565171478
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999565171478
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999565171478
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999565171478
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 14.999999565171478,
+      "conservative_with_breeze_cm": 24.99999956517148,
+      "fits": true
+    },
+    {
+      "index": 126,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 127,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 128,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          19.33272006322815,
+          16.47577969319115,
+          30.000000552705238
+        ],
+        [
+          19.425059336734726,
+          16.489559444051647,
+          30.000000552705238
+        ],
+        [
+          19.425059336734726,
+          16.489559444051647,
+          30.000000552705238
+        ],
+        [
+          19.425059336734726,
+          16.489559444051647,
+          30.000000552705238
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 30.000000552705238,
+      "conservative_with_breeze_cm": 40.00000055270524,
+      "fits": true
+    },
+    {
+      "index": 129,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          41.06691579539583,
+          34.320739011206754,
+          49.999999947838
+        ],
+        [
+          41.32171660232063,
+          34.34984487439896,
+          49.999999947838
+        ],
+        [
+          41.32171660232063,
+          34.34984487439896,
+          49.999999947838
+        ],
+        [
+          41.32171660232063,
+          34.34984487439896,
+          49.999999947838
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 49.999999947838,
+      "conservative_with_breeze_cm": 59.999999947838,
+      "fits": true
+    },
+    {
+      "index": 130,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 131,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 132,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          30.382907592141837,
+          25.413957460868335,
+          30.000001249226166
+        ],
+        [
+          30.569498209115196,
+          25.435487777172714,
+          30.000001249226166
+        ],
+        [
+          30.569498209115196,
+          25.435487777172714,
+          30.000001249226166
+        ],
+        [
+          30.569498209115196,
+          25.435487777172714,
+          30.000001249226166
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 30.569498209115196,
+      "conservative_with_breeze_cm": 40.569498209115196,
+      "fits": true
+    },
+    {
+      "index": 133,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          18.100617903359332,
+          20.584998897873838,
+          29.999999159541428
+        ],
+        [
+          18.100617903359332,
+          20.62359380792877,
+          29.999999159541428
+        ],
+        [
+          18.100617903359332,
+          20.823901464751582,
+          29.999999159541428
+        ],
+        [
+          18.100617903359332,
+          20.823901464751582,
+          29.999999159541428
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 29.999999159541428,
+      "conservative_with_breeze_cm": 39.99999915954143,
+      "fits": true
+    },
+    {
+      "index": 134,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          30.408461252966152,
+          27.27860992514478,
+          30.000001032321165
+        ],
+        [
+          30.57873672104695,
+          27.27860992514478,
+          30.000001032321165
+        ],
+        [
+          30.791984407991595,
+          27.27860992514478,
+          30.000001032321165
+        ],
+        [
+          30.791984407991595,
+          27.27860992514478,
+          30.000001032321165
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 30.791984407991595,
+      "conservative_with_breeze_cm": 40.79198440799159,
+      "fits": true
+    },
+    {
+      "index": 135,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          32.65906059593499,
+          29.461572261014066,
+          14.999999982315428
+        ],
+        [
+          32.60300936926355,
+          29.532577390906642,
+          14.999999982315428
+        ],
+        [
+          32.60300936926355,
+          29.840577700200317,
+          14.999999982315428
+        ],
+        [
+          32.60300936926355,
+          29.840577700200317,
+          14.999999982315428
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 32.65906059593499,
+      "conservative_with_breeze_cm": 42.65906059593499,
+      "fits": true
+    },
+    {
+      "index": 136,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          9.496976028783086,
+          10.202272719185716,
+          29.999999595980608
+        ],
+        [
+          9.519634181617672,
+          10.192868416466245,
+          29.999999595980608
+        ],
+        [
+          9.61960393631208,
+          10.192868416466245,
+          29.999999595980608
+        ],
+        [
+          9.61960393631208,
+          10.192868416466245,
+          29.999999595980608
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 29.999999595980608,
+      "conservative_with_breeze_cm": 39.99999959598061,
+      "fits": true
+    },
+    {
+      "index": 137,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          14.439762922016774,
+          15.25794465487265,
+          30.000001254009405
+        ],
+        [
+          14.402250351153809,
+          15.329537078249173,
+          30.000001254009405
+        ],
+        [
+          14.402250351153809,
+          15.329537078249173,
+          30.000001254009405
+        ],
+        [
+          14.402250351153809,
+          15.329537078249173,
+          30.000001254009405
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 30.000001254009405,
+      "conservative_with_breeze_cm": 40.000001254009405,
+      "fits": true
+    },
+    {
+      "index": 138,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          32.97759352970369,
+          29.55502207320896,
+          30.00000110251302
+        ],
+        [
+          33.16591004789083,
+          29.55502207320896,
+          30.00000110251302
+        ],
+        [
+          33.47329681760211,
+          29.55502207320896,
+          30.00000110251302
+        ],
+        [
+          33.47329681760211,
+          29.55502207320896,
+          30.00000110251302
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 33.47329681760211,
+      "conservative_with_breeze_cm": 43.47329681760211,
+      "fits": true
+    },
+    {
+      "index": 139,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          11.74038670737771,
+          13.082990524997179,
+          14.99999995019388
+        ],
+        [
+          11.74038670737771,
+          13.125965849758202,
+          14.99999995019388
+        ],
+        [
+          11.74038670737771,
+          13.14289547522517,
+          14.99999995019388
+        ],
+        [
+          11.74038670737771,
+          13.14289547522517,
+          14.99999995019388
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 14.99999995019388,
+      "conservative_with_breeze_cm": 24.99999995019388,
+      "fits": true
+    },
+    {
+      "index": 140,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 141,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          10.893119550557339,
+          12.744068773063292,
+          15.0000000293662
+        ],
+        [
+          10.90221185208416,
+          12.80213711289381,
+          15.0000000293662
+        ],
+        [
+          10.90221185208416,
+          12.80213711289381,
+          15.0000000293662
+        ],
+        [
+          10.90221185208416,
+          12.80213711289381,
+          15.0000000293662
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 15.0000000293662,
+      "conservative_with_breeze_cm": 25.0000000293662,
+      "fits": true
+    },
+    {
+      "index": 142,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          29.9999996631149
+        ],
+        [
+          0.0,
+          0.0,
+          29.9999996631149
+        ],
+        [
+          0.0,
+          0.0,
+          29.9999996631149
+        ],
+        [
+          0.0,
+          0.0,
+          29.9999996631149
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 29.9999996631149,
+      "conservative_with_breeze_cm": 39.9999996631149,
+      "fits": true
+    },
+    {
+      "index": 143,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 144,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          15.00000056539807
+        ],
+        [
+          0.0,
+          0.0,
+          15.00000056539807
+        ],
+        [
+          0.0,
+          0.0,
+          15.00000056539807
+        ],
+        [
+          0.0,
+          0.0,
+          15.00000056539807
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 15.00000056539807,
+      "conservative_with_breeze_cm": 25.000000565398068,
+      "fits": true
+    },
+    {
+      "index": 145,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          21.611225967232464,
+          24.39124485852607,
+          50.000001372165485
+        ],
+        [
+          21.611225967232464,
+          24.439994113402836,
+          50.000001372165485
+        ],
+        [
+          21.611225967232464,
+          24.74819606979083,
+          50.000001372165485
+        ],
+        [
+          21.611225967232464,
+          24.74819606979083,
+          50.000001372165485
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 50.000001372165485,
+      "conservative_with_breeze_cm": 60.000001372165485,
+      "fits": true
+    },
+    {
+      "index": 146,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          43.839722615523314,
+          53.149869844330816,
+          14.99999958742551
+        ],
+        [
+          43.87722341806413,
+          53.529765341555205,
+          14.99999958742551
+        ],
+        [
+          43.87722341806413,
+          53.529765341555205,
+          14.99999958742551
+        ],
+        [
+          43.87722341806413,
+          53.529765341555205,
+          14.99999958742551
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 53.529765341555205,
+      "conservative_with_breeze_cm": 63.529765341555205,
+      "fits": true
+    },
+    {
+      "index": 147,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          14.999999521605831
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999521605831
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999521605831
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999521605831
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 14.999999521605831,
+      "conservative_with_breeze_cm": 24.99999952160583,
+      "fits": true
+    },
+    {
+      "index": 148,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          11.112729913836286,
+          9.467599764343658,
+          30.00000078054015
+        ],
+        [
+          11.208802370408259,
+          9.467599764343658,
+          30.00000078054015
+        ],
+        [
+          11.208802370408259,
+          9.467599764343658,
+          30.00000078054015
+        ],
+        [
+          11.208802370408259,
+          9.467599764343658,
+          30.00000078054015
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 30.00000078054015,
+      "conservative_with_breeze_cm": 40.00000078054015,
+      "fits": true
+    },
+    {
+      "index": 149,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          39.515928762245565,
+          45.90883717902865,
+          49.99999869736035
+        ],
+        [
+          39.54876518579079,
+          46.0942346411115,
+          49.99999869736035
+        ],
+        [
+          39.54876518579079,
+          46.0942346411115,
+          49.99999869736035
+        ],
+        [
+          39.54876518579079,
+          46.0942346411115,
+          49.99999869736035
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 49.99999869736035,
+      "conservative_with_breeze_cm": 59.99999869736035,
+      "fits": true
+    },
+    {
+      "index": 150,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          22.64965446795846,
+          18.636800084448804,
+          29.999999594924077
+        ],
+        [
+          22.81839925924416,
+          18.61899077801003,
+          29.999999594924077
+        ],
+        [
+          22.81839925924416,
+          18.61899077801003,
+          29.999999594924077
+        ],
+        [
+          22.81839925924416,
+          18.61899077801003,
+          29.999999594924077
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 29.999999594924077,
+      "conservative_with_breeze_cm": 39.99999959492408,
+      "fits": true
+    },
+    {
+      "index": 151,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          50.00000000662826
+        ],
+        [
+          0.0,
+          0.0,
+          50.00000000662826
+        ],
+        [
+          0.0,
+          0.0,
+          50.00000000662826
+        ],
+        [
+          0.0,
+          0.0,
+          50.00000000662826
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 50.00000000662826,
+      "conservative_with_breeze_cm": 60.00000000662826,
+      "fits": true
+    },
+    {
+      "index": 152,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 153,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          62.574423328273504,
+          55.44510106728303,
+          15.000000503042282
+        ],
+        [
+          62.69952778376406,
+          55.44510106728303,
+          15.000000503042282
+        ],
+        [
+          63.49134184520878,
+          55.44510106728303,
+          15.000000503042282
+        ],
+        [
+          63.49134184520878,
+          55.44510106728303,
+          15.000000503042282
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 63.49134184520878,
+      "conservative_with_breeze_cm": 73.49134184520878,
+      "fits": true
+    },
+    {
+      "index": 154,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          83.03582317763097,
+          69.7825348783621,
+          14.999999705963893
+        ],
+        [
+          83.51750256618227,
+          69.84148902777319,
+          14.999999705963893
+        ],
+        [
+          83.51750256618227,
+          69.84148902777319,
+          14.999999705963893
+        ],
+        [
+          83.51750256618227,
+          69.84148902777319,
+          14.999999705963893
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 83.51750256618227,
+      "conservative_with_breeze_cm": 93.51750256618227,
+      "fits": true
+    },
+    {
+      "index": 155,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          46.07649428735738,
+          50.12242888697596,
+          15.000000302007772
+        ],
+        [
+          46.13514771043555,
+          50.59219368420068,
+          15.000000302007772
+        ],
+        [
+          46.13514771043555,
+          50.59219368420068,
+          15.000000302007772
+        ],
+        [
+          46.13514771043555,
+          50.59219368420068,
+          15.000000302007772
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 50.59219368420068,
+      "conservative_with_breeze_cm": 60.59219368420068,
+      "fits": true
+    },
+    {
+      "index": 156,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          49.71130736189601,
+          50.581706857115655,
+          49.99999869903751
+        ],
+        [
+          49.762650892898655,
+          50.53506262526279,
+          49.99999869903751
+        ],
+        [
+          50.29119877685304,
+          50.53506262526279,
+          49.99999869903751
+        ],
+        [
+          50.29119877685304,
+          50.53506262526279,
+          49.99999869903751
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 50.581706857115655,
+      "conservative_with_breeze_cm": 60.581706857115655,
+      "fits": true
+    },
+    {
+      "index": 157,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          21.4225810214184,
+          19.179497922148716,
+          15.000000819378727
+        ],
+        [
+          21.547451829063316,
+          19.179497922148716,
+          15.000000819378727
+        ],
+        [
+          21.799947996682395,
+          19.179497922148716,
+          15.000000819378727
+        ],
+        [
+          21.799947996682395,
+          19.179497922148716,
+          15.000000819378727
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 21.799947996682395,
+      "conservative_with_breeze_cm": 31.799947996682395,
+      "fits": true
+    },
+    {
+      "index": 158,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 159,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          14.999999760770745
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999760770745
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999760770745
+        ],
+        [
+          0.0,
+          0.0,
+          14.999999760770745
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 14.999999760770745,
+      "conservative_with_breeze_cm": 24.999999760770745,
+      "fits": true
+    },
+    {
+      "index": 160,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          43.48444359625231,
+          50.31742959516341,
+          15.000000590020464
+        ],
+        [
+          43.520466932479174,
+          50.50556653872214,
+          15.000000590020464
+        ],
+        [
+          43.520466932479174,
+          50.50556653872214,
+          15.000000590020464
+        ],
+        [
+          43.520466932479174,
+          50.50556653872214,
+          15.000000590020464
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 50.50556653872214,
+      "conservative_with_breeze_cm": 60.50556653872214,
+      "fits": true
+    },
+    {
+      "index": 161,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          13.28320372741536,
+          11.805482983767883,
+          14.99999965784876
+        ],
+        [
+          13.310418948001075,
+          11.805482983767883,
+          14.99999965784876
+        ],
+        [
+          13.49394429604119,
+          11.805482983767883,
+          14.99999965784876
+        ],
+        [
+          13.49394429604119,
+          11.805482983767883,
+          14.99999965784876
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 14.99999965784876,
+      "conservative_with_breeze_cm": 24.99999965784876,
+      "fits": true
+    },
+    {
+      "index": 162,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          41.37417816775886,
+          50.07726113402744,
+          29.999999596134963
+        ],
+        [
+          41.4095334348739,
+          50.42923947508668,
+          29.999999596134963
+        ],
+        [
+          41.4095334348739,
+          50.42923947508668,
+          29.999999596134963
+        ],
+        [
+          41.4095334348739,
+          50.42923947508668,
+          29.999999596134963
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 50.42923947508668,
+      "conservative_with_breeze_cm": 60.42923947508668,
+      "fits": true
+    },
+    {
+      "index": 163,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root08_Breeze02.M_Root08_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          43.71346018794433,
+          52.985029468741615,
+          29.99999893491779
+        ],
+        [
+          43.492800957381405,
+          53.39384830294402,
+          29.99999893491779
+        ],
+        [
+          43.492800957381405,
+          53.39384830294402,
+          29.99999893491779
+        ],
+        [
+          43.492800957381405,
+          53.39384830294402,
+          29.99999893491779
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 53.39384830294402,
+      "conservative_with_breeze_cm": 63.39384830294402,
+      "fits": true
+    },
+    {
+      "index": 164,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          48.1639016262819,
+          40.57009762074239,
+          15.000000469455165
+        ],
+        [
+          48.5673909703087,
+          40.57009762074239,
+          15.000000469455165
+        ],
+        [
+          48.5673909703087,
+          40.57009762074239,
+          15.000000469455165
+        ],
+        [
+          48.5673909703087,
+          40.57009762074239,
+          15.000000469455165
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 48.5673909703087,
+      "conservative_with_breeze_cm": 58.5673909703087,
+      "fits": true
+    },
+    {
+      "index": 165,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    },
+    {
+      "index": 166,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          37.188520550037914,
+          30.613753814200248,
+          30.000000347218062
+        ],
+        [
+          37.46207946753284,
+          30.61104193748932,
+          30.000000347218062
+        ],
+        [
+          37.46207946753284,
+          30.61104193748932,
+          30.000000347218062
+        ],
+        [
+          37.46207946753284,
+          30.61104193748932,
+          30.000000347218062
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 37.46207946753284,
+      "conservative_with_breeze_cm": 47.46207946753284,
+      "fits": true
+    },
+    {
+      "index": 167,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          33.43436543695184,
+          39.658917157314,
+          49.99999864845265
+        ],
+        [
+          33.43436543695184,
+          39.99194782681034,
+          49.99999864845265
+        ],
+        [
+          33.43436543695184,
+          39.99194782681034,
+          49.99999864845265
+        ],
+        [
+          33.43436543695184,
+          39.99194782681034,
+          49.99999864845265
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 49.99999864845265,
+      "conservative_with_breeze_cm": 59.99999864845265,
+      "fits": true
+    },
+    {
+      "index": 168,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          21.331935484374878,
+          24.62408747092766,
+          29.999999731587344
+        ],
+        [
+          21.331935484374878,
+          24.84679554658131,
+          29.999999731587344
+        ],
+        [
+          21.331935484374878,
+          24.84679554658131,
+          29.999999731587344
+        ],
+        [
+          21.331935484374878,
+          24.84679554658131,
+          29.999999731587344
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 29.999999731587344,
+      "conservative_with_breeze_cm": 39.999999731587344,
+      "fits": true
+    },
+    {
+      "index": 169,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root12_Breeze02.M_Root12_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          76.49725648769598,
+          69.5391095741401,
+          15.000000357777123
+        ],
+        [
+          77.27149402543287,
+          69.67615047070903,
+          15.000000357777123
+        ],
+        [
+          77.27149402543287,
+          69.67615047070903,
+          15.000000357777123
+        ],
+        [
+          77.27149402543287,
+          69.67615047070903,
+          15.000000357777123
+        ]
+      ],
+      "material_limit_cm": 130.0,
+      "root_max_cm": 77.27149402543287,
+      "conservative_with_breeze_cm": 87.27149402543287,
+      "fits": true
+    },
+    {
+      "index": 170,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          10.679152307331663,
+          12.135962079313346,
+          14.999999852903162
+        ],
+        [
+          10.679152307331663,
+          12.158859835416418,
+          14.999999852903162
+        ],
+        [
+          10.679152307331663,
+          12.280353434911044,
+          14.999999852903162
+        ],
+        [
+          10.679152307331663,
+          12.280353434911044,
+          14.999999852903162
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 14.999999852903162,
+      "conservative_with_breeze_cm": 24.999999852903162,
+      "fits": true
+    },
+    {
+      "index": 172,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          12.05562743356588,
+          10.827602717903725,
+          14.999999646418065
+        ],
+        [
+          12.12148104345733,
+          10.827602717903725,
+          14.999999646418065
+        ],
+        [
+          12.171604069140308,
+          10.827602717903725,
+          14.999999646418065
+        ],
+        [
+          12.171604069140308,
+          10.827602717903725,
+          14.999999646418065
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 14.999999646418065,
+      "conservative_with_breeze_cm": 24.999999646418065,
+      "fits": true
+    },
+    {
+      "index": 173,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          30.00000009281268
+        ],
+        [
+          0.0,
+          0.0,
+          30.00000009281268
+        ],
+        [
+          0.0,
+          0.0,
+          30.00000009281268
+        ],
+        [
+          0.0,
+          0.0,
+          30.00000009281268
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 30.00000009281268,
+      "conservative_with_breeze_cm": 40.000000092812684,
+      "fits": true
+    },
+    {
+      "index": 174,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          12.298583761479199,
+          14.208214782523411,
+          29.99999994333323
+        ],
+        [
+          12.298583761479199,
+          14.336437671441166,
+          29.99999994333323
+        ],
+        [
+          12.298583761479199,
+          14.336437671441166,
+          29.99999994333323
+        ],
+        [
+          12.298583761479199,
+          14.336437671441166,
+          29.99999994333323
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 29.99999994333323,
+      "conservative_with_breeze_cm": 39.99999994333323,
+      "fits": true
+    },
+    {
+      "index": 175,
+      "material": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root16_Breeze02.M_Root16_Breeze02",
+      "lod_max_axes_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "material_limit_cm": 116.0,
+      "root_max_cm": 0.0,
+      "conservative_with_breeze_cm": 10.0,
+      "fits": true
+    }
+  ],
+  "failures": []
+}

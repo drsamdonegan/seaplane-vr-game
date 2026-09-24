@@ -1,0 +1,63 @@
+{
+  "result": "SHORE3_MAX_ATLAS_TRANSITION_SOURCE_SURFACES",
+  "xy_native_m": [
+    105.712890625,
+    151.689453125
+  ],
+  "probes": [
+    {
+      "source": "before",
+      "direction": "up",
+      "hit": false
+    },
+    {
+      "source": "before",
+      "direction": "down",
+      "hit": true,
+      "point_native_cm": [
+        10571.2890625,
+        15168.9453125,
+        -171.48434171123975
+      ],
+      "outward_normal_native": [
+        0.9239964043608351,
+        -0.021516309934806018,
+        0.38179535504644074
+      ],
+      "face": 265197
+    },
+    {
+      "source": "after",
+      "direction": "up",
+      "hit": true,
+      "point_native_cm": [
+        10571.2890625,
+        15168.9453125,
+        236.55691074923465
+      ],
+      "outward_normal_native": [
+        0.896371549855681,
+        0.03400758161335568,
+        0.44199720474470827
+      ],
+      "face": 264505
+    },
+    {
+      "source": "after",
+      "direction": "down",
+      "hit": true,
+      "point_native_cm": [
+        10571.2890625,
+        15168.9453125,
+        -4604.723543354669
+      ],
+      "outward_normal_native": [
+        -0.49393102611929934,
+        0.030449483803860797,
+        -0.8689677614116731
+      ],
+      "face": 308795
+    }
+  ],
+  "scope": "Local upward/downward source rays at the largest filtered atlas change; outward normals account for the reflected source Y axis. Not a full water shader validation."
+}

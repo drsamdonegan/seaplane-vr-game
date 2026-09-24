@@ -1,0 +1,10 @@
+{
+  "scope": "Local lagoon volume-light balance. Reduce direct diffuse surface colouring to soften the artificial sun/shadow colour split. Preserve physical WPO, depth, opacity, refraction, normal, roughness, specular, foam and every formula outside the destination mask.",
+  "node_code": {
+    "MaterialExpressionCustom_23": "float region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));float water=region*(1-saturate(F));return C*lerp(1,.18,water);",
+    "MaterialExpressionCustom_24": "float region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));float volume=smoothstep(10,110,D.x)*(1-exp(-max(D.y,0)/2000));return E+C*.85*volume*region*(1-saturate(F));"
+  },
+  "prior_values": {"local_diffuse":0.60,"local_volume":0.65},
+  "candidate_values": {"local_diffuse":0.18,"local_volume":0.85},
+  "acceptance": "Judge matched arch, beach, overhead, offshore and home pixels; reject flat/glowing water or loss of depth reading. Measure GPU and moving water before retaining. This is an art approximation, not calibrated physical scattering."
+}

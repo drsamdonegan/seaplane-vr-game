@@ -156,7 +156,7 @@ void USeaplaneSenseControllerComponent::Update(const FVector& Eye,const FVector&
         }
         auto* Label=Labels[I].Get();Label->SetVisibility(Inspect);Leaders[I]->SetVisibility(Inspect);
         if(!Inspect)continue;
-        const FString Caption=B.Name+TEXT("\n")+(bSeated?B.SeatAction:B.FootAction);
+        const FString Caption=B.Name; // Button names only; the player disabled all action tips.
         if(Label->Text.ToString()!=Caption)Label->SetText(FText::FromString(Caption));
         Label->SetTextRenderColor(Down?FColor(80,255,150):FColor(220,240,255));
         // One camera-facing column per hand stays clear of the shell as the wrist turns.

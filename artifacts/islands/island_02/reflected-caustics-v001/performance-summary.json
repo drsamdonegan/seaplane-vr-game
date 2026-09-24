@@ -1,0 +1,183 @@
+{
+  "result": "REFLECTED_CAUSTICS_ABAB_SUMMARIZED",
+  "phases": [
+    {
+      "candidate": false,
+      "frames": 600,
+      "csv": "aaa95-timing-2-0.csv",
+      "sha256": "3c6a88a5f2b5cc7a3905fc6d746682acdc47b5a59530d5ef2fd6769eaec1fe49",
+      "metrics": {
+        "GPUTime": {
+          "median": 16.6687,
+          "p95": 17.0557,
+          "maximum": 18.8918
+        },
+        "FrameTime": {
+          "median": 16.688299999999998,
+          "p95": 17.0771,
+          "maximum": 136.2199
+        },
+        "RHI/DrawCalls": {
+          "median": 733.0,
+          "p95": 733.0,
+          "maximum": 733.0
+        },
+        "GPU/Basepass": {
+          "median": 2.8938,
+          "p95": 2.944,
+          "maximum": 3.3065
+        },
+        "GPU/Translucency": {
+          "median": 0.2652,
+          "p95": 0.2694,
+          "maximum": 0.342
+        },
+        "GPU/ShadowDepths": {
+          "median": 8.8248,
+          "p95": 8.8842,
+          "maximum": 9.4659
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1161.2969,
+          "p95": 1161.2969,
+          "maximum": 1161.2969
+        }
+      }
+    },
+    {
+      "candidate": true,
+      "frames": 600,
+      "csv": "aaa95-timing-2-1.csv",
+      "sha256": "e8c2d3cd5c0d348ecf12c1333ba46f58bdc281ee385e3c5b62abe9b2efe2cb40",
+      "metrics": {
+        "GPUTime": {
+          "median": 16.62615,
+          "p95": 17.2029,
+          "maximum": 19.8267
+        },
+        "FrameTime": {
+          "median": 16.656100000000002,
+          "p95": 17.1842,
+          "maximum": 20.2636
+        },
+        "RHI/DrawCalls": {
+          "median": 733.0,
+          "p95": 733.0,
+          "maximum": 733.0
+        },
+        "GPU/Basepass": {
+          "median": 2.9041,
+          "p95": 2.9921,
+          "maximum": 3.2492
+        },
+        "GPU/Translucency": {
+          "median": 0.2653,
+          "p95": 0.2693,
+          "maximum": 0.339
+        },
+        "GPU/ShadowDepths": {
+          "median": 8.8259,
+          "p95": 8.9426,
+          "maximum": 9.4833
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1161.2969,
+          "p95": 1161.2969,
+          "maximum": 1161.2969
+        }
+      }
+    },
+    {
+      "candidate": false,
+      "frames": 600,
+      "csv": "aaa95-timing-2-2.csv",
+      "sha256": "1c03aff3ea296a398151555d74a7ad6fbc17964f6d8ff375052ed004dbaa21dc",
+      "metrics": {
+        "GPUTime": {
+          "median": 16.6178,
+          "p95": 16.9257,
+          "maximum": 18.9409
+        },
+        "FrameTime": {
+          "median": 16.6498,
+          "p95": 16.9532,
+          "maximum": 20.5464
+        },
+        "RHI/DrawCalls": {
+          "median": 733.0,
+          "p95": 733.0,
+          "maximum": 733.0
+        },
+        "GPU/Basepass": {
+          "median": 2.89895,
+          "p95": 2.9409,
+          "maximum": 3.3218
+        },
+        "GPU/Translucency": {
+          "median": 0.2662,
+          "p95": 0.2703,
+          "maximum": 0.342
+        },
+        "GPU/ShadowDepths": {
+          "median": 8.835,
+          "p95": 8.8791,
+          "maximum": 9.4147
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1161.2969,
+          "p95": 1161.2969,
+          "maximum": 1161.2969
+        }
+      }
+    },
+    {
+      "candidate": true,
+      "frames": 600,
+      "csv": "aaa95-timing-2-3.csv",
+      "sha256": "9006a95605dd807b4b9c3f8d2c088b09a35a45bc9522f7e372f31b1d20c3f621",
+      "metrics": {
+        "GPUTime": {
+          "median": 16.69735,
+          "p95": 17.1128,
+          "maximum": 19.2959
+        },
+        "FrameTime": {
+          "median": 16.72605,
+          "p95": 17.0331,
+          "maximum": 20.3347
+        },
+        "RHI/DrawCalls": {
+          "median": 733.0,
+          "p95": 733.0,
+          "maximum": 733.0
+        },
+        "GPU/Basepass": {
+          "median": 2.9189,
+          "p95": 3.0106,
+          "maximum": 3.3566
+        },
+        "GPU/Translucency": {
+          "median": 0.2673,
+          "p95": 0.2714,
+          "maximum": 0.3471
+        },
+        "GPU/ShadowDepths": {
+          "median": 8.8637,
+          "p95": 8.9017,
+          "maximum": 9.7557
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1161.2969,
+          "p95": 1161.2969,
+          "maximum": 1161.2969
+        }
+      }
+    }
+  ],
+  "paired_gpu_median_delta_ms": [
+    -0.042550000000002086,
+    0.07955000000000112
+  ],
+  "scope": "Same fixed right cliff camera, native mono editor timing. Phase camera checked; CSV does not prove every frame camera. Raw hitches retained; not headset90Hz acceptance.",
+  "whole_goal_accepted": false
+}

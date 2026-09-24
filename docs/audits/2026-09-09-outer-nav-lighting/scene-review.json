@@ -1,0 +1,22 @@
+{
+  "status": "ACCEPT_PREPARATION_ONLY",
+  "before": "gates/lightmap-allocation/outer-nav-before-views",
+  "candidate": "gates/lightmap-allocation/outer-nav-preview-views",
+  "views": [
+    "beach",
+    "toe-overview",
+    "aerial"
+  ],
+  "review": "Actual matching PNGs inspected. The six outer surfaces retain visible contacts, silhouette, material scale and enclosure; no new breaks or duplicate surfaces visible. Native world normalization proves every section bound once and all unrelated world data unchanged. This prepares valid lightmap coordinates, not a visible cure for unbaked shading.",
+  "remaining_visible_defects": [
+    "Regular cliff terraces and repeated stretched strata",
+    "Broad black cliff-foot bands and underlit rocks",
+    "Flat grazing water and weak shallow-depth reading",
+    "Plain pier and repetitive canopy"
+  ],
+  "cost_review": "gates/lightmap-allocation/outer-nav-cost-review.json",
+  "native_proof": "artifacts/environment/outer-cliff-lighting-v1/nav/native-verification.json",
+  "bake_attempted": false,
+  "AAA_accepted": false,
+  "PSVR2_accepted": false
+}

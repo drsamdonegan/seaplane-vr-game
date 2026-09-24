@@ -196,7 +196,9 @@ bool Initialize(UWorld* World, FJourney& State)
     // Use the saved journey data, including authored COM/full inertia and powerplant.
     // No test force, lift, inertia, mass or damping overrides.
     Plane->Data = LoadObject<USeaplaneAircraftDataAsset>(nullptr,
-        TEXT("/Game/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft.DA_JourneyFixtureAircraft"));
+        FParse::Param(FCommandLine::Get(), TEXT("SeaplaneReferenceAircraft"))
+            ? TEXT("/Game/SeaplaneVR/Aircraft/Reference_V1/DA_ReferenceAircraft.DA_ReferenceAircraft")
+            : TEXT("/Game/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft.DA_JourneyFixtureAircraft"));
     if (!Plane->Data || !Plane->Data->MassProperties.bEnabled || Plane->Data->MassProperties.Version!=1)
     { State.Failure=TEXT("saved production aircraft with authored mass profile required"); return false; }
     Plane->FinishSpawning(Spawn);

@@ -1,0 +1,34 @@
+{
+  "result": "NATIVE_PROJECTION_CORRESPONDENCE_CONFIRMED",
+  "probes": [
+    {
+      "pixel": [
+        500,
+        400
+      ],
+      "projected_pixel_error": 0.00012582719804741396,
+      "nearest_hit_error_cm": 3.071566283771717,
+      "bed_depth_m": 0.8965440978033564
+    },
+    {
+      "pixel": [
+        800,
+        440
+      ],
+      "projected_pixel_error": 0.0001220703125,
+      "nearest_hit_error_cm": 4.534547842615352,
+      "bed_depth_m": 7.559247527428607
+    },
+    {
+      "pixel": [
+        800,
+        450
+      ],
+      "projected_pixel_error": 0.0001220703125,
+      "nearest_hit_error_cm": 8.702689584190335,
+      "bed_depth_m": 3.737532784041873
+    }
+  ],
+  "interpretation": "At x800, y440/450 straddle the near-bed silhouette; depths7.559m and3.738m. Both hit Island02_seabed. Deep colour weight changes0.859->0.344 at850cm. At450cm the calculated weights are1.0 and0.785, reducing the colour contrast without lifting deep water or changing geometry. Native water-hidden capture retains this boundary.",
+  "limitations": "Ray ignores refraction and native nearest-hit API returns position only. Projection is exact to subpixel; native trace is within9cm due to pixel sampling/collision precision. This establishes correspondence at three points, not whole-scene ownership or final art acceptance."
+}

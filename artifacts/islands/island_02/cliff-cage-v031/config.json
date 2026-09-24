@@ -1,0 +1,699 @@
+{
+  "source": "artifacts/islands/island_02/canopy-v026/DriftwoodCove_Canopy.blend",
+  "source_sha256": "6237d61d8cbe5f59bfa28ce8123664a39bc24e86b4dbf812ab35218fbe54159a",
+  "candidate": "DriftwoodCove_CliffCage.blend",
+  "sectors": [
+    4,
+    5
+  ],
+  "centre_xy_m": [
+    0,
+    161.16
+  ],
+  "chart_angle_deg": 28,
+  "chart_radius_m": 65,
+  "field_spacing_m": 0.125,
+  "z_range_m": [
+    -2,
+    48
+  ],
+  "smoothing_sigma_z_m": 1.45,
+  "smoothing_sigma_u_m": 1.8,
+  "old_relief_fraction": 0.015,
+  "lower_fade_m": [
+    3,
+    9
+  ],
+  "top_fade_below_m": [
+    6,
+    2.5
+  ],
+  "boundary_fade_m": 5,
+  "maximum_displacement_m": 4.5,
+  "defer_full_weight_refinement_to_exact_clipping": true,
+  "intersection_snap_reference_m": 6e-05,
+  "intersection_snap_render_m": 2e-05,
+  "intent": "Replace the final surface in a bounded ledge2 area with irregular bedding planes, removing prior stamped seams and slot inside it. Exact parent boundary and shallow varied recesses; no additive protruding volumes.",
+  "relief_blur_sigma_m": 0.06,
+  "crease_angle_degrees": 4,
+  "adaptive": {
+    "edge_error_m": 0.02,
+    "max_rounds": 5,
+    "minimum_edge_m": 0.045,
+    "maximum_added_vertices_per_mesh": 100000,
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75
+    ]
+  },
+  "closure": {
+    "interior_spacing_m": 1.0,
+    "harmonic_residual_limit_m": 1e-08
+  },
+  "cage": {
+    "z_knots_m": [
+      -5,
+      3,
+      10,
+      18.5,
+      26,
+      36.5,
+      46,
+      56
+    ],
+    "y_jitter_m": 1.15,
+    "z_jitter_m": 1.1,
+    "depth_m": 1.45,
+    "base_smooth_y_m": 3.5,
+    "base_smooth_z_m": 2.5,
+    "crease_angle_deg": 4,
+    "u_knots_m": [
+      -23,
+      -19,
+      -12.5,
+      -6,
+      1,
+      7,
+      12.5,
+      19,
+      24.5,
+      29
+    ],
+    "stable_angle_range_deg": [
+      11.0,
+      50.5
+    ],
+    "reference_z_m": 25.0,
+    "bed_dip": 0.035,
+    "joint_offsets_m": [
+      0,
+      0.15,
+      -0.35,
+      0.7,
+      -0.6,
+      0.25,
+      -0.45,
+      0.45,
+      0.1,
+      0
+    ],
+    "joint_shear_limit": 0.06,
+    "broad_lean_offsets_m": [
+      -0.1,
+      -0.1,
+      0.2,
+      -0.35,
+      0.45,
+      0.1,
+      -0.35,
+      -0.35
+    ],
+    "model": "exact_macro_and_local_bedding_partition"
+  },
+  "conditioning": {
+    "maximum_edge_m": 0.0005,
+    "maximum_collapses_per_mesh": 200,
+    "minimum_area_m2": 1e-10,
+    "uv_continuity_tolerance": 2e-06
+  },
+  "cage_spatial_bin_m": 1.0,
+  "control_source": {
+    "path": "artifacts/islands/island_02/cliff-cage-v023/face-cage.npz",
+    "sha256": "9c581a5a8bcf62230125e2465bda6575c1e2b8a7e8139f5405ac11e416da13b1"
+  },
+  "axis_fade_powers": [
+    4,
+    1
+  ],
+  "immediate_parent_source": "artifacts/islands/island_02/cliff-cage-v029/DriftwoodCove_CliffCage.blend",
+  "immediate_parent_sha256": "8adc6fa0e3af5aeecf290cad8b2a5cdb540584055b980d7711534c762860d82b",
+  "ledges": [
+    {
+      "z": 9.8,
+      "u": [
+        -19,
+        -11
+      ],
+      "amplitude": 0.28,
+      "width": 1.0,
+      "phase": 0.4,
+      "dip": 0.024,
+      "end_fade_m": [
+        1.1,
+        1.35
+      ]
+    },
+    {
+      "z": 12.2,
+      "u": [
+        -11,
+        -3
+      ],
+      "amplitude": 0.44,
+      "width": 0.9,
+      "phase": 1.3,
+      "dip": -0.018,
+      "end_fade_m": [
+        1.25,
+        1.4700000000000002
+      ]
+    },
+    {
+      "z": 17.3,
+      "u": [
+        -18,
+        -8
+      ],
+      "amplitude": 0.38,
+      "width": 1.1,
+      "phase": 2.4,
+      "dip": 0.008,
+      "end_fade_m": [
+        1.4000000000000001,
+        1.59
+      ]
+    },
+    {
+      "z": 21.2,
+      "u": [
+        -7,
+        0.3
+      ],
+      "amplitude": 0.35,
+      "width": 0.95,
+      "phase": 0.8,
+      "dip": 0.024,
+      "end_fade_m": [
+        1.1,
+        1.71
+      ]
+    },
+    {
+      "z": 23.8,
+      "u": [
+        -20,
+        -13
+      ],
+      "amplitude": 0.28,
+      "width": 1.0,
+      "phase": 1.8,
+      "dip": -0.018,
+      "end_fade_m": [
+        1.25,
+        1.35
+      ]
+    },
+    {
+      "z": 28.5,
+      "u": [
+        -14,
+        -4
+      ],
+      "amplitude": 0.46,
+      "width": 1.2,
+      "phase": 2.8,
+      "dip": 0.008,
+      "end_fade_m": [
+        1.4000000000000001,
+        1.4700000000000002
+      ]
+    },
+    {
+      "z": 33.9,
+      "u": [
+        -8,
+        0
+      ],
+      "amplitude": 0.27,
+      "width": 0.9,
+      "phase": 1.1,
+      "dip": 0.024,
+      "end_fade_m": [
+        1.1,
+        1.59
+      ]
+    },
+    {
+      "z": 37.4,
+      "u": [
+        -19,
+        -12
+      ],
+      "amplitude": 0.25,
+      "width": 1.1,
+      "phase": 2.0,
+      "dip": -0.018,
+      "end_fade_m": [
+        1.25,
+        1.71
+      ]
+    },
+    {
+      "z": 9.1,
+      "u": [
+        8,
+        15
+      ],
+      "amplitude": 0.28,
+      "width": 0.9,
+      "phase": 1.0,
+      "dip": 0.008,
+      "end_fade_m": [
+        1.4000000000000001,
+        1.35
+      ]
+    },
+    {
+      "z": 12.7,
+      "u": [
+        17,
+        25
+      ],
+      "amplitude": 0.35,
+      "width": 1.05,
+      "phase": 2.1,
+      "dip": 0.024,
+      "end_fade_m": [
+        1.1,
+        1.4700000000000002
+      ]
+    },
+    {
+      "z": 16.5,
+      "u": [
+        10,
+        20
+      ],
+      "amplitude": 0.47,
+      "width": 1.25,
+      "phase": 0.6,
+      "dip": -0.018,
+      "end_fade_m": [
+        1.25,
+        1.59
+      ]
+    },
+    {
+      "z": 21.4,
+      "u": [
+        21,
+        28
+      ],
+      "amplitude": 0.3,
+      "width": 1.0,
+      "phase": 1.4,
+      "dip": 0.008,
+      "end_fade_m": [
+        1.4000000000000001,
+        1.71
+      ]
+    },
+    {
+      "z": 23.9,
+      "u": [
+        8,
+        15
+      ],
+      "amplitude": 0.32,
+      "width": 1.05,
+      "phase": 2.7,
+      "dip": 0.024,
+      "end_fade_m": [
+        1.1,
+        1.35
+      ]
+    },
+    {
+      "z": 28.9,
+      "u": [
+        15,
+        25
+      ],
+      "amplitude": 0.4,
+      "width": 1.2,
+      "phase": 0.9,
+      "dip": -0.018,
+      "end_fade_m": [
+        1.25,
+        1.4700000000000002
+      ]
+    },
+    {
+      "z": 34.1,
+      "u": [
+        8,
+        17
+      ],
+      "amplitude": 0.35,
+      "width": 1.05,
+      "phase": 1.9,
+      "dip": 0.008,
+      "end_fade_m": [
+        1.4000000000000001,
+        1.59
+      ]
+    },
+    {
+      "z": 36.8,
+      "u": [
+        21,
+        28
+      ],
+      "amplitude": 0.25,
+      "width": 0.95,
+      "phase": 2.9,
+      "dip": 0.024,
+      "end_fade_m": [
+        1.1,
+        1.71
+      ]
+    },
+    {
+      "z": 15.1,
+      "u": [
+        -8,
+        -2
+      ],
+      "amplitude": -0.16,
+      "width": 1.0,
+      "phase": 2.0,
+      "dip": -0.018,
+      "end_fade_m": [
+        1.25,
+        1.35
+      ]
+    },
+    {
+      "z": 25.5,
+      "u": [
+        -19,
+        -13
+      ],
+      "amplitude": -0.13,
+      "width": 0.85,
+      "phase": 0.4,
+      "dip": 0.008,
+      "end_fade_m": [
+        1.4000000000000001,
+        1.4700000000000002
+      ]
+    },
+    {
+      "z": 31.6,
+      "u": [
+        19,
+        25
+      ],
+      "amplitude": -0.17,
+      "width": 1.0,
+      "phase": 1.2,
+      "dip": 0.024,
+      "end_fade_m": [
+        1.1,
+        1.59
+      ]
+    }
+  ],
+  "ledge_end_fade_m": 2.1,
+  "perimeter_return_fraction": 0.35,
+  "maximum_additional_displacement_m": 1.25,
+  "shared_join_ledge_break_m": [
+    2,
+    4
+  ],
+  "profile": "quintic_asymmetric_fragment",
+  "ridge_group": [
+    {
+      "index": 1,
+      "lower": 0.42,
+      "upper": 0.72,
+      "left": 1.05,
+      "right": 0.8,
+      "end_shear": [
+        0.45,
+        -0.25
+      ],
+      "front_lean": [
+        0.022,
+        -0.08
+      ]
+    },
+    {
+      "index": 2,
+      "lower": 0.62,
+      "upper": 0.45,
+      "left": 0.85,
+      "right": 1.2,
+      "end_shear": [
+        -0.4,
+        0.55
+      ],
+      "front_lean": [
+        -0.018,
+        0.06
+      ]
+    },
+    {
+      "index": 5,
+      "lower": 0.5,
+      "upper": 0.65,
+      "left": 1.2,
+      "right": 0.7,
+      "end_shear": [
+        0.65,
+        0.2
+      ],
+      "front_lean": [
+        0.015,
+        -0.045
+      ]
+    }
+  ],
+  "retained_ridge_indices": [
+    3
+  ],
+  "surface_patch": {
+    "origin_yz": [
+      174,
+      17.3
+    ],
+    "bounds": [
+      168.8,
+      179.2,
+      13.5,
+      21.3
+    ],
+    "fade_m": [
+      1.1,
+      1.0
+    ],
+    "base_x_plane": [
+      -0.10041515146265824,
+      0.06139309978690477,
+      46.925769381782295
+    ],
+    "y_columns": [
+      168.8,
+      171.4,
+      174.25,
+      176.8,
+      179.2
+    ],
+    "z_rows": [
+      [
+        13.5,
+        13.5,
+        13.5,
+        13.5,
+        13.5
+      ],
+      [
+        14.8,
+        14.65,
+        14.95,
+        15.2,
+        15.05
+      ],
+      [
+        15.15,
+        14.95,
+        15.25,
+        15.4,
+        15.35
+      ],
+      [
+        16.6,
+        16.9,
+        16.45,
+        17.0,
+        17.15
+      ],
+      [
+        16.9,
+        17.15,
+        16.85,
+        17.25,
+        17.45
+      ],
+      [
+        18.65,
+        18.4,
+        19.0,
+        18.75,
+        18.65
+      ],
+      [
+        18.9,
+        18.8,
+        19.2,
+        19.05,
+        18.95
+      ],
+      [
+        20.2,
+        20.0,
+        20.4,
+        20.15,
+        20.35
+      ],
+      [
+        21.3,
+        21.3,
+        21.3,
+        21.3,
+        21.3
+      ]
+    ],
+    "y_jitter_rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0.15,
+        -0.12,
+        0.17,
+        0
+      ],
+      [
+        0,
+        0.11,
+        -0.07,
+        0.12,
+        0
+      ],
+      [
+        0,
+        -0.16,
+        0.23,
+        -0.1,
+        0
+      ],
+      [
+        0,
+        -0.12,
+        0.19,
+        -0.06,
+        0
+      ],
+      [
+        0,
+        0.18,
+        -0.18,
+        0.14,
+        0
+      ],
+      [
+        0,
+        0.14,
+        -0.14,
+        0.11,
+        0
+      ],
+      [
+        0,
+        -0.08,
+        0.09,
+        -0.14,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "x_offset_rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.07,
+        0.16,
+        0.05,
+        0.11,
+        0.1
+      ],
+      [
+        -0.04,
+        -0.17,
+        0.03,
+        -0.1,
+        -0.01
+      ],
+      [
+        0.1,
+        0.02,
+        0.15,
+        0.1,
+        0.06
+      ],
+      [
+        -0.1,
+        0,
+        -0.14,
+        -0.02,
+        -0.12
+      ],
+      [
+        0.13,
+        0.09,
+        0.13,
+        0.01,
+        0.18
+      ],
+      [
+        -0.13,
+        -0.06,
+        -0.02,
+        0,
+        -0.08
+      ],
+      [
+        0,
+        0.09,
+        -0.08,
+        0.11,
+        0.03
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

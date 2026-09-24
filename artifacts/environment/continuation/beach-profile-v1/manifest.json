@@ -1,0 +1,155 @@
+{
+  "result": "BEACH_PROFILE_SOURCE_PASS",
+  "assets": [
+    {
+      "name": "SM_NAV_Beach",
+      "vertices": 24185,
+      "triangles": 47441,
+      "uv_channels": 3,
+      "color_layers": 1,
+      "changed_vertices": 5896,
+      "maximum_shift_cm": 34.03877639770508,
+      "boundary_vertices": 927,
+      "boundary_exact": true,
+      "topology_materials_uv_exact": true,
+      "normal_min_dot": 0.999999681115606
+    },
+    {
+      "name": "SM_NAV_Beach_LOD1",
+      "vertices": 12324,
+      "triangles": 23719,
+      "uv_channels": 3,
+      "color_layers": 1,
+      "changed_vertices": 1763,
+      "maximum_shift_cm": 34.03872299194336,
+      "boundary_vertices": 927,
+      "boundary_exact": true,
+      "topology_materials_uv_exact": true,
+      "normal_min_dot": 0.9999996987215164
+    },
+    {
+      "name": "SM_NAV_Beach_LOD2",
+      "vertices": 6394,
+      "triangles": 11859,
+      "uv_channels": 3,
+      "color_layers": 1,
+      "changed_vertices": 849,
+      "maximum_shift_cm": 34.03872299194336,
+      "boundary_vertices": 927,
+      "boundary_exact": true,
+      "topology_materials_uv_exact": true,
+      "normal_min_dot": 0.999999705287629
+    },
+    {
+      "name": "SM_NAV_Beach_LOD3",
+      "vertices": 2836,
+      "triangles": 4743,
+      "uv_channels": 3,
+      "color_layers": 1,
+      "changed_vertices": 288,
+      "maximum_shift_cm": 33.99869918823242,
+      "boundary_vertices": 927,
+      "boundary_exact": true,
+      "topology_materials_uv_exact": true,
+      "normal_min_dot": 0.9999996980242184
+    },
+    {
+      "name": "COLQ_SM_NAV_Beach",
+      "vertices": 24185,
+      "triangles": 47441,
+      "uv_channels": 0,
+      "color_layers": 0,
+      "changed_vertices": 5896,
+      "maximum_shift_cm": 34.03877639770508,
+      "boundary_vertices": 927,
+      "boundary_exact": true,
+      "topology_materials_uv_exact": true,
+      "normal_min_dot": 0.9999978772642057
+    },
+    {
+      "name": "COLV_SM_NAV_Beach",
+      "vertices": 13223,
+      "triangles": 25897,
+      "uv_channels": 0,
+      "color_layers": 0,
+      "changed_vertices": 3937,
+      "maximum_shift_cm": 34.0385856628418,
+      "boundary_vertices": 547,
+      "boundary_exact": true,
+      "topology_materials_uv_exact": true,
+      "normal_min_dot": 0.9999993606279183
+    }
+  ],
+  "profile": {
+    "stage": "DEFINED",
+    "source_directory": "artifacts/environment/continuation/beach-profile-v1",
+    "render_source": "artifacts/environment/beach-lightmap-uv-v1/BeachLightmapUV.blend",
+    "collision_source": "artifacts/navigation/island-nav-900x30-runtime-v1/Island_Navigable_Runtime.blend",
+    "baseline": "D:/SeaplaneVR-Authoring/environment-gates/native/shoreclusters1-fresh-audit-1",
+    "source_to_world_scale": [
+      52.5,
+      -52.5,
+      100
+    ],
+    "source_to_world_offset": [
+      0,
+      -9025,
+      0
+    ],
+    "field": {
+      "x_min": -5000,
+      "x_max": 6000,
+      "y_min": -18400,
+      "y_max": -16500,
+      "edge_fade": 500,
+      "inner_height": 50,
+      "fixed_height": 140,
+      "inner_slope_ratio": 0.4
+    },
+    "intent": "Flatten the shallow beach surface around sea level without moving XY or waterline; smooth taper preserves upper/distant beach, pier support, berth and deep joining boundary. Apply one field to render LODs, traversal query and aircraft volume.",
+    "source_sha256": {
+      "render_source": "766047f0ba461c0035590761c57948b2ce09f64e08b8b4eda74c62b00ecdcd73",
+      "collision_source": "2aabed0fb74245bd38cca73bbb3821cd17098b7b9e6f2938d9d299b79124de56"
+    },
+    "analysis": [
+      {
+        "name": "SM_NAV_Beach",
+        "changed_vertices": 5883,
+        "max_shift_cm": 34.0387752109548,
+        "boundary_vertices": 927,
+        "max_boundary_shift_cm": 0.0
+      },
+      {
+        "name": "COLQ_SM_NAV_Beach",
+        "changed_vertices": 5883,
+        "max_shift_cm": 34.0387752109548,
+        "boundary_vertices": 927,
+        "max_boundary_shift_cm": 0.0
+      },
+      {
+        "name": "COLV_SM_NAV_Beach",
+        "changed_vertices": 3936,
+        "max_shift_cm": 34.038586458823005,
+        "boundary_vertices": 547,
+        "max_boundary_shift_cm": 0.0
+      }
+    ],
+    "vertical_min_derivative": 0.3999999999997158
+  },
+  "source_reopened": true,
+  "files": {
+    "BeachProfile.blend": "0b988fa384241c26f112d3405d0f6ad79d4c6e2bdeec1b580036115a6653f4bf",
+    "COLQ_SM_NAV_Beach.fbx": "547462ff53d7972269c1cd0b5edb0836388e7c32df730d9145ee1ff623faaa90",
+    "COLQ_SM_NAV_Beach.npz": "99889a0fc30b27f9aa16a38978a1d16ffb098b480e8d606609a10f916d09e9e3",
+    "COLV_SM_NAV_Beach.fbx": "a39e4ede0cdff499c7848599316d2f4233f56609282c12aaa612f709369ab3c4",
+    "COLV_SM_NAV_Beach.npz": "e5e3e99f3fd896915135c6efb5cb17010e722c1b46aea90e484c8a7a9aab2792",
+    "SM_NAV_Beach.fbx": "da174af86d4ae2f053a8c02805fa7a46ff0956d3dd60ffb76b6c58b6408d98b7",
+    "SM_NAV_Beach.npz": "ba0e9460e7741eb74dc821f84896f8d2f5bfd101b4542462d8c11d9cb9d8437d",
+    "SM_NAV_Beach_LOD1.fbx": "fba047d1925215003c4e585d78718aad5eaf5dd73627b480a02d0f1334ad003e",
+    "SM_NAV_Beach_LOD1.npz": "e3a2c7ba31bcfa30564d8ed1b9c8396e9cc461d5c734e522ff2fb3351a6dcac8",
+    "SM_NAV_Beach_LOD2.fbx": "d5b3892e39078ecb9c1e63ded0268744238e1240bf043cae319b1dbabc5ff827",
+    "SM_NAV_Beach_LOD2.npz": "14fb72a2c6309ff277bb990683bbb18e65a44b07a56c09ac9ab6bdbbf083c169",
+    "SM_NAV_Beach_LOD3.fbx": "266bf29c66777d29d81d6c15a693ccf19450d55c7ad4ad00bb32d126ceb7d956",
+    "SM_NAV_Beach_LOD3.npz": "eac428b4be850e1febd4032d313d7072d1a2aff2b39a25de058e21f21f405ac9"
+  }
+}

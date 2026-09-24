@@ -1,0 +1,16 @@
+{
+  "decision": "retain_working_revision",
+  "candidate": "ColumnExtinction02",
+  "scope": "Remove the entrance foreground angular opacity boundary with actual destination water-column depth. All other water paths and accepted art preserved.",
+  "reference_review": ["original photo4", "compact photo1", "compact photo5"],
+  "fixed_time_pairs_viewed": ["entrance: frozen-entrance-2 vs extinction-entrance-1", "overhead: frozen-overhead-1 vs extinction-overhead-1", "beach: frozen-back-1 vs extinction-back-1", "shelf: frozen-shelf-1 vs extinction-shelf-1", "home: frozen-home-1 vs extinction-home-1"],
+  "observations": [
+    "Angular foreground colour wedge present in packaged baseline and native original/frozen comparison is removed in candidate.",
+    "Overhead, beach and shelf water appearance remains visually consistent; legitimate arch reflection and interior dark patches remain. This does not close every lagoon-water issue.",
+    "Home water visually consistent. Other image content has transient material/foliage differences; no whole-image pixel equality claim.",
+    "Animated live entrance screenshot inspected; 41 moving-camera frames retained, frames003/022/039 actually inspected. Smooth foreground through sampled approach/arch/inner views; normal water detail remains. Not a flown or headset test."
+  ],
+  "excluded": {"aaa44-frozen-entrance-1": "Transient first capture lacked correctly rendered water and some sky. Excluded. Subsequent frozen-entrance-2 renders correctly without editing baseline; cause not proven.", "first_motion_launch": "Standard Python lacked mcp. Exited before editor access. Retried with existing project MCP environment; 41 frames complete. Client close reports HTTP202 after successful restored motion."},
+  "performance": {"run": "aaa44-live-perf-1", "frames_per_phase": 600, "gpu_medians_ms": [19.1478,19.2716,19.28255,19.32335], "translucency_medians_ms": [0.2027,0.2018,0.2039,0.2018], "draw_calls_median_each": 917, "interpretation": "Small total drift in both baselines/candidates; no material measured water-cost increase. Desktop editor timings do not satisfy 90Hz stereo acceptance."},
+  "whole_goal_accepted": false
+}

@@ -1,0 +1,35 @@
+{
+  "feature_id": "island_02",
+  "revision": 4,
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/Surface_V4",
+  "inspection_receipt": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa03-soffit-inspect-1\\existing-limestone.json",
+  "materials": {
+    "rock": {
+      "source": "/Game/SeaplaneVR/Islands/Island02/Surface_V3/MI_Island02_Limestone",
+      "name": "MI_Island02_Limestone",
+      "parent_name": "M_Island02_Limestone",
+      "source_packages": {
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Surface_V3/MI_Island02_Limestone.uasset": "868eb3dad0e3e2004a8423d3305b102c97fd9729f25d903520f69b50ac65f968",
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Surface_V3/M_Island02_Limestone.uasset": "18000ed74a365eab9441d310b1e2df11e79b640567706a4622f2eba10ff9f093"
+      }
+    },
+    "ground": {
+      "source": "/Game/SeaplaneVR/Islands/Island02/Surface_V3/MI_Island02_RockyRidge",
+      "name": "MI_Island02_RockyRidge",
+      "parent_name": "M_Island02_RockyRidge",
+      "source_packages": {
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Surface_V3/MI_Island02_RockyRidge.uasset": "cdd6130c10939a0cbc31fcea112c892679ee0877bda02697a5cc497334dce7a7",
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Surface_V3/M_Island02_RockyRidge.uasset": "06e2408c51d6fc0ea2c6d919bf6e582937d045cc9d6ac3ee8f2dc2a36cff5817"
+      }
+    }
+  },
+  "intent": "Correct only downward-facing roof albedo to pale limestone while retaining upward ledges, forest-floor coverage, surface normals, geometry, lighting and all home materials.",
+  "parent_code_edits": {
+    "Retain selected roof albedo": "float3 original=C.rgb*.72;\nfloat lum=max(dot(C,float3(.2126,.7152,.0722)),.008);\nfloat3 limestone=pow(lum,.78)*.90*float3(1.06,1.02,.93);\nreturn lerp(original,limestone,smoothstep(.15,.65,-N.z));"
+  },
+  "parent_input_bindings": {
+    "Retain selected roof albedo": {
+      "N": "MaterialExpressionVertexNormalWS_1"
+    }
+  }
+}

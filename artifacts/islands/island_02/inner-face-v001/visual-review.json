@@ -1,0 +1,41 @@
+{
+  "decision": "REJECT_FOR_RETENTION_RESTORE_CANONICAL_V32_C23",
+  "source_sha256": "5d8a463104a1165a0e4a85d15b1fa9486d8bc6226bece8df23ba4f2cb1fdffbf",
+  "reviewed": [
+    "aaa02-face-before-flank-1/shore_flank.png",
+    "aaa02-face-before-close-1/inner_wall.png",
+    "aaa02-face-before-aerial-1/whole_island.png",
+    "aaa02-face-after-flank-1/shore_flank.png",
+    "aaa02-face-after-close-1/inner_wall.png",
+    "aaa02-face-after-aerial-1/whole_island.png"
+  ],
+  "references": ["docs/reference/new-island-compact-arch-2026-09-13/photo-6.jpg"],
+  "findings": [
+    "The actual new geometry creates clear relief on the previously smooth wall, but its repeated dark horizontal channels read as regular corrugations.",
+    "Several broad projections align into a rectangular raised patch. The 3-to-6m lower fade creates a conspicuous continuous projecting bottom edge above the fixed shoreline.",
+    "The smooth source retained around the edited field makes the boundary of the study apparent. Its seam-cleft and thin vertical cuts do not break the bed repetition sufficiently.",
+    "The retained right-hand wall is itself too blocky and repetitive. Matching its defects is not reference-quality acceptance.",
+    "The aerial still shows the same compact island, lagoon, jetty and approved vegetation. The new face does not materially improve the island's overall geological composition.",
+    "No change to the approved 822 tree/shrub models or placements; fresh source and native roots pass. First flank baseline has coarser foliage streaming than later captures, so this comparison is for geometry and is not a new vegetation-quality qualification."
+  ],
+  "passed_checks": {
+    "complete_source_saved_reopened": true,
+    "source_meshes_changed": 2,
+    "unchanged_objects": 838,
+    "all_840_poses_exact": true,
+    "shared_controls_exact": 9269,
+    "all_submerged_triangles_exact": true,
+    "source_finite_intersections": 0,
+    "native_exposed_face_contacts": 48,
+    "maximum_contact_error_cm": 0.0005840942132586498,
+    "native_roots": 822,
+    "maximum_root_error_cm": 0.0055663613232198135,
+    "clear_native_route_sweeps": 7,
+    "jetty_contacts": 16,
+    "home_actors_preserved": 529,
+    "home_packages_preserved": 1697
+  },
+  "next_action": "Start a new version from canonical c23, using the reviewed close and flank views. Replace the corrugated radial patch approach with thinner interrupted beds, staggered fractures and irregular planar rock masses that continue naturally into the neighbouring cliff. Do not create a common lower projection line. Shared sector controls may need coherent reshaping and checked cap reconstruction; do not preserve a visible artificial joint solely to simplify verification. Carry forward the qualified shoreline, approved plants and gameplay envelopes, then compare actual matched native views before broader integration.",
+  "limitations": "Source/native physical checks pass, but art is rejected. No current package, continuous motion, played flight, performance or stereo acceptance. The unchanged submerged triangles do not substitute for a full derived-optical equivalence check if a later candidate is retained.",
+  "engine_log_note": "Before candidate application, the editor reported D3D11 FDebugViewModePS compilation errors for /Engine/BufferVisualization/CustomDepthWorldUnits. This is an engine diagnostic-view material; this study changes no production material graph. Raw logs are preserved. Ordinary lit screenshots completed."
+}

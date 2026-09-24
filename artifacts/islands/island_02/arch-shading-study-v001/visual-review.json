@@ -1,0 +1,46 @@
+{
+  "result": "SHAPE_AND_SHADING_CONTRIBUTIONS_ISOLATED",
+  "images": {
+    "original-down.png": "a9c1e3af2616f160a5dff9d9cb38fb5428a397e15fd9e4b7511b9ef137d0b6ee",
+    "original-close.png": "6ea1d3f91cb9c2306aafd95050a7aa51a669b889e4dbf12fb8e81b01256943b2",
+    "neutral-down.png": "92a6bcd5b77bfa952d9a796df4a1a626dc396bd64d9a6b2792429d470ceb22c9",
+    "neutral-close.png": "23d90e65dd3f346f78222f766c132c915ba2b353f633c982b9a6d6d05792b4c8",
+    "face-down.png": "af8d7c32f15c302f12694fc337022d9cf467709996343a5d0629902e45dd9148",
+    "face-close.png": "1793da67f2dc4a40d7f35a6d237ff058c832bcc5abbcd9acd25a41c2078cfe79"
+  },
+  "cameras": {
+    "down": [
+      [
+        241020.0,
+        321360.0,
+        1200.0
+      ],
+      [
+        -37.5685920715332,
+        -126.8698959350586,
+        0.0
+      ]
+    ],
+    "close": [
+      [
+        243760.0,
+        319180.0,
+        1500.0
+      ],
+      [
+        -29.20329475402832,
+        -170.5376739501953,
+        0.0
+      ]
+    ]
+  },
+  "findings": [
+    "Six actual native captures inspected. Original full-resolution terrain, identical poses, same lighting and component visibility. Only five terrain material overrides changed; water and deep-ocean surface components hidden for all captures. Shelf/apron/light functions remained unchanged.",
+    "The large straight submerged side and corner remain in both grey controls: the blocklike form is geometric, not solely a colour/normal-map artifact. Original underwater colours accentuate it.",
+    "The narrow faceted strip is more conspicuous with interpolated normals; face-normal lighting reduces its appearance. Face-normal lighting also facets accepted upper detail, so it is not a production replacement. Neither grey control resolves the large form.",
+    "Source arrays are hash-pinned. In the declared 3101-face corner region,17 faces have corner-normal disagreement over30degrees and none over60; max35.00030degrees matches the deliberate35degree cap in original author.py. This is no evidence of import corruption or automatically invalid normals.",
+    "Initial downward capture absent after asynchronous shader compilation and subsequent capture; discarded, then recaptured with actual-file completion checks. Engine CustomDepthWorldUnits diagnostic shader emitted D3D11 compiler warnings. Both newly authored controls compiled without errors; no claim about the failed engine diagnostic mode.",
+    "All material/visibility changes restored, full625-actor production world reloaded, editor13880 closed. No terrain, production material, map or package changed."
+  ],
+  "whole_goal_accepted": false
+}

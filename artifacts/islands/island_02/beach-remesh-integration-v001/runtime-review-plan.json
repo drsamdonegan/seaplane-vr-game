@@ -1,0 +1,117 @@
+{
+  "views": [
+    {
+      "name": "shore_close",
+      "local": {
+        "position": [
+          15,
+          228,
+          1.7
+        ],
+        "target": [
+          20,
+          222,
+          0
+        ]
+      },
+      "position_cm": [
+        248880.0,
+        329340.0,
+        170.0
+      ],
+      "rotation_deg": [
+        -12.279620784580555,
+        -87.06432655357884,
+        0
+      ],
+      "camera_command": "ke DebugCameraController SetInitialLocationAndRotation (X=248880.000000,Y=329340.000000,Z=170.000000) (Pitch=-12.279621,Yaw=-87.064327,Roll=0)",
+      "warmup_frames": 280,
+      "csv_frames": 600
+    },
+    {
+      "name": "shore_profile",
+      "local": {
+        "position": [
+          28,
+          222,
+          2.4
+        ],
+        "target": [
+          0,
+          225,
+          0.1
+        ]
+      },
+      "position_cm": [
+        249560.0,
+        328080.0,
+        240.0
+      ],
+      "rotation_deg": [
+        -4.66929107215368,
+        137.0145987878706,
+        0
+      ],
+      "camera_command": "ke DebugCameraController SetInitialLocationAndRotation (X=249560.000000,Y=328080.000000,Z=240.000000) (Pitch=-4.669291,Yaw=137.014599,Roll=0)",
+      "warmup_frames": 280,
+      "csv_frames": 600
+    },
+    {
+      "name": "shore_float",
+      "local": {
+        "position": [
+          20,
+          209,
+          1.4
+        ],
+        "target": [
+          18,
+          230,
+          2.5
+        ]
+      },
+      "position_cm": [
+        248140.0,
+        327520.0,
+        140.0
+      ],
+      "rotation_deg": [
+        2.984984943851222,
+        58.57043438516149,
+        0
+      ],
+      "camera_command": "ke DebugCameraController SetInitialLocationAndRotation (X=248140.000000,Y=327520.000000,Z=140.000000) (Pitch=2.984985,Yaw=58.570434,Roll=0)",
+      "warmup_frames": 280,
+      "csv_frames": 600
+    },
+    {
+      "name": "wall_right",
+      "local": {
+        "position": [
+          18,
+          170,
+          2.4
+        ],
+        "target": [
+          65,
+          175,
+          4.0
+        ]
+      },
+      "position_cm": [
+        245640.0,
+        324520.0,
+        240.0
+      ],
+      "rotation_deg": [
+        1.9388098752970842,
+        -30.79744123863632,
+        0
+      ],
+      "camera_command": "ke DebugCameraController SetInitialLocationAndRotation (X=245640.000000,Y=324520.000000,Z=240.000000) (Pitch=1.938810,Yaw=-30.797441,Roll=0)",
+      "warmup_frames": 280,
+      "csv_frames": 600
+    }
+  ],
+  "scope": "Packaged monoscopic diagnostic camera only. Controller class is DebugCameraController; player, aircraft, inputs and authored scene stay unmodified. No flown arrival or VR acceptance."
+}

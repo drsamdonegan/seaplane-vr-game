@@ -1,0 +1,7 @@
+{
+  "result": "FAIL",
+  "mode": "EXTRACT_SHORE",
+  "pid": 21200,
+  "whole_goal_accepted": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\integrated-view-audit-v001\\native-pilot.py\", line 25, in main\n    assert s['selected']=='Original';r.update(runpy.run_path(str(H/'extract-shore.py'))['run'](N,H))\n                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\integrated-view-audit-v001\\extract-shore.py\", line 7, in run\n    c=a.static_mesh_component;m=c.static_mesh;pose=N.pose(c.get_world_transform());tx,ty,tz,qx,qy,qz,qw,sx,sy,sz=pose\n                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: not enough values to unpack (expected 10, got 3)\n"
+}

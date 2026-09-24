@@ -1,0 +1,17 @@
+{
+ "initial_check": "verify-cook inherited a required ShorelineForm01 bathymetry texture from the prior delivery harness",
+ "observed": "Cook correctly omitted the replaced old depth texture; current MouthBlend02 uses EntranceApron01_Bathymetry",
+ "correction": "Read the retained water-mouth manifest and actual candidate graph, assert saved signature, require all candidate texture bindings and new apron mesh/atlas in cooked inventory and IoStore response",
+ "result": "CURRENT_COVE_COOK_DEPENDENCIES_PASS",
+ "package_rebuilt": false,
+ "asset_changed_for_validation": false,
+ "camera_recovery": {
+  "initial_check": "Straight-down requested pitch-90 did not match CSV forward vector within .001",
+  "evidence": "Installed UE5.8 PlayerCameraManager.cpp sets pitch bounds +/-89.9 and applies ClampAngle; native overhead vector is[.001745,0,-1]",
+  "correction": "Keep requested pose unchanged, record effective clamped rotation separately, verify all600samples at original .001 tolerance, and hash installed engine source into metrics",
+  "result": "PACKAGED_FIXED_CAMERA_METRICS_VERIFIED",
+  "tolerance_changed": false,
+  "runtime_rerun": false
+ },
+ "whole_goal_accepted": false
+}

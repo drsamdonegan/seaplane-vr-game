@@ -91,9 +91,9 @@ bool FSeaplaneFlightGuideTest::RunTest(const FString&)
     TestTrue(TEXT("Changing prompts use an updatable OpenXR layer"),Layer->bLiveTexture);
     Layer->ShowTutorial(Text(EStep::Gangway));
     Layer->ShowPrompt(TEXT("Ramp is obstructed"),true);
-    TestTrue(TEXT("Refusal remains visible alongside guide"),Layer->GetPromptText().Contains(TEXT("Ramp is obstructed"))&&Layer->GetPromptText().Contains(TEXT("Flight guide")));
+    TestTrue(TEXT("Refusals and guides cannot restore the disabled panel"),Layer->GetPromptText().IsEmpty()&&!Layer->IsPromptVisible());
     Layer->ShowTutorial(TEXT(""));
-    TestTrue(TEXT("Suspension can remove the guide without losing confirmation"),Layer->GetPromptText()==TEXT("Ramp is obstructed"));
+    TestTrue(TEXT("Confirmation text also stays disabled"),Layer->GetPromptText().IsEmpty());
     return !HasAnyErrors();
 }
 #endif

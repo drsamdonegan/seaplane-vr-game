@@ -1,0 +1,59 @@
+{
+  "feature_id": "island_02",
+  "revision": "rock-patch-v003",
+  "source_directory": "artifacts/islands/island_02/rock-patch-v003",
+  "storage_directory": "D:/SeaplaneVR-Authoring/new-island/sources/rock-patch-v003",
+  "parent_scene": "artifacts/islands/island_02/canopy-v018/DriftwoodCove_Canopy.blend",
+  "parent_sha256": "e06793dc2d783242582ccec896a9ac065e64e4fceed8f047aa4bcd3df6d61b75",
+  "donor_scene": "artifacts/environment/rock-face-source/rock_face_02/rock_face_02_4k.blend",
+  "donor_sha256": "7f1aeb995d65344b6e29c5ff4825fb80daf92789908259d70c6e25f281798d00",
+  "donor_object": "rock_face_02",
+  "target_sector": 8,
+  "grid_columns": 145,
+  "grid_rows": 232,
+  "patch_columns": [
+    20,
+    124
+  ],
+  "patch_rows": [
+    30,
+    110
+  ],
+  "centre_xy_m": [
+    0,
+    161.16
+  ],
+  "patch_angle_deg": 99.875,
+  "patch_height_m": 24,
+  "uniform_scale": 3.4,
+  "face_outset_m": 0,
+  "boundary_relief_blend_m": 0.8,
+  "zero_area_epsilon": 1e-10,
+  "maximum_repair_area_fraction": 0.005,
+  "cdt_epsilon_m": 1e-06,
+  "boundary_chart_filter_passes": 64,
+  "uv_tile_m": 8,
+  "preview": {
+    "resolution": [
+      1280,
+      900
+    ],
+    "lens_mm": 35,
+    "clip_end_m": 10000,
+    "views": [
+      "inner_wall"
+    ],
+    "colour": [
+      0.58,
+      0.53,
+      0.44
+    ],
+    "water_size_m": 4000,
+    "water_z_m": -0.02
+  },
+  "intent": "Same joined scan geometry as v2, preserving sharp-edge flags on every surviving original terrain edge. Native comparison preparation; source edge blend remains explicit.",
+  "repaired_donor_source_directory": "artifacts/islands/island_02/rock-patch-v001",
+  "source_edge_blend_m": 2.2,
+  "retain_surrounding_grid": true,
+  "preserve_retained_sharp_edges": true
+}

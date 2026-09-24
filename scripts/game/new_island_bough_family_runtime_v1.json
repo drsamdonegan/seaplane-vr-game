@@ -1,0 +1,79 @@
+{
+  "feature_id": "island_02",
+  "inspection_run": "aaa05-bough-family-inspect-1",
+  "prototype_packages": {
+    "M_Island02_ClusterBark.uasset": "322e979afe8b302b5f53a0e17b0286a0b7d05667a94235635aee7ee03d75095a",
+    "M_Island02_ClusterBranches.uasset": "a82dbd354ec5abc81f9e38d45a038fcdc8d61c012319cf17651a39db424a1e9d",
+    "M_Island02_IndividualLeaves.uasset": "d7f43028146ca7808d797f578d5e388c3a867db28c4f27b2d60a8ea33d93aa9d",
+    "M_Island02_LeafClusters.uasset": "082f438242bd84c031772790ab8c4b734751707650de858a17eba94065562c44",
+    "SM_Island02_Crown_A02.uasset": "6118eb337ec32adea555224e269296eea2d71112920419f61276513fcc8c5b93",
+    "SM_Island02_Crown_A03.uasset": "1218ad55250dd514be816e89e0ab20cadc0fe2906b4ed25b0c3785be6550a646",
+    "SM_Island02_Crown_A04.uasset": "905cb57f54eae6deddbea6528840950e0a7d358457afba6d6dfa1dae5d3260a8",
+    "SM_Island02_Crown_A05.uasset": "850c982de9fb4dd2a093d16d44e7a7ef1af2a7b04e2d2bd7d1b7c7eb4c15a321"
+  },
+  "distances_m": [
+    35,
+    65
+  ],
+  "camera_heights_m": [
+    25,
+    24
+  ],
+  "target_height_m": 4,
+  "warmup_seconds": 4,
+  "travel_seconds": 28,
+  "motion_seconds": 36,
+  "capture_frames": 240,
+  "watchdog_seconds": 180,
+  "cost_order": [
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "runs": {
+    "VIEWS": "aaa05-bough-family-views-1",
+    "COST_AERIAL": "aaa05-bough-family-cost-aerial-1",
+    "MOTION_CANDIDATE": "aaa05-bough-family-motion-1"
+  },
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "canopy_config": "scripts/game/new_island_canopy_v14.json",
+  "comparison": "Extend qualified BoughCrown_V6 geometry method and exact native material graphs to four source-fitted A02..A05 crowns (50 trees). Keep all772 other plants unchanged, including29 retained natural crowns; all822poses/visibility retained. Native appearance/motion/cost not inferred from prior17-tree pilot.",
+  "bounds_refresh_required": true,
+  "bounds_settle_seconds": 1.0,
+  "bounds_settle_timeout_seconds": 12.0,
+  "restore_timeout_seconds": 20.0,
+  "view_warmup_seconds": 6.0,
+  "view_order": [
+    {
+      "condition": "baseline",
+      "view": "whole_island"
+    },
+    {
+      "condition": "candidate",
+      "view": "whole_island"
+    },
+    {
+      "condition": "baseline",
+      "view": "inner_wall"
+    },
+    {
+      "condition": "candidate",
+      "view": "inner_wall"
+    },
+    {
+      "condition": "baseline",
+      "view": "tree_distance"
+    },
+    {
+      "condition": "candidate",
+      "view": "tree_distance"
+    }
+  ],
+  "motion_orbit_degrees": [
+    -25,
+    35
+  ]
+}

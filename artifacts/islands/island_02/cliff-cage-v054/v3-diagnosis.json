@@ -1,0 +1,34 @@
+{
+  "result": "ADDITIVE54_CONTACT_DIAGNOSIS",
+  "proper_intersections": 1120,
+  "affected_faces": 815,
+  "same_immediate51_parent_pairs": 0,
+  "maximum_edge_length_quantiles_m": [
+    0.0023633629343525705,
+    0.12974537003101153,
+    0.18029758560649614,
+    0.25869565628621527,
+    0.8018916177473555
+  ],
+  "area_quantiles_m2": [
+    5.744361271062697e-07,
+    0.0013404047600558831,
+    0.0032644479070381757,
+    0.00601015924240036,
+    0.11455868102050229
+  ],
+  "normal_reversals": 75,
+  "bounds": [
+    [
+      43.86602783203125,
+      -215.3336944580078,
+      1.097550868988037
+    ],
+    [
+      47.911624908447266,
+      -177.44497680664062,
+      12.55126667022705
+    ]
+  ],
+  "interpretation": "Additive deformation preserves X separation at fixed YZ inside full support, but its nonlinear/kinked displacement sampled only at vertices does not preserve every original triangle interior. Refinement1 increased the proper pair count1120 to1424. Before further blind subdivision, inspect actual art and consider a shared piecewise-affine warp with conforming facet splits or targeted terrain conditioning. This diagnostic does not prove all intersections arise from one cause."
+}

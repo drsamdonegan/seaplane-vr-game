@@ -1,0 +1,1 @@
+Intermediate UV preparation: smart-66 reduced bevel fragmentation, but the understructure's last LOD failed. The saved source is also the input to the connected box-net repair in author_pier_lightmap_uv.py. No production binding; use v4/export-channel.

@@ -1,0 +1,70 @@
+{
+  "result": "MATCHED_DIAGNOSTIC_COMPARISON",
+  "views": [
+    {
+      "view": "whole_island",
+      "before_median_ms": 10.2302,
+      "after_median_ms": 10.34445,
+      "delta_ms": 0.11425000000000018
+    },
+    {
+      "view": "lagoon_overhead",
+      "before_median_ms": 11.361799999999999,
+      "after_median_ms": 11.2845,
+      "delta_ms": -0.07729999999999926
+    },
+    {
+      "view": "offshore_approach",
+      "before_median_ms": 8.1685,
+      "after_median_ms": 8.1101,
+      "delta_ms": -0.058400000000000674
+    },
+    {
+      "view": "arch_passage",
+      "before_median_ms": 10.24615,
+      "after_median_ms": 10.23435,
+      "delta_ms": -0.01180000000000092
+    },
+    {
+      "view": "inner_wall",
+      "before_median_ms": 8.0302,
+      "after_median_ms": 8.0189,
+      "delta_ms": -0.01130000000000031
+    },
+    {
+      "view": "camp_arrival",
+      "before_median_ms": 7.2888,
+      "after_median_ms": 7.2714,
+      "delta_ms": -0.017400000000000304
+    },
+    {
+      "view": "beach_to_water",
+      "before_median_ms": 11.462150000000001,
+      "after_median_ms": 11.4381,
+      "delta_ms": -0.024050000000000793
+    },
+    {
+      "view": "canopy_detail",
+      "before_median_ms": 11.1954,
+      "after_median_ms": 11.1821,
+      "delta_ms": -0.013299999999999201
+    }
+  ],
+  "pixels_reviewed": [
+    "whole_island",
+    "lagoon_overhead",
+    "offshore_approach",
+    "arch_passage",
+    "inner_wall",
+    "camp_arrival",
+    "beach_to_water",
+    "canopy_detail"
+  ],
+  "observations": [
+    "Reflection rebuild warning absent in all eight new native images without screen-warning suppression.",
+    "Far lagoon water is now deeper turquoise rather than the pale blue band visible in the prior arch/beach images.",
+    "Rim canopy, beach, camp, jetty and accepted cliff forms remain visually intact.",
+    "Hard water shadow boundary, visible sea/lagoon join at the arch, patterned ripples, stylized leaf cards and close barrel facets remain."
+  ],
+  "scope": "Eight same-pose 600-frame monoscopic diagnostic runs. Water animation phases differ; no pixel-perfect animation comparison, statistical speedup, actual flown arrival, stereo or final visual acceptance."
+}

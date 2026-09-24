@@ -1,0 +1,285 @@
+{
+  "result": "FRACTURED_BED_FILL_REFINED",
+  "pid": 16260,
+  "mode": "REFINE_FILL",
+  "whole_goal_accepted": false,
+  "material": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02",
+  "signature": "b316953964d8a2485a92a38cc7fc2a9a5a5012011a1e7f00ffce90819151b37b",
+  "graph": {
+    "material": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02",
+    "settings": {
+      "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+      "two_sided": false,
+      "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+      "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+      "refraction_method": "<RefractionMode.RM_NONE: 3>",
+      "tangent_space_normal": true,
+      "disable_depth_test": false,
+      "output_translucent_velocity": false,
+      "use_material_attributes": false
+    },
+    "outputs": {
+      "MP_BASE_COLOR": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionCustom_0",
+        "output": ""
+      },
+      "MP_NORMAL": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionTextureSample_1",
+        "output": "RGB"
+      },
+      "MP_OPACITY": {
+        "node": null,
+        "output": ""
+      },
+      "MP_ROUGHNESS": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionTextureSample_2",
+        "output": "R"
+      },
+      "MP_SPECULAR": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionConstant_0",
+        "output": ""
+      },
+      "MP_WORLD_POSITION_OFFSET": {
+        "node": null,
+        "output": ""
+      },
+      "MP_EMISSIVE_COLOR": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionCustom_1",
+        "output": ""
+      },
+      "MP_REFRACTION": {
+        "node": null,
+        "output": ""
+      }
+    },
+    "nodes": [
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionConstant_0",
+        "class": "MaterialExpressionConstant",
+        "properties": {
+          "r": 0.42169928550720215
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionCustom_0",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Scanned rock depth attenuation",
+          "code": "return C*exp(-max(-P.z,0)/float3(550,1500,2100));"
+        },
+        "input_pin_names": [
+          "C",
+          "P"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionTextureSample_0",
+          "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionWorldPosition_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionTextureSample_0",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionWorldPosition_0",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionCustom_1",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Underwater ambient fill preserves scanned relief",
+          "code": "return C*0.1*smoothstep(30,180,-P.z);"
+        },
+        "input_pin_names": [
+          "C",
+          "P"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionCustom_0",
+          "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionWorldPosition_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionCustom_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionWorldPosition_0",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionTextureSample_0",
+        "class": "MaterialExpressionTextureSample",
+        "properties": {
+          "texture": "/Game/SeaplaneVR/Environment/ShoreRocks_V1/T_coast_rocks_05_Base.T_coast_rocks_05_Base",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionTextureSample_1",
+        "class": "MaterialExpressionTextureSample",
+        "properties": {
+          "texture": "/Game/SeaplaneVR/Environment/ShoreRocks_V1/T_coast_rocks_05_Normal.T_coast_rocks_05_Normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionTextureSample_2",
+        "class": "MaterialExpressionTextureSample",
+        "properties": {
+          "texture": "/Game/SeaplaneVR/Environment/ShoreRocks_V1/T_coast_rocks_05_Rough.T_coast_rocks_05_Rough",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE: 7>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ReefBed_V2Trial/M_FracturedBed02.M_FracturedBed02:MaterialExpressionWorldPosition_0",
+        "class": "MaterialExpressionWorldPosition",
+        "properties": {
+          "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "XYZ",
+          "XY",
+          "Z"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      }
+    ],
+    "exact_all_graph_semantics_verified": false
+  },
+  "ambient_fraction": 0.1,
+  "compile_errors": [],
+  "native_cycle": 3
+}

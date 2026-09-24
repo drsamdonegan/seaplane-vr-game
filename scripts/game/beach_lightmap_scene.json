@@ -1,0 +1,15 @@
+{
+  "stage": "VERIFIED_SCENE_LIGHTING_PREPARATION",
+  "baseline": "gates/mcp/shore-rock-lm-scene-fresh-audit-1",
+  "base_resolution": 1024,
+  "effective_lod_resolutions": [
+    1024,
+    512,
+    256,
+    128
+  ],
+  "native_layout": "gates/lightmap-allocation/beach-1024-native-layout/result.json",
+  "reason": "Retain the already verified source/render surface and UV2. Four-pixel padding and5.87pxminimum border pass at1024;1024is a bounded beach allocation candidate, with2.488/1.236/.607/.292texels_per_metre. Lower density needs bake/distance review; cliff4gate unchanged.",
+  "native_scene_fresh": "gates/mcp/beach-lm-scene-fresh-audit-1",
+  "allocation_review": "gates/lightmap-allocation/beach-scene-review.json"
+}

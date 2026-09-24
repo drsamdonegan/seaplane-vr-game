@@ -1,0 +1,51 @@
+{
+  "view": {
+    "name": "waterline",
+    "local": {
+      "position": [
+        0,
+        145,
+        1.4
+      ],
+      "target": [
+        0,
+        238,
+        18
+      ]
+    },
+    "position_cm": [
+      242700.0,
+      323600.0,
+      140.0
+    ],
+    "rotation_deg": [
+      10.120406990015809,
+      53.13010235415598,
+      0
+    ],
+    "camera_command": "ke DebugCameraController SetInitialLocationAndRotation (X=242700.000000,Y=323600.000000,Z=140.000000) (Pitch=10.120407,Yaw=53.130102,Roll=0)",
+    "warmup_frames": 280,
+    "csv_frames": 600
+  },
+  "phases": [
+    {
+      "name": "benchmark_on_a",
+      "start": 600,
+      "frames": 600,
+      "benchmark": 1
+    },
+    {
+      "name": "benchmark_off",
+      "start": 1600,
+      "frames": 3600,
+      "benchmark": 0
+    },
+    {
+      "name": "benchmark_on_b",
+      "start": 5600,
+      "frames": 600,
+      "benchmark": 1
+    }
+  ],
+  "scope": "Same delivered waterline camera in one packaged process; benchmark on/off/on. No screenshots/camera movement inside4800captureframes. Same original rendering and synchronous CSV options retained. Tests instrumentation startup, not flight, headset or90Hz."
+}

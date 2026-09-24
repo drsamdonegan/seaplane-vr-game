@@ -1,0 +1,78 @@
+{
+  "result": "WATER_BAKE1_SAVED_REOPEN_REQUIRED",
+  "mode": "SAVE",
+  "pid": 23960,
+  "whole_goal_accepted": false,
+  "original_graph": "5aadadf1d42fc79646973165f432daa522088a76f0f593a436c3a9b1809434b2",
+  "candidate_graph": "758b6d02ec500f4b32096962f861871d73a092d63568eb867a4ac359f1da2ed0",
+  "original_nodes_exact": 110,
+  "added_nodes": [
+    "WATER:MaterialExpressionCustom_25",
+    "WATER:MaterialExpressionCustom_26",
+    "WATER:MaterialExpressionCustom_27",
+    "WATER:MaterialExpressionTextureObject_1",
+    "WATER:MaterialExpressionTransform_0"
+  ],
+  "protected_outputs": [
+    "MP_BASE_COLOR",
+    "MP_NORMAL",
+    "MP_OPACITY",
+    "MP_REFRACTION",
+    "MP_ROUGHNESS",
+    "MP_WORLD_POSITION_OFFSET"
+  ],
+  "parameters": {
+    "scalar": {
+      "OpacityFlat": 0.4399999976158142,
+      "OpacityEdge": 0.9399999976158142,
+      "WaveATiling": 880.0,
+      "WaveBTiling": 3300.0,
+      "WaveCTiling": 14000.0,
+      "SparkleAmount": 0.550000011920929,
+      "WaveStrength": 1.25,
+      "WaterRough": 0.07500000298023224,
+      "WaterSpec": 0.2199999988079071
+    },
+    "vector": {
+      "WaterColor": [
+        0.003000000026077032,
+        0.01600000075995922,
+        0.041999999433755875,
+        1.0
+      ],
+      "ShallowColour": [
+        0.004000000189989805,
+        0.08500000089406967,
+        0.06499999761581421,
+        1.0
+      ],
+      "DeepColour": [
+        0.001500000013038516,
+        0.012000000104308128,
+        0.03500000014901161,
+        1.0
+      ]
+    },
+    "texture": {
+      "WaveA": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+      "WaveB": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+      "WaveC": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal"
+    }
+  },
+  "renderer_clip": 0,
+  "source_geometry_unchanged": true,
+  "scope": "Native enumerated graph fields, inherited scalar/vector/texture values, unchanged six material outputs and protected light/beach/canopy fields. Existing graph reader does not enumerate every possible Unreal expression property; source scripts and package hashes retained. Reflection is static environment only; moving aircraft/people are not reflected by the bake.",
+  "map_sha256": "a447734bbef468992cacd903a331ac0ae4dc6e7b76113c03f7017e23102e2c2a",
+  "built_data_sha256": "148e438ff455bf0e38e27abe7cba44cdf4364ba0e2d22675b210fd6b03b11589",
+  "prior_map_sha256": "1b549b6180ace51e4c092e59b2d796035808ea9ab34bcea5e8f302a36d69c503",
+  "source_sha256": "90f27c6cd901ce309cb46ff909b2a3337c49d741dcc56409474f16a3dfb2f63d",
+  "tree_source_sha256": "70cb1024bca40021aa288dd995951d727f253d9a8c15a03eb317b27814dc0181",
+  "new_packages": {
+    "SeaplaneVR/Islands/Island02/WaterBake_V1Trial/MI_WaterBake01.uasset": "ecfbfd9393ce89fcbb82cff4d94ca8d8677c6d7385da9ced437bf80510248e57",
+    "SeaplaneVR/Islands/Island02/WaterBake_V1Trial/M_WaterBake01.uasset": "b3e2934f3567e3c16d2580fbfd1e3401a788a70b2e84e9deb76e09fd48c2f2fb",
+    "SeaplaneVR/Islands/Island02/WaterBake_V1Trial/RT_LagoonBake01.uasset": "ede1f0481fb67456e17fa1038bccfafc03bf81a439dd9d95e24583e881f62bb1",
+    "SeaplaneVR/Islands/Island02/WaterBake_V1Trial/T_LagoonReflection01.uasset": "d1f355196d9f350c9f66743aba1f872570db64516c53027d23e2698d66ef5e25"
+  },
+  "actors": 584,
+  "plants": 1162
+}

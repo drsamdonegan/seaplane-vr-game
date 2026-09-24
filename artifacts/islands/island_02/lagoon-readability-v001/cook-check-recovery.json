@@ -1,0 +1,7 @@
+{
+  "initial_check": "FAIL",
+  "missing_expected_path": "SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.uasset",
+  "cause": "Reused AAA43 verifier still required the now-unassigned former water parent. The current map assigns ColumnExtinction02 and its new parent.",
+  "correction": "Require the actual saved live-prepared parent and its graph texture dependencies. Retain bathymetry, reflection and every current direct world dependency check. No asset or package changes; repeat only corrected dependency verification.",
+  "whole_goal_accepted": false
+}

@@ -1,0 +1,65 @@
+{
+  "result": "SHORE_FOOT_WATER_PREPARED_UNASSIGNED",
+  "source_sha256": "b195f9a529196b545be79ea117f4686bbb6f77106b96115e62ae8af7653224c8",
+  "image_sha256": "db185f9a711f17d3905b366f5f3c724fa8cf6e1f8adf4bbf95a0547c8dad988d",
+  "texture": "/Game/SeaplaneVR/Islands/Island02/ShoreFoot_V4Trial/T_ShoreFoot_Bathymetry.T_ShoreFoot_Bathymetry",
+  "parent": "/Game/SeaplaneVR/Islands/Island02/ShoreFoot_V4Trial/M_ShoreFoot_Water.M_ShoreFoot_Water",
+  "material": "/Game/SeaplaneVR/Islands/Island02/ShoreFoot_V4Trial/MI_ShoreFoot_Water.MI_ShoreFoot_Water",
+  "graph_signature": "09200d0146b5d1c75d323ce04de111eb9b9a7187053120d63452e79992721c2c",
+  "source_graph_signature": "eb220d3fdf164443c1c73aa2b046795fc5ecd5b9e3c723bf2eee4d15ccda6b5a",
+  "packages": {
+    "SeaplaneVR/Islands/Island02/ShoreFoot_V4Trial/MI_ShoreFoot_Water.uasset": "3f77042ad2b705d501670a946d66e7f42fb8e8ab5c68002d9f184086b7f307b0",
+    "SeaplaneVR/Islands/Island02/ShoreFoot_V4Trial/M_ShoreFoot_Water.uasset": "40d21a28e37f44c87175a6d8d57417d6eaa8ca5111e67465e2ff03dd7e41d542",
+    "SeaplaneVR/Islands/Island02/ShoreFoot_V4Trial/T_ShoreFoot_Bathymetry.uasset": "e070a1d0f45bff162ada7e70f020363d7df626b407ec0c6e8c64012926aff2e5"
+  },
+  "compile_errors": [],
+  "parameters": {
+    "scalar": {
+      "OpacityFlat": 0.4399999976158142,
+      "OpacityEdge": 0.9399999976158142,
+      "WaveATiling": 880.0,
+      "WaveBTiling": 3300.0,
+      "WaveCTiling": 14000.0,
+      "SparkleAmount": 0.550000011920929,
+      "WaveStrength": 1.25,
+      "WaterRough": 0.07500000298023224,
+      "WaterSpec": 0.2199999988079071
+    },
+    "vector": {
+      "WaterColor": [
+        0.003000000026077032,
+        0.01600000075995922,
+        0.041999999433755875,
+        1.0
+      ],
+      "ShallowColour": [
+        0.004000000189989805,
+        0.08500000089406967,
+        0.06499999761581421,
+        1.0
+      ],
+      "DeepColour": [
+        0.001500000013038516,
+        0.012000000104308128,
+        0.03500000014901161,
+        1.0
+      ]
+    },
+    "texture": {
+      "WaveA": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+      "WaveB": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+      "WaveC": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal"
+    }
+  },
+  "texture_settings": {
+    "srgb": false,
+    "compression_settings": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+    "address_x": "<TextureAddress.TA_CLAMP: 1>",
+    "address_y": "<TextureAddress.TA_CLAMP: 1>",
+    "virtual_texture_streaming": false,
+    "filter": "<TextureFilter.TF_DEFAULT: 3>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+    "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>"
+  },
+  "scope": "Only copied local atlas sample differs. Water shader logic, parameters, waves and home branch are inherited unchanged."
+}

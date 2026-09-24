@@ -1,0 +1,30 @@
+{
+  "result": "BEACH_POLISH1_NORMALS_AUTHORED",
+  "pid": 25456,
+  "changed_eligible_faces": 29299,
+  "corners_changed_over_point1_degrees": 13778,
+  "normal_change_quantiles": [
+    0.0,
+    0.0,
+    2.3715430259704693,
+    14.363149871826165,
+    30.290538787841797
+  ],
+  "every_vertex_triangle_material_uv_exact": true,
+  "protected_corner_normals_byte_exact": true,
+  "all_other_6447_objects_exact": true,
+  "source_parent_sha256": "b750560d41cbcd5cb5bcc47c9210744603e073801ac02af389102cd914566b7d",
+  "config": {
+    "intent": "Smooth the faceted sand/seabed shading inherited from the cliff's eight-degree normal cap, preserving all geometry, accepted cliff/ground corner normals, materials, UVs, plants, camp and jetty.",
+    "material_slots": [
+      1,
+      3
+    ],
+    "minimum_face_normal_z": 0.25,
+    "maximum_corner_deviation_degrees": 35.0,
+    "weighting": "triangle corner angle, considering sand/seabed faces only",
+    "target_mesh": "SM_Island02_BeachPolish01",
+    "target_blend": "DriftwoodCove_BeachPolish.blend"
+  },
+  "whole_goal_accepted": false
+}

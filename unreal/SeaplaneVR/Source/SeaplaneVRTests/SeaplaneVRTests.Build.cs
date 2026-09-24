@@ -21,6 +21,7 @@ public class SeaplaneVRTests : ModuleRules
             "Json",
             "PhysicsCore",
             "Projects",
+            "ProceduralMeshComponent",
             "SeaplaneVR",
             "SlateCore",
             "SeaplaneVROpenXRDiagnostics"

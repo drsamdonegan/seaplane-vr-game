@@ -1,0 +1,99 @@
+{
+  "feature_id": "island_02",
+  "stage": "AAA-05_SOURCE_DERIVED_BOUGH_LODS",
+  "source_blend": "artifacts/islands/island_02/crown-prototype-v002/DriftwoodCove_DenseCrown.blend",
+  "source_sha256": "a93791d8b7a27574cb23a03e37a370948981e4ad23c1decf8d72640b1a210c71",
+  "source_object": "SM_Island02_Crown_A",
+  "source_directory": "artifacts/islands/island_02/bough-crown-v001",
+  "blend_name": "DriftwoodCove_BoughCrown.blend",
+  "placement_recipe": "scripts/game/new_island_canopy_v13.json",
+  "provenance": "artifacts/environment/forest-source/island_tree_02/provenance.json",
+  "bounds_margin": 0.985,
+  "variants": [
+    {
+      "name": "SM_Island02_Crown_A01",
+      "replaces": "SM_Veg_broadleaf_a_01",
+      "yaw_deg": 45
+    }
+  ],
+  "preview": {
+    "directory": "D:/SeaplaneVR-Authoring/new-island/aaa05-bough-source-v001/renders",
+    "resolution": [
+      1536,
+      864
+    ],
+    "samples": 64,
+    "camera_direction": [
+      0,
+      -1,
+      0.18
+    ],
+    "world_colour": [
+      0.25,
+      0.32,
+      0.42,
+      1
+    ],
+    "world_strength": 0.7,
+    "sun_energy": 2.5,
+    "sun_rotation_deg": [
+      25,
+      -30,
+      -35
+    ],
+    "sun_angle_deg": 3,
+    "ground_colour": [
+      0.31,
+      0.29,
+      0.24,
+      1
+    ]
+  },
+  "runtime_rollout": false,
+  "notes": "One A01 source study. Root-preserving signed-axis fit uses the original envelope. Full geometric near leaves; middle/distant foliage uses 64 actual-source spatial boughs, each captured from three principal directions, with tight silhouette cards. Same bough layout across distant LODs; no generic spherical lobes or whole-tree impostor. Colour remains parent for the initial geometry/LOD comparison. No native rollout or speed claim.",
+  "leaf_tint": [
+    0.5,
+    0.68,
+    0.38,
+    1
+  ],
+  "branch_tint": [
+    0.48,
+    0.42,
+    0.32,
+    1
+  ],
+  "source_storage_directory": "D:/SeaplaneVR-SourceStorage/island_02/bough-crown-v001",
+  "export_material_roles": [
+    "ClusterBark",
+    "IndividualLeaves",
+    "ClusterBranches",
+    "LeafClusters"
+  ],
+  "atlas": {
+    "cluster_count": 64,
+    "lloyd_iterations": 20,
+    "grid": 16,
+    "size": 4096,
+    "tile_padding": 0.045,
+    "samples": 48,
+    "projection_axes": [
+      0,
+      1,
+      2
+    ]
+  },
+  "xy_fit": "signed_axis_envelope",
+  "wood_source_lods": [
+    0,
+    2,
+    3,
+    3
+  ],
+  "comparison_source_blend": "artifacts/islands/island_02/crown-family-v001/DriftwoodCove_CrownFamily.blend",
+  "comparison_source_sha256": "4479f765eba32658048182da4964c4542db068a1822a1e46dfc57aae711ff616",
+  "comparison_labels": [
+    "PARENT | uniform fitted natural crown",
+    "CANDIDATE | fuller source-derived bough LODs"
+  ]
+}

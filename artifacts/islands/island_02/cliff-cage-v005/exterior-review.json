@@ -1,0 +1,43 @@
+{
+  "result": "SOURCE_EXTERIOR_AND_UV_PROVENANCE_REVIEW",
+  "source_sha256": "5c2c4dd518b4420b04c19b322a5de4ad671a8b72553c7b6403d3bb9b55e6dba1",
+  "records": [
+    {
+      "name": "SM_Island02_Sector_04",
+      "untouched_face_geometry_uv_roles_smoothing_exact": 35850,
+      "uv_parent_interpolation_max_error": 0.00019328697777520887,
+      "uv_parent_interpolation_error_percentiles": [
+        0.0,
+        1.2627002377030294e-07,
+        9.70964567414967e-07,
+        0.00019328697777520887
+      ],
+      "faces_below1e7_square_metres": 2,
+      "tiny_faces": [
+        33105,
+        51153
+      ],
+      "minimum_area_m2": 4.329181084497259e-08
+    },
+    {
+      "name": "SM_Island02_Sector_05",
+      "untouched_face_geometry_uv_roles_smoothing_exact": 35559,
+      "uv_parent_interpolation_max_error": 4.644697309430512e-06,
+      "uv_parent_interpolation_error_percentiles": [
+        0.0,
+        1.1158785513387583e-07,
+        8.961565498566415e-07,
+        4.644697309430512e-06
+      ],
+      "faces_below1e7_square_metres": 4,
+      "tiny_faces": [
+        51443,
+        59150,
+        61053,
+        61555
+      ],
+      "minimum_area_m2": 6.698041085591799e-08
+    }
+  ],
+  "scope": "Untouched outer/top/low faces are exact. UV error includes float32 reference-position quantization; common reconstructed caps are excluded. Tiny faces and normal outliers still require conditioning before native import."
+}

@@ -1,0 +1,50 @@
+{
+  "feature_id": "island_02",
+  "revision": "scan-wall-v001",
+  "source_directory": "artifacts/islands/island_02/scan-wall-v001",
+  "storage_directory": "D:/SeaplaneVR-Authoring/new-island/sources/scan-wall-v001",
+  "parent_scene": "artifacts/islands/island_02/canopy-v018/DriftwoodCove_Canopy.blend",
+  "parent_sha256": "e06793dc2d783242582ccec896a9ac065e64e4fceed8f047aa4bcd3df6d61b75",
+  "donor_scene": "artifacts/environment/coastal-cliff-04-source/coastal_cliff_04_8k.blend",
+  "donor_sha256": "bedc41d93fc9d7e621a3ffe8bea24ffd5db96a5fadfc96e85e4d24f5985fd28d",
+  "donor_object": "coastal_cliff_04_LOD1",
+  "mesh_name": "SM_Island02_ScanWall_Study",
+  "centre_xy_m": [
+    0,
+    161.16
+  ],
+  "front_profile_bins": 257,
+  "profile_sample_halfwidth_m": 0.8,
+  "profile_height_band_m": [
+    0.3,
+    3.8
+  ],
+  "profile_quantile": 0.1,
+  "profile_filter_passes": 60,
+  "angle_range_deg": [
+    -28.5,
+    208.5
+  ],
+  "depth_scale": 3,
+  "radial_outset_m": 0,
+  "foot_height_m": 2.4,
+  "donor_foot_height_m": 0.15,
+  "donor_crown_height_m": 7.8,
+  "outer_ridge_inset_m": 1.5,
+  "reference_cut_sectors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "retention_ready": false,
+  "intent": "Fit the actual scanned geological surface, keeping original mesh structure and UVs. Temporary open terrain cuts and unchanged planting are for visual study only; integrate/reproject before any retention."
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "lighting-coverage-v1",
+  "baseline": "gates/mcp/lighting-policy-save-1",
+  "detail_cell_cm": 200,
+  "maximum_brick_memory_mb": 30,
+  "importance": {"label": "Lighting_Importance_IslandCircuit", "min_cm": [-80000,-110000,-6400], "max_cm": [420000,150000,60000]},
+  "density": [
+    {"label": "Lighting_Density_OpenWater", "min_cm": [-80000,-110000,-6400], "max_cm": [420000,150000,60000], "mips": [2,3]},
+    {"label": "Lighting_Density_Island", "min_cm": [-65000,-95000,-5500], "max_cm": [65000,65000,16000], "mips": [1,3]},
+    {"label": "Lighting_Density_BeachPier", "min_cm": [5000,-21500,-400], "max_cm": [12500,-13500,1600], "mips": [0,0]},
+    {"label": "Lighting_Density_Entrance", "min_cm": [-4500,27500,-400], "max_cm": [4500,35000,3000], "mips": [0,0]}
+  ],
+  "reason": "Cover the current island, beach/pier/cockpit and the observed earlier 3.6 km circuit envelope with margin. Open water uses the lowest available refinement; island geometry can refine to 8 m; principal boarding space and the entrance can refine to 2 m. Overlapping volumes select the highest requested density. Preserve the existing detail-cell size and brick cap. These are production bake inputs, not measured baked or PSVR2 acceptance.",
+  "limitations": "The earlier flight trace is an isolated engineering trace, not a populated or user-approved route. Full current flight/stereo review must verify the normal route and boundary. Actual adaptive brick usage, discarded bricks, lighting leaks and runtime memory require the final bake. Distant seabed/ocean outside this finite route does not justify extending dense coverage."
+}

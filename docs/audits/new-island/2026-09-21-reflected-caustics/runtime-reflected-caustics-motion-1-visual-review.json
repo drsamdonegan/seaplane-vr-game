@@ -1,0 +1,15 @@
+{
+  "result": "PACKAGED_MOTION_SAMPLES_REVIEWED",
+  "inspected_images": [
+    "wall-000.png",
+    "wall-010.png",
+    "wall-090.png",
+    "wall-179.png",
+    "waterline-000.png",
+    "waterline-090.png",
+    "waterline-179.png"
+  ],
+  "assessment": "Fixed wall samples 010/090/179 show changing connected ripple shapes on the same rock surface. Waterline samples retain the lower-cliff light band during approach, with upper rock and texture readable. Middle captures include the diagnostic CSV overlay.",
+  "limitations": "Wall-000, captured only four frames after a multi-kilometre debug-camera teleport from home, has no visible caustics; 010 and later samples do. Likely initial texture streaming/settling, not proven causally. Retain this initial sample and check continuous flown arrival in the later gameplay pass. No exhaustive temporal or stereo acceptance.",
+  "whole_goal_accepted": false
+}

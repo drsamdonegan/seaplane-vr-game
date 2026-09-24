@@ -1,0 +1,19 @@
+{
+  "result": "ONLY_TWO_COLOR_STRUCT_ADDRESSES_DIFFER",
+  "details": [
+    {
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.DirectionalLight_0.LightComponent0",
+      "original": "<Struct 'Color' (0x00000268E3D8C8B8) {b: 255, g: 255, r: 255, a: 255}>",
+      "fresh": "<Struct 'Color' (0x000001EC928D2CB8) {b: 255, g: 255, r: 255, a: 255}>",
+      "identical_channels": "{b: 255, g: 255, r: 255, a: 255}"
+    },
+    {
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.PointLight_0.LightComponent0",
+      "original": "<Struct 'Color' (0x00000268E7C0E3B8) {b: 184, g: 227, r: 255, a: 255}>",
+      "fresh": "<Struct 'Color' (0x000001EC92CCE8B8) {b: 184, g: 227, r: 255, a: 255}>",
+      "identical_channels": "{b: 184, g: 227, r: 255, a: 255}"
+    }
+  ],
+  "all_other_world_values_exact": true,
+  "native_rgba_verification": "restoration.json VERIFY_REOPEN light fields"
+}

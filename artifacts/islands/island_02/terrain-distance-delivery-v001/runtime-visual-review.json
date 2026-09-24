@@ -1,0 +1,56 @@
+{
+  "result": "PACKAGED_INTEGRATED_VISUALLY_REVIEWED",
+  "decision": "retain_working_revision",
+  "shots": [
+    {
+      "view": "shore_float",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-terrain-distance-review-1\\shore_float.png",
+      "sha256": "2f8a2aa81c797eba17da8e9659d84c987f3ccbfaa4183e9d941aff2ce30071a1",
+      "visually_inspected": true
+    },
+    {
+      "view": "lagoon_overhead",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-terrain-distance-review-1\\lagoon_overhead.png",
+      "sha256": "1b4a0a62a2077cfd489a778e918f8b84d75c39840508a09b38ab59e3faa81911",
+      "visually_inspected": true
+    },
+    {
+      "view": "entrance_taxi",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-terrain-distance-review-1\\entrance_taxi.png",
+      "sha256": "1fd0206589d24c64cebdc8b4ec3dfa6af4f5128871538ecc847e06d8ba02e493",
+      "visually_inspected": true
+    },
+    {
+      "view": "whole_island",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-terrain-distance-review-1\\whole_island.png",
+      "sha256": "34f7e67090b5210c4d73c9dbeffe9caca593deef47a5bf80f8bbe4b2076439c3",
+      "visually_inspected": true
+    },
+    {
+      "view": "waterline",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-terrain-distance-review-1\\waterline.png",
+      "sha256": "11afc34d1e7f498cecfad53059ac6dbdf64da79eef3d55c8639d77e08c245756",
+      "visually_inspected": true
+    },
+    {
+      "view": "home_water",
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-terrain-distance-review-1\\home_water.png",
+      "sha256": "a8c3b2345745417d4439f8f294998fbaebba1cd5adbd156e8afcf0e2fc2b1d00",
+      "visually_inspected": true
+    }
+  ],
+  "findings": [
+    "Fresh shore and aerial images compared with the previous packaged images: no evident new cracks, loss of cliff detail, displaced beach or silhouette damage.",
+    "Arch entrance remains a clear naturally roofed passage; outer boulders and dense canopy remain visible in the whole-island view.",
+    "Turquoise shallows and reflected ripple patterns remain visible at the waterline. Current stills verify appearance; AAA135 native movement verifies sampled distance transitions separately.",
+    "Home water/aircraft remain visually consistent; startup confirms explorer, aircraft, gangway and24-part rival.",
+    "Matched overhead median GPU time11.3019ms versus13.0918ms in previous package; separate-run comparison only."
+  ],
+  "open_items": [
+    "NI-AAA-PERF-AERIAL131: canopy rendering and stereo90Hz budgets remain open.",
+    "Near-jetty shoulder remains a broad shelf transition; AAA133 narrow lowering study was rejected, not adopted.",
+    "Final played arrival/berthing, complete moving stereo review and user AAA quality approval remain open."
+  ],
+  "scope": "Six1600x900D3D11/SM5 stationary debug-camera views;600frame pose-verified timing for each. Not actual arrival/berthing or stereo acceptance.",
+  "whole_goal_accepted": false
+}

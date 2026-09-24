@@ -1,0 +1,11 @@
+{
+  "decision": "retain_for_production",
+  "selected": "ReflectedCaustics02",
+  "rejected": "ReflectedCaustics01: pattern was too small and sparkly",
+  "inspected_views": ["aaa95-original-wall-1/wall_close.png","aaa95-candidate-wall-1/wall_close.png","aaa95-candidate-wall-2/wall_close.png","aaa95-candidate-waterline-2/waterline.png","aaa95-candidate-right-context-2/wall_right.png"],
+  "motion": {"run":"aaa95-wall-motion-2","captures":41,"inspected_frames":[0,20,40],"assessment":"Actual fixed-camera samples show the broad connected ripple network changing shape and flowing across the rock. The existing rock detail and shadows remain visible; illumination fades up the cliff and stays off upper terrain."},
+  "framing_rejection": "aaa95-candidate-right-2 was too close to the face for context; replaced by right-context-2 without changing geometry",
+  "performance": "600-frame ABAB near-right-cliff GPU medians16.6687/16.62615/16.6178/16.69735ms. Paired differences-0.04255/+0.07955ms. Narrow editor comparison, not headset90Hz acceptance.",
+  "scope": "Localized animated reflected-light material effect; approximate artistic caustics, not a full physical light simulation. Existing underwater caustic sun function, water, all other material outputs, geometry and home remain exact.",
+  "whole_goal_accepted": false
+}

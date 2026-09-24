@@ -1,0 +1,56 @@
+{
+  "result": "CURRENT_FOUR_VIEW_TIMINGS_RECORDED",
+  "frames_per_view": 600,
+  "views": {
+    "sun_patch": {
+      "GPUTime": {
+        "median": 4.7422,
+        "p95": 4.82,
+        "maximum": 5.0811
+      },
+      "FrameTime": {
+        "median": 4.9547,
+        "p95": 8.7202,
+        "maximum": 9.6284
+      }
+    },
+    "float_water": {
+      "GPUTime": {
+        "median": 9.722349999999999,
+        "p95": 9.8345,
+        "maximum": 11.1514
+      },
+      "FrameTime": {
+        "median": 9.737549999999999,
+        "p95": 10.1341,
+        "maximum": 11.3433
+      }
+    },
+    "arch_passage": {
+      "GPUTime": {
+        "median": 10.7244,
+        "p95": 10.8267,
+        "maximum": 11.1042
+      },
+      "FrameTime": {
+        "median": 10.72865,
+        "p95": 11.0435,
+        "maximum": 11.9341
+      }
+    },
+    "home_water": {
+      "GPUTime": {
+        "median": 12.5726,
+        "p95": 13.8045,
+        "maximum": 14.9842
+      },
+      "FrameTime": {
+        "median": 12.6098,
+        "p95": 13.8616,
+        "maximum": 14.8092
+      }
+    }
+  },
+  "scope": "All2400stationary rows retained and camera pose verified. MonoD3D11SM5; no paired performance improvement claim or VR90 pass. No concurrent GPU editor or profiling workload during capture.",
+  "whole_goal_accepted": false
+}

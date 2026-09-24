@@ -1,0 +1,41 @@
+{
+  "feature_id": "island_02",
+  "size": 1024,
+  "bounds_local_cm": [
+    [
+      -25000,
+      -8000
+    ],
+    [
+      25000,
+      42000
+    ]
+  ],
+  "maximum_depth_cm": 5000,
+  "uncovered_depth_cm": 4500,
+  "filter_sigma_pixels": 0.75,
+  "border_blend_uv": 0.02,
+  "minimum_ray_cosine": 0.12,
+  "stage": "READ_ONLY_DEPTH_EQUIVALENCE_DIAGNOSTIC",
+  "terrain_config": "artifacts/islands/island_02/massing-v028/runtime-config.json",
+  "source_directory": "artifacts/islands/island_02/massing-v028/bathymetry-equivalence",
+  "native_expectations_sha256": "8e1e96aac0d6a4bd97b758ddbb808781b54dcfe2cedeeea6aab334288783059a",
+  "input_parent": "/Game/SeaplaneVR/Islands/Island02/Water_V4/M_Island02_Water.M_Island02_Water",
+  "input_material": "/Game/SeaplaneVR/Islands/Island02/Water_V4/MI_Island02_Water.MI_Island02_Water",
+  "destination": "/Game/SeaplaneVR/Islands/Island02/Water_V5",
+  "candidate_parent": "/Game/SeaplaneVR/Islands/Island02/Water_V5/M_Island02_Water.M_Island02_Water",
+  "candidate_material": "/Game/SeaplaneVR/Islands/Island02/Water_V5/MI_Island02_Water.MI_Island02_Water",
+  "old_texture": "/Game/SeaplaneVR/Islands/Island02/Water_V2/T_Island02_Bathymetry.T_Island02_Bathymetry",
+  "intent": "Only replace the optical atlas to match V25 deeper offshore bed. Preserve the exact WaterV4 graph and home branch, all waves, refraction, foam, colour, extinction, opacity and material settings.",
+  "texture": "/Game/SeaplaneVR/Islands/Island02/Water_V5/T_Island02_Bathymetry.T_Island02_Bathymetry",
+  "source_graph_signature": "4b5dad24fbb50e6dbcd0c881454364ab2fc13ce9c994dc8eafecf36de7089415",
+  "graph_signature": "03357dd0028b5abd3a899f0e15abfa0cb9f04c7470a9f3958d068f144e26915b",
+  "packages": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V5/M_Island02_Water.uasset": "25a4cbb5de151d72dfafeecbd5bc8353fb770aae11bd3f4df53875c383bbd370",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V5/MI_Island02_Water.uasset": "12824be21711e1bc1d43480c00653e99f408dcf1afc6b31b05cc0000d03cdc75",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V5/T_Island02_Bathymetry.uasset": "51da7bd8342112f40f96c668dbddbbbe21f073916aa5415b4798b310302d7044"
+  },
+  "rollback_water_config": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-water-coast-v5-preview-1\\water-v4-config.json",
+  "map_sha256": "06228492149f979a86462e02fd55dab974677d1a8be6a1b9c0aea9484193e886",
+  "fresh_audit_receipt": "D:/SeaplaneVR-Authoring/new-island/art-native/aaa04-coast-v25-fresh-audit-2/result.json"
+}

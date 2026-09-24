@@ -1,0 +1,23 @@
+{
+  "result": "MATCHED_RUNTIME_VIEWS_COMPARED",
+  "pairs": [
+    {
+      "view": "shrub_close",
+      "old_gpu_median_ms": 11.9972,
+      "new_gpu_median_ms": 12.0745,
+      "delta_ms": 0.07730000000000103,
+      "old_frame_max_ms": 41.7091,
+      "new_frame_max_ms": 16.5606
+    },
+    {
+      "view": "whole_island",
+      "old_gpu_median_ms": 11.2609,
+      "new_gpu_median_ms": 11.3142,
+      "delta_ms": 0.053300000000000125,
+      "old_frame_max_ms": 15.6419,
+      "new_frame_max_ms": 15.3629
+    }
+  ],
+  "scope": "Oldshrub-detail-4 and newcompact-shrubs-1, sameclose/wholeview ordering,600native-pose-verified frames/view,1600x900D3D11SM5mono. Smallcostdifferences not statistically significant or90Hz acceptance.",
+  "whole_goal_accepted": false
+}

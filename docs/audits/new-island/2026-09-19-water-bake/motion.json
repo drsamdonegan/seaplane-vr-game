@@ -1,0 +1,42 @@
+{
+  "result": "WATER_BAKE1_MOTION_EXPORT_VERIFIED",
+  "videos": [
+    {
+      "kind": "baseline",
+      "file": "water-baseline-motion.webp",
+      "sha256": "8811502527907af94dccd57adb684a0e89c4b6dd9b2a008bc25ff8edf37fbfed",
+      "frames": 45,
+      "size": [
+        2038,
+        788
+      ],
+      "duration_ms": 12931,
+      "native_pixels_and_durations_exact": true
+    },
+    {
+      "kind": "candidate",
+      "file": "water-candidate-motion.webp",
+      "sha256": "7a5946931863ebd802950d581fab0b23df87123f11e4c3b0bb24a249c4da3190",
+      "frames": 41,
+      "size": [
+        2038,
+        788
+      ],
+      "duration_ms": 12802,
+      "native_pixels_and_durations_exact": true
+    }
+  ],
+  "viewed_samples": {
+    "baseline": [
+      0,
+      20,
+      44
+    ],
+    "candidate": [
+      0,
+      20,
+      39
+    ]
+  },
+  "scope": "Native monoscopic editor camera frames, about 3fps at captured timing. Only named samples visually inspected. No obvious parallax discontinuity in those samples; not a full-rate motion/flicker, gameplay or VR pass."
+}

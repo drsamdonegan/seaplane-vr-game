@@ -1,0 +1,114 @@
+{
+  "feature_id": "island_02",
+  "stage": "AAA-05_BOUGH_FAMILY",
+  "source_blend": "artifacts/islands/island_02/bough-atlas-v003/DriftwoodCove_ColourMatchedBough.blend",
+  "source_sha256": "96452e02894aaf2fb5bc0b30f12a1c69df84f911c63d7e86fd7752f4c7f1315d",
+  "source_object": "SM_Island02_Crown_A01",
+  "source_directory": "artifacts/islands/island_02/bough-family-v001",
+  "blend_name": "DriftwoodCove_BoughFamily.blend",
+  "placement_recipe": "scripts/game/new_island_canopy_v14.json",
+  "provenance": "artifacts/environment/forest-source/island_tree_02/provenance.json",
+  "bounds_margin": 0.985,
+  "fit_yaw_step_deg": 5,
+  "variants": [
+    {
+      "name": "SM_Island02_Crown_A02",
+      "replaces": "SM_Veg_broadleaf_a_02",
+      "yaw_deg": 75
+    },
+    {
+      "name": "SM_Island02_Crown_A03",
+      "replaces": "SM_Veg_broadleaf_a_03",
+      "yaw_deg": 140
+    },
+    {
+      "name": "SM_Island02_Crown_A04",
+      "replaces": "SM_Veg_broadleaf_a_04",
+      "yaw_deg": 205
+    },
+    {
+      "name": "SM_Island02_Crown_A05",
+      "replaces": "SM_Veg_broadleaf_a_05",
+      "yaw_deg": 275
+    }
+  ],
+  "preview": {
+    "directory": "D:/SeaplaneVR-Authoring/new-island/aaa05-bough-family-source-1/renders",
+    "resolution": [
+      1536,
+      864
+    ],
+    "samples": 64,
+    "camera_direction": [
+      0,
+      -1,
+      0.18
+    ],
+    "world_colour": [
+      0.25,
+      0.32,
+      0.42,
+      1
+    ],
+    "world_strength": 0.7,
+    "sun_energy": 2.5,
+    "sun_rotation_deg": [
+      25,
+      -30,
+      -35
+    ],
+    "sun_angle_deg": 3,
+    "ground_colour": [
+      0.31,
+      0.29,
+      0.24,
+      1
+    ]
+  },
+  "runtime_rollout": false,
+  "notes": "Four root-preserving A02..A05 fits of the qualified A01 bough geometry, all 16 LODs preserve evaluated topology/UV/material roles. Uniform XY and separate above/below-root height fits inside original envelopes. Same corrected atlas and native palette. Candidate for50 coarse trees; retained29 natural crowns and all822poses preserved. No performance or final visual acceptance inferred.",
+  "leaf_tint": [
+    0.3,
+    0.34,
+    0.25,
+    1
+  ],
+  "branch_tint": [
+    0.48,
+    0.42,
+    0.32,
+    1
+  ],
+  "source_storage_directory": "D:/SeaplaneVR-SourceStorage/island_02/bough-family-v001",
+  "export_material_roles": [
+    "ClusterBark",
+    "IndividualLeaves",
+    "ClusterBranches",
+    "LeafClusters"
+  ],
+  "preview_material_tints": {
+    "1": [
+      0.3,
+      0.34,
+      0.25,
+      1
+    ],
+    "3": [
+      0.15,
+      0.1632,
+      0.1925,
+      1
+    ]
+  },
+  "cluster_tint": [
+    0.15,
+    0.1632,
+    0.1925,
+    1
+  ],
+  "repo_texture_roots": [
+    "artifacts/environment/forest-source/island_tree_02/textures",
+    "artifacts/islands/island_02/bough-atlas-v003",
+    "artifacts/islands/island_02/bough-crown-v001"
+  ]
+}

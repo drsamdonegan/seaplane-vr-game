@@ -1,0 +1,66 @@
+{
+  "result": "FIXED_VERTEX_TRIANGULATION_QUALITY_COMPARISON",
+  "before33": {
+    "core_triangles": 22700,
+    "normal_angle_from_continuous_field_degrees": {
+      "median": 0.81870041691699,
+      "p95": 20.94881968884778,
+      "maximum": 110.87417652286892
+    },
+    "projected_aspect": {
+      "median": 4.954300342934408,
+      "p95": 83.60844439800486,
+      "maximum": 24375.543808064835
+    },
+    "projected_longest_edge_m": {
+      "median": 0.07657179259466217,
+      "p95": 0.1990506299878824,
+      "maximum": 0.3965752746559041
+    },
+    "over30degree_triangles": 628,
+    "over30degree_area_fraction": 0.09035651603019176,
+    "active_centroid_interpolation_error_m": {
+      "median": 0.0002496889072887143,
+      "p95": 0.015256640744392026,
+      "maximum": 0.12372229784083544
+    },
+    "core_centroid_interpolation_error_m": {
+      "median": 0.0002980563749659382,
+      "p95": 0.020376692301793748,
+      "maximum": 0.12372229784083544
+    }
+  },
+  "proposed34": {
+    "core_triangles": 22642,
+    "normal_angle_from_continuous_field_degrees": {
+      "median": 0.7585441897763623,
+      "p95": 19.431164873512817,
+      "maximum": 95.77293791722923
+    },
+    "projected_aspect": {
+      "median": 3.7666702372147265,
+      "p95": 58.38727156548466,
+      "maximum": 9010.884369045778
+    },
+    "projected_longest_edge_m": {
+      "median": 0.0651107737747622,
+      "p95": 0.1794311335528899,
+      "maximum": 0.3965752746559041
+    },
+    "over30degree_triangles": 538,
+    "over30degree_area_fraction": 0.08386731134254839,
+    "active_centroid_interpolation_error_m": {
+      "median": 0.00021516174510338715,
+      "p95": 0.014806579664166005,
+      "maximum": 0.12372229784083544
+    },
+    "core_centroid_interpolation_error_m": {
+      "median": 0.00026128652134715935,
+      "p95": 0.019698718674155558,
+      "maximum": 0.12372229784083544
+    }
+  },
+  "positions_equal33": true,
+  "field_byte_identical33": true,
+  "changed_triangles": 20022
+}

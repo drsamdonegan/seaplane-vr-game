@@ -1,0 +1,42 @@
+{
+  "result": "LEAF_SHADE1_MOTION_EXPORT_VERIFIED",
+  "videos": [
+    {
+      "kind": "baseline",
+      "file": "leaf-baseline-motion.webp",
+      "sha256": "b532ae8c2b98043e64dda69a4fc831c328eba9e9eedb4e400fafceaeb1037481",
+      "frames": 40,
+      "size": [
+        2038,
+        788
+      ],
+      "duration_ms": 13160,
+      "native_pixels_and_durations_exact": true
+    },
+    {
+      "kind": "candidate",
+      "file": "leaf-candidate-motion.webp",
+      "sha256": "83a81556dd05112ec709fd2aa17eebe413cb846073a00d9d1dafd2aad66523d7",
+      "frames": 41,
+      "size": [
+        2038,
+        788
+      ],
+      "duration_ms": 13272,
+      "native_pixels_and_durations_exact": true
+    }
+  ],
+  "viewed_samples": {
+    "baseline": [
+      3,
+      24,
+      37
+    ],
+    "candidate": [
+      3,
+      24,
+      37
+    ]
+  },
+  "scope": "Native monoscopic editor camera frames, about 3fps at captured timing. Only named samples visually inspected. No obvious whole-tree disappearance in those samples; not a full-rate motion/flicker, gameplay or VR pass."
+}

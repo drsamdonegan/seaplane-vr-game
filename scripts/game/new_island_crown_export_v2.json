@@ -1,0 +1,72 @@
+{
+  "feature_id": "island_02",
+  "stage": "AAA-05_NATURAL_CROWN_DENSITY_STUDY",
+  "source_blend": "artifacts/islands/island_02/crown-prototype-v001/DriftwoodCove_DenseCrown.blend",
+  "source_sha256": "e6517abd2827001f391e41fb12fb9829815ecac345c36152036611962aa5c15b",
+  "source_object": "SM_CoastalCrown_02",
+  "source_directory": "artifacts/islands/island_02/crown-prototype-v002",
+  "blend_name": "DriftwoodCove_DenseCrown.blend",
+  "placement_recipe": "scripts/game/new_island_canopy_v6.json",
+  "provenance": "artifacts/environment/forest-source/island_tree_02/provenance.json",
+  "bounds_margin": 0.985,
+  "fit_yaw_step_deg": 5,
+  "variants": [
+    {
+      "name": "SM_Island02_Crown_A",
+      "replaces": "SM_Veg_broadleaf_a_00"
+    }
+  ],
+  "preview": {
+    "directory": "D:/SeaplaneVR-Authoring/new-island/aaa05-crown-source-v002/renders",
+    "resolution": [
+      1536,
+      864
+    ],
+    "samples": 64,
+    "camera_direction": [
+      0,
+      -1,
+      0.18
+    ],
+    "world_colour": [
+      0.25,
+      0.32,
+      0.42,
+      1
+    ],
+    "world_strength": 0.7,
+    "sun_energy": 2.5,
+    "sun_rotation_deg": [
+      25,
+      -30,
+      -35
+    ],
+    "sun_angle_deg": 3,
+    "ground_colour": [
+      0.31,
+      0.29,
+      0.24,
+      1
+    ]
+  },
+  "runtime_rollout": false,
+  "notes": "Return to natural branch distribution after rounded atlas lobes remain artificial in V7. Increase actual leaf outlines1.6x within original bounds, preserve wood/branches/normals/UVs, use verified V5 leaf and branch shading. Source-only until reviewed.",
+  "leaf_scale": 1.6,
+  "leaf_tint": [
+    0.5,
+    0.68,
+    0.38,
+    1
+  ],
+  "branch_tint": [
+    0.48,
+    0.42,
+    0.32,
+    1
+  ],
+  "export_material_roles": [
+    "ClusterBark",
+    "IndividualLeaves",
+    "ClusterBranches"
+  ]
+}
