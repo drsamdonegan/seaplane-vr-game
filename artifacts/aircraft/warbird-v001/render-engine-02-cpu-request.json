@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import bpy\nfrom warbird import author\nbpy.context.scene.cycles.device='CPU'\nresult=author.render('D:/SeaplaneVR-Assets/aircraft/warbird-v001/engine-review-02','engine_assembled')"
+  },
+  "tool": "execute_blender_code"
+}

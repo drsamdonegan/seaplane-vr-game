@@ -1,0 +1,178 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"state\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\accessory-review-01\\\\Warbird-accessory.blend\",\n      \"dirty\": false,\n      \"parts\": 111,\n      \"assemblies\": 2,\n      \"triangles_raw\": 90568,\n      \"names\": [\n        \"powerplant.accessory.cover\",\n        \"powerplant.accessory.cover_bolt.01\",\n        \"powerplant.accessory.cover_bolt.02\",\n        \"powerplant.accessory.cover_bolt.03\",\n        \"powerplant.accessory.cover_bolt.04\",\n        \"powerplant.accessory.cover_bolt.05\",\n        \"powerplant.accessory.cover_bolt.06\",\n        \"powerplant.accessory.cover_bolt.07\",\n        \"powerplant.accessory.cover_bolt.08\",\n        \"powerplant.accessory.cover_bolt.09\",\n        \"powerplant.accessory.cover_bolt.10\",\n        \"powerplant.accessory.cover_bolt.11\"\n      ]\n    },\n    \"layer_override\": \"None\",\n    \"materials\": [\n      {\n        \"name\": \"WB_black_enamel\",\n        \"nodes\": [\n          [\n            \"Principled BSDF\",\n            \"BSDF_PRINCIPLED\"\n          ],\n          [\n            \"Material Output\",\n            \"OUTPUT_MATERIAL\"\n          ],\n          [\n            \"Noise Texture\",\n            \"TEX_NOISE\"\n          ],\n          [\n            \"Texture Coordinate\",\n            \"TEX_COORD\"\n          ],\n          [\n            \"Bump\",\n            \"BUMP\"\n          ]\n        ],\n        \"links\": [\n          [\n            \"Principled BSDF\",\n            \"Material Output\"\n          ],\n          [\n            \"Texture Coordinate\",\n            \"Noise Texture\"\n          ],\n          [\n            \"Noise Texture\",\n            \"Bump\"\n          ],\n          [\n            \"Bump\",\n            \"Principled BSDF\"\n          ]\n        ],\n        \"base\": [\n          0.01600000075995922,\n          0.02199999988079071,\n          0.020999999716877937,\n          1.0\n        ]\n      },\n      {\n        \"name\": \"WB_cast_alloy\",\n        \"nodes\": [\n          [\n            \"Principled BSDF\",\n            \"BSDF_PRINCIPLED\"\n          ],\n          [\n            \"Material Output\",\n            \"OUTPUT_MATERIAL\"\n          ],\n          [\n            \"Noise Texture\",\n            \"TEX_NOISE\"\n          ],\n          [\n            \"Texture Coordinate\",\n            \"TEX_COORD\"\n          ],\n          [\n            \"Bump\",\n            \"BUMP\"\n          ]\n        ],\n        \"links\": [\n          [\n            \"Principled BSDF\",\n            \"Material Output\"\n          ],\n          [\n            \"Texture Coordinate\",\n            \"Noise Texture\"\n          ],\n          [\n            \"Noise Texture\",\n            \"Bump\"\n          ],\n          [\n            \"Bump\",\n            \"Principled BSDF\"\n          ]\n        ],\n        \"base\": [\n          0.30000001192092896,\n          0.3199999928474426,\n          0.30000001192092896,\n          1.0\n        ]\n      }\n    ],\n    \"covers\": [\n      {\n        \"name\": \"powerplant.accessory.generator.transit_cover\",\n        \"slots\": [\n          \"WB_black_enamel\",\n          null\n        ],\n        \"indices\": [\n          0\n        ]\n      },\n      {\n        \"name\": \"powerplant.accessory.magneto_left.transit_cover\",\n        \"slots\": [\n          \"WB_black_enamel\",\n          null\n        ],\n        \"indices\": [\n          0\n        ]\n      },\n      {\n        \"name\": \"powerplant.accessory.magneto_right.transit_cover\",\n        \"slots\": [\n          \"WB_black_enamel\",\n          null\n        ],\n        \"indices\": [\n          0\n        ]\n      },\n      {\n        \"name\": \"powerplant.accessory.oil_pump.transit_cover\",\n        \"slots\": [\n          \"WB_black_enamel\",\n          null\n        ],\n        \"indices\": [\n          0\n        ]\n      }\n    ]\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "state": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\accessory-review-01\\Warbird-accessory.blend",
+        "dirty": false,
+        "parts": 111,
+        "assemblies": 2,
+        "triangles_raw": 90568,
+        "names": [
+          "powerplant.accessory.cover",
+          "powerplant.accessory.cover_bolt.01",
+          "powerplant.accessory.cover_bolt.02",
+          "powerplant.accessory.cover_bolt.03",
+          "powerplant.accessory.cover_bolt.04",
+          "powerplant.accessory.cover_bolt.05",
+          "powerplant.accessory.cover_bolt.06",
+          "powerplant.accessory.cover_bolt.07",
+          "powerplant.accessory.cover_bolt.08",
+          "powerplant.accessory.cover_bolt.09",
+          "powerplant.accessory.cover_bolt.10",
+          "powerplant.accessory.cover_bolt.11"
+        ]
+      },
+      "layer_override": "None",
+      "materials": [
+        {
+          "name": "WB_black_enamel",
+          "nodes": [
+            [
+              "Principled BSDF",
+              "BSDF_PRINCIPLED"
+            ],
+            [
+              "Material Output",
+              "OUTPUT_MATERIAL"
+            ],
+            [
+              "Noise Texture",
+              "TEX_NOISE"
+            ],
+            [
+              "Texture Coordinate",
+              "TEX_COORD"
+            ],
+            [
+              "Bump",
+              "BUMP"
+            ]
+          ],
+          "links": [
+            [
+              "Principled BSDF",
+              "Material Output"
+            ],
+            [
+              "Texture Coordinate",
+              "Noise Texture"
+            ],
+            [
+              "Noise Texture",
+              "Bump"
+            ],
+            [
+              "Bump",
+              "Principled BSDF"
+            ]
+          ],
+          "base": [
+            0.01600000075995922,
+            0.02199999988079071,
+            0.020999999716877937,
+            1.0
+          ]
+        },
+        {
+          "name": "WB_cast_alloy",
+          "nodes": [
+            [
+              "Principled BSDF",
+              "BSDF_PRINCIPLED"
+            ],
+            [
+              "Material Output",
+              "OUTPUT_MATERIAL"
+            ],
+            [
+              "Noise Texture",
+              "TEX_NOISE"
+            ],
+            [
+              "Texture Coordinate",
+              "TEX_COORD"
+            ],
+            [
+              "Bump",
+              "BUMP"
+            ]
+          ],
+          "links": [
+            [
+              "Principled BSDF",
+              "Material Output"
+            ],
+            [
+              "Texture Coordinate",
+              "Noise Texture"
+            ],
+            [
+              "Noise Texture",
+              "Bump"
+            ],
+            [
+              "Bump",
+              "Principled BSDF"
+            ]
+          ],
+          "base": [
+            0.30000001192092896,
+            0.3199999928474426,
+            0.30000001192092896,
+            1.0
+          ]
+        }
+      ],
+      "covers": [
+        {
+          "name": "powerplant.accessory.generator.transit_cover",
+          "slots": [
+            "WB_black_enamel",
+            null
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "name": "powerplant.accessory.magneto_left.transit_cover",
+          "slots": [
+            "WB_black_enamel",
+            null
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "name": "powerplant.accessory.magneto_right.transit_cover",
+          "slots": [
+            "WB_black_enamel",
+            null
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "name": "powerplant.accessory.oil_pump.transit_cover",
+          "slots": [
+            "WB_black_enamel",
+            null
+          ],
+          "indices": [
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "isError": false
+}

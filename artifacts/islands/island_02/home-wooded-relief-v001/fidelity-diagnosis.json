@@ -1,0 +1,6 @@
+{
+  "result": "EXPECTATION_WINDING_CORRECTED",
+  "reason": "Unreal Interchange retains the FBX polygon corner order after Y reflection. Expectation parser incorrectly reversed corners a second time.",
+  "evidence": "Both material sections match every oriented triangle exactly when original FBX polygon order is retained. Every native vertex is also an exact float32 source vertex.",
+  "position_tolerance_relaxed": false
+}

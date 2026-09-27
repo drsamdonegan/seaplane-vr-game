@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import sys, importlib\nsys.path.insert(0, 'C:/Users/User/Desktop/seaplane-vr-game/scripts/aircraft')\nfrom warbird import geometry, timing, accessory_layout, accessory, author, review\nfor module in (geometry, timing, accessory_layout, accessory, author, review): importlib.reload(module)\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/accessory-review-01'\nresult={'build':author.build_accessory(out),'audit':review.audit(out+'/solid-audit.json'),'clearance':review.accessory_clearance(out+'/surface-clearance.json')}"
+  }
+}

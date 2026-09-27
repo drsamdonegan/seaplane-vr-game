@@ -1,0 +1,5 @@
+{
+  "mode": "IMPORT_SM_Island02_Crown_A01",
+  "pid": 17304,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\near-leaf-family-v001\\native-runtime.py\", line 49, in main\n    bounds=I.mesh_bounds(mesh);target=before['bounds'];p=N.xyz(mesh.get_editor_property('positive_bounds_extension'));n=N.xyz(mesh.get_editor_property('negative_bounds_extension'));pp=[p[i]+target['max_cm'][i]-bounds['max_cm'][i] for i in range(3)];nn=[n[i]+bounds['min_cm'][i]-target['min_cm'][i] for i in range(3)];assert min(pp+nn)>=-.001 and max(abs(a-b) for a,b in zip(pp+nn,p+n))<.01\n                                                                                                                                                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

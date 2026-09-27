@@ -1,0 +1,13 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"error\",\n  \"message\": \"Traceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\.runtime_logs\\\\blender-mcp-user\\\\extensions\\\\user_default\\\\mcp\\\\mcp_to_blender_server.py\\\", line 230, in _execute_code\\n    exec(code, namespace)\\n    ~~~~^^^^^^^^^^^^^^^^^\\n  File \\\"<string>\\\", line 2, in <module>\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\artifacts\\\\islands\\\\island_02\\\\home-seabed-v001\\\\close-blender.py\\\", line 8, in main\\n    result=dict(result='SOURCE_SAVED_AND_BLENDER_QUIT_REQUESTED',pid=os.getpid());(H/'blender-closed.json').write_text(json.dumps(result));bpy.app.quit();return result\\n                                                                                                                                           ^^^^^^^^^^^^\\nAttributeError: 'bpy.app' object has no attribute 'quit'\\n\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "error",
+    "message": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\.runtime_logs\\blender-mcp-user\\extensions\\user_default\\mcp\\mcp_to_blender_server.py\", line 230, in _execute_code\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 2, in <module>\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\home-seabed-v001\\close-blender.py\", line 8, in main\n    result=dict(result='SOURCE_SAVED_AND_BLENDER_QUIT_REQUESTED',pid=os.getpid());(H/'blender-closed.json').write_text(json.dumps(result));bpy.app.quit();return result\n                                                                                                                                           ^^^^^^^^^^^^\nAttributeError: 'bpy.app' object has no attribute 'quit'\n"
+  },
+  "isError": false
+}

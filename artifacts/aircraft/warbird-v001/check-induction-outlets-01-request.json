@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "from warbird import induction_review\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/induction-outlets-01'\nresult={'static':induction_review.static(out+'/surface-clearance.json'),'service':induction_review.service(out+'/service-samples.json')}"
+  }
+}

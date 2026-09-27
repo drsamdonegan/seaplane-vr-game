@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy,bmesh\nresult={}\nfor suffix in ('coil.core','impulse.flyweight.1','impulse.flyweight.2','rotor'):\n    obj=bpy.data.objects['powerplant.ignition.magneto.left.'+suffix]\n    bm=bmesh.new();bm.from_mesh(obj.data)\n    result[suffix]={'volume':bm.calc_volume(signed=True),'edges':[{'faces':len(e.link_faces),'wire':e.is_wire,'length':e.calc_length(),'vertices':[list(v.co) for v in e.verts]} for e in bm.edges if not e.is_manifold]}\n    bm.free()"
+  }
+}

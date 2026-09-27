@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import bpy,json\nfrom warbird import author,review\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/magneto-review-02'\nbpy.ops.wm.open_mainfile(filepath=out+'/Warbird-magneto.blend')\nresult={'inspection':author.inspect(),'audit':review.audit(out+'/reopen-audit.json'),'clearance':review.magneto_clearance(out+'/reopen-clearance.json')}"
+  },
+  "tool": "execute_blender_code"
+}

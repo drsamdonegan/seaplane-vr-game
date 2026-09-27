@@ -1,0 +1,8 @@
+from pathlib import Path
+import bpy,os,json,hashlib
+H=Path(__file__).parent
+def main():
+ assert os.getpid()==25844 and not bpy.data.is_dirty
+ assert Path(bpy.data.filepath).resolve()==(H/'HomeEntranceSeabed.blend').resolve()
+ assert hashlib.sha256((H/'HomeEntranceSeabed.blend').read_bytes()).hexdigest()==json.loads((H/'author.json').read_text())['source_sha256']
+ result=dict(result='SOURCE_SAVED_READY_FOR_OWNED_PROCESS_CLOSE',pid=os.getpid());(H/'blender-ready-to-close.json').write_text(json.dumps(result));return result

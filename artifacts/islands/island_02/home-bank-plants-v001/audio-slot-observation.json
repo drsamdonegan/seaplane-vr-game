@@ -1,0 +1,24 @@
+{
+  "processes": [
+    {
+      "ProcessId": 740,
+      "ParentProcessId": 15632,
+      "Name": "pwsh.exe",
+      "CommandLine": "\"C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe\" -NoProfile -File scripts/game/build_journey_package.ps1 -RunId engine-audio-worn-1 -EngineRoot \"C:/Program Files/Epic Games/UE_5.8\" -ArchiveDirectory D:/SeaplaneVR-Builds/engine-audio-worn-1/archive -NoUba"
+    },
+    {
+      "ProcessId": 23440,
+      "ParentProcessId": 12368,
+      "Name": "dotnet.exe",
+      "CommandLine": "dotnet  AutomationTool.dll BuildCookRun -project=C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject -platform=Win64 -clientarchitecture=x64 -clientconfig=Development -build -cook -stage -pak -iostore -prereqs -archive -archivedirectory=D:\\SeaplaneVR-Builds\\engine-audio-worn-1\\archive -map=/Game/SeaplaneVR/Maps/L_Boot+/Game/SeaplaneVR/Maps/L_VRTemplateBaseline+/Game/SeaplaneVR/Maps/L_VRDiagnostics+/Game/SeaplaneVR/Maps/L_IslandTraversal+/Game/SeaplaneVR/Maps/L_FlightTest+/Game/SeaplaneVR/Maps/L_WaterTest+/Game/SeaplaneVR/Maps/L_IntegratedTest+/Game/SeaplaneVR/Maps/L_Island+/Game/SeaplaneVR/Maps/L_IslandJourney_V1 -unattended -utf8output -nop4 -AdditionalCookerOptions=-SkipZenStore -ubtargs=-NoUBA"
+    }
+  ],
+  "log_tail": [
+    "LogPakFile: Display:",
+    "LogPakFile: Display: Writer and Compression Threads exited.",
+    "LogPakFile: Display: UnrealPak executed in 0.618046 seconds",
+    "Took 1.78s to run UnrealPak.exe, ExitCode=0",
+    "Running UnrealPak with arguments: \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject\" C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject -CreateGlobalContainer=\"C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\StagedBuilds\\Windows\\SeaplaneVR\\Content\\Paks\\global.utoc\" -PackageStoreManifest=\"C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Cooked\\Windows\\SeaplaneVR\\Metadata\\packagestore.manifest\" -CookedDirectory=\"C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Cooked\\Windows\" -Commands=\"C:\\Users\\User\\AppData\\Roaming\\Unreal Engine\\AutomationTool\\Logs\\C+Program+Files+Epic+Games+UE_5.8\\IoStoreCommands.txt\" -ScriptObjects=\"C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Cooked\\Windows\\SeaplaneVR\\Metadata\\scriptobjects.bin\" -patchpaddingalign=2048 -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken   -cryptokeys=\"C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Cooked\\Windows\\SeaplaneVR\\Metadata\\Crypto.json\" -compressionMinBytesSaved=1024 -compressionMinPercentSaved=5 -WriteBackMetadataToAssetRegistry=Disabled -platform=Windows  -unattended",
+    "Running: C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealPak.exe \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject\" C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject -CreateGlobalContainer=\"C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\StagedBuilds\\Windows\\SeaplaneVR\\Content\\Paks\\global.utoc\" -PackageStoreManifest=\"C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Cooked\\Windows\\SeaplaneVR\\Metadata\\packagestore.manifest\" -CookedDirectory=\"C:"
+  ]
+}

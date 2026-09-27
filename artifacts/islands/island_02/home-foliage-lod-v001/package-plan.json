@@ -1,0 +1,56 @@
+{
+  "result": "PACKAGED_DIAGNOSTIC_PREPARED",
+  "run": "runtime-aaa189-foliage-profile-1",
+  "views": [
+    {
+      "name": "approach_719",
+      "pose": {
+        "index": 719,
+        "segment": 2,
+        "position_cm": [
+          0.0,
+          -12000.0,
+          240.0
+        ],
+        "rotation_deg": [
+          9.833563964207116,
+          -36.86989764584402,
+          0
+        ],
+        "camera_command": "ke DebugCameraController SetInitialLocationAndRotation (X=0.000000,Y=-12000.000000,Z=240.000000) (Pitch=9.833564,Yaw=-36.869898,Roll=0)"
+      },
+      "csv": "aaa189-package-approach_719.csv",
+      "csv_frames": 300,
+      "profile_frame": 320,
+      "foliage_frame": 380,
+      "shot_frame": 440
+    },
+    {
+      "name": "approach_360",
+      "pose": {
+        "index": 360,
+        "segment": 1,
+        "position_cm": [
+          -2000.0,
+          7958.275382475658,
+          2791.6550764951317
+        ],
+        "rotation_deg": [
+          -2.1053140949935503,
+          -70.05919311672643,
+          0
+        ],
+        "camera_command": "ke DebugCameraController SetInitialLocationAndRotation (X=-2000.000000,Y=7958.275382,Z=2791.655076) (Pitch=-2.105314,Yaw=-70.059193,Roll=0)"
+      },
+      "csv": "aaa189-package-approach_360.csv",
+      "csv_frames": 300,
+      "profile_frame": 920,
+      "foliage_frame": 980,
+      "shot_frame": 1040
+    }
+  ],
+  "commands_sha256": "8dba2ba44610976879e000f4294a45d9d78698ad5562abcda040f366e15927d4",
+  "package_receipt": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\build-new-island-sky-seam-1\\package.json",
+  "package_sha256": "bddfd5b2f814804f6e245667a03e4ff6952bd5079eb72ce47db074889b8e02b0",
+  "scope": "Current H182 package, mono offscreen1600x900, fixed1/30s simulation; native GPU material-event snapshots with diagnostic overhead. CSV verifies actual camera; no performance-gain, flight-input, headset or full-AAA acceptance."
+}

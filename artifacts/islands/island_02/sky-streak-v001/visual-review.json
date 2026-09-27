@@ -1,0 +1,17 @@
+{
+  "decision": "retain_seam_fix",
+  "reviewed_native_frames": [
+    "baseline-sky-2.png",
+    "no-sky-sky-2.png",
+    "candidate-sky-2.png",
+    "candidate-sky_left-2.png",
+    "candidate-sky_right-2.png",
+    "control-sky_right-2.png",
+    "candidate-home_sky-2.png"
+  ],
+  "finding": "White dashed sky line disappears with sky hidden and with wrapped longitude derivatives. Original material restores it. Fixed sky remains visually continuous across three elevated arch angles; home sky and lighting retain their existing appearance.",
+  "pixel_evidence": "seam-pixel-proof.json",
+  "user_approval": false,
+  "packaged_verification_pending": false,
+  "packaged_verification": "packaged-seam-proof.json; packaged-motion-verified.json"
+}

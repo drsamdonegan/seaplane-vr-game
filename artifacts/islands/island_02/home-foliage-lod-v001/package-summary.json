@@ -1,0 +1,548 @@
+{
+  "result": "PACKAGED_CAMERA_AND_SCENE_PROFILE_EVIDENCE_VERIFIED",
+  "shutdown": {
+    "logged_requested_exit_status": 0,
+    "result": "PACKAGED_DIAGNOSTIC_LOGGED_SHUTDOWN_PROCESS_ABSENT",
+    "initial_watchdog_expired": true,
+    "scope": "Current H182 package, mono offscreen1600x900, fixed1/30s simulation; native GPU material-event snapshots with diagnostic overhead. CSV verifies actual camera; no performance-gain, flight-input, headset or full-AAA acceptance.",
+    "pid": 22324,
+    "recovery": "Runtime was still logging after launcher180second watchdog, then completed before a replacement process handle could be acquired. Normal engine shutdown and requested status0 are recorded, but native OS exit code is unavailable. No restart.",
+    "exit_code": null
+  },
+  "cameras": [
+    {
+      "view": "approach_719",
+      "samples": 300,
+      "maximum_position_error_cm": 0.0,
+      "maximum_forward_error": 4.6416319712805354e-05,
+      "csv": "aaa189-package-approach_719.csv",
+      "csv_sha256": "391ee8ee4f1bb6fcbb5d8d11a42f2d7ebc560f5c99c9d6619884911e51a2fc71",
+      "image": "approach_719.png",
+      "image_sha256": "d789b7ede5d6cfc6d9f6849094c452c6e1d4557226624cf9c9b4b942ba6c3b3f",
+      "viewed": true
+    },
+    {
+      "view": "approach_360",
+      "samples": 300,
+      "maximum_position_error_cm": 7.649513145224773e-05,
+      "maximum_forward_error": 1.8939335302226024e-05,
+      "csv": "aaa189-package-approach_360.csv",
+      "csv_sha256": "728855c8d45d927dd5198d73e55aeff933cbd12d6b37e2086d7755c07156e0a2",
+      "image": "approach_360.png",
+      "image_sha256": "7ff397b2e6fb82648ed5b8737f6edf6b3d092dca574f7c055b19eeb0c1c0be51",
+      "viewed": true
+    }
+  ],
+  "profiles": [
+    {
+      "frame": 321,
+      "frame_ms": 26.66,
+      "view": "approach_719",
+      "passes": [
+        {
+          "name": "PrePass DDM_AllOpaque (Forced by ForwardShading)",
+          "inclusive_ms": 3.43
+        },
+        {
+          "name": "ShadowDepths",
+          "inclusive_ms": 8.29
+        },
+        {
+          "name": "BasePass",
+          "inclusive_ms": 10.04
+        },
+        {
+          "name": "RenderVelocities(Opaque)",
+          "inclusive_ms": 3.27
+        }
+      ],
+      "material_group_ms": [
+        {
+          "pass_name": "BasePass",
+          "role": "home_terrain_water",
+          "summed_rounded_inclusive_ms": 3.77
+        },
+        {
+          "pass_name": "BasePass",
+          "role": "mature_distant_leaves",
+          "summed_rounded_inclusive_ms": 2.29
+        },
+        {
+          "pass_name": "BasePass",
+          "role": "other_leaf_material",
+          "summed_rounded_inclusive_ms": 0.02
+        },
+        {
+          "pass_name": "BasePass",
+          "role": "other_material",
+          "summed_rounded_inclusive_ms": 1.18
+        },
+        {
+          "pass_name": "BasePass",
+          "role": "wood_and_roots",
+          "summed_rounded_inclusive_ms": 2.47
+        },
+        {
+          "pass_name": "PrePass DDM_AllOpaque (Forced by ForwardShading)",
+          "role": "mature_distant_leaves",
+          "summed_rounded_inclusive_ms": 0.96
+        },
+        {
+          "pass_name": "PrePass DDM_AllOpaque (Forced by ForwardShading)",
+          "role": "other_leaf_material",
+          "summed_rounded_inclusive_ms": 0.0
+        },
+        {
+          "pass_name": "PrePass DDM_AllOpaque (Forced by ForwardShading)",
+          "role": "other_material",
+          "summed_rounded_inclusive_ms": 0.94
+        },
+        {
+          "pass_name": "PrePass DDM_AllOpaque (Forced by ForwardShading)",
+          "role": "wood_and_roots",
+          "summed_rounded_inclusive_ms": 1.23
+        },
+        {
+          "pass_name": "RenderVelocities(Opaque)",
+          "role": "mature_distant_leaves",
+          "summed_rounded_inclusive_ms": 1.48
+        },
+        {
+          "pass_name": "RenderVelocities(Opaque)",
+          "role": "other_leaf_material",
+          "summed_rounded_inclusive_ms": 0.01
+        },
+        {
+          "pass_name": "RenderVelocities(Opaque)",
+          "role": "other_material",
+          "summed_rounded_inclusive_ms": 0.09
+        },
+        {
+          "pass_name": "RenderVelocities(Opaque)",
+          "role": "wood_and_roots",
+          "summed_rounded_inclusive_ms": 1.66
+        },
+        {
+          "pass_name": "ShadowDepths",
+          "role": "mature_distant_leaves",
+          "summed_rounded_inclusive_ms": 2.14
+        },
+        {
+          "pass_name": "ShadowDepths",
+          "role": "other_leaf_material",
+          "summed_rounded_inclusive_ms": 0.03
+        },
+        {
+          "pass_name": "ShadowDepths",
+          "role": "other_material",
+          "summed_rounded_inclusive_ms": 2.58
+        },
+        {
+          "pass_name": "ShadowDepths",
+          "role": "wood_and_roots",
+          "summed_rounded_inclusive_ms": 2.59
+        },
+        {
+          "pass_name": "other",
+          "role": "home_terrain_water",
+          "summed_rounded_inclusive_ms": 0.38
+        },
+        {
+          "pass_name": "other",
+          "role": "other_material",
+          "summed_rounded_inclusive_ms": 0.0
+        }
+      ],
+      "largest_material_events": [
+        {
+          "name": "MI_HomeRockLight01 SM_CliffMass_Beach02A (1 instances)",
+          "pass_name": "BasePass",
+          "role": "home_terrain_water",
+          "inclusive_ms": 1.28
+        },
+        {
+          "name": "MI_HomeRockLight01 SM_EasternLimestone_72 (1 instances)",
+          "pass_name": "BasePass",
+          "role": "home_terrain_water",
+          "inclusive_ms": 0.92
+        },
+        {
+          "name": "MI_HomeRockLight01 SM_FullPierLimestone_70 (1 instances)",
+          "pass_name": "BasePass",
+          "role": "home_terrain_water",
+          "inclusive_ms": 0.91
+        },
+        {
+          "name": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves05_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage0",
+          "pass_name": "BasePass",
+          "role": "mature_distant_leaves",
+          "inclusive_ms": 0.72
+        },
+        {
+          "name": "/Game/SeaplaneVR/Environment/CoastalCrown_V1/M_Crown_Leaves.M_Crown_Leaves SM_CoastalCrown_02 (1 instances)",
+          "pass_name": "BasePass",
+          "role": "other_material",
+          "inclusive_ms": 0.42
+        },
+        {
+          "name": "/Game/SeaplaneVR/Environment/CoastalCrown_V1/M_Crown_Leaves.M_Crown_Leaves SM_CoastalCrown_02 (1 instances)",
+          "pass_name": "ShadowDepths",
+          "role": "other_material",
+          "inclusive_ms": 0.28
+        },
+        {
+          "name": "/Game/SeaplaneVR/Environment/CoastalCrown_V1/M_Crown_Leaves.M_Crown_Leaves SM_CoastalCrown_02 (1 instances)",
+          "pass_name": "ShadowDepths",
+          "role": "other_material",
+          "inclusive_ms": 0.27
+        },
+        {
+          "name": "MI_HomeWater01 Plane (1 instances)",
+          "pass_name": "other",
+          "role": "home_terrain_water",
+          "inclusive_ms": 0.26
+        },
+        {
+          "name": "MI_HomeBeach01 SM_LM_Flat_LagoonFloor (1 instances)",
+          "pass_name": "BasePass",
+          "role": "home_terrain_water",
+          "inclusive_ms": 0.25
+        },
+        {
+          "name": "/Game/SeaplaneVR/Environment/CoastalCrown_V1/M_Crown_Leaves.M_Crown_Leaves SM_CoastalCrown_02 (1 instances)",
+          "pass_name": "PrePass DDM_AllOpaque (Forced by ForwardShading)",
+          "role": "other_material",
+          "inclusive_ms": 0.23
+        },
+        {
+          "name": "/Game/SeaplaneVR/Environment/PineForestTrial_V1/M_PineForest_Leaves.M_PineForest_Leaves SM_PineMaterial_B (1 instances)",
+          "pass_name": "BasePass",
+          "role": "other_material",
+          "inclusive_ms": 0.21
+        },
+        {
+          "name": "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial SM_CliffMass_OuterFront_R_Support (1 instances)",
+          "pass_name": "ShadowDepths",
+          "role": "other_material",
+          "inclusive_ms": 0.17
+        },
+        {
+          "name": "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial SM_CliffMass_OuterFront_R_Support (1 instances)",
+          "pass_name": "ShadowDepths",
+          "role": "other_material",
+          "inclusive_ms": 0.17
+        },
+        {
+          "name": "/Game/SeaplaneVR/Environment/PineMaterialParity_V1/M_PineParity_Bark.M_PineParity_Bark SM_PineMaterial_B (1 instances)",
+          "pass_name": "BasePass",
+          "role": "other_material",
+          "inclusive_ms": 0.15
+        },
+        {
+          "name": "MI_HomeRockLight01 SM_CliffMass_Rear03 (1 instances)",
+          "pass_name": "BasePass",
+          "role": "home_terrain_water",
+          "inclusive_ms": 0.15
+        },
+        {
+          "name": "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial SM_CliffMass_Cave_R_Support (1 instances)",
+          "pass_name": "ShadowDepths",
+          "role": "other_material",
+          "inclusive_ms": 0.14
+        },
+        {
+          "name": "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial SM_CliffMass_Cave_R_Support (1 instances)",
+          "pass_name": "ShadowDepths",
+          "role": "other_material",
+          "inclusive_ms": 0.14
+        },
+        {
+          "name": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves05_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage0",
+          "pass_name": "BasePass",
+          "role": "mature_distant_leaves",
+          "inclusive_ms": 0.14
+        },
+        {
+          "name": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage0",
+          "pass_name": "BasePass",
+          "role": "mature_distant_leaves",
+          "inclusive_ms": 0.14
+        },
+        {
+          "name": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Island02_ClusterBranches_BoughFamily_V1_Breeze02.M_Island02_ClusterBranc",
+          "pass_name": "BasePass",
+          "role": "wood_and_roots",
+          "inclusive_ms": 0.14
+        }
+      ],
+      "scope": "One GPU material-event snapshot, with diagnostic instrumentation. Values rounded to0.01ms; terminal event sums are approximate and exclude parent overhead. Names can be truncated. This is not a measured optimization or headset frame budget."
+    },
+    {
+      "frame": 921,
+      "frame_ms": 35.33,
+      "view": "approach_360",
+      "passes": [
+        {
+          "name": "PrePass DDM_AllOpaque (Forced by ForwardShading)",
+          "inclusive_ms": 5.55
+        },
+        {
+          "name": "ShadowDepths",
+          "inclusive_ms": 11.62
+        },
+        {
+          "name": "BasePass",
+          "inclusive_ms": 11.63
+        },
+        {
+          "name": "RenderVelocities(Opaque)",
+          "inclusive_ms": 5.16
+        }
+      ],
+      "material_group_ms": [
+        {
+          "pass_name": "BasePass",
+          "role": "home_terrain_water",
+          "summed_rounded_inclusive_ms": 3.53
+        },
+        {
+          "pass_name": "BasePass",
+          "role": "mature_distant_leaves",
+          "summed_rounded_inclusive_ms": 2.9
+        },
+        {
+          "pass_name": "BasePass",
+          "role": "mature_near_leaves",
+          "summed_rounded_inclusive_ms": 0.31
+        },
+        {
+          "pass_name": "BasePass",
+          "role": "other_leaf_material",
+          "summed_rounded_inclusive_ms": 0.03
+        },
+        {
+          "pass_name": "BasePass",
+          "role": "other_material",
+          "summed_rounded_inclusive_ms": 0.64
+        },
+        {
+          "pass_name": "BasePass",
+          "role": "wood_and_roots",
+          "summed_rounded_inclusive_ms": 3.83
+        },
+        {
+          "pass_name": "PrePass DDM_AllOpaque (Forced by ForwardShading)",
+          "role": "mature_distant_leaves",
+          "summed_rounded_inclusive_ms": 1.7
+        },
+        {
+          "pass_name": "PrePass DDM_AllOpaque (Forced by ForwardShading)",
+          "role": "mature_near_leaves",
+          "summed_rounded_inclusive_ms": 0.15
+        },
+        {
+          "pass_name": "PrePass DDM_AllOpaque (Forced by ForwardShading)",
+          "role": "other_leaf_material",
+          "summed_rounded_inclusive_ms": 0.0
+        },
+        {
+          "pass_name": "PrePass DDM_AllOpaque (Forced by ForwardShading)",
+          "role": "other_material",
+          "summed_rounded_inclusive_ms": 1.35
+        },
+        {
+          "pass_name": "PrePass DDM_AllOpaque (Forced by ForwardShading)",
+          "role": "wood_and_roots",
+          "summed_rounded_inclusive_ms": 2.04
+        },
+        {
+          "pass_name": "RenderVelocities(Opaque)",
+          "role": "mature_distant_leaves",
+          "summed_rounded_inclusive_ms": 1.67
+        },
+        {
+          "pass_name": "RenderVelocities(Opaque)",
+          "role": "mature_near_leaves",
+          "summed_rounded_inclusive_ms": 0.14
+        },
+        {
+          "pass_name": "RenderVelocities(Opaque)",
+          "role": "other_leaf_material",
+          "summed_rounded_inclusive_ms": 0.0
+        },
+        {
+          "pass_name": "RenderVelocities(Opaque)",
+          "role": "other_material",
+          "summed_rounded_inclusive_ms": 0.0
+        },
+        {
+          "pass_name": "RenderVelocities(Opaque)",
+          "role": "wood_and_roots",
+          "summed_rounded_inclusive_ms": 2.5
+        },
+        {
+          "pass_name": "ShadowDepths",
+          "role": "mature_distant_leaves",
+          "summed_rounded_inclusive_ms": 2.94
+        },
+        {
+          "pass_name": "ShadowDepths",
+          "role": "mature_near_leaves",
+          "summed_rounded_inclusive_ms": 0.71
+        },
+        {
+          "pass_name": "ShadowDepths",
+          "role": "other_leaf_material",
+          "summed_rounded_inclusive_ms": 0.06
+        },
+        {
+          "pass_name": "ShadowDepths",
+          "role": "other_material",
+          "summed_rounded_inclusive_ms": 2.96
+        },
+        {
+          "pass_name": "ShadowDepths",
+          "role": "wood_and_roots",
+          "summed_rounded_inclusive_ms": 4.02
+        },
+        {
+          "pass_name": "other",
+          "role": "home_terrain_water",
+          "summed_rounded_inclusive_ms": 0.17
+        },
+        {
+          "pass_name": "other",
+          "role": "other_material",
+          "summed_rounded_inclusive_ms": 0.0
+        }
+      ],
+      "largest_material_events": [
+        {
+          "name": "MI_HomeRockLight01 SM_CliffMass_Cave_R_Support (1 instances)",
+          "pass_name": "BasePass",
+          "role": "home_terrain_water",
+          "inclusive_ms": 1.01
+        },
+        {
+          "name": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Island02_ClusterBranches_BoughRim_V1_Breeze02.M_Island02_ClusterBranches",
+          "pass_name": "ShadowDepths",
+          "role": "wood_and_roots",
+          "inclusive_ms": 0.63
+        },
+        {
+          "name": "MI_HomeRockLight01 SM_CliffMass_Cave_L_Left67 (1 instances)",
+          "pass_name": "BasePass",
+          "role": "home_terrain_water",
+          "inclusive_ms": 0.58
+        },
+        {
+          "name": "MI_HomeRockLight01 SM_CliffMass_EntranceUpper_Support_Left67 (1 instances)",
+          "pass_name": "BasePass",
+          "role": "home_terrain_water",
+          "inclusive_ms": 0.56
+        },
+        {
+          "name": "/Game/SeaplaneVR/Environment/CoastalCrown_V1/M_Crown_Leaves.M_Crown_Leaves SM_CoastalCrown_02 (1 instances)",
+          "pass_name": "BasePass",
+          "role": "other_material",
+          "inclusive_ms": 0.39
+        },
+        {
+          "name": "/Game/SeaplaneVR/Environment/CoastalCrown_V1/M_Crown_Leaves.M_Crown_Leaves SM_CoastalCrown_02 (1 instances)",
+          "pass_name": "PrePass DDM_AllOpaque (Forced by ForwardShading)",
+          "role": "other_material",
+          "inclusive_ms": 0.34
+        },
+        {
+          "name": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves02_Response01_Crown01_Normals01_Breeze02_Surface01_Coverage02.",
+          "pass_name": "ShadowDepths",
+          "role": "mature_near_leaves",
+          "inclusive_ms": 0.29
+        },
+        {
+          "name": "/Game/SeaplaneVR/Environment/CoastalCrown_V1/M_Crown_Leaves.M_Crown_Leaves SM_CoastalCrown_02 (1 instances)",
+          "pass_name": "ShadowDepths",
+          "role": "other_material",
+          "inclusive_ms": 0.28
+        },
+        {
+          "name": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage0",
+          "pass_name": "BasePass",
+          "role": "mature_distant_leaves",
+          "inclusive_ms": 0.26
+        },
+        {
+          "name": "MI_HomeRockLight01 SM_CliffMass_Beach02A (1 instances)",
+          "pass_name": "BasePass",
+          "role": "home_terrain_water",
+          "inclusive_ms": 0.25
+        },
+        {
+          "name": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves05_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage0",
+          "pass_name": "BasePass",
+          "role": "mature_distant_leaves",
+          "inclusive_ms": 0.23
+        },
+        {
+          "name": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves05_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage0",
+          "pass_name": "BasePass",
+          "role": "mature_distant_leaves",
+          "inclusive_ms": 0.23
+        },
+        {
+          "name": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves05_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage0",
+          "pass_name": "BasePass",
+          "role": "mature_distant_leaves",
+          "inclusive_ms": 0.22
+        },
+        {
+          "name": "MI_HomeRockLight01 SM_CliffMass_Rear03 (1 instances)",
+          "pass_name": "BasePass",
+          "role": "home_terrain_water",
+          "inclusive_ms": 0.22
+        },
+        {
+          "name": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage0",
+          "pass_name": "BasePass",
+          "role": "mature_distant_leaves",
+          "inclusive_ms": 0.21
+        },
+        {
+          "name": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Island02_ClusterBranches_Breeze02.M_Island02_ClusterBranches_Breeze02 SM",
+          "pass_name": "BasePass",
+          "role": "wood_and_roots",
+          "inclusive_ms": 0.21
+        },
+        {
+          "name": "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Island02_ClusterBranches_BoughFamily_V1_Breeze02.M_Island02_ClusterBranc",
+          "pass_name": "BasePass",
+          "role": "wood_and_roots",
+          "inclusive_ms": 0.21
+        },
+        {
+          "name": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves07_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage0",
+          "pass_name": "BasePass",
+          "role": "mature_distant_leaves",
+          "inclusive_ms": 0.2
+        },
+        {
+          "name": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves07_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage0",
+          "pass_name": "BasePass",
+          "role": "mature_distant_leaves",
+          "inclusive_ms": 0.2
+        },
+        {
+          "name": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves05_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage0",
+          "pass_name": "BasePass",
+          "role": "mature_distant_leaves",
+          "inclusive_ms": 0.19
+        }
+      ],
+      "scope": "One GPU material-event snapshot, with diagnostic instrumentation. Values rounded to0.01ms; terminal event sums are approximate and exclude parent overhead. Names can be truncated. This is not a measured optimization or headset frame budget."
+    }
+  ],
+  "package_sha256": "bddfd5b2f814804f6e245667a03e4ff6952bd5079eb72ce47db074889b8e02b0",
+  "scope": "Current H182 package, mono offscreen1600x900, fixed1/30s simulation; native GPU material-event snapshots with diagnostic overhead. CSV verifies actual camera; no performance-gain, flight-input, headset or full-AAA acceptance.",
+  "production_changed": false,
+  "whole_goal_accepted": false
+}

@@ -1,0 +1,55 @@
+{
+  "mode": "INSPECT_NORMAL",
+  "pid": 9240,
+  "result": "NORMAL_GRAPH_INSPECTED",
+  "nodes": [
+    {
+      "node": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/M_HomeFarCrown_00.M_HomeFarCrown_00:MaterialExpressionCustom_0",
+      "class": "MaterialExpressionCustom",
+      "properties": {
+        "description": "Custom",
+        "code": "float3 Q=(P-float3(122.47756123542786,-6.471371650695801,395.98050242757796))/float3(73204.80362135408,67731.34060451743,41904.4600813622); Q.z+=0.35; return normalize(mul(DFToFloat3x3(GetWorldToInstanceDF(Parameters)),normalize(Q)));"
+      },
+      "input_pin_names": [
+        "P"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/M_HomeFarCrown_00.M_HomeFarCrown_00:MaterialExpressionPreSkinnedPosition_0"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/M_HomeFarCrown_00.M_HomeFarCrown_00:MaterialExpressionPreSkinnedPosition_0",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/M_HomeFarCrown_00.M_HomeFarCrown_00:MaterialExpressionVertexInterpolator_0",
+      "class": "MaterialExpressionVertexInterpolator",
+      "properties": {},
+      "input_pin_names": [
+        "VS"
+      ],
+      "output_names": [
+        "PS"
+      ],
+      "input_nodes_in_native_order": [
+        null
+      ],
+      "input_source_outputs": [
+        {
+          "node": null,
+          "output": null,
+          "status": "UNCONNECTED"
+        }
+      ]
+    }
+  ],
+  "errors": [
+    "(Node PreSkinnedPosition) External code identifier 'PreSkinnedPosition' is not available in the EMaterialShaderFrequency::Pixel shader."
+  ]
+}

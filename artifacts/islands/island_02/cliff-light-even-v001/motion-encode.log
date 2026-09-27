@@ -1,0 +1,37 @@
+Input #0, image2, from 'C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\runtime-aaa181-even-motion-1\Frames\Frame%05d.png':
+  Duration: 00:00:06.00, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: png, rgba(pc, gbr/unknown/unknown), 1600x900, 30 fps, 30 tbr, 30 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+[libx264 @ 000002942760d640] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 000002942760d640] profile High, level 4.0, 4:2:0, 8-bit
+[libx264 @ 000002942760d640] 264 - core 164 r3192 c24e06c - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=24 lookahead_threads=4 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to 'C:\Users\User\Desktop\seaplane-vr-game\artifacts\islands\island_02\cliff-light-even-v001\softer-cliff-light.mp4':
+  Metadata:
+    encoder         : Lavf61.7.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, progressive), 1600x900, q=2-31, 30 fps, 15360 tbn
+      Metadata:
+        encoder         : Lavc61.19.100 libx264
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=    5 fps=0.0 q=24.0 size=     256KiB time=00:00:00.10 bitrate=20975.4kbits/s speed=0.194x    frame=   65 fps= 63 q=24.0 size=    2048KiB time=00:00:02.10 bitrate=7989.3kbits/s speed=2.03x    frame=  135 fps= 87 q=24.0 size=    5120KiB time=N/A bitrate=N/A speed=N/A    [mp4 @ 000002942760f680] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 0000029427604080] video:6856KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.043759%
+frame=  180 fps=100 q=-1.0 Lsize=    6859KiB time=00:00:05.93 bitrate=9469.7kbits/s speed= 3.3x    
+[libx264 @ 000002942760d640] frame I:1     Avg QP:16.98  size:198381
+[libx264 @ 000002942760d640] frame P:45    Avg QP:17.96  size: 85739
+[libx264 @ 000002942760d640] frame B:134   Avg QP:21.58  size: 22112
+[libx264 @ 000002942760d640] consecutive B-frames:  0.6%  0.0%  1.7% 97.8%
+[libx264 @ 000002942760d640] mb I  I16..4:  4.9% 62.6% 32.5%
+[libx264 @ 000002942760d640] mb P  I16..4:  0.4%  3.6%  1.7%  P16..4: 34.9% 30.4% 20.3%  0.0%  0.0%    skip: 8.7%
+[libx264 @ 000002942760d640] mb B  I16..4:  0.0%  0.1%  0.1%  B16..8: 48.9%  7.0%  1.9%  direct: 5.6%  skip:36.3%  L0:41.2% L1:44.6% BI:14.2%
+[libx264 @ 000002942760d640] 8x8 transform intra:61.8% inter:54.2%
+[libx264 @ 000002942760d640] coded y,uvDC,uvAC intra: 82.7% 81.6% 58.1% inter: 28.3% 13.9% 2.1%
+[libx264 @ 000002942760d640] i16 v,h,dc,p: 21% 32% 12% 35%
+[libx264 @ 000002942760d640] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  8% 27% 19%  4%  6%  3% 18%  3% 11%
+[libx264 @ 000002942760d640] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu:  8% 30% 11%  5%  8%  4% 20%  3% 11%
+[libx264 @ 000002942760d640] i8c dc,h,v,p: 48% 34% 10%  9%
+[libx264 @ 000002942760d640] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 000002942760d640] ref P L0: 64.9% 12.9% 14.9%  7.3%
+[libx264 @ 000002942760d640] ref B L0: 87.3%  9.8%  2.8%
+[libx264 @ 000002942760d640] ref B L1: 94.8%  5.2%
+[libx264 @ 000002942760d640] kb/s:9359.44

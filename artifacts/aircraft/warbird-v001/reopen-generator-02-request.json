@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy,importlib\nfrom warbird import generator,geometry,author,review\nimportlib.reload(generator)\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/generator-review-02'\nfor obj in bpy.data.objects:\n    if '.armature.coil.' in obj.get('part_id',''):obj['geometry_stage']='construction_review'\nc=generator.load_config()\nmanifest=geometry.export_manifest(out+'/generator-manifest.json',{'generator':{'assembly':'powerplant.electrical.generator','design':c['design'],'known_incomplete':c['known_incomplete'],'part_count':188}})\nbpy.ops.wm.save_as_mainfile(filepath=out+'/Warbird-generator.blend')\nbpy.ops.wm.open_mainfile(filepath=out+'/Warbird-generator.blend')\nresult={'state':author.inspect(),'audit':review.audit(out+'/reopen-solid-audit.json'),'clearance':review.generator_clearance(out+'/reopen-surface-clearance.json'),'manifest_parts':manifest['part_count'],'triangles':manifest['triangles']}"
+  }
+}

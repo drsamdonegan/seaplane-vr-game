@@ -1,0 +1,38 @@
+{
+  "result": "BLOCKED_PENDING_EXPLICIT_NATIVE_BUILD_HANDOFF",
+  "utc": "2026-09-25T07:31:57.009697+00:00",
+  "previous_goal_turn": "VERIFIED_WAIT: live dotnet20092 observed through wait handle; no new art progress",
+  "same_blocking_condition_goal_turns": 3,
+  "history": [
+    {
+      "turn": "H224 preparation",
+      "evidence": "offline-checkpoint.json",
+      "work": "Useful offline survey/proposal completed; aircraft native owner withheld release"
+    },
+    {
+      "turn": "first H224 resume",
+      "evidence": "resume-wait-01.json",
+      "work": "Verified workshop runtimes and editor build; authoring unavailable"
+    },
+    {
+      "turn": "second H224 resume",
+      "evidence": "Fresh process survey plus explicit aircraft owner response",
+      "work": "Source-only window requested; owner requires offline-only until final checks/package"
+    }
+  ],
+  "owner_thread": "01a0d68e-5c16-7840-b3b3-9a4a9859ffe1",
+  "owner_response": "Please retain offline-only work for now. Final UI/evidence fix build, focused tests, brief Unreal map save, finite separate package and repair check precede explicit native/build release.",
+  "processes": [
+    {
+      "Name": "dotnet.exe",
+      "ProcessId": 20092,
+      "CreationDate": "/Date(1790321234525)/",
+      "CommandLine": "dotnet  \"..\\..\\Engine\\Binaries\\DotNET\\UnrealBuildTool\\UnrealBuildTool.dll\" SeaplaneVREditor Win64 Development C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject -WaitMutex -NoHotReloadFromIDE -NoUBA"
+    }
+  ],
+  "map_sha256": "ef0b3dd952579566bd59efd38532f7b1238fc22dbedf2783c87b14290ee0fd1c",
+  "source_authored": false,
+  "native_applied": false,
+  "reason": "Independent preparation is complete. Native appearance/ground inspection and source authoring require the occupied native/build slot. Further unexecuted plans would not advance the art.",
+  "resume": "After explicit owner release, fresh processes and current map/world checks, follow H224 NEXT.md. Never interrupt/restart owner processes or load a stale rollback."
+}

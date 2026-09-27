@@ -1,0 +1,39 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/26/26 00:34:44] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"file\": \"\",\n    \"dirty\": false,\n    \"objects\": [\n      {\n        \"name\": \"Camera\",\n        \"type\": \"CAMERA\"\n      },\n      {\n        \"name\": \"Cube\",\n        \"type\": \"MESH\"\n      },\n      {\n        \"name\": \"Light\",\n        \"type\": \"LIGHT\"\n      }\n    ],\n    \"selected\": [\n      \"Cube\"\n    ]\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "file": "",
+      "dirty": false,
+      "objects": [
+        {
+          "name": "Camera",
+          "type": "CAMERA"
+        },
+        {
+          "name": "Cube",
+          "type": "MESH"
+        },
+        {
+          "name": "Light",
+          "type": "LIGHT"
+        }
+      ],
+      "selected": [
+        "Cube"
+      ]
+    }
+  },
+  "isError": false
+}

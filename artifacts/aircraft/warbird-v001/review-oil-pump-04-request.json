@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import importlib,bpy\nfrom warbird import oil_pump_layout,oil_pump,author,review\nfor m in (oil_pump_layout,oil_pump,author,review):importlib.reload(m)\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/oil-pump-review-04'\nbuild=author.build_oil_pump(out)\nbpy.context.scene.cycles.device='CPU'\nviews=[author.render(out,v) for v in ('oil_pump_assembled','oil_pump_internals','oil_pump_exploded','oil_pump_relief_exploded')]\nbpy.ops.wm.save_as_mainfile(filepath=out+'/Warbird-oil-pump.blend')\nbpy.ops.wm.open_mainfile(filepath=out+'/Warbird-oil-pump.blend')\nresult={'parts':build['part_count'],'triangles':build['triangles'],'views':views,'state':author.inspect(),'audit':review.audit(out+'/reopen-solid-audit.json'),'clearance':review.oil_pump_clearance(out+'/reopen-surface-clearance.json')}"
+  },
+  "tool": "execute_blender_code"
+}

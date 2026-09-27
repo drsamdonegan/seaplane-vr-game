@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import sys,bpy\nsys.path.insert(0,'C:/Users/User/Desktop/seaplane-vr-game/scripts/aircraft')\nfrom warbird import author\nbpy.ops.wm.open_mainfile(filepath='D:/SeaplaneVR-Assets/aircraft/warbird-v001/magneto-installation-03/Warbird-engine-magnetos.blend')\nresult={'state':author.inspect(),'heads':[{'id':o['part_id'],'mesh':o.data.name,'users':o.data.users,'matrix':[list(r) for r in o.matrix_world]} for o in bpy.data.objects if o.get('part_id','').startswith('powerplant.cylinder.') and o.get('part_id','').endswith('.head')]}"
+  },
+  "tool": "execute_blender_code"
+}

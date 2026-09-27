@@ -1,0 +1,48 @@
+**AAA203 DELIVERED — finer home beach-side limestone.**
+Previous turn PROGRESS:a0ea90b9f. H203=artifacts/islands/island_02/home-lagoon-geology-v003,
+D-backed. Beach02A now has the compact island's finer limestone relief, original
+perimeter and crest above38m preserved. Source313674triangles, 1914boundary edges exact.
+Shared backing retains343471original faces, replaces368537front faces, adds250152exact
+above-water render faces. 17908source rays: zero protrusions/misses/outside changes.
+First lower-bound filter included triangles crossing2.5m and changed one low region by
+3.85cm; all-vertices-above2.5m filter fixed it. Original submerged/adjacent/back coverage
+preserved. Loose unreferenced vertices pruned without changing faces before final FBX.
+Native import retains exact313674/593623triangles. Beach5LODs313674/125470/47052/15684/4706.
+Three existing render/query/backing bindings updated, all other world fields exact677actors.
+Native181static contacts PASS max0.001964cm. Initial backface ray exposed missing imported
+double-sided collision. Copied original two-sided setting; all rays then pass.
+Fresh inspection found same missing flag on H20102B and three H202walls. Restored those
+FOUR flags too, with256two-direction short contact rays PASS max0.001731cm. First method
+unnecessarily rebuilt render LOD bounds; discarded ONLY those unsaved flags by native
+package reload, then physics-only setter preserves every recorded LOD count/material/bound.
+Thus SIX native assets changed in saved-manifest.json (2new,4flag corrections), plus map.
+Source HomeLagoonBeach.blend b5b0a97e9a6861e1d0824860177b4180335b856e0bd7510f5738ee2fe36bee05.
+Source HomeLagoonBacking.blend a5cfd95ef7263ad272b50ffaf79d0b3635fae24349f41f59a1aec9beaf294293.
+Map saved/reopened exact, SHA 0c876b830209c314292f85235b1591d5b9d3bdd5707d172b719cd75e7ed28350.
+Focused clay pair, native before/preview and two persisted views actually reviewed.
+First clay right-entry camera missed the wall; attempted close camera sat inside terrain.
+Neither is visual approval. Valid home_beach_wall/home_water views show improved ledges;
+smooth joins/upper forms and plant/shore transitions remain. No fullAAA/user acceptance.
+Blender428 closed after clean source receipt. Unreal15728 exited0, waiter47109 completed.
+native.py OWNER=None; temporary dispatcher restored exact. No editor/game owner remains.
+Build home-lagoon-beauty-4 PASS, native BuildCookRun exit0 in 412.15s.
+Full package integrity finalization and wrapper waiter43622 completed.
+595 direct scenery assets cooked. Six actual packaged views reviewed;
+see visual-review.json for findings. Runtime PID24248 exited0. No flight tests.
+Both launchers now select D:\SeaplaneVR-Builds\home-lagoon-beauty-4\archive\Windows.
+Package SHA 63b0954626e7c1d2f21a67d0d4791d9f3bb81ce1f3b83c24af3ceccec8ff77ee;
+selector SHA 9a7bd73f6c3b831b034800886a977e3921b647bf5160645f0936c52f8cec077c.
+All Blender/editor/game/build owners CLOSED. All19 unrelated files exact;
+temporary dispatcher restored; native.py OWNER=None. See closure-audit.json.
+This supersedes H202's held Beach02A queue. Do not repeat the completed source,
+backing, contact or package work. The full NI-AAA goal is ACTIVE and incomplete;
+no full AAA, user visual or performance approval is claimed.
+NEXT ART: improve the home island's distant woodland silhouette, then natural
+plant/shore transitions. Saved composition is3770trees across18groups, unchanged
+since H198. From small_aerial they are4.21–4.74km away; H199 recorded end cull2.2km
+and LOD screens[1,.3,0,0]. Freshly inspect native cull/LOD content before choosing
+a lightweight distant representation; do not blindly extend detailed-tree range.
+See canopy-next-inspection.json. Retain rooted, varied composition and close detail.
+Smooth cliff joins and original upper forms remain an art backlog. Refresh home
+water's captured scenery reflection after remaining scene changes. Preserve accepted
+compact-island scenery. No pilot tuning, flight tests or performance campaign.

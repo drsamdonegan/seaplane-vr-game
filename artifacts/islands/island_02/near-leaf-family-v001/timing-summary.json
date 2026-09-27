@@ -1,0 +1,221 @@
+{
+  "result": "NEAR_LEAF_FAMILY_PILOT_COST_RECORDED",
+  "phases": [
+    {
+      "selection": "baseline",
+      "frames": 600,
+      "camera": {
+        "position_cm": [
+          0.0,
+          -12000.0,
+          240.0
+        ],
+        "rotation_deg": [
+          9.833563804626465,
+          -36.869895935058594,
+          0.0
+        ]
+      },
+      "csv": "aaa188-runtime-timing-pilot-0.csv",
+      "sha256": "5dd57b568764cc252cf2402f560e4585e9ebec287fe37e6e408e7fbd94670b52",
+      "metrics": {
+        "FrameTime": {
+          "median": 35.3803,
+          "p95": 36.5446
+        },
+        "GameThreadTime": {
+          "median": 7.7161,
+          "p95": 9.2937
+        },
+        "RenderThreadTime": {
+          "median": 0.0003,
+          "p95": 0.0007
+        },
+        "GPUTime": {
+          "median": 35.2915,
+          "p95": 36.5079
+        },
+        "GPU/Translucency": {
+          "median": 0.2069,
+          "p95": 0.211
+        },
+        "GPU/Basepass": {
+          "median": 10.9901,
+          "p95": 11.4575
+        },
+        "GPU/ShadowDepths": {
+          "median": 9.8734,
+          "p95": 10.0833
+        },
+        "GPU/ShadowProjection": {
+          "median": 0.1076,
+          "p95": 0.1106
+        },
+        "RHI/DrawCalls": {
+          "median": 1387.0,
+          "p95": 1391.0
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 11284246.0,
+          "p95": 11284342.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1226.3203,
+          "p95": 1226.3203
+        }
+      }
+    },
+    {
+      "selection": "pilot",
+      "frames": 600,
+      "camera": {
+        "position_cm": [
+          0.0,
+          -12000.0,
+          240.0
+        ],
+        "rotation_deg": [
+          9.833563804626465,
+          -36.869895935058594,
+          0.0
+        ]
+      },
+      "csv": "aaa188-runtime-timing-pilot-1.csv",
+      "sha256": "10f4d65293b9267ac36b0a57ee07b23690f2b8561e386a0aa1bdb9e583a5eb60",
+      "metrics": {
+        "FrameTime": {
+          "median": 35.496449999999996,
+          "p95": 36.8096
+        },
+        "GameThreadTime": {
+          "median": 8.18555,
+          "p95": 10.1035
+        },
+        "RenderThreadTime": {
+          "median": 0.0003,
+          "p95": 0.0007
+        },
+        "GPUTime": {
+          "median": 35.3598,
+          "p95": 36.7729
+        },
+        "GPU/Translucency": {
+          "median": 0.2069,
+          "p95": 0.212
+        },
+        "GPU/Basepass": {
+          "median": 10.9317,
+          "p95": 11.4453
+        },
+        "GPU/ShadowDepths": {
+          "median": 9.7689,
+          "p95": 10.0117
+        },
+        "GPU/ShadowProjection": {
+          "median": 0.1076,
+          "p95": 0.1106
+        },
+        "RHI/DrawCalls": {
+          "median": 1387.0,
+          "p95": 1391.0
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 11284246.0,
+          "p95": 11284342.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1260.0703,
+          "p95": 1260.0703
+        }
+      }
+    },
+    {
+      "selection": "baseline",
+      "frames": 600,
+      "camera": {
+        "position_cm": [
+          0.0,
+          -12000.0,
+          240.0
+        ],
+        "rotation_deg": [
+          9.833563804626465,
+          -36.869895935058594,
+          0.0
+        ]
+      },
+      "csv": "aaa188-runtime-timing-pilot-2.csv",
+      "sha256": "b0605d4202b9a01a086806a478d1b924350dda678c80e4c451d4bcf02473e294",
+      "metrics": {
+        "FrameTime": {
+          "median": 35.456999999999994,
+          "p95": 36.423
+        },
+        "GameThreadTime": {
+          "median": 7.7495,
+          "p95": 9.3352
+        },
+        "RenderThreadTime": {
+          "median": 0.0003,
+          "p95": 0.0007
+        },
+        "GPUTime": {
+          "median": 35.353,
+          "p95": 36.4335
+        },
+        "GPU/Translucency": {
+          "median": 0.2069,
+          "p95": 0.2119
+        },
+        "GPU/Basepass": {
+          "median": 10.9977,
+          "p95": 11.437
+        },
+        "GPU/ShadowDepths": {
+          "median": 9.87135,
+          "p95": 10.1048
+        },
+        "GPU/ShadowProjection": {
+          "median": 0.10755,
+          "p95": 0.1106
+        },
+        "RHI/DrawCalls": {
+          "median": 1387.0,
+          "p95": 1391.0
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 11284246.0,
+          "p95": 11284342.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1260.0703,
+          "p95": 1260.0703
+        }
+      }
+    }
+  ],
+  "comparison": {
+    "baseline_median_ms": 35.32225,
+    "candidate_median_ms": 35.3598,
+    "reduction_ms": -0.03755000000000308,
+    "reduction_percent": -0.10630693118361113,
+    "bracket_drift_percent": 0.17411121884931546,
+    "metric_reductions": {
+      "FrameTime": -0.07779999999999632,
+      "GameThreadTime": -0.4527499999999991,
+      "RenderThreadTime": 0.0,
+      "GPUTime": -0.03755000000000308,
+      "GPU/Translucency": 0.0,
+      "GPU/Basepass": 0.0622000000000007,
+      "GPU/ShadowDepths": 0.10347499999999954,
+      "GPU/ShadowProjection": -2.4999999999997247e-05,
+      "RHI/DrawCalls": 0.0,
+      "RHI/PrimitivesDrawn": 0.0,
+      "GPUMem/LocalUsedMB": -16.875
+    }
+  },
+  "scope": "Mono editor fixed-camera home near-leaf four-variant pilot on941plants; original bounds/wind/LOD policy,600frames per phase,8second warmup. Baselines bracket the candidate mesh bindings. Differences are diagnostic marginal costs, not additive or an accepted optimization; not VR or played acceptance.",
+  "restoration_verified": true,
+  "production_accepted": false,
+  "whole_goal_accepted": false
+}

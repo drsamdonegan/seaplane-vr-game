@@ -1,0 +1,47 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"build\": {\n      \"schema\": 1,\n      \"units\": \"metres\",\n      \"stage\": \"construction_review\",\n      \"part_count\": 188,\n      \"triangles\": 154768,\n      \"unresolved_service_dependencies\": [],\n      \"generator\": {\n        \"assembly\": \"powerplant.electrical.generator\",\n        \"design\": \"Original four-pole brushed DC generator; period construction study, estimated dimensions, no rated electrical output claim\",\n        \"known_incomplete\": [\n          \"Armature uses twenty-four continuous two-turn lap coils. Electrical sizing, insulation/slot-fit and native winding appearance still require review.\",\n          \"No electrical output, commutation, thermal or mechanical strength simulation is claimed.\",\n          \"Drive coupling has a dimensional contract but integrated native assembly acceptance is pending. Field interconnects, brush bus/output wiring, forced cooling duct and aircraft regulator remain unfinished.\",\n          \"Native solid, surface, service-clearance and visual acceptance pending.\"\n        ],\n        \"part_count\": 188\n      },\n      \"source\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\generator-review-02\\\\Warbird-generator.blend\"\n    },\n    \"audit\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\generator-review-02\\\\Warbird-generator.blend\",\n      \"part_count\": 188,\n      \"issues\": [],\n      \"missing_dependencies\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance\"\n    },\n    \"clearance\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\"\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "build": {
+        "schema": 1,
+        "units": "metres",
+        "stage": "construction_review",
+        "part_count": 188,
+        "triangles": 154768,
+        "unresolved_service_dependencies": [],
+        "generator": {
+          "assembly": "powerplant.electrical.generator",
+          "design": "Original four-pole brushed DC generator; period construction study, estimated dimensions, no rated electrical output claim",
+          "known_incomplete": [
+            "Armature uses twenty-four continuous two-turn lap coils. Electrical sizing, insulation/slot-fit and native winding appearance still require review.",
+            "No electrical output, commutation, thermal or mechanical strength simulation is claimed.",
+            "Drive coupling has a dimensional contract but integrated native assembly acceptance is pending. Field interconnects, brush bus/output wiring, forced cooling duct and aircraft regulator remain unfinished.",
+            "Native solid, surface, service-clearance and visual acceptance pending."
+          ],
+          "part_count": 188
+        },
+        "source": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-review-02\\Warbird-generator.blend"
+      },
+      "audit": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-review-02\\Warbird-generator.blend",
+        "part_count": 188,
+        "issues": [],
+        "missing_dependencies": [],
+        "status": "PASS",
+        "scope": "Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance"
+      },
+      "clearance": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+      }
+    }
+  },
+  "isError": false
+}

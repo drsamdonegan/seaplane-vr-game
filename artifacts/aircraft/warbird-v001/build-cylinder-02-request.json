@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import importlib\nfrom warbird import geometry,cylinder,author,review\nfor module in (geometry,cylinder,author,review):importlib.reload(module)\nresult={'build':author.build('D:/SeaplaneVR-Assets/aircraft/warbird-v001/cylinder-review-02',mode='cylinder'),'audit':review.audit('D:/SeaplaneVR-Assets/aircraft/warbird-v001/cylinder-review-02/solid-audit.json')}"
+  },
+  "tool": "execute_blender_code"
+}

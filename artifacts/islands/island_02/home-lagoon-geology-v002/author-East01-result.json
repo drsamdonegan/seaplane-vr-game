@@ -1,0 +1,13 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"error\",\n  \"message\": \"Traceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\.runtime_logs\\\\blender-mcp-user\\\\extensions\\\\user_default\\\\mcp\\\\mcp_to_blender_server.py\\\", line 230, in _execute_code\\n    exec(code, namespace)\\n    ~~~~^^^^^^^^^^^^^^^^^\\n  File \\\"<string>\\\", line 4, in <module>\\n  File \\\"C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/home-lagoon-geology-v002/author.py\\\", line 109, in run\\n    ce=np.sort(np.concatenate([cf[:,[0,1]],cf[:,[1,2]],cf[:,[2,0]]]),axis=1);ce,count=np.unique(ce,axis=0,return_counts=True);cloops=rings(ce[count==1]);inner=np.concatenate(cloops);coords=np.r_[q,cq[inner]];offset=len(q);cps=[]\\n                                                                                                                                     ~~~~~^^^^^^^^^^^^^^\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\artifacts\\\\islands\\\\island_02\\\\home-geology-v003\\\\join.py\\\", line 17, in rings\\n    assert all(len(x)==2 for x in adj.values()),'Inset must have simple boundary rings'\\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: Inset must have simple boundary rings\\n\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "error",
+    "message": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\.runtime_logs\\blender-mcp-user\\extensions\\user_default\\mcp\\mcp_to_blender_server.py\", line 230, in _execute_code\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 4, in <module>\n  File \"C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/home-lagoon-geology-v002/author.py\", line 109, in run\n    ce=np.sort(np.concatenate([cf[:,[0,1]],cf[:,[1,2]],cf[:,[2,0]]]),axis=1);ce,count=np.unique(ce,axis=0,return_counts=True);cloops=rings(ce[count==1]);inner=np.concatenate(cloops);coords=np.r_[q,cq[inner]];offset=len(q);cps=[]\n                                                                                                                                     ~~~~~^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\home-geology-v003\\join.py\", line 17, in rings\n    assert all(len(x)==2 for x in adj.values()),'Inset must have simple boundary rings'\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Inset must have simple boundary rings\n"
+  },
+  "isError": false
+}

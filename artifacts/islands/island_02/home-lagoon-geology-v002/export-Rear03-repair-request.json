@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import os,runpy\nassert os.getpid()==26440\nresult=runpy.run_path('C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/home-lagoon-geology-v002/export.py')['export']('Rear03')"
+  }
+}

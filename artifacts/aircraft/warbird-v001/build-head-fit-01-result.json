@@ -1,0 +1,280 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"build\": {\n      \"schema\": 1,\n      \"units\": \"metres\",\n      \"stage\": \"construction_review\",\n      \"part_count\": 1985,\n      \"triangles\": 4628416,\n      \"unresolved_service_dependencies\": [],\n      \"source_files\": [\n        {\n          \"path\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\induction-outlets-03\\\\Warbird-engine-intake-pipes.blend\",\n          \"sha256\": \"f3a40701164228cc845c11890c6e29ad4570d73a94e3af6f885fcb4add10aa76\"\n        }\n      ],\n      \"valve_interfaces\": [\n        {\n          \"valve\": \"intake\",\n          \"face_angle_degrees\": 45,\n          \"face_axial_range_m\": [\n            0.001,\n            0.004\n          ],\n          \"nominal_radial_pocket_clearance_m\": 0.00015,\n          \"seat_back_m\": 0.009,\n          \"stem_tip_m\": 0.082\n        },\n        {\n          \"valve\": \"exhaust\",\n          \"face_angle_degrees\": 45,\n          \"face_axial_range_m\": [\n            0.001,\n            0.004\n          ],\n          \"nominal_radial_pocket_clearance_m\": 0.00015,\n          \"seat_back_m\": 0.009,\n          \"stem_tip_m\": 0.082\n        }\n      ],\n      \"new_parts_per_cylinder\": [\n        \"spark_plug_bushing.1\",\n        \"spark_plug_gasket.1\",\n        \"spark_plug_bushing.2\",\n        \"spark_plug_gasket.2\"\n      ],\n      \"known_incomplete\": [\n        \"Full moving valve train, sealing compression, heat transfer and rated operation are not accepted.\",\n        \"Induction impeller/drive and carburetor inlet remain unfinished.\",\n        \"Starter, ignition wiring, complete fuel/oil/electrical/cooling installation and engine mounts remain incomplete.\",\n        \"Whole-aircraft construction, finish, UVs, runtime LODs and Unreal integration remain incomplete.\"\n      ],\n      \"source\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\head-fit-01\\\\Warbird-engine-head-fit.blend\"\n    },\n    \"audit\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\head-fit-01\\\\Warbird-engine-head-fit.blend\",\n      \"part_count\": 1985,\n      \"issues\": [],\n      \"missing_dependencies\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance\"\n    },\n    \"fit\": {\n      \"failures\": [\n        {\n          \"a\": \"powerplant.cylinder.01.head\",\n          \"b\": \"powerplant.cylinder.01.intake.seat\",\n          \"triangle_crossings\": 962\n        },\n        {\n          \"a\": \"powerplant.cylinder.01.head\",\n          \"b\": \"powerplant.cylinder.01.exhaust.seat\",\n          \"triangle_crossings\": 1271\n        },\n        {\n          \"a\": \"powerplant.cylinder.01.head\",\n          \"b\": \"powerplant.cylinder.01.spark_plug_bushing.1\",\n          \"triangle_crossings\": 2697\n        },\n        {\n          \"a\": \"powerplant.cylinder.01.head\",\n          \"b\": \"powerplant.cylinder.01.spark_plug_bushing.2\",\n          \"triangle_crossings\": 2476\n        },\n        {\n          \"a\": \"powerplant.cylinder.02.head\",\n          \"b\": \"powerplant.cylinder.02.intake.seat\",\n          \"triangle_crossings\": 534\n        },\n        {\n          \"a\": \"powerplant.cylinder.02.head\",\n          \"b\": \"powerplant.cylinder.02.exhaust.seat\",\n          \"triangle_crossings\": 749\n        },\n        {\n          \"a\": \"powerplant.cylinder.02.head\",\n          \"b\": \"powerplant.cylinder.02.spark_plug_bushing.1\",\n          \"triangle_crossings\": 2416\n        },\n        {\n          \"a\": \"powerplant.cylinder.02.head\",\n          \"b\": \"powerplant.cylinder.02.spark_plug_bushing.2\",\n          \"triangle_crossings\": 2307\n        },\n        {\n          \"a\": \"powerplant.cylinder.03.head\",\n          \"b\": \"powerplant.cylinder.03.intake.seat\",\n          \"triangle_crossings\": 533\n        },\n        {\n          \"a\": \"powerplant.cylinder.03.head\",\n          \"b\": \"powerplant.cylinder.03.exhaust.seat\",\n          \"triangle_crossings\": 1661\n        },\n        {\n          \"a\": \"powerplant.cylinder.03.head\",\n          \"b\": \"powerplant.cylinder.03.spark_plug_bushing.1\",\n          \"triangle_crossings\": 1875\n        },\n        {\n          \"a\": \"powerplant.cylinder.03.head\",\n          \"b\": \"powerplant.cylinder.03.spark_plug_bushing.2\",\n          \"triangle_crossings\": 1880\n        },\n        {\n          \"a\": \"powerplant.cylinder.04.head\",\n          \"b\": \"powerplant.cylinder.04.intake.seat\",\n          \"triangle_crossings\": 548\n        },\n        {\n          \"a\": \"powerplant.cylinder.04.head\",\n          \"b\": \"powerplant.cylinder.04.exhaust.seat\",\n          \"triangle_crossings\": 1419\n        },\n        {\n          \"a\": \"powerplant.cylinder.04.head\",\n          \"b\": \"powerplant.cylinder.04.spark_plug_bushing.1\",\n          \"triangle_crossings\": 56\n        },\n        {\n          \"a\": \"powerplant.cylinder.04.head\",\n          \"b\": \"powerplant.cylinder.04.spark_plug_bushing.2\",\n          \"triangle_crossings\": 59\n        },\n        {\n          \"a\": \"powerplant.cylinder.05.head\",\n          \"b\": \"powerplant.cylinder.05.intake.seat\",\n          \"triangle_crossings\": 1684\n        },\n        {\n          \"a\": \"powerplant.cylinder.05.head\",\n          \"b\": \"powerplant.cylinder.05.exhaust.seat\",\n          \"triangle_crossings\": 1582\n        },\n        {\n          \"a\": \"powerplant.cylinder.05.head\",\n          \"b\": \"powerplant.cylinder.05.spark_plug_bushing.1\",\n          \"triangle_crossings\": 481\n        },\n        {\n          \"a\": \"powerplant.cylinder.05.head\",\n          \"b\": \"powerplant.cylinder.05.spark_plug_bushing.2\",\n          \"triangle_crossings\": 527\n        },\n        {\n          \"a\": \"powerplant.cylinder.06.head\",\n          \"b\": \"powerplant.cylinder.06.intake.seat\",\n          \"triangle_crossings\": 1662\n        },\n        {\n          \"a\": \"powerplant.cylinder.06.head\",\n          \"b\": \"powerplant.cylinder.06.exhaust.seat\",\n          \"triangle_crossings\": 1609\n        },\n        {\n          \"a\": \"powerplant.cylinder.06.head\",\n          \"b\": \"powerplant.cylinder.06.spark_plug_bushing.1\",\n          \"triangle_crossings\": 495\n        },\n        {\n          \"a\": \"powerplant.cylinder.06.head\",\n          \"b\": \"powerplant.cylinder.06.spark_plug_bushing.2\",\n          \"triangle_crossings\": 552\n        },\n        {\n          \"a\": \"powerplant.cylinder.07.head\",\n          \"b\": \"powerplant.cylinder.07.intake.seat\",\n          \"triangle_crossings\": 1371\n        },\n        {\n          \"a\": \"powerplant.cylinder.07.head\",\n          \"b\": \"powerplant.cylinder.07.exhaust.seat\",\n          \"triangle_crossings\": 533\n        },\n        {\n          \"a\": \"powerplant.cylinder.07.head\",\n          \"b\": \"powerplant.cylinder.07.spark_plug_bushing.1\",\n          \"triangle_crossings\": 62\n        },\n        {\n          \"a\": \"powerplant.cylinder.07.head\",\n          \"b\": \"powerplant.cylinder.07.spark_plug_bushing.2\",\n          \"triangle_crossings\": 73\n        },\n        {\n          \"a\": \"powerplant.cylinder.08.head\",\n          \"b\": \"powerplant.cylinder.08.intake.seat\",\n          \"triangle_crossings\": 1718\n        },\n        {\n          \"a\": \"powerplant.cylinder.08.head\",\n          \"b\": \"powerplant.cylinder.08.exhaust.seat\",\n          \"triangle_crossings\": 518\n        },\n        {\n          \"a\": \"powerplant.cylinder.08.head\",\n          \"b\": \"powerplant.cylinder.08.spark_plug_bushing.1\",\n          \"triangle_crossings\": 1907\n        },\n        {\n          \"a\": \"powerplant.cylinder.08.head\",\n          \"b\": \"powerplant.cylinder.08.spark_plug_bushing.2\",\n          \"triangle_crossings\": 1861\n        },\n        {\n          \"a\": \"powerplant.cylinder.09.head\",\n          \"b\": \"powerplant.cylinder.09.intake.seat\",\n          \"triangle_crossings\": 685\n        },\n        {\n          \"a\": \"powerplant.cylinder.09.head\",\n          \"b\": \"powerplant.cylinder.09.exhaust.seat\",\n          \"triangle_crossings\": 512\n        },\n        {\n          \"a\": \"powerplant.cylinder.09.head\",\n          \"b\": \"powerplant.cylinder.09.spark_plug_bushing.1\",\n          \"triangle_crossings\": 2278\n        },\n        {\n          \"a\": \"powerplant.cylinder.09.head\",\n          \"b\": \"powerplant.cylinder.09.spark_plug_bushing.2\",\n          \"triangle_crossings\": 2297\n        }\n      ],\n      \"status\": \"REVIEW_REQUIRED\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\"\n    },\n    \"state\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\head-fit-01\\\\Warbird-engine-head-fit.blend\",\n      \"dirty\": false,\n      \"parts\": 1985,\n      \"assemblies\": 32,\n      \"triangles_raw\": 1950128,\n      \"names\": [\n        \"powerplant.accessory.cover\",\n        \"powerplant.accessory.cover_bolt.01\",\n        \"powerplant.accessory.cover_bolt.02\",\n        \"powerplant.accessory.cover_bolt.03\",\n        \"powerplant.accessory.cover_bolt.04\",\n        \"powerplant.accessory.cover_bolt.05\",\n        \"powerplant.accessory.cover_bolt.06\",\n        \"powerplant.accessory.cover_bolt.07\",\n        \"powerplant.accessory.cover_bolt.08\",\n        \"powerplant.accessory.cover_bolt.09\",\n        \"powerplant.accessory.cover_bolt.10\",\n        \"powerplant.accessory.cover_bolt.11\"\n      ]\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "build": {
+        "schema": 1,
+        "units": "metres",
+        "stage": "construction_review",
+        "part_count": 1985,
+        "triangles": 4628416,
+        "unresolved_service_dependencies": [],
+        "source_files": [
+          {
+            "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-03\\Warbird-engine-intake-pipes.blend",
+            "sha256": "f3a40701164228cc845c11890c6e29ad4570d73a94e3af6f885fcb4add10aa76"
+          }
+        ],
+        "valve_interfaces": [
+          {
+            "valve": "intake",
+            "face_angle_degrees": 45,
+            "face_axial_range_m": [
+              0.001,
+              0.004
+            ],
+            "nominal_radial_pocket_clearance_m": 0.00015,
+            "seat_back_m": 0.009,
+            "stem_tip_m": 0.082
+          },
+          {
+            "valve": "exhaust",
+            "face_angle_degrees": 45,
+            "face_axial_range_m": [
+              0.001,
+              0.004
+            ],
+            "nominal_radial_pocket_clearance_m": 0.00015,
+            "seat_back_m": 0.009,
+            "stem_tip_m": 0.082
+          }
+        ],
+        "new_parts_per_cylinder": [
+          "spark_plug_bushing.1",
+          "spark_plug_gasket.1",
+          "spark_plug_bushing.2",
+          "spark_plug_gasket.2"
+        ],
+        "known_incomplete": [
+          "Full moving valve train, sealing compression, heat transfer and rated operation are not accepted.",
+          "Induction impeller/drive and carburetor inlet remain unfinished.",
+          "Starter, ignition wiring, complete fuel/oil/electrical/cooling installation and engine mounts remain incomplete.",
+          "Whole-aircraft construction, finish, UVs, runtime LODs and Unreal integration remain incomplete."
+        ],
+        "source": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\head-fit-01\\Warbird-engine-head-fit.blend"
+      },
+      "audit": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\head-fit-01\\Warbird-engine-head-fit.blend",
+        "part_count": 1985,
+        "issues": [],
+        "missing_dependencies": [],
+        "status": "PASS",
+        "scope": "Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance"
+      },
+      "fit": {
+        "failures": [
+          {
+            "a": "powerplant.cylinder.01.head",
+            "b": "powerplant.cylinder.01.intake.seat",
+            "triangle_crossings": 962
+          },
+          {
+            "a": "powerplant.cylinder.01.head",
+            "b": "powerplant.cylinder.01.exhaust.seat",
+            "triangle_crossings": 1271
+          },
+          {
+            "a": "powerplant.cylinder.01.head",
+            "b": "powerplant.cylinder.01.spark_plug_bushing.1",
+            "triangle_crossings": 2697
+          },
+          {
+            "a": "powerplant.cylinder.01.head",
+            "b": "powerplant.cylinder.01.spark_plug_bushing.2",
+            "triangle_crossings": 2476
+          },
+          {
+            "a": "powerplant.cylinder.02.head",
+            "b": "powerplant.cylinder.02.intake.seat",
+            "triangle_crossings": 534
+          },
+          {
+            "a": "powerplant.cylinder.02.head",
+            "b": "powerplant.cylinder.02.exhaust.seat",
+            "triangle_crossings": 749
+          },
+          {
+            "a": "powerplant.cylinder.02.head",
+            "b": "powerplant.cylinder.02.spark_plug_bushing.1",
+            "triangle_crossings": 2416
+          },
+          {
+            "a": "powerplant.cylinder.02.head",
+            "b": "powerplant.cylinder.02.spark_plug_bushing.2",
+            "triangle_crossings": 2307
+          },
+          {
+            "a": "powerplant.cylinder.03.head",
+            "b": "powerplant.cylinder.03.intake.seat",
+            "triangle_crossings": 533
+          },
+          {
+            "a": "powerplant.cylinder.03.head",
+            "b": "powerplant.cylinder.03.exhaust.seat",
+            "triangle_crossings": 1661
+          },
+          {
+            "a": "powerplant.cylinder.03.head",
+            "b": "powerplant.cylinder.03.spark_plug_bushing.1",
+            "triangle_crossings": 1875
+          },
+          {
+            "a": "powerplant.cylinder.03.head",
+            "b": "powerplant.cylinder.03.spark_plug_bushing.2",
+            "triangle_crossings": 1880
+          },
+          {
+            "a": "powerplant.cylinder.04.head",
+            "b": "powerplant.cylinder.04.intake.seat",
+            "triangle_crossings": 548
+          },
+          {
+            "a": "powerplant.cylinder.04.head",
+            "b": "powerplant.cylinder.04.exhaust.seat",
+            "triangle_crossings": 1419
+          },
+          {
+            "a": "powerplant.cylinder.04.head",
+            "b": "powerplant.cylinder.04.spark_plug_bushing.1",
+            "triangle_crossings": 56
+          },
+          {
+            "a": "powerplant.cylinder.04.head",
+            "b": "powerplant.cylinder.04.spark_plug_bushing.2",
+            "triangle_crossings": 59
+          },
+          {
+            "a": "powerplant.cylinder.05.head",
+            "b": "powerplant.cylinder.05.intake.seat",
+            "triangle_crossings": 1684
+          },
+          {
+            "a": "powerplant.cylinder.05.head",
+            "b": "powerplant.cylinder.05.exhaust.seat",
+            "triangle_crossings": 1582
+          },
+          {
+            "a": "powerplant.cylinder.05.head",
+            "b": "powerplant.cylinder.05.spark_plug_bushing.1",
+            "triangle_crossings": 481
+          },
+          {
+            "a": "powerplant.cylinder.05.head",
+            "b": "powerplant.cylinder.05.spark_plug_bushing.2",
+            "triangle_crossings": 527
+          },
+          {
+            "a": "powerplant.cylinder.06.head",
+            "b": "powerplant.cylinder.06.intake.seat",
+            "triangle_crossings": 1662
+          },
+          {
+            "a": "powerplant.cylinder.06.head",
+            "b": "powerplant.cylinder.06.exhaust.seat",
+            "triangle_crossings": 1609
+          },
+          {
+            "a": "powerplant.cylinder.06.head",
+            "b": "powerplant.cylinder.06.spark_plug_bushing.1",
+            "triangle_crossings": 495
+          },
+          {
+            "a": "powerplant.cylinder.06.head",
+            "b": "powerplant.cylinder.06.spark_plug_bushing.2",
+            "triangle_crossings": 552
+          },
+          {
+            "a": "powerplant.cylinder.07.head",
+            "b": "powerplant.cylinder.07.intake.seat",
+            "triangle_crossings": 1371
+          },
+          {
+            "a": "powerplant.cylinder.07.head",
+            "b": "powerplant.cylinder.07.exhaust.seat",
+            "triangle_crossings": 533
+          },
+          {
+            "a": "powerplant.cylinder.07.head",
+            "b": "powerplant.cylinder.07.spark_plug_bushing.1",
+            "triangle_crossings": 62
+          },
+          {
+            "a": "powerplant.cylinder.07.head",
+            "b": "powerplant.cylinder.07.spark_plug_bushing.2",
+            "triangle_crossings": 73
+          },
+          {
+            "a": "powerplant.cylinder.08.head",
+            "b": "powerplant.cylinder.08.intake.seat",
+            "triangle_crossings": 1718
+          },
+          {
+            "a": "powerplant.cylinder.08.head",
+            "b": "powerplant.cylinder.08.exhaust.seat",
+            "triangle_crossings": 518
+          },
+          {
+            "a": "powerplant.cylinder.08.head",
+            "b": "powerplant.cylinder.08.spark_plug_bushing.1",
+            "triangle_crossings": 1907
+          },
+          {
+            "a": "powerplant.cylinder.08.head",
+            "b": "powerplant.cylinder.08.spark_plug_bushing.2",
+            "triangle_crossings": 1861
+          },
+          {
+            "a": "powerplant.cylinder.09.head",
+            "b": "powerplant.cylinder.09.intake.seat",
+            "triangle_crossings": 685
+          },
+          {
+            "a": "powerplant.cylinder.09.head",
+            "b": "powerplant.cylinder.09.exhaust.seat",
+            "triangle_crossings": 512
+          },
+          {
+            "a": "powerplant.cylinder.09.head",
+            "b": "powerplant.cylinder.09.spark_plug_bushing.1",
+            "triangle_crossings": 2278
+          },
+          {
+            "a": "powerplant.cylinder.09.head",
+            "b": "powerplant.cylinder.09.spark_plug_bushing.2",
+            "triangle_crossings": 2297
+          }
+        ],
+        "status": "REVIEW_REQUIRED",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+      },
+      "state": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\head-fit-01\\Warbird-engine-head-fit.blend",
+        "dirty": false,
+        "parts": 1985,
+        "assemblies": 32,
+        "triangles_raw": 1950128,
+        "names": [
+          "powerplant.accessory.cover",
+          "powerplant.accessory.cover_bolt.01",
+          "powerplant.accessory.cover_bolt.02",
+          "powerplant.accessory.cover_bolt.03",
+          "powerplant.accessory.cover_bolt.04",
+          "powerplant.accessory.cover_bolt.05",
+          "powerplant.accessory.cover_bolt.06",
+          "powerplant.accessory.cover_bolt.07",
+          "powerplant.accessory.cover_bolt.08",
+          "powerplant.accessory.cover_bolt.09",
+          "powerplant.accessory.cover_bolt.10",
+          "powerplant.accessory.cover_bolt.11"
+        ]
+      }
+    }
+  },
+  "isError": false
+}

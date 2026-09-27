@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy\nresult={'materials':[{'name':m.name,'use_nodes':m.use_nodes,'base':list(m.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value),'metal':m.node_tree.nodes.get('Principled BSDF').inputs['Metallic'].default_value} for m in bpy.data.materials if m.name.startswith('WB_') and m.use_nodes],'objects':[{'name':o.name,'slots':[s.material.name if s.material else None for s in o.material_slots],'counts':{i:sum(p.material_index==i for p in o.data.polygons) for i in range(len(o.material_slots))}} for o in [bpy.data.objects['powerplant.cylinder.01.intake.cover'],bpy.data.objects['powerplant.cylinder.01.barrel']]],'exposure':bpy.context.scene.view_settings.exposure}"
+  }
+}

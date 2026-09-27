@@ -1,0 +1,124 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"build\": {\n      \"schema\": 1,\n      \"units\": \"metres\",\n      \"stage\": \"construction_review\",\n      \"part_count\": 1796,\n      \"triangles\": 3682948,\n      \"unresolved_service_dependencies\": [],\n      \"magnetos\": [\n        {\n          \"assembly\": \"powerplant.ignition.magneto.left\",\n          \"mounting_assembly\": \"powerplant.ignition.magneto.left.mount\",\n          \"mount_origin\": [\n            -0.545799970626831,\n            0.11030864715576172,\n            0.11030864715576172\n          ],\n          \"standoff_m\": 0.0404,\n          \"impulse_coupling\": true,\n          \"detach_after\": [\n            \"powerplant.ignition.magneto.left.mount_bolt.1\",\n            \"powerplant.ignition.magneto.left.mount_bolt.2\"\n          ],\n          \"units\": 112\n        },\n        {\n          \"assembly\": \"powerplant.ignition.magneto.right\",\n          \"mounting_assembly\": \"powerplant.ignition.magneto.right.mount\",\n          \"mount_origin\": [\n            -0.5054000020027161,\n            -0.11030866205692291,\n            0.11030864715576172\n          ],\n          \"standoff_m\": 0,\n          \"impulse_coupling\": false,\n          \"detach_after\": [\n            \"powerplant.ignition.magneto.right.mount_bolt.1\",\n            \"powerplant.ignition.magneto.right.mount_bolt.2\"\n          ],\n          \"units\": 100\n        }\n      ],\n      \"replaced_transit_parts\": [\n        \"powerplant.accessory.magneto_left.blank_bolt.1\",\n        \"powerplant.accessory.magneto_left.blank_bolt.2\",\n        \"powerplant.accessory.magneto_left.blank_washer.1\",\n        \"powerplant.accessory.magneto_left.blank_washer.2\",\n        \"powerplant.accessory.magneto_left.transit_cover\",\n        \"powerplant.accessory.magneto_right.blank_bolt.1\",\n        \"powerplant.accessory.magneto_right.blank_bolt.2\",\n        \"powerplant.accessory.magneto_right.blank_washer.1\",\n        \"powerplant.accessory.magneto_right.blank_washer.2\",\n        \"powerplant.accessory.magneto_right.transit_cover\"\n      ],\n      \"source_files\": [\n        {\n          \"path\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\engine-integration-02\\\\Warbird-engine-accessories.blend\",\n          \"sha256\": \"566c341c2e58648fad99af7cf9573d55734b2c0af723b991f675d60cccf688b2\"\n        },\n        {\n          \"path\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\magneto-review-02\\\\Warbird-magneto.blend\",\n          \"sha256\": \"74a8f5abe3f37ec6cb658f66f4b0242c02b723b004f3b01cd4e2136595a7042b\"\n        }\n      ],\n      \"known_incomplete\": [\n        \"Crank/distributor timing and impulse motion are not validated.\",\n        \"Ignition harness, P-leads and magneto02 internal lead terminations are unfinished.\",\n        \"Induction, starter, fuel/oil/electrical/cooling installation and engine mounts remain unfinished.\",\n        \"Whole-aircraft source, final finish, UVs, LODs and Unreal integration remain incomplete.\"\n      ],\n      \"source\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\magneto-installation-01\\\\Warbird-engine-magnetos.blend\"\n    },\n    \"audit\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\magneto-installation-01\\\\Warbird-engine-magnetos.blend\",\n      \"part_count\": 1796,\n      \"issues\": [],\n      \"missing_dependencies\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance\"\n    },\n    \"left\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\"\n    },\n    \"right\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\"\n    },\n    \"state\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\magneto-installation-01\\\\Warbird-engine-magnetos.blend\",\n      \"dirty\": false,\n      \"parts\": 1796,\n      \"assemblies\": 22,\n      \"triangles_raw\": 1576228,\n      \"names\": [\n        \"powerplant.accessory.cover\",\n        \"powerplant.accessory.cover_bolt.01\",\n        \"powerplant.accessory.cover_bolt.02\",\n        \"powerplant.accessory.cover_bolt.03\",\n        \"powerplant.accessory.cover_bolt.04\",\n        \"powerplant.accessory.cover_bolt.05\",\n        \"powerplant.accessory.cover_bolt.06\",\n        \"powerplant.accessory.cover_bolt.07\",\n        \"powerplant.accessory.cover_bolt.08\",\n        \"powerplant.accessory.cover_bolt.09\",\n        \"powerplant.accessory.cover_bolt.10\",\n        \"powerplant.accessory.cover_bolt.11\"\n      ]\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "build": {
+        "schema": 1,
+        "units": "metres",
+        "stage": "construction_review",
+        "part_count": 1796,
+        "triangles": 3682948,
+        "unresolved_service_dependencies": [],
+        "magnetos": [
+          {
+            "assembly": "powerplant.ignition.magneto.left",
+            "mounting_assembly": "powerplant.ignition.magneto.left.mount",
+            "mount_origin": [
+              -0.545799970626831,
+              0.11030864715576172,
+              0.11030864715576172
+            ],
+            "standoff_m": 0.0404,
+            "impulse_coupling": true,
+            "detach_after": [
+              "powerplant.ignition.magneto.left.mount_bolt.1",
+              "powerplant.ignition.magneto.left.mount_bolt.2"
+            ],
+            "units": 112
+          },
+          {
+            "assembly": "powerplant.ignition.magneto.right",
+            "mounting_assembly": "powerplant.ignition.magneto.right.mount",
+            "mount_origin": [
+              -0.5054000020027161,
+              -0.11030866205692291,
+              0.11030864715576172
+            ],
+            "standoff_m": 0,
+            "impulse_coupling": false,
+            "detach_after": [
+              "powerplant.ignition.magneto.right.mount_bolt.1",
+              "powerplant.ignition.magneto.right.mount_bolt.2"
+            ],
+            "units": 100
+          }
+        ],
+        "replaced_transit_parts": [
+          "powerplant.accessory.magneto_left.blank_bolt.1",
+          "powerplant.accessory.magneto_left.blank_bolt.2",
+          "powerplant.accessory.magneto_left.blank_washer.1",
+          "powerplant.accessory.magneto_left.blank_washer.2",
+          "powerplant.accessory.magneto_left.transit_cover",
+          "powerplant.accessory.magneto_right.blank_bolt.1",
+          "powerplant.accessory.magneto_right.blank_bolt.2",
+          "powerplant.accessory.magneto_right.blank_washer.1",
+          "powerplant.accessory.magneto_right.blank_washer.2",
+          "powerplant.accessory.magneto_right.transit_cover"
+        ],
+        "source_files": [
+          {
+            "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\Warbird-engine-accessories.blend",
+            "sha256": "566c341c2e58648fad99af7cf9573d55734b2c0af723b991f675d60cccf688b2"
+          },
+          {
+            "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\magneto-review-02\\Warbird-magneto.blend",
+            "sha256": "74a8f5abe3f37ec6cb658f66f4b0242c02b723b004f3b01cd4e2136595a7042b"
+          }
+        ],
+        "known_incomplete": [
+          "Crank/distributor timing and impulse motion are not validated.",
+          "Ignition harness, P-leads and magneto02 internal lead terminations are unfinished.",
+          "Induction, starter, fuel/oil/electrical/cooling installation and engine mounts remain unfinished.",
+          "Whole-aircraft source, final finish, UVs, LODs and Unreal integration remain incomplete."
+        ],
+        "source": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\magneto-installation-01\\Warbird-engine-magnetos.blend"
+      },
+      "audit": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\magneto-installation-01\\Warbird-engine-magnetos.blend",
+        "part_count": 1796,
+        "issues": [],
+        "missing_dependencies": [],
+        "status": "PASS",
+        "scope": "Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance"
+      },
+      "left": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+      },
+      "right": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+      },
+      "state": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\magneto-installation-01\\Warbird-engine-magnetos.blend",
+        "dirty": false,
+        "parts": 1796,
+        "assemblies": 22,
+        "triangles_raw": 1576228,
+        "names": [
+          "powerplant.accessory.cover",
+          "powerplant.accessory.cover_bolt.01",
+          "powerplant.accessory.cover_bolt.02",
+          "powerplant.accessory.cover_bolt.03",
+          "powerplant.accessory.cover_bolt.04",
+          "powerplant.accessory.cover_bolt.05",
+          "powerplant.accessory.cover_bolt.06",
+          "powerplant.accessory.cover_bolt.07",
+          "powerplant.accessory.cover_bolt.08",
+          "powerplant.accessory.cover_bolt.09",
+          "powerplant.accessory.cover_bolt.10",
+          "powerplant.accessory.cover_bolt.11"
+        ]
+      }
+    }
+  },
+  "isError": false
+}

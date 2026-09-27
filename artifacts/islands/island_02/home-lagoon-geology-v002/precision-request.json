@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import bpy,os,runpy\nassert os.getpid()==26440 and not bpy.data.filepath and not bpy.data.is_dirty\nbpy.ops.wm.open_mainfile(filepath='C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/home-lagoon-geology-v002/HomeLagoonFourWalls.blend',load_ui=False,use_scripts=False)\nresult=runpy.run_path('C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/home-lagoon-geology-v002/precision.py')['run']()"
+  },
+  "tool": "execute_blender_code"
+}

@@ -1,0 +1,16 @@
+from pathlib import Path
+import json,re,hashlib
+R=Path('C:/Users/User/Desktop/seaplane-vr-game');H=Path(__file__).parent
+def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def write(p,x):p.write_text(json.dumps(x,indent=2)+'\n')
+log=(R/'gates/mcp/aaa190-distant-branches-native-1/editor.log').read_text(errors='replace');marker='AAA190_FOLIAGE_FRAME aaa190-foliage-log pilot';assert log.count(marker)==1;lines=log.split(marker,1)[1].splitlines();rows=[]
+pattern=re.compile(r'lod:(\d+)/(\d+)\s+section:(\d+)/(\d+)\s+runs:\s+(\d+)\s+inst:\s+(\d+)\s+tris:\s+(\d+)\s+cast shadow:(\d+)\s+cull:\s+(\d+)\s+shadow:(\d+)\s+(\S+)\s+(\S+)')
+for line in lines:
+ m=pattern.search(line)
+ if m and 'DistantBranches01' in m[11]:
+  lod,lods,section,sections,runs,instances,triangles,cast,cull,shadow=map(int,m.groups()[:10]);rows.append(dict(lod=lod,section=section,runs=runs,instances=instances,triangles=triangles,shadow=shadow,triangles_per_instance=triangles//instances,mesh=m[11],material=m[12]))
+assert rows and all(r['triangles_per_instance']==2349 for r in rows if r['lod']==1 and 'ClusterBranches' in r['material'])
+draw=dict(result='PILOT_REDUCED_DISTANT_BRANCH_BATCHES_CONFIRMED',rows=rows,scope='HISM gather batches BEFORE final GPU culling; repeated instance counts across sections/shadow frusta are not unique plants or exact rasterized geometry. D3D11 indirect draws are not included in RHI/PrimitivesDrawn.');write(H/'draw-proof.json',draw)
+timing=read(H/'timing-summary.json')['comparison'];assert timing['reduction_percent']<timing['bracket_drift_percent'];fresh=read(H/'fresh-saved-verification.json');assert fresh['result']=='DISTANT_BRANCH_FRESH_SAVED_VERIFIED'
+next_action='Inspect the effective far-leaf radial-normal graph (current-wind-materials.json, Leaves03 Custom_2). Resolve Bounds space and duplicate Lo/Hi output indices through native properties. Test whether its affine unnormalised vector and instance transform can move to a VertexInterpolator while retaining normalization and TwoSidedSign blending in the pixel stage. First prove the affine split numerically under original nonuniform instance transforms; then one separate material pilot, compile/save/fresh-reopen, actual native moving appearance and relevant bracketed GPU timing. Keep all geometry, alpha coverage, wind, shadows, bounds, density and LOD policy. Reject if semantics, interpolator budget, quality or measured gain fail. This is a hypothesis, not an accepted optimization.'
+decision=dict(result='DISTANT_BRANCH_PROTOTYPE_RETAINED_UNASSIGNED',source_triangles_before=8116,source_triangles_after=7036,reduction_percent=100*1080/8116,changed_twig_components=1080,total_twig_components_retained=1125,maximum_source_surface_error_m=read(H/'surface-summary.json')['maximum_surface_error_m'],pilot_home_plants=281,comparison=timing,reason='0.171% GPU difference is below 0.609% bracketing baseline drift; no measurable total-scene gain. Reduced LOD1 branch batches are confirmed. Do not expand this small geometric reduction to all eighteen variants.',fresh_saved=fresh,production_changed=False,performance_gain_claimed=False,next_action=next_action,whole_goal_accepted=False);write(H/'decision.json',decision);print(json.dumps(decision,indent=2))

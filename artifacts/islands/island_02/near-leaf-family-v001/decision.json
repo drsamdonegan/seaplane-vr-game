@@ -1,0 +1,70 @@
+{
+  "result": "NEAR_LEAF_FAMILY_PILOT_RETAINED_UNASSIGNED_EXPANSION_PAUSED",
+  "variants": [
+    {
+      "name": "SM_Island02_Crown_A01",
+      "before_triangles": 258427,
+      "after_triangles": 235714,
+      "reduction_percent": 8.788942331877086,
+      "leaf_components": 35885,
+      "samples": 1703849,
+      "maximum_sampled_source_deviation_m": 0.003999942913651466,
+      "maximum_sampled_normal_deviation_deg": 87.81100515321359,
+      "source_blend_sha256": "7b2cb4c0a4260a1e9905fa8fae030dd81672aae99b657a3664780f5b1ae919d3"
+    },
+    {
+      "name": "SM_Island02_Crown_B04",
+      "before_triangles": 258427,
+      "after_triangles": 213882,
+      "reduction_percent": 17.236976012568345,
+      "leaf_components": 35885,
+      "samples": 2442405,
+      "maximum_sampled_source_deviation_m": 0.003999906592071056,
+      "maximum_sampled_normal_deviation_deg": 102.7538725659532,
+      "source_blend_sha256": "b2a86f6f286d56ecab557c34015359b17594796db4d97492f9c4355e6a6a4644"
+    },
+    {
+      "name": "SM_Island02_Crown_R05",
+      "before_triangles": 258427,
+      "after_triangles": 233676,
+      "reduction_percent": 9.57755962031831,
+      "leaf_components": 35885,
+      "samples": 1809703,
+      "maximum_sampled_source_deviation_m": 0.003999902866780758,
+      "maximum_sampled_normal_deviation_deg": 86.53853142624261,
+      "source_blend_sha256": "d8c8d3e12a86305bd9d10bb628caaa0ce53962f086eb1cf94a6cd4e9612f1dd7"
+    }
+  ],
+  "pilot_plants": 941,
+  "original_home_plants": 4695,
+  "comparison": {
+    "baseline_median_ms": 35.32225,
+    "candidate_median_ms": 35.3598,
+    "reduction_ms": -0.03755000000000308,
+    "reduction_percent": -0.10630693118361113,
+    "bracket_drift_percent": 0.17411121884931546,
+    "metric_reductions": {
+      "FrameTime": -0.07779999999999632,
+      "GameThreadTime": -0.4527499999999991,
+      "RenderThreadTime": 0.0,
+      "GPUTime": -0.03755000000000308,
+      "GPU/Translucency": 0.0,
+      "GPU/Basepass": 0.0622000000000007,
+      "GPU/ShadowDepths": 0.10347499999999954,
+      "GPU/ShadowProjection": -2.4999999999997247e-05,
+      "RHI/DrawCalls": 0.0,
+      "RHI/PrimitivesDrawn": 0.0,
+      "GPUMem/LocalUsedMB": -16.875
+    }
+  },
+  "reason": "No measurable GPU improvement at home water; identical median RHI primitives and draw calls despite reduced near source geometry. Baseline drift exceeds the measured total-GPU difference. This fixed-view result does not prove the reason or characterize other cameras.",
+  "next_action": "Determine which native foliage LODs/passes are actually submitted along the costly home approach, with a bounded close-view control proving the pilot LOD0 is exercised. Do not author remaining14 variants unless relevant cost improvement is demonstrated. Keep density, material/wind/shadow behavior, bounds and LOD thresholds intact.",
+  "native_reopen": {
+    "prior_R2": "verified in fresh editor1168",
+    "three_new_variants": "saved and native buffers verified in editor17304; fresh-editor reload pending before any promotion"
+  },
+  "production_changed": false,
+  "full_family_accepted": false,
+  "performance_gain_claimed": false,
+  "whole_goal_accepted": false
+}

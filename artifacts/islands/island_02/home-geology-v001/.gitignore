@@ -1,0 +1,15 @@
+__pycache__/
+*.rollback
+dispatcher.before.py
+*.blend1
+# Rejected geometry studies remain on the D-backed authoring volume; source
+# scripts, receipts and local-source-manifest.json preserve their provenance.
+*.blend
+*.fbx
+*.npz
+*.log
+*.png
+!before-*.png
+!geometry1-*.png
+!final-*.png
+!delivered-*.png

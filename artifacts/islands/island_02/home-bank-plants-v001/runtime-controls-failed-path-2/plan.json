@@ -1,0 +1,53 @@
+{
+  "archive": "D:/SeaplaneVR-Builds/home-low-shore-1/archive/Windows",
+  "states": [
+    {
+      "name": "baseline",
+      "commands": [],
+      "frame": 240
+    },
+    {
+      "name": "no_occlusion",
+      "commands": [
+        "r.AllowOcclusionQueries 0"
+      ],
+      "frame": 390
+    },
+    {
+      "name": "close_lod",
+      "commands": [
+        "r.AllowOcclusionQueries 1",
+        "foliage.ForceLOD 0"
+      ],
+      "frame": 540
+    },
+    {
+      "name": "close_terrain",
+      "commands": [
+        "foliage.ForceLOD -1",
+        "r.ForceLOD 0"
+      ],
+      "frame": 690
+    },
+    {
+      "name": "rebuilt",
+      "commands": [
+        "r.ForceLOD -1",
+        "foliage.RebuildFoliageTrees"
+      ],
+      "frame": 840
+    }
+  ],
+  "position_cm": [
+    -4200,
+    -15100,
+    220
+  ],
+  "rotation": [
+    -4.58324461488784,
+    -113.62937773065681,
+    0
+  ],
+  "scope": "Temporary packaged foliage visibility diagnosis at a fixed close shore camera. No saved settings/assets, no aircraft controls or flight tests.",
+  "owner_guard": "Do not launch until ENGINE-AUDIO-REVIEW releases the native slot."
+}

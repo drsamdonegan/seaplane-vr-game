@@ -1,0 +1,114 @@
+{
+  "GEN_Sea": {
+    "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_146",
+    "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_146.StaticMeshComponent0",
+    "material": "/Game/SeaplaneVR/Islands/HomeCrest_V1/MI_HomeWater07.MI_HomeWater07",
+    "parent": "/Game/SeaplaneVR/Islands/HomeCrest_V1/M_HomeWater07.M_HomeWater07",
+    "facts": {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_146",
+      "class": "/Script/Engine.StaticMeshComponent",
+      "tags": [],
+      "relative_transform": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        20000.0,
+        20000.0,
+        1.0
+      ],
+      "world_transform": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        20000.0,
+        20000.0,
+        1.0
+      ],
+      "attach_parent": null,
+      "attach_socket": "None",
+      "mobility": "<ComponentMobility.MOVABLE: 2>",
+      "visible": true,
+      "hidden_in_game": false,
+      "render_in_main_pass": true,
+      "cast_shadow": false,
+      "simulating_physics": false,
+      "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+      "collision_profile": "NoCollision",
+      "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+      "registered": null,
+      "collision_responses": "(ResponseArray=((Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+      "materials": [
+        "/Game/SeaplaneVR/Islands/HomeCrest_V1/MI_HomeWater07.MI_HomeWater07"
+      ],
+      "observable_render_eligible": true,
+      "mesh": "/Engine/BasicShapes/Plane.Plane",
+      "override_materials": [
+        "/Game/SeaplaneVR/Islands/HomeCrest_V1/MI_HomeWater07.MI_HomeWater07"
+      ]
+    }
+  },
+  "GEN_DeepOcean": {
+    "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_147",
+    "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_147.StaticMeshComponent0",
+    "material": "/Game/SeaplaneVR/Environment/Materials/MI_DeepOcean.MI_DeepOcean",
+    "parent": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island",
+    "facts": {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_147",
+      "class": "/Script/Engine.StaticMeshComponent",
+      "tags": [],
+      "relative_transform": [
+        0.0,
+        0.0,
+        -4500.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        20000.0,
+        20000.0,
+        1.0
+      ],
+      "world_transform": [
+        0.0,
+        0.0,
+        -4500.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        20000.0,
+        20000.0,
+        1.0
+      ],
+      "attach_parent": null,
+      "attach_socket": "None",
+      "mobility": "<ComponentMobility.MOVABLE: 2>",
+      "visible": true,
+      "hidden_in_game": false,
+      "render_in_main_pass": true,
+      "cast_shadow": false,
+      "simulating_physics": false,
+      "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+      "collision_profile": "NoCollision",
+      "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+      "registered": null,
+      "collision_responses": "(ResponseArray=((Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+      "materials": [
+        "/Game/SeaplaneVR/Environment/Materials/MI_DeepOcean.MI_DeepOcean"
+      ],
+      "observable_render_eligible": true,
+      "mesh": "/Engine/BasicShapes/Plane.Plane",
+      "override_materials": [
+        "/Game/SeaplaneVR/Environment/Materials/MI_DeepOcean.MI_DeepOcean"
+      ]
+    }
+  }
+}

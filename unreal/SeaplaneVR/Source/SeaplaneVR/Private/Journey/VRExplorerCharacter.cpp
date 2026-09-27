@@ -1,6 +1,8 @@
 #include "Journey/VRExplorerCharacter.h"
 #include "Journey/SeaplaneVRStartup.h"
 #include "Flight/FlightInputRouterComponent.h"
+#include "Maintenance/SeaplaneMaintenanceBay.h"
+#include "EngineUtils.h"
 
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
@@ -122,6 +124,7 @@ AVRExplorerCharacter::AVRExplorerCharacter()
 void AVRExplorerCharacter::BeginPlay()
 {
     Super::BeginPlay();
+    for(TActorIterator<ASeaplaneMaintenanceBay> It(GetWorld());It;++It){MaintenanceBay=*It;break;}
     if(!bFlatDevelopment&&FApp::CanEverRender()) { LeftSense->Initialize(true);RightSense->Initialize(false); }
     DeactivatedHandle = FCoreDelegates::ApplicationWillDeactivateDelegate.AddUObject(this, &AVRExplorerCharacter::OnApplicationDeactivated);
     ReactivatedHandle = FCoreDelegates::ApplicationHasReactivatedDelegate.AddUObject(this, &AVRExplorerCharacter::OnApplicationReactivated);
@@ -160,10 +163,11 @@ void AVRExplorerCharacter::BeginPlay()
             static_cast<int32>(Move->MovementMode));
     }
     FadeTo(1);
-    SetState(EExplorerState::OnFoot, bFlatDevelopment ? TEXT("Desktop development: walk to the aircraft")
+    SetState(EExplorerState::OnFoot, IsValid(MaintenanceBay) ? TEXT("Engine workshop: replace the fouled spark plug.") : bFlatDevelopment ? TEXT("Desktop development: walk to the aircraft")
         : TEXT("Confirm the physical floor, then walk to the aircraft"));
     bInitialVRStartPending=!bFlatDevelopment;
     Suspend(bFlatDevelopment ? TEXT("Desktop: release F, hold the mouse still, then press F to begin")
+        : IsValid(MaintenanceBay) ? TEXT("Put on your headset and turn on both controllers. The workshop will open automatically.")
         : TEXT("Put on your headset and turn on both controllers. The island will open automatically. No button sequence needed."));
 }
 
@@ -320,7 +324,9 @@ bool AVRExplorerCharacter::TryInitialVRStart(const FTransform& Head,bool Ready,f
     // Initial shore entry only. Preserve the tracked floor and clear every held
     // command; later pauses and seated calibration still require confirmation.
     ClearControls();RestoreFootMovement();bInitialVRStartPending=false;LastReadinessMessage.Reset();
-    SetState(EExplorerState::OnFoot,TEXT("Welcome. Hold L2 to aim the teleport arc; release to move. Point at the plane and click R2 to board."));
+    SetState(EExplorerState::OnFoot,IsValid(MaintenanceBay)
+        ? TEXT("Workshop: grip to hold parts; release near a socket to fit. R2 operates latches and test controls. L2 teleports.")
+        : TEXT("Welcome. Hold L2 to aim the teleport arc; release to move. Point at the plane and click R2 to board."));
     FadeTo(0);UE_LOG(LogVRExplorer,Display,TEXT("JOURNEY_AUTO_START initial_shore=true button_sequence=false"));return true;
 }
 bool AVRExplorerCharacter::IsHeadClear(const FVector& WorldHead) const
@@ -439,7 +445,7 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
         UpdateOnFoot(DeltaSeconds, Head);
     }
     if (State == EExplorerState::Seated) UpdateControls(DeltaSeconds);
-    UpdateInteractionGuide(DeltaSeconds);
+    if(!UpdateMaintenance(DeltaSeconds))UpdateInteractionGuide(DeltaSeconds);
 }
 
 void AVRExplorerCharacter::UpdateDesktopView()
@@ -456,6 +462,58 @@ void AVRExplorerCharacter::UpdateDesktopView()
     View.Pitch = FMath::Clamp(View.Pitch + MouseY * Sensitivity, -85.0f, 85.0f);
     View.Roll = 0;
     HMD->SetRelativeRotation(View);
+}
+
+FTransform AVRExplorerCharacter::MaintenanceHandPose(int32 Hand) const
+{
+    if(!bFlatDevelopment)return (Hand==0?LeftGrip:RightGrip)->GetComponentTransform();
+    FTransform Pose=HMD->GetComponentTransform();
+    Pose.AddToTranslation(Pose.GetRotation().GetForwardVector()*MaintenanceHoldDistance[Hand]);
+    return Pose;
+}
+bool AVRExplorerCharacter::UseMaintenance(int32 Hand)
+{
+    if(!IsValid(MaintenanceBay)||Hand<0||Hand>1||!bInputReady||!HasFocusAndControllers())return false;
+    const FTransform Aim=bFlatDevelopment?HMD->GetComponentTransform():(Hand==0?LeftAim:RightAim)->GetComponentTransform();
+    FHitResult Hit;const int Target=MaintenanceBay->Pick(Aim,MaintenanceHandPose(Hand).GetLocation(),false,Hit);
+    FString Message;if(Target<0||!MaintenanceBay->Use(Target,Message))return false;
+    OnJourneyPrompt(State,Message);return true;
+}
+bool AVRExplorerCharacter::UpdateMaintenance(float DeltaSeconds)
+{
+    if(!IsValid(MaintenanceBay)||(State!=EExplorerState::OnFoot&&State!=EExplorerState::Approaching))return false;
+    if(!bInputReady||!HasFocusAndControllers()){MaintenanceBay->CancelInteraction();return true;}
+    for(int Hand=0;Hand<2;++Hand)
+    {
+        const FTransform Aim=bFlatDevelopment?HMD->GetComponentTransform():(Hand==0?LeftAim:RightAim)->GetComponentTransform();
+        const uint8 GrabAction=uint8(Hand==0?EJourneyAction::GrabLeft:EJourneyAction::GrabRight);
+        FString Message;
+        if(GripValues[Hand]<=GripReleaseThreshold)
+        {
+            if(MaintenanceBay->Release(Hand,Message))OnJourneyPrompt(State,Message);
+            if(!bAnalogReleaseRequired[GrabAction])bGripArmed[Hand]=true;
+        }
+        if(GripValues[Hand]>=GripAcquireThreshold&&bGripArmed[Hand]&&!bAnalogReleaseRequired[GrabAction])
+        {
+            bGripArmed[Hand]=false;FHitResult PickHit;
+            const int Part=MaintenanceBay->Pick(Aim,MaintenanceHandPose(Hand).GetLocation(),true,PickHit);
+            if(Part>=0)
+            {
+                if(bFlatDevelopment)MaintenanceHoldDistance[Hand]=FMath::Clamp(PickHit.Distance,35.f,150.f);
+                MaintenanceBay->TryGrab(Part,Hand,MaintenanceHandPose(Hand),Message);
+                if(!Message.IsEmpty())OnJourneyPrompt(State,Message);
+            }
+        }
+        if(MaintenanceBay->HeldBy(Hand)>=0)MaintenanceBay->MoveHeld(Hand,MaintenanceHandPose(Hand),bFlatDevelopment?&Aim:nullptr);
+        if(!bFlatDevelopment||Hand==1)
+        {
+            FHitResult GrabHit,UseHit;const int Grab=MaintenanceBay->Pick(Aim,MaintenanceHandPose(Hand).GetLocation(),true,GrabHit);
+            const int Use=MaintenanceBay->Pick(Aim,MaintenanceHandPose(Hand).GetLocation(),false,UseHit);
+            const bool bUse=Use>=0&&(Grab<0||UseHit.Distance<GrabHit.Distance);
+            (Hand==0?LeftPointer:Pointer)->UpdateHitRay(Aim,bUse?UseHit:GrabHit,Grab>=0||Use>=0,MaintenanceBay->PointerReachCm);
+        }
+    }
+    return true;
 }
 
 void AVRExplorerCharacter::UpdateOnFoot(float DeltaSeconds, const FTransform& Head)
@@ -749,6 +807,7 @@ void AVRExplorerCharacter::RestoreFootMovement()
 
 void AVRExplorerCharacter::ClearControls()
 {
+    if(IsValid(MaintenanceBay))MaintenanceBay->CancelInteraction();
     if (Teleport) Teleport->Cancel();
     if (Pointer) Pointer->Hide();
     if (LeftPointer) LeftPointer->Hide();
@@ -759,6 +818,7 @@ void AVRExplorerCharacter::ClearControls()
     TurnAxis = YawAxis = ThrottleRate = 0;
     bTurnArmed = false; // Shared teleport/turn stick must centre before another snap.
     CommandThrottle = 0; bCommandEngine = false;
+    bStickFireArmed[0]=bStickFireArmed[1]=bDesktopFireArmed=false;
     SmoothedHandStick=FVector2D::ZeroVector;SmoothedHandRudder=0;
     EngineCommandSeconds = 0;
     LastDisplayedTrimPercent = 0;
@@ -808,7 +868,7 @@ void AVRExplorerCharacter::UpdateControls(float DeltaSeconds)
         const auto GripId = I == 0 ? EJourneyAction::GrabLeft : EJourneyAction::GrabRight;
         if (!bAnalogReleaseRequired[static_cast<uint8>(GripId)] && GripValues[I] <= GripReleaseThreshold)
         { bGripArmed[I] = true; bGrabbed[I] = false; }
-        if(!bGrabbed[I])HandControl[I]=ECockpitControl::None;
+        if(!bGrabbed[I]) { HandControl[I]=ECockpitControl::None; bStickFireArmed[I]=false; }
         if (bGripArmed[I] && GripValues[I] >= GripAcquireThreshold && Hardware)
         {
             FHitResult Hit;const auto Target=PickCockpitControl(I,Hit,true);
@@ -830,6 +890,10 @@ void AVRExplorerCharacter::UpdateControls(float DeltaSeconds)
     Frame.Epoch = InputEpoch; Frame.Sequence = ++InputSequence;
     if(bFlatDevelopment)
     {
+        const auto* PC=Cast<APlayerController>(GetController());
+        const bool bSpace=PC && PC->IsInputKeyDown(EKeys::SpaceBar);
+        if(!bSpace) bDesktopFireArmed=true;
+        Frame.bFireHeld=bDesktopFireArmed && bSpace;
         Frame.Pitch=FlightAxis.Y;Frame.Roll=FlightAxis.X;Frame.Yaw=YawAxis;
         Frame.PitchTrimRate=float(bActionDown[uint8(EJourneyAction::TrimUp)])-float(bActionDown[uint8(EJourneyAction::TrimDown)]);
         CommandThrottle+=ThrottleRate*FallbackThrottlePerSecond*DeltaSeconds;
@@ -838,6 +902,9 @@ void AVRExplorerCharacter::UpdateControls(float DeltaSeconds)
     {
         if(HandControl[I]==ECockpitControl::Stick)
         {
+            const uint8 Trigger=uint8(I==0?EJourneyAction::UseLeft:EJourneyAction::UseRight);
+            if(!bAnalogReleaseRequired[Trigger] && !bActionDown[Trigger]) bStickFireArmed[I]=true;
+            Frame.bFireHeld|=bGrabbed[I] && bStickFireArmed[I] && !bAnalogReleaseRequired[Trigger] && bActionDown[Trigger];
             const auto Stick=SeaplaneCockpitControls::StickFromHand(GrabLocal[I],Local[I],StickRotationAtGrab,
                 Physics.GetRotation().Inverse()*Grips[I]->GetComponentQuat(),StickTravelCm,StickTiltDegrees);
             bHandStick=true;
@@ -968,16 +1035,19 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
         break;
     case EJourneyAction::UseRight:
         if(!bDown)HeldSwitch[1]=ECockpitControl::None;
+        if(State==EExplorerState::Seated && bGrabbed[1] && HandControl[1]==ECockpitControl::Stick) break;
         if (bPressed)
         {
-            if (bFoot) { if (bFlatDevelopment) RequestBoard(); else SelectPointedObject(); }
+            if (bFoot) { if(UseMaintenance(1))break; if (bFlatDevelopment) RequestBoard(); else SelectPointedObject(); }
             else if (State==EExplorerState::Seated&&!bFlatDevelopment) SelectPointedObject();
             else ConfirmSittingOrResume();
         }
         break;
     case EJourneyAction::UseLeft:
         if(!bDown)HeldSwitch[0]=ECockpitControl::None;
+        if(State==EExplorerState::Seated && bGrabbed[0] && HandControl[0]==ECockpitControl::Stick) break;
         if(!bFlatDevelopment&&bPressed&&State==EExplorerState::Seated)SelectCockpitObject(0);
+        if(bFoot&&bFlatDevelopment&&bPressed&&UseMaintenance(1))break;
         if (bFoot&&!bFlatDevelopment) Teleport->SetTriggerHold(Value.Get<float>());
         if (bFlatDevelopment && bPressed && State==EExplorerState::Seated && IsValid(Aircraft))
         {
@@ -1332,6 +1402,7 @@ void AVRExplorerCharacter::UnPossessed()
 }
 void AVRExplorerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+    if(IsValid(MaintenanceBay))MaintenanceBay->CancelInteraction();
     EndSeatFollow(); RemoveOwnedContexts(); RemoveBindings();
     if (IsValid(Aircraft))
     {

@@ -1,3 +1,37 @@
+<!-- FLYTHROUGH-CLOUDS -->
+**27 September fly-through clouds — DELIVERED; native ownership RELEASED.**
+Journey now has drifting, broken volumetric clouds from 450 to 1,050 m above sea
+level, with mist inside and no collision. Loaded map changed from 678 to 679 actors.
+Water, foam and glass receive cloud fog; shared wave samplers resolve the SM5 limit.
+Four affected materials compile; cloud material/map save and audit PASS.
+Editor/game build, cook, archive integrity and four packaged scenery views PASS.
+Both normal launchers now select D:/SeaplaneVR-Builds/flythrough-clouds-1/archive/Windows.
+This selection supersedes the historical delivery paths recorded below.
+Runtime confirms layer settings and clean exit. Offscreen startup was focus-guarded;
+diagnostic camera views were reviewed. No interactive startup, flight campaign or
+headset performance acceptance. Desktop cloud pass: 1.36–2.65 ms across four views.
+Evidence: gates/flythrough-clouds; details: [FLYTHROUGH-CLOUDS](../FLYTHROUGH-CLOUDS.md).
+Both-island NI-AAA art queue and NI-D15 flight-testing stop remain unchanged.
+<!-- /FLYTHROUGH-CLOUDS -->
+
+<!-- ENGINE-AUDIO-REVIEW -->
+**25 September engine audio — DELIVERED; native ownership RELEASED.**
+User-requested worn-but-working idle/throttle sound is implemented. Engine emitters
+attach to the aircraft rather than stepping at 10 Hz; telemetry updates every frame.
+Bounded cylinder unevenness, exhaust body and valve chatter settle at higher RPM.
+Cranking rotor phase continues through ignition; solved RPM/torque remain authoritative.
+Development editor/game builds and all 3 Audio tests PASS. Idle593.04/full1924.32/
+returned607.98 RPM; returned idle preview level within0.3%, cruise RMS range<2%.
+Package engine-audio-worn-1 integrity PASS; normal startup exits0, boarding contractPASS.
+Both launchers select D:/SeaplaneVR-Builds/engine-audio-worn-1/archive/Windows.
+Current H218 scenery retained; H219 editor closed without asset/map changes.
+Evidence/40s throttle and30s flight-state previews: gates/engine-audio-review.
+Details: docs/vr/ENGINE_AUDIO_REVIEW.md. No flight campaign/headset listening acceptance.
+Pre-existing non-planning dirty files byte-exact. Audio-owned native processes closed.
+Storage:57 historical build-environment-finish-1 files moved to D: with matching
+SHA256 and original-path junction; no files lost. Environment work may resume.
+<!-- /ENGINE-AUDIO-REVIEW -->
+
 <!-- NEW-ISLAND-STATE: update this block in place; do not prepend duplicate checkpoints -->
 # NEW-ISLAND — AAA environment queue
 
@@ -10,7 +44,1653 @@ includes the same combat source/assets. Combat code is still unrelated uncommitt
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-23. **NI-AAA priority: flowing cliff light delivered; user review and remaining environment work.**
+Updated 2026-09-26. **NI-AAA priority: BOTH ISLANDS ENVIRONMENT ART. Flight testing stopped at user request (NI-D15).**
+
+**AAA232 DELIVERED — clean tree bases along the larger island cliffs.**
+H232 = artifacts/islands/island_02/home-soil-rim-v001 (D-backed).
+Native isolation corrected the initial diagnosis: the large slit/oval marks were
+scanned soil skirts on mature trees projecting through the rock, not terrain holes.
+Hiding trees removed them; disabling tree shadows retained them. Source topological
+and clay checks found no boundary holes at those marks. A separate thin soil cap
+still exists. The constrained terrain relaxation study was not accepted or shipped.
+Five home-only root material clones mask the two low scanned soil atlas charts
+below 45 local cm. Applied to 21 home tree groups. All original material graph nodes,
+bark outputs, normal correction and root/crown motion remain exact; 66 source LOD
+sections checked. All geometry, planting, lights and small-island bindings unchanged.
+Six loaded native views and six actual packaged views personally reviewed. Large
+projecting soil patches removed; small root fragments, thin terrain ledges, repeated
+trunks and bare forest-floor transitions remain art work. Whole NI-AAA incomplete.
+Source HomeSoilRim01.blend saved/reopened; all 189 H231 source objects exact.
+Source SHA b6d427d9a9b2ea720c0c1041478725aefd51de86a3290ef3f03c328f6cd46012.
+Journey saved/reopened: 685 actors, only 21 root material overrides changed.
+Map SHA b2753fdce154a1042287594df66b2ee0a997326a833a79d54df357edbfbd814c.
+Both normal launchers select D:\SeaplaneVR-Builds\home-soil-rim-1\archive\Windows.
+Package SHA 6c85532b9482186cc0eb9fa02df97b8f6b8ebe328dc0a17d83a97c6f9d244610. Repair launchers unchanged.
+Blenders 1616/11396 and editors 21204/25664/14944 closed; dispatcher restored.
+All 56 protected files exact. No flight tests. Foreign aircraft/audio/combat work
+and shared index preserved. Native/build slot released in H232/native-slot-release.json.
+H232/NEXT.md owns continuation. Next: a bounded coherent soil/cliff rim reconstruction
+with source-ground refitting if needed; improve forest-floor/trunk variation and
+remaining broad geology. Keep both-island NI-D15 art priority and reference style.
+
+**AAA231 DELIVERED — natural shrub pockets along the larger forest edge.**
+H231 = artifacts/islands/island_02/home-forest-edge-v001 (D-backed).
+An 18-shrub study was reviewed with loaded textures, restored and extended across
+the outer wooded rim (-51..79 degrees). Final 92 shrubs form 31 irregular clusters;
+15 proposals omitted near existing plants and 1 rejected for incomplete ground.
+Reuses 3 accepted smaller-island CompactShrubs01 meshes, materials and culling.
+39,548 soil-chart samples fit across all 4 LODs; 1,104 static native ground rays pass
+(max 0.0064 cm error). No flight tests. Existing canopy, cliffs and shoreline exact.
+Blender source HomeForestEdge02.blend saved/reopened from H230; all 96 original
+objects exact. Source SHA 17152bdc27aee34f58ecd8ebf7b8f67d8699953ef6221be74f05d6b5c49f5c32.
+Six candidate, 3 persisted and 6 actual packaged views personally reviewed. Close
+views show varied low planting amongst mature trunks; open gaps and wooded coast
+silhouette remain. Southern close views expose pre-existing slit-like soil/cliff
+rim gaps and thin projecting soil edges (also visible in the baseline). These
+remain priority defects; repeated trunks/bare forest floor still need refinement.
+Whole NI-AAA incomplete. Smaller-island lagoon, arch, beach and jetty retained.
+Journey saved/reopened with 685 actors: 3 new shrub groups, original 682 actors exact.
+Map SHA a2c2b4285fadb8b532ad21dbecfd22b0b6e9def0c73e8a2360d247e5310b1e68.
+Both normal launchers select D:\SeaplaneVR-Builds\home-forest-edge-1\archive\Windows.
+Package SHA 794ed5afb56b1c22fc0bce89e1de9acbcc456e5c8c35f331f9e6ee846f5cb277. Repair launchers unchanged.
+Blenders 3812/4640 and editors 15404/16040/19440 closed; dispatcher restored.
+All 56 protected files exact; generated order logs retained and originals restored.
+Native/build slot RELEASED to aircraft task; H231/native-slot-release.json owns
+handoff. Obtain fresh explicit release before another native batch. Foreign
+aircraft/audio/combat/repair work and shared index preserved. H231/NEXT.md owns
+continuation. Next: correct the existing southern soil/cliff rim continuity in
+source, then improve forest-floor transitions and remaining broader geology.
+No flight tests, broad clearings, detached giant props or radial cliff bulges.
+
+**AAA230 DELIVERED — softer, coherent larger-island cliff join.**
+H230 = artifacts/islands/island_02/home-cliff-join-v001 (D-backed).
+Matched close/coast views confirmed a continuous dark groove at the upper/lower
+meeting zone. A small joined source section improved it, was restored, and its
+two trial assets removed through MCP before extending the treatment across the
+outer coast (-56 to 82 degrees, heights 12–25 m). Both meshes share one correction
+and filtered measured limestone field, smoothly limited to 2 m to protect undercuts.
+81,228 lower and 28,673 upper vertices moved at most 1.993 m. Original orientation
+and area gates pass. All 110,461 soil vertices, external boundaries, all Z values
+and 94 other source objects remain exact; 4,301 shared edge vertices move together.
+Source HomeCliffJoin02.blend saved/reopened; SHA d924aef5c61c0d0e5967d68bd74eb786d34fde0b94a13235af71ae0500dbfd4a.
+All 911,130 oriented native triangles and UV0 values match source; five LODs per
+mesh retain existing screen thresholds. 2,150 static contact rays pass. No flight tests.
+Four candidate, three persisted and six actual packaged views personally reviewed.
+The horizontal join is substantially quieter; short crevices and a smoother upper
+face remain. Forest-edge trunk band and broader geology variation still need art.
+Full NI-AAA is incomplete. Small island's accepted lagoon, arch and beach retained.
+Journey saved/reopened with 682 actors; only six lower/upper mesh bindings changed.
+Map SHA c5c9d6646b9cbf01dce14ff851b8c792402a2f4a823704e8064c4ac15c7e109a.
+Both normal main/playtest launchers select D:\SeaplaneVR-Builds\home-cliff-join-1\archive\Windows.
+Package SHA 29cbed9e235db0a0a1bd7da02ea37b953858dff436f1a6509cd5b18d5ff1c208. Repair launchers unchanged.
+Blenders 15000/22216 and editors 8996/13972 closed; dispatcher restored. All
+56 protected files exact; generated order logs retained and originals restored.
+Native/build slot RELEASED to aircraft task; H230/native-slot-release.json owns
+handoff. Obtain fresh explicit release before another authoring batch. Foreign
+aircraft/audio/combat/repair work and shared index preserved. H230/NEXT.md owns
+continuation. Next: naturalize the larger island forest-edge/ground composition,
+then judge remaining cliff variation and both-island water/beach/plant quality
+against the reference images. No giant props, radial bulges or broad clearings.
+
+**AAA229 DELIVERED — quieter irregular upper cliffs on the larger island.**
+H229 = artifacts/islands/island_02/home-cliff-structure-v001 (D-backed).
+Matched plain-material native views diagnosed modeled horizontal bands. One measured
+section was tested, restored and extended across the existing upper cliff wall.
+Final scanned erosion replaces 85% of the old regular relief. 56,857 vertices move
+at most 2.098 m; 110,461 soil vertices, 5,496 boundary vertices, all Z coordinates
+and 95 other objects remain exact. Three back-turning lip joins are preserved with
+a 3 m transition; geometry gates unchanged.
+Source HomeCliffStructure02.blend saved/reopened; SHA 2094421d9270ae05f3866121fb9a204a8b782114286f9c09895edc89ca2bd99f.
+338,069 oriented imported triangles and UVs exact; normal error below 0.38 degrees.
+Five LODs retain the existing screen thresholds. 1,190 static contact rays pass;
+no flight tests.
+Four candidate, three persisted and six packaged actual views personally reviewed.
+Local improvement accepted: reduced rounded ridge repetition. The upper/lower
+cliff transition and forest edge still need art work; full NI-AAA is incomplete.
+Journey saved/reopened with 682 actors; only three upper mesh bindings changed. Map SHA
+3ec8c3658f2c609eba16b1470225fb2e2540e8cc0cfa5df4d91956e21e9eb313.
+Normal main/playtest launchers select D:\SeaplaneVR-Builds\home-cliff-structure-1\archive\Windows.
+Package SHA 10c3fe51328b71c0f793a8c9866f9abf5cf14d2fdc030835eaad8a1743430a9b. Repair launchers untouched.
+Diagnostic clay/first trial assets removed through MCP. Blenders 22972/25956 and
+editors 16048/4004/4960 closed cleanly. Final MCP close ReadError was server shutdown;
+exit 0 and saved close receipt confirmed. All 56 protected files exact; dispatcher
+restored. Generated build order logs retained; originals restored byte-exact.
+Native/build slot RELEASED to aircraft task; H229/native-slot-release.json owns
+handoff. Obtain fresh explicit release before another authoring batch. Shared index
+and foreign aircraft/audio/combat/repair work remain separate. H229/NEXT.md owns
+continuation. Next: soften the visible upper/lower geology transition and improve
+natural forest-edge/ground composition, using the compact island as the benchmark.
+Do not revive giant detached props, radial bulges, broad clearings or flight tests.
+
+**AAA228 REJECTED — three outer-cliff studies; H227 remains current.**
+H228 = artifacts/islands/island_02/home-coast-buttresses-v001 (D-backed).
+Both prop revisions were visually rejected: detached pointed pillars, then hanging
+ledge joins and extra rubble. Third study deformed the connected coast and upper
+rock faces by up to 5.10 m while preserving 110,461 soil vertices, external boundaries,
+the lower 1.5 m shoreline and all vegetation/dressing. Four actual native views
+showed rounded bulges and the same overly regular horizontal bedding; rejected.
+This is an art rejection, not a missing flight test. No H228 map or package saved.
+Source01/02/03 saved/reopened. Final HomeCoastConnected03.blend SHA
+36cd8b58ca34d99951fcfe9f064c2f2fa723cdc9582ab9bc3a7bc7fc5e31ee6d.
+H227 restored exactly; two final restored views personally reviewed. The two new,
+unassigned connected-cliff assets were removed through Unreal MCP. Three editors
+8052/16184/19044 exited0; Blenders 2188/8144/13684 closed cleanly. Dispatcher restored.
+Closure audit: 682 actors, 56 protected files exact, zero native processes or pending
+calls. Map SHA c1460b3f2b81639b53740f5092cb1047b28e607fca4bbb52e92b45f28f25329d.
+Both normal launchers remain home-wooded-relief-2; package SHA
+98f503956f1f01f961d62d54ff5a10c8e47b79a70ceddaba66120355a2955f05.
+Native/build ownership RELEASED; H228/native-slot-release.json owns handoff.
+Obtain a fresh explicit release before another native launch. No flight tests.
+Next: replace the larger cliff's overly regular bedding with irregular limestone
+structure informed by the accepted smaller island. Work on one coherent section
+first, then extend after close/wide visual acceptance. Do not repeat giant props,
+preserved-lip radial bulges, or broad forest clearings. H228/NEXT.md owns the exact
+continuation and geometry/source identities. Full both-island NI-AAA incomplete.
+
+**AAA227 DELIVERED — wooded rise and fitted vegetation on the larger island.**
+H227 = artifacts/islands/island_02/home-wooded-relief-v001 (D-backed).
+The lower asymmetric rise is accepted as a local improvement after seven native,
+three persisted and six packaged scenery views. It retains a continuous woodland
+and the accepted eastern rock crest. The initial steep 89 m proposal was rejected.
+The final terrain peaks at 72.74 m, with at most 20.66 m lift. Boundaries, XY,
+lower coast and terrain at x >= 208 m under the crest remain exact.
+459 large trees, 108 smaller plants and three existing glade rocks follow the new
+ground. 329 root custom-data records were fitted within existing material bounds.
+All 338,069 oriented source/native triangles and UVs match; normal error < 0.38 deg.
+Five LODs retain existing screen thresholds. 2,372 static contact rays passed,
+including every affected root; 576,828 soil-chart samples were checked in source.
+Source HomeWoodedRelief03.blend SHA f1eccd014e12b76bce3b4b47240f9405b5680adaf0c75688e597f7958244d2ea.
+Journey saved/reopened with 682 actors; map SHA c1460b3f2b81639b53740f5092cb1047b28e607fca4bbb52e92b45f28f25329d.
+Only three ground mesh bindings, scoped instance data and three rocks changed.
+Blender 16280 and editor 16252 closed cleanly; dispatcher restored. Editor close
+MCP ReadError was server shutdown, confirmed by the clean receipt and exit code 0.
+home-wooded-relief-2 package integrity and all six actual packaged views passed.
+Both NORMAL main/playtest launchers select D:\SeaplaneVR-Builds\home-wooded-relief-2\archive\Windows.
+Package SHA 98f503956f1f01f961d62d54ff5a10c8e47b79a70ceddaba66120355a2955f05.
+All 56 protected files remain exact; separate repair workshop launchers unchanged.
+The first build attempt failed before native launch under PowerShell 5; the successful
+replacement used pwsh. Generated build logs were retained and original logs restored.
+Native/build slot RELEASED to aircraft task; H227/native-slot-release.json owns handoff.
+No flight tests or new performance/headset acceptance. Full NI-AAA remains incomplete.
+Next: break up the larger island's uniform outer cliff silhouette with restrained
+rock shoulders, then improve exposed earth/understory transitions on the wooded rise.
+Use the saved H227 terrain as authority. Do not repeat oversized slabs or broad
+clearings. The accepted smaller island remains the style benchmark. H227/NEXT.md owns
+continuation; obtain a fresh explicit native release before another authoring batch.
+
+**AAA226 REJECTED — oversized woodland ridge trial; H225 restored.**
+H226=artifacts/islands/island_02/home-woodland-ridge-v001 (D-backed).
+Two source revisions saved/reopened; final HomeWoodlandRidge02.blend SHA
+ a31291ddcc8bba3384e460cc853d84c3579609df3d86f16223ccfebe903e428c.
+Five added masses,29large tree removals,2small plant moves,4removals and8additions
+previewed only.45ground samples,100rock contacts,10plant contacts and59retained
+roots PASS. Four actual final views reviewed: reject oversized exposed pale slab;
+eight ledge trees do not create the broad wooded rise in the references. Whole
+island still reads as uniform canopy with an isolated rock patch. No map saved.
+H225 scene restored exactly and two matched restored views personally reviewed.
+Blenders14088/23544 clean closed; editors18160/6692 exit0. Close transport error was
+server shutdown, confirmed by clean-close receipt/process exit. Dispatcher restored,
+56protected files exact; closure-audit REJECTED_TRIAL_CLOSED. No H226 package or
+launcher changes. H225682actor map SHA029d07fb2507d6940e6bb12cff0762dd5d8071264d4d4fbdeb1968638ae3f022;
+both normal launchers home-rocky-crown-1. Native slot RELEASED to aircraft task;
+H226/native-slot-release.json owns handoff. No pending native calls. Fresh explicit
+release required before next native launch. No flight tests; full NI-AAA incomplete.
+Probe diagnosis retained: one0.02cm2triangle sliver2.44mburied was an unstable test
+sample. Excluding under25cm2slivers retains100rays and unchanged2cmtolerance; allpass.
+Next method: a broad asymmetric rise authored in existing ground, with the rooted
+woodland carried with it and restrained exposed shoulders. Review whole-island
+silhouette before more detail; do not repeat oversized props or broad clearings.
+H226/NEXT.md owns continuation until the next source preparation record exists.
+
+**AAA225 DELIVERED — eastern rocky crest and supported ledge plants.**
+H225=artifacts/islands/island_02/home-rocky-crown-v001 (D-backed).
+Previous goal turn PROGRESS: H223 home-bank-ledges-1 delivered, H224 broad clearings
+rejected, commit4c5e9c4f2. Explicit aircraft accessory/generator release opened this
+finite native/build batch. Original photo4 and actual source terrain inspected.
+Five existing detailed limestone meshes fit the eastern slope as one connected
+unequal crest.24intersecting large trees removed; retained poses and2float root
+custom data exact. Six small plants moved onto measured ledges,5steep-face plants
+removed; affected small-plant groups have0custom floats. Terrain itself unchanged.
+HomeRockyCrown02.blend saved/reopened, SHA
+2e09ddaf97dd996452e40085f8fe30d294a6aa0a560473861aac55e1f2260e68.
+Blender12160/20500 clean closed. First editor18624 preview restored H223 and exited0.
+Final editor21536:45ground samples,100rock collision samples,6plant contacts and
+38retained nearby roots PASS. Six native views and3persisted views reviewed; LOCAL
+improvement accepted. Initial unsaved grey-purple foliage resolves green after
+save/reopen and in packaged views; no remaining defect inferred from that preview.
+Map saved/reopened682actors, SHA
+029d07fb2507d6940e6bb12cff0762dd5d8071264d4d4fbdeb1968638ae3f022.
+Only5rock actors and scoped vegetation instances changed; all other observed fields
+exact. Editor21536 exit0, dispatcher restored. Close MCP transport error was server
+shutdown, confirmed by native receipt/process exit. No new mesh/material packages.
+home-rocky-crown-1 build/archive integrity PASS;638direct scenery assets cooked.
+All6actual packaged views personally reviewed; runtime16428 exited0. Both NORMAL
+main/playtest launchers now select D:/SeaplaneVR-Builds/home-rocky-crown-1/archive/Windows.
+PackageSHA ebe9ebf85b246f4d23f3d51fa84d83243f9711eb129232addc8a77bbd627be84.
+All56protected files exact; generated order logs retained separately/restored.
+Closure-audit PASS. Separate repair workshop launchers unchanged. No flight tests,
+aircraft inputs or new performance/headset qualification. Full NI-AAA incomplete.
+Native/build slot RELEASED to aircraft task01a0d68e-5c16-7840-b3b3-9a4a9859ffe1;
+H225/native-slot-release.json owns handoff. Obtain fresh explicit release before
+another native batch. H225/NEXT.md owns the next art work: broader woodland/rock
+composition following real relief, then stronger irregular home coastal silhouette.
+Do not repeat rejected broad clearings, pale ground patches or radial bank smoothing.
+
+**AAA224 TRIAL REJECTED; AAA223 CLIFF LEDGES DELIVERED.**
+H224=artifacts/islands/island_02/home-canopy-composition-v002 (D-backed).
+Previous goal turn was an external native wait; explicit aircraft release cleared it.
+HomeCanopyComposition02.blend saved/reopened via Blender24084; sourceSHA
+0a96609995b443a61d5721bfb3774025ce033a039906c5fbaf6e53de24606f5c.
+Native18group/3770tree preview retained3203/removes567. Actual comparison REJECTED:
+excessive bare plateau clearings. Pale ground material and14supported scanned rocks
+also rejected; no convincing continuous rock crowns. Largest eastern ledges correctly
+omitted because ground relief consumes visible height. Query/visible plateau meshes
+and transforms match exactly. Current trees have2root-custom floats; preview preserved
+them by original index, but no changed root-fit qualification or AAA acceptance claimed.
+No H224 map saved. Two HomeWoodlandComposition_V2 materials remain unassigned rejected
+trial evidence. Exact677actor H223 saved scene restored, mapSHAef0b3dd9; restored views
+reviewed. Blender clean closed; editor23812 exit0. Close transport error was server
+shutdown, confirmed by native close receipt and process exit. Dispatcher restored.
+home-bank-ledges-1 build/archive integrity PASS;638direct scenery assets cooked.
+All6packaged both-island views personally reviewed, including home ledges/lagoon/aerial
+and compact island/beach. Runtime21672 exited0. Both NORMAL launchers now select
+D:/SeaplaneVR-Builds/home-bank-ledges-1/archive/Windows.
+PackageSHAd0cbbfb31b6342f16a24b79a87315697bda6fd6303ee9b5dbdfe4fb225e4d7e0.
+All56protected files exact, generated order logs retained separately/restored;
+closure-audit PASS. Stable aircraft repair code/build fix retained; workshop launchers
+unchanged. No flight tests, aircraft inputs or new performance/headset qualification.
+Native/build slot RELEASED to aircraft task01a0d68e-5c16-7840-b3b3-9a4a9859ffe1;
+H224/native-slot-release.json owns handoff. Await fresh explicit release before next
+native launch. H224/NEXT.md owns next art: ONE source-grounded rocky crown and woodland
+following actual relief, then extend after native comparison. No more broad bare
+clearing patches. NI-AAA remains incomplete; this is a local delivered improvement.
+
+**AAA223 SOURCE/NATIVE SAVED — unequal limestone ledges; packaged in AAA224.**
+H223=artifacts/islands/island_02/home-bank-ledges-v001 (D-backed).
+Previous goal turn PROGRESS: H221 delivered/H222 rejected, committed e7db5812a.
+Original photo2/compact photo6 and current bank views reinspected. Unlike rejected
+radial smoothing, proposal01 raises selected dry-bank masses into unequal angular
+bedding ledges, retaining XY, submerged waterline, high cliff and shared boundaries.
+13,530 vertices change by at most2.8m; no collapsed faces. Six cross sections and
+plan personally reviewed. Actual deformation samples retain positive vertical
+ordering (minimum derivative0.3001); this is not native art acceptance.
+HomeBankLedges01.blend saved/reopened via Blender18000, sourceSHA
+dab593f3a394f6ab644a046e43a338cb94879e86cb268d1d66a461b3348755c0.
+11 other source objects retained; changed UV heights regenerated. Blender closed clean.
+After explicit aircraft handoff, editor24752 imported HomeBankLedges_V1 and previewed
+3mesh bindings/124 existing supported dressing translations across677actors.
+Six actual matched-sourceLOD0 views personally reviewed: accepted as a local massing
+improvement. Full987473triangle source/import fidelity and632static contacts PASS.
+Five distance levels saved; automaticLOD restored. Map saved/reopened exactly677actors:
+only3mesh bindings and124dressing translations, all other observed fields exact.
+MapSHAef0b3dd952579566bd59efd38532f7b1238fc22dbedf2783c87b14290ee0fd1c.
+Three persisted native bank/aerial views personally reviewed. Editor24752 exited0;
+MCP close returned a transport read error because the server quit; native closure
+receipt and process exit confirm success. Dispatcher restored and7original assets
+exact.25of27protected files exact; VRExplorerCharacter.cpp/.h changed concurrently
+by the aircraft repair-prototype owner and were preserved, not staged or reverted.
+Closure-audit PASS. NO H223 package or code build; both launchers retain H221
+beach-stone-composition-2. Native ownership releases to aircraft repair task
+01a0d68e-5c16-7840-b3b3-9a4a9859ffe1; H223/native-slot-release.json owns handoff.
+Next: coordinate stable aircraft code and current map before packaged delivery.
+Never reload H221 rollback over newer prototype scene work. H223/NEXT-ART.md then
+moves to wider canopy/rock-opening composition. No flight tests; NI-AAA ACTIVE.
+
+**AAA221 DELIVERED — irregular beach stones; AAA222 home-bank trial REJECTED.**
+H221=artifacts/islands/island_02/beach-stone-composition-v001.
+H222=artifacts/islands/island_02/home-bank-column-v001. Both D-backed.
+Previous goal turn PROGRESS: H220 rejected preview restored with revised next action.
+This turn:12 existing compact-beach ReefShelf stones repositioned into unequal groups
+and open sand, retaining each bed embed and all meshes/materials/scales/rotations.
+BeachStoneComposition01.blend saved/reopened through BlenderMCP; sourceSHA
+55f85c4a5ccd1f1d1bd9ad132a92cf8f215067bd1fc51f098d7bf49da5e69c7d.
+Six native baseline/candidate beach views reviewed;677actor save/reopen proves only
+12translations. MapSHA1f54aa28c9c59cf8303e9e7093a5b1c028bd97ed80f52f2db4d08cf999318052.
+H222 HomeBankColumn01 source saved/reopened;194supported dressing poses transported.
+Six bank views at explicit sourceLOD0 reviewed and REJECTED: repeated protruding
+lobes still undermine naturalness; broad smooth apron remains. AutomaticLOD restored,
+H221 saved map reloaded exactly. Never bind/deliver this unassigned rejected asset.
+No H222 LOD build, full qualification or scene save attempted after visual rejection.
+beach-stone-composition-2 build/integrity PASS;638direct scenery assets cooked.
+All6packaged both-island views personally opened; source result and restored home
+geometry/visible plants retained. Both launchers select
+D:/SeaplaneVR-Builds/beach-stone-composition-2/archive/Windows.
+PackageSHAeba7b727472046c255f8c9e60367f0844ac022a0eb398c537d3b51da78ab9388.
+Blender23536 closed clean; editor11392/runtime7048 exited0;27protected files and
+original home assets exact; dispatcher restored. Closure-audit PASS.
+Native slot RELEASED to aircraft task01a0d68e-5c16-7840-b3b3-9a4a9859ffe1 for its
+magneto source review. Check explicit handoff and fresh processes before next launch.
+Next H221/NEXT-ART.md: change the larger bank's underlying limestone masses/bedding,
+then wider canopy composition. Both radial-smoothing trials are rejected; do not
+repeat them. No flight tests or pilot tuning. NI-AAA ACTIVE/incomplete.
+
+**AAA220 TRIAL REJECTED — home bank outline; H219 delivery retained.**
+Previous goal turn PROGRESS: H219 delivered and committed46a04a074.
+H220=artifacts/islands/island_02/home-bank-outline-v001 (D-backed).
+References/current bank/beach views reinspected. HomeBankOutline01.blend saved/
+reopened through BlenderMCP SHA7dc410dd00f2a62afbdf0d6f234b1a1b833fbde3499e980d2a3936a02c0a8ed2.
+Source proposal03 changed37,206vertices, max0.7504m; source/export retain topology,
+UVs/heights/shared seams.195supported dressing origins transported with triangles.
+Imported unassigned HomeBankOutline_V1/HomeBankOutline01; three mesh bindings and
+195translations previewed across677actors. Three fresh baseline and three candidate
+native views personally opened. REJECTED: independent height-section corrections
+produce scalloped bays and a rolling lip, particularly clear in overhead/water views.
+No LOD construction, map save, contact acceptance or package attempted for this trial.
+Saved H219 map reloaded exactly; Blender26292 closed clean, Unreal17480 exit0.
+Dispatcher and27protected files restored exact; closure/rejection evidence retained.
+Selected home-bank-plants-1 delivery unchanged. Unassigned trial asset remains only
+as local rejected evidence; never bind it or call this an accepted improvement.
+Proposal04/shape04.json now prepare a coherent rock-column displacement with gradual
+vertical falloff:56,739vertices/max0.8203m, unchanged heights/seams, deep<=-7m/high>=7m.
+It is OFFLINE ONLY: no source02/native review. Before further adoption compare with
+explicit matched terrain detail levels (first trial had old5LODs versus candidate1).
+Do not infer a detail-level regression: projected bound estimates suggest closeLOD0,
+but actual selection was not captured. Native review remains decisive.
+Next: H220/NEXT-ART.md. Use new source/native versions; do not overwrite trial01.
+Small-beach screen survey identifies12likely reef-stone instances forming the regular
+arc; confirm identities natively before a later irregular placement pass.
+Native slot explicitly RELEASED to aircraft task01a0d68e-5c16-7840-b3b3-9a4a9859ffe1;
+fresh survey confirms its Blender15504. Wait for handoff before native launch.
+NI-AAA ACTIVE/incomplete. No flight tests; both-island beauty remains the objective.
+
+**AAA219 DELIVERED — home-bank plant distance visibility.**
+H219=artifacts/islands/island_02/home-bank-plants-v001 (D-backed). NI-D15: no flight tests.
+Ten packaged controls isolated automatic dithered foliage LOD. Three mesh bounds
+and three material derivatives restore five missing shaded bank trees while
+retaining all12 exact plant poses, four source LOD geometries, surface nodes and
+wind. Explicit28cm WPO clamp preserves prior primitive limits; finite inverse-scale
+mesh padding unifies CPU/shader bounds. Automatic LOD and dithering stay enabled.
+Saved/reopened map,72bounds queries and677actor scope checks pass: only3mesh and
+9material bindings changed. Three candidate and two persisted native views reviewed.
+MapSHA414af4d0a35d083fdeb205fa7e8167d45f18ae7d0633984f21b4d56174d3f308.
+home-bank-plants-1 package/integrity PASS; all638direct scenery assets cooked.
+Six packaged both-island views and six paired near/far bank views personally opened.
+All seven camera-region trees visible in candidate near/far views; normal rendering.
+Paired720frame desktop sample median GPU14.9954 ->15.0303ms (+0.23%); render-thread
+3.50085 ->3.86095ms and local GPU memory2786.5 ->2885.7MB. This is one fixed desktop
+camera comparison, not headset or whole-scene performance acceptance.
+Both launchers select D:/SeaplaneVR-Builds/home-bank-plants-1/archive/Windows.
+PackageSHA2cadec6bea8fa2eaa1fd17221495976e79d0b586591443f0ce35a61cf14432fb.
+Scenery/cost runtimes and editor exit0; dispatcher and27protected files byte-exact,
+including current audio b070ac4. Closure-audit PASS before native-slot handoff.
+Native slot explicitly RELEASED to aircraft task01a0d68e-5c16-7840-b3b3-9a4a9859ffe1
+for its reserved Blender window. Check its ownership before any new native launch.
+Do not rerun setup/preparation or completed controls. H219/NEXT-ART.md owns the next
+source pass: angular home-bank corners at0.4–1m and broad wall transition, then
+both-island composition including the overly regular compact beach pebble arc.
+H218 remains Rear03 geometry authority; H219 changed no source shape. Retain the
+restored plant bindings. NI-AAA ACTIVE/incomplete; continue art, no flight testing.
+
+**AAA218 DELIVERED — fuller larger-island low cliff shoreline.**
+Previous goal turn PROGRESS: H217 committed 6d5d8f335.
+H218=artifacts/islands/island_02/home-low-shore-v001 (D-backed).
+Original photo 2 and compact photo 6 guide the wave-worn limestone foot.
+26,326 vertices reshape the folded underside into a fuller rock base, with
+maximum radial displacement 3.879m and unchanged height. Ground above 0.35m,
+shared boundaries, topology, UVs, materials and 11 other source objects retained.
+Source HomeLowShore01.blend saved/reopened SHA
+89f9d0a04a98330d7c6a644db955504bb32f460051903fffcb2a79a68b8cef3f.
+One native mesh, three render/query/physical bindings across 677 actors;
+all other observed scene fields exact. Full 987,473-triangle source fidelity,
+five distance levels and 376 static contact checks pass. No flight tests.
+490 nearby dressing origins inspected; 285 supported by Rear03 retain contact.
+Optical grid coverage unchanged; only two submerged samples differ, by at most
+1.365cm. Existing scene-depth water optics already sample the new rock surface.
+Seven final, three persisted and six packaged scenery views personally reviewed.
+The lower foot is fuller; angular upper bank corners and broad smooth transitions
+remain visible. This increment does not establish whole-AAA or user approval.
+Map saved/reopened SHA 17f941c5c6813f91ce8aa2d7dd27074c148811c083f84c0a0bd39847befffcd6.
+Native HomeLowShore01 SHA 7475b33884b458d9e778615d2bd186dbe0b454d78f742f03023cccc83721323e.
+Package home-low-shore-1 PASS; both existing launchers select
+D:\SeaplaneVR-Builds\home-low-shore-1\archive\Windows.
+Package manifest SHA d0279c5bc05da356b353a644dfb79b8f17ff388ded40396fb3ec1abf672035cf.
+Runtime scenery capture exited 0. Source/native/runtime/build owners closed.
+Dispatcher and 19 unrelated files restored byte-exact; closure audit PASS.
+Next: H218/NEXT-ART.md — naturalize the upper bank outline and its transition
+to the wall, inspect existing runtime bank-plant visibility differences, then
+remaining upper-rim/bedding and broader both-island art review.
+Use H218 source for Rear03; do not repeat its completed underside correction.
+NI-AAA ACTIVE/incomplete. Continue environment art; no pilot or flight tests.
+
+**AAA217 DELIVERED — softer compact-island shoreline and grounded reef stones.**
+H217=artifacts/islands/island_02/both-shore-natural-v001 (D-backed).
+Previous turn PROGRESS: H216 delivered; commit f8780d5a2. No flight testing.
+6478submerged bank vertices softened beside the jetty; topology/materials/UVs/
+colours, dry ground and central navigation faces retained.31reef stones moved
+vertically -11.15..+17.29cm to retain bed contact. Counts/spacing/rotation/scale exact.
+Optical atlas follows the bank:2300raw/1440encoded pixels changed; copied water
+shader otherwise identical. Home water atlas, waves and caustic logic retained.
+Three LODs3049728/1524864/762432triangles match the inherited distance policy.
+Full LOD0 oriented triangles/corner normals/UV0/UV1/colours checked.64static shore
+contacts PASS, max.001353cm error. Six final and three persisted native views
+opened/reviewed. The diagonal is softer; mild local bank crease and angular home
+low shelf remain. This is an increment, not wholeAAA/user/headset approval.
+Source01 fe1de3c4368ac30f3bc8d2643bfea280567c283fc2c41890b67489f1a39ee6c8.
+Final DriftwoodCove_ShoreNatural02.blend saved/reopened SHA
+9a760d86158573f1eea432e7631e7ecfb7e46bab937b5b411e88728f15392088.
+Source02 adds the exact31native pose records; Source01/export01.py owns geometry.
+Map saved/reopened SHA601c6a14c5601dcea6caa6d7ae59de65a9c5c308ab57831c3f23340af8f7a8b3.
+677actors retained; one terrain mesh, one water material,31instances changed.
+Unreal7640 CLOSED normally0 after saved-close receipt (MCP transport then ended).
+Blender23828 CLOSED after clean final-source receipt. Dispatcher restored byte-exact.
+Package shore-natural-1 PASS via pwsh; archive integrity finalized. Six actual
+packaged scenery views personally reviewed; runtime-aaa217-scenery-1 exited0.
+Both launchers select D:\SeaplaneVR-Builds\shore-natural-1\archive\Windows.
+Package SHA465358f957ecac0fb83dd6faac50c73159855008a3476d20752011f0e51e1bb5.
+Selector SHAd822aadfbd6c3bfd33032140b4945f7ced023611880ea99cc76935c9a64057c4.
+Closure-audit PASS: source/map/assets/20protected files (includes dispatcher),
+package and selectors agree. All native/build/runtime owners closed.
+WindowsPowerShell5 preflight lacked IsPathFullyQualified; no build launched then;
+its empty directory retained as build-shore-natural-1-shell-preflight. pwsh retry
+completed build-shore-natural-1. Generated logs restored to protected19hashes.
+Next: H217/NEXT-ART.md — correct the home low cliff ledge with a source profile edit.
+Home edge survey identifies SM_CliffMass_Rear03 as the visible low cliff receiver,
+not West04. Current HomeUnited_Rear03_01 retains H206's lower shelf. Correct that
+remaining sharp lip in the next art pass; do not repeat offshore optics or completed
+upper-rim/tree work. H180 bank proposal targets a different region and was not used.
+NI-AAA ACTIVE/incomplete. Whole-goal visual/motion/performance review remains.
+
+**AAA216 DELIVERED — reconstructed home upper coast and planted rim.**
+Previous delivered commit:eae0ac6292d9abd527592160f12fe4478a24ef64.
+H216=artifacts/islands/island_02/home-rim-geology-v001 (D-backed).
+The folded upper home rock is replaced by a continuous band down to an18m cut;
+lower coast retained. The soil lip blends2085adjusted vertices into the nearby
+ground. New strip118088faces; final upper338069/lower573061faces. Two meshes,
+five LODs each, six render/query/physical bindings.93affected trees translated
+onto nearby supported ground; count/crowns/rotation/scale/root data retained.
+96static cliff contacts PASS, max0.004476cm error. No flight tests.
+Final source HomeCoastEnvironment18.blend saved/reopened SHA
+bb147832592af72a371940a2fe6ffffa809ef6dfd6b2a140d38c9d1dd9b4ac96.
+Parent17 mesh source SHAb2ad4ea8c2d1f12696fd4d4098b92b352224189132acdeaf37676ec7d4bdec1c.
+Exact upper/coast-geometry17.npz arrays and export.py own the export recipe;
+root-actual.json and author-root18.py own the native tree pose recipe.
+Map saved/reopened SHAfd4e15e7a589b833436526052b8dda84db4f017cc8b265ca54582be5690e5c2a.
+Ten final native and three persisted views reviewed. Broader both-island views
+retain composition. Thin angular crest facets/too-uniform upper bedding remain;
+both-island beach/water joins are still angular. This is incremental acceptance.
+Source12 native trial rejected for torn lip/unsupported trees and removed.
+Sources01..16 studies retained locally; only chosen17/18 source/exports ship.
+Blender15776/20820/14152 and Editors396/4200/17244 CLOSED. Editor17244 exited0;
+MCP transport ended after saved-close receipt. Dispatcher restored byte-exact.
+All94original assets and19unrelated files remain protected. No authoring owner.
+Build home-rim-geology-1 PASS, archive integrity finalized. Six actual packaged
+scenery views inspected; runtime-aaa216-scenery-1 exited0. Both launchers select
+D:\SeaplaneVR-Builds\home-rim-geology-1\archive\Windows.
+Package SHAaabd9a62ca445e94eb3b40e0d38ebfaf33026f2a87397e2a7f7358200b3a55eb.
+Closure-audit PASS: source/map/assets/20protected files (includes dispatcher),
+selectors and package agree; no native/build/runtime owners remain.
+NI-AAA ACTIVE/incomplete. No whole-goal/user/headset/performance approval.
+Next: H216/NEXT-ART.md — both-island beach/water joins, then local crest facets
+and more varied natural bedding. Do not repeat93tree fitting or H215normal repair.
+
+**AAA215 DELIVERED — continuous home outer-rim shading.**
+Previous turn PROGRESS:57dd3f3bf948e0b19bfdcf6eb8a541a7072f45eb.
+H215=artifacts/islands/island_02/home-rim-joins-v001 (D-backed).
+536 shared perimeter points now share world-space shading normals between the
+wooded plateau and finer coast. Original native normals retained elsewhere;
+geometry/topology/materials unchanged within float conversion (max0.004102cm).
+Native quantized shared-normal error0.01012 passes. Two render bindings change
+among677actors, five distance levels each; query/physical bindings remain exact.
+Final source HomeRimContinuous02.blend saved/reopened SHA
+1d59237a9c6f1825bc5d75248e312ecd35106797753bcf847f7474a00317557e.
+Final-source.npz arrays and export-final.py own the precise normal recipe.
+Initial trial rejected for a singular normal fan and broader shading changes;
+its native assets removed. Final export splits the40770normal fan with exact faces.
+Map saved/reopened SHA8929c8d7edf4b9ce886988d3eb0971c3ce3caf7606a728ae2d3ad26db6e2c6bf.
+Six final and four persisted native views reviewed. Upper rounded lobes and thin
+dark creases remain: shading continuity is not completed upper-coast sculpting.
+Both islands retain their overall composition. Beach/water angular joins remain.
+Editors21900/9320/25140 and Blender14788/15816 CLOSED. Saved-close MCP transport
+ended after the receipt was written; final editor exited0. Dispatcher restored.
+Build home-rim-joins-1 PASS with finalized archive integrity. Six actual packaged
+scenery images inspected; runtime-aaa215-scenery-1 exited0. No flight tests.
+Both launchers select D:\SeaplaneVR-Builds\home-rim-joins-1\archive\Windows.
+Package SHAf489164593339d556ecd4cbe2b5f0ee794b827ebe1dd8aa6ac174c9f5d6a80c5;
+selector SHA4c8b31cfe271a6bda374a4f880169a6169d22212a65dca802d33f2a89b38576b.
+All92original assets and19unrelated files exact; closure-audit PASS, no owners.
+Historical build-lagoon-compact-1 relocated byte-for-byte to D at its original
+junction;59files/2244522682bytes verified. No historical files deleted.
+NI-AAA ACTIVE/incomplete; no wholeAAA/user/headset/performance approval.
+Next: H215/NEXT-ART.md — fracture the broad rounded upper home coast naturally,
+then soften both islands' beach/water joins. Preserve canopy/roots/lagoon walls.
+Do not repeat536normal matching, bulk root fitting or rejected offshore optics.
+
+**AAA214 DELIVERED — remaining home tree-base planting pass.**
+Previous turn PROGRESS:090d98c148b3677a71072dc6cab1f6bde17226cc.
+H214=artifacts/islands/island_02/home-root-natural-v002 (D-backed).
+174 remaining root controls fitted: 78 keep position, 96 move onto nearby supports.
+The 3,611 H213 fits stay exact. Five home-only material copies increase conservative
+displacement bounds with identical graphs. Crown geometry/yaw/scale/counts/LODs
+and all other scenery fields retained across 677 actors. Original 92 assets exact.
+Final source HomeRootContacts02Final.blend saved/reopened SHA
+ac3ae3187419d83fa0c91747240e98705bc8b0be8915c8d4b9da1013f7217afe.
+Fit-final.json rows own runtime parameters; its h214 block retains search history.
+All 21 final control hashes agree with the saved native world. Seven initial and
+one final Blender evaluations verify root geometry/normals; upper geometry exact.
+Map saved/reopened SHA8fadd9a9d437c2169fe9fa68c40ecc7eb6917583c0d90d93846ab06902240aec.
+The first g7/142 fit remained visibly suspended despite query support; LOD0 did
+not resolve it. Lower rock-face trial rejected. Final visible-rim-correction.json
+places it on wooded soil. Largest whole-tree translation 11.15 m. 18 current native
+and 9 diagnostic views reviewed. Broader eastern cliff soil/rock joins and other
+awkward contacts remain unfinished; sampled fits are not blanket visual acceptance.
+Editors 19504/21164 and Blender 10424/5644 CLOSED. Dispatcher restored.
+Build home-root-natural-2 PASS including finalized archive integrity. Six actual
+packaged scenery images inspected; runtime-aaa214-scenery-1 exited0.
+Both launchers select D:\SeaplaneVR-Builds\home-root-natural-2\archive\Windows.
+Package SHAa057491550b4050541ae0bbcf2c4ec33c22a5849a81daf5c158bf3ca6c6bcd55;
+selector SHA256af35571d2d3ba5c25e62a2d810b84e09ccbaf2b53e061869e79aedadf8830.
+19 unrelated files exact; closure-audit PASS. All native/build/runtime owners closed.
+A PowerShell5 preflight failed before native launch; retained empty gate
+build-home-root-natural-2-preflight1. PowerShell7 delivery completed successfully.
+NI-AAA ACTIVE/incomplete; no wholeAAA/user/headset/performance approval. No flight.
+Next: H214/NEXT-ART.md. Inspect the larger island's exposed eastern rim soil/rock
+joins in root_outer_wide and root_rim, then both-island beach/water transitions.
+Do not repeat bulk root fitting or prior offshore depth/optics work. Extensive
+close forest exploration is outside this goal; prioritize visible landscape gaps.
+
+**AAA213 DELIVERED — natural home tree bases.**
+Previous turn PROGRESS:7a1cb326887eb7a09244826f304cbebef9ce6734.
+H213=artifacts/islands/island_02/home-root-natural-v001 (D-backed).
+Pale angular tree feet are scanned soil skirts. Blender fits3611of3785home roots
+to9actual terrain meshes;174difficult supports/slopes remain unchanged.122fits
+also narrow the low root region. Original displacement bounds retained.
+Source HomeRootContacts01.blend saved/reopened SHA
+7b74e82c0d2983ec711b819edbd7e070b49aa86a0c53c5e33a67fc0baa45fb19.
+Seven source evaluations agree with native root deformation/normals; geometry at
+local65cm and above exact. Only custom data on21tree groups changes among677actors.
+All poses/crowns/materials/distance levels/other scenery exact. No new native assets.
+Map saved/reopened SHA84adab2bc10d946bd4012aebcb0739fc6d927d9ed1852958b039c17f875fa8ac.
+Twelve current native views inspected. Reviewed beach and foreground woodland
+platforms gone; unresolved pale bases remain deeper in the glade. All original
+native mesh/material packages exact. Editors16964/8796 and Blender20092 CLOSED.
+Dispatcher restored. Historical completed build gates retained byte-for-byte on D
+at original junction paths; two relocation receipts in H213. No files deleted.
+Build home-root-natural-1 PASS with full archive integrity finalized. Six actual
+packaged scenery images inspected; runtime-aaa213-scenery-1 exited0. All owners closed.
+Both launchers select D:\SeaplaneVR-Builds\home-root-natural-1\archive\Windows.
+Package SHAd751cddd0170f041d1cce2db4c26d971c1f22d03312d43e954a2a83cde84b987;
+selector SHAa783081978c4e1365c8aeb8370ce63959911975cfa28031f2dc1f9547f5a0d9d.
+19unrelated files and58original native assets exact. closure-audit PASS.
+NI-AAA ACTIVE/incomplete. No wholeAAA/user/headset/performance approval. No flight.
+Next: H213/NEXT-ART.md — inspect174unresolved root contacts individually, then
+woodland floor/bark and both-island beach/water transitions. Preserve crowns and
+H211/H212 seabed joins. Do not repeat the completed bulk source/native fit.
+
+**AAA212 DELIVERED — natural home offshore water transitions.**
+Previous turn PROGRESS:83aedf32db40fa504cc316924c304ad68200390a.
+H212=artifacts/islands/island_02/home-water-depth-v001 (D-backed).
+The remaining sharp offshore colour polygon came from mismatched entrance/shelf
+side joins. X-only taper now transitions over worldY60..75m; beyond75m both sides
+and terminal edge match126shared edges/127points to7.1e-15m.3140vertices move,
+max14m horizontally, minimum depth1.424m. All heights/topology/UVs and inner channel
+worldY<=60m exact; OuterShelf/DeepSeabed unchanged. Three mesh bindings only among
+677actors. Four distance levels and384static contacts PASS(max0.003059cm).
+Source saved/reopened SHAb0bbb1cf035c7f123106e5d592004ebe5ccdeaaab9da60245a2d5c8420271f98.
+Map saved/reopened SHA35219cc0aaeb88ee684b8650d5b1f0dcd728dbc49129c3870ef739c3a933cf69.
+Ten final native views inspected; sharp offshore polygon gone. Diagnostic atlas,
+scene-depth-only, forced LOD0 and cavity bypass did not solve it; production water
+unchanged. All temporary diagnostic assets discarded in Unreal, visibility restored.
+H212 atlas PNG predates the final geometry and is NOT a production input.
+Editors15728/24216 and Blender15736 CLOSED. Dispatcher restored; OWNER=None.
+Build home-water-depth-1 PASS; full archive integrity finalized. Six actual packaged
+scenery views reviewed. Runtime runtime-aaa212-scenery-1 exited0; all owners closed.
+Both launchers select D:\SeaplaneVR-Builds\home-water-depth-1\archive\Windows.
+Package SHAcdf00572658607bd6799fcf937b8d28602cf15450c41d89b6bdbe96e005a87f6;
+selector SHA971a6af041b23ed29719ed6e5c175a89cfca493058c6b76fbece48de8cab7dc6.
+19unrelated files and12original assets exact. closure-audit PASS.
+NI-AAA ACTIVE/incomplete; no wholeAAA/user/headset/performance approval. No flight.
+Next: H212/NEXT-ART.md — natural home tree-root bases, retaining accepted canopy.
+Some inner-channel underwater shapes remain outside this offshore change. Do not
+repeat completed depth/LOD/optics diagnostics or H211/H212 geometry joins.
+
+**AAA211 DELIVERED — continuous home entrance seabed.**
+Previous turn PROGRESS:25a15b355bf964662da9c3c22af8e037a65fa393.
+H211=artifacts/islands/island_02/home-seabed-v001 (D-backed).
+Bright entrance triangles came from EntranceSeabed X scale .7 versus adjoining
+shelf .525. A smooth submerged taper restores44shared edges/45points exactly.
+1130vertices move horizontally at depths>=5.6598m. Heights, topology, UVs and inner
+channel above BlenderY=-120m exact. OuterShelf/DeepSeabed already joined and untouched.
+Source saved/reopened SHAad0b404164998d5cadc2def13a9fa8e864aa96f1565a28241796d0446853c287.
+Three render/query/physical meshes saved; render has4distance levels. Original
+collision flags/profiles retained.384static rays PASS max0.003223cm (192paired reverse).
+Map saved/reopened exact677actors except3mesh bindings; all water/material/plant
+and compact scenery fields exact. No optical masking or atlas change.
+Map SHA49d29c5b0fe9e0eba39dfcd5f95a3aa6250153b8df91eed2152dca96174618f1.
+Ten native captures and SIX actual packaged views inspected. Bright triangles gone;
+the immediate post-reload grey aerial foliage is green in the warmed packaged view.
+Build home-seabed-beauty-1 PASS native411.95s,exit0/full archive integrity finalized.
+Runtime runtime-aaa211-scenery-1 PID18636 exited0.
+Both launchers select D:\SeaplaneVR-Builds\home-seabed-beauty-1\archive\Windows.
+Package SHAb4a4bd879cc17f54b57f5e5cd4f7b37f90671fcdca11a866f225fab8d2ea41fc;
+selector SHA7059a5ccf60ba7b663bf13cb5b27e820e0b13c73e0005ecd146496d11853c79c.
+Editors21852/23612, Blender25844, build23692 and game owners CLOSED.
+Dispatcher restored, OWNER=None.19unrelated files and15original assets exact.
+closure-audit PASS. NI-AAA ACTIVE/incomplete; no wholeAAA/user/headset/perf approval.
+Next: H211/NEXT-ART.md. Broad angular underwater colour facets and home root skirts
+remain. Regional depth diagnostic exposes the old omitted-entrance rectangle, but
+min(scene,atlas) means attribution still needs native evidence. Preserve this exact
+geometry join and accepted waves. No flight testing; do not repeat completed H211.
+
+**AAA210 DELIVERED — natural exterior waves shared by both islands.**
+Previous turn PROGRESS:00bf223592cb06c3a117619bdd7682d7fd33160a.
+H210=artifacts/islands/island_02/water-naturalness-v001 (D-backed).
+Six irregular crossing wave families now serve both exterior seas. The old far
+fade excluded the home island; new home/compact shelter masks keep both lagoons
+calm. Wavelengths180..2600cm, varied phase warp and amplitude packets, per-frequency
+derivative filtering retained. Original shore/lagoon tail byte-identical.
+Saved graph changes ONLY Custom17 code in versioned M/MI_WaterNatural01. All other
+nodes, edges, settings, reflection textures and instance parameters exact.
+Map saved/reopened:677actors exact except one GEN_Sea material binding. Two native
+assets saved; shader errors[]. All original material packages and visibility exact.
+Map SHA 354afbe894cb4fa83efe757c3b9183ad765aa9bd841aad064e1798dc1df3e8f2.
+Five persisted native and SIX actual packaged scenery views reviewed across both
+islands. Thirty timed frames captured; nine samples across three sequences reviewed.
+This is sparse mono temporal evidence, not continuous/stereo/performance approval.
+Build water-naturalness-1 PASS; native exit0 and full archive integrity finalized.
+Runtime runtime-aaa210-scenery-1 PID660 exited0.
+Both launchers select D:\SeaplaneVR-Builds\water-naturalness-1\archive\Windows.
+Package SHA f39e4b2f7cbafcaa245366b5f9116d7bfea4cbc6c23312cbb9d994772f8b9d6b;
+selector SHA bc0ee3583b0d3f5a7b01cf47328d6ec12df296b45343847594ce745846064ce6.
+Editor14952, build12148 and game owners CLOSED. Dispatcher restored, OWNER=None.
+19unrelated files and4original assets exact. Two older source folders moved into
+existing D storage after C filled; all bytes/original paths verified and retained.
+closure-audit PASS. NI-AAA ACTIVE/incomplete; no wholeAAA/user approval. No flight.
+Known remaining defect: pale home entrance seabed triangles. All optical trials
+REJECTED/restored: direct makes dark triangles; continuous makes rectangular band.
+Next: H210/NEXT-ART.md. Add OuterShelf to fresh bed inspection, join actual surfaces
+through Blender MCP, then rebuild local depth data if needed. Old atlas source
+omitted EntranceSeabed224. Do not repeat shader-only hiding or completed wave work.
+
+**AAA209 DELIVERED — natural home crest and adjoining woodland.**
+Previous turn PROGRESS:5a055edd9ef5f3fe43152ce968d69d9a00bef3d2.
+H209=artifacts/islands/island_02/home-crest-v001 (D-backed).
+The thin Pier02B/East01 crest now blends into a lower broken ledge near the woods.
+Four surfaces share one vertical field: both visible walls, backing and Plateau_R.
+Local peak49m becomes40m; XY and all geometry below32m remain exact.
+421shared seam points agree within0.000006m; original topology retained.
+Two almost-collinear inherited facets use common affine pockets, preserving the
+original area threshold. Initial failed diagnostic retained.17nearby plants follow
+their original supporting surfaces, offsets and rotation/scale; max3.459m shift.
+Source saved/reopened SHA 2b5fa58907a08ee21cee6eb12e3f178abad42e41fe2f24c7a1eb000d87bc1e49.
+Four exact cm exports. Five distance levels per visible mesh; original materials
+and double-sided collision retained.1189static rays PASS max0.015597cm, reverse0.
+Map saved/reopened exact677actors:9mesh bindings,17root translations,1water binding.
+Reflection1024cube refreshed, shader errors[]. Eight new native packages saved.
+Map SHA 5b73ec57bd135dbc6b0036e01d854fb3c6317d98a465edbd7a9139295c1299b4.
+Four clay, four native candidate, four persisted and SIX actual packaged views
+reviewed across both islands. Source/natural crest improvement is delivered;
+remaining water/tree-base observations are recorded in NEXT-ART.md.
+Build home-crest-beauty-1 PASS, native exit0/full archive integrity finalized.
+Runtime runtime-aaa209-scenery-1 PID23424 exited0.
+Both launchers select D:\SeaplaneVR-Builds\home-crest-beauty-1\archive\Windows.
+Package SHA 275b89d6ee9ac58e50033e4a84bd573f57726d27ef8a20ff9e3b79157b75be15;
+selector SHA d7ccc4d83bb5530160fe8ca56432f9e24940e45692f55a74d59d4ee1f1182b26.
+Blender9680, editors19168/24700, build and game owners CLOSED.
+Dispatcher restored, OWNER=None;19unrelated files and8original assets exact.
+closure-audit PASS. NI-AAA ACTIVE/incomplete; no wholeAAA/user/performance approval.
+Next: H209/NEXT-ART.md. Inspect the visible home offshore arcs and repetitive far
+ocean ripples with fresh material attribution; preserve completed geology/canopy.
+Do not repeat H209 or resume flight testing.
+
+**AAA208 DELIVERED — layered home upper cliffs and grounded wooded rim.**
+Previous turn PROGRESS:39682f248e1f46388cad25e19b87508940d006a3.
+H208=artifacts/islands/island_02/home-rim-v001 (D-backed).
+The previously smooth RearRidge recess now uses connected limestone relief and
+the accepted rock palette. Four render partitions refined, seven unchanged;
+all7712planted top vertices and outer boundaries fixed.164812source triangles,
+max1.7824m radial displacement. Four render meshes each have five distance levels.
+Fifty roots follow the same supporting ledge, max0.943m translation; rotations,
+scales and original offsets retained. Long vertical rays were rejected because
+overhangs can change the supporting ledge; same-surface mapping fixes that issue.
+Source saved/reopened SHA 1b58aafb65eb693d21eb782e8fc74d63f90c72e698027036e213ece2216f7841.
+Five cm FBX exports exact. Six native meshes include two distinct static backings.
+2010 static contacts PASS max0.001895cm; original single-sided collision retained.
+Map saved/reopened exact677actors:6mesh,4material,50root translations and1water
+material binding only. Reflection1024cube refreshed, shader errors[].
+Map SHA b2a58d5d9f63139d65fd653db30aa366db1397190657d99b3a093d6cd16e0317.
+Clay, settled native, four persisted and SIX actual packaged views reviewed.
+Initial dark aerial textures resolved after warmup; no geometry regression inferred.
+Build home-rim-beauty-1 PASS, native exit0/full archive integrity finalized.
+Runtime runtime-aaa208-scenery-1 PID24744 exited0.
+Both launchers select D:\SeaplaneVR-Builds\home-rim-beauty-1\archive\Windows.
+Package SHA e613e040ab8c2db44eb58a9d654b60b264510f9371d20ecb20aa7a0d179b7e26;
+selector SHA 722ac0a35baa7ce2dd18a19d54f96d0911d4276542e78ccf76422f0501d331c4.
+Blender17280, editors23832/8792, build and game owners CLOSED.
+Dispatcher restored, OWNER=None;19unrelated files and10original assets exact.
+closure-audit PASS. NI-AAA ACTIVE/incomplete; no wholeAAA/user/performance approval.
+Next art: H208/NEXT-ART.md. The separate thin Pier02B crest remains unchanged.
+Inspect its adjoining East01/Plateau_R and backings before reshaping together.
+Preserve completed ridge, lower strata, canopy, beach, water and compact island.
+Do not repeat completed H208 work or resume flight testing.
+
+**AAA207 DELIVERED — coherent home lagoon cliffs and clear timber approach.**
+Previous turn PROGRESS:7e0cfb9095c805125699e9770ec13eb0ff8560f3.
+H207=artifacts/islands/island_02/home-lagoon-unify-v001 (D-backed).
+Five visible walls plus shared backing use a continuous limestone treatment across
+3262 shared boundary points and smooth join/upper areas; low shore <=2.5m retained.
+Source saved/reopened SHA 492eb4ad643df60cf2925502093712506a26d5ae1b815bee577481db1e54df94.
+Two local stability pockets protect thin faces; backing seated behind render.
+1511 source comparisons show no NEW backing protrusions over4cm; existing differences
+are recorded, not claimed eliminated. One0.1mm East vertex correction preserves two
+float-collapsed facets. Six native meshes imported exact; five levels per visible wall.
+Map saved/reopened exact677actors:14mesh bindings,47overlapping pebbles removed from
+the timber approach and one refreshed water material. All other world fields exact.
+1802 static contact rays PASS max0.003237cm. No flight tests or aircraft inputs.
+Home water reflects the current limestone and woods with a1024cube; shader errors[].
+Ten new native assets saved. Map SHA 772c96b8d0cedf8023197094dd66ab4dd60898b8ca6d86fbc8f0ab598e44ffd4.
+Clay, native candidate/water, two persisted and SIX actual packaged views reviewed.
+See visual-review.json for precise findings and NEXT-ART.md for the next visual gap.
+Build home-lagoon-united-1 PASS, native exit0/full archive integrity finalized.
+Runtime runtime-aaa207-scenery-1 PID5876 exited0.
+Both launchers select D:\SeaplaneVR-Builds\home-lagoon-united-1\archive\Windows.
+Package SHA 24f16c5060954d8b86b5deb1da0a2745aee17a01ea76e18e20e66e98fe48628d;
+selector SHA d584cd829f7b9ff61dbd53728212027f8bca69a688f108ccabab28fd0df15283.
+Blender23128/5884, editors21564/25508/20752, build and game owners CLOSED.
+Dispatcher restored, OWNER=None;19unrelated files and10original assets exact.
+closure-audit PASS. NI-AAA ACTIVE/incomplete; no wholeAAA/user/performance approval.
+Next art: use H207/NEXT-ART.md and actual packaged views. Preserve this completed
+cliff join/shelf/planting/reflection work and the accepted compact island. Do not
+repeat H207's completed source/import/package work or resume flight testing.
+
+**AAA206 DELIVERED — home shoreline, fuller planting and current water reflection.**
+Previous turn PROGRESS:8d55a97d16c1b04d851bd374c2740daa3accb0e8.
+H206=artifacts/islands/island_02/home-shore-foot-v001 (D-backed).
+Combined delivery includes H205: all470home grass placements reuse the compact
+island's fuller tufts/soft material. H206 corrects the straight Rear03 waterline
+lip with irregular low shelf relief; original upper above2.5m/deep below-3m and
+1542boundary edges retained. Initial thin-facet folds rejected and locally limited.
+734234source triangles; five native levels734234/293693/110135/36712/11014.
+276nearby dressing heights adjusted for support; XY/rotation/scale retained.
+652static contact rays PASS max0.000565cm; no flight tests or aircraft inputs.
+Home water now reflects the current fine limestone and woodland, captured into
+a1024cube. New material compiles without errors. Five new native assets saved.
+Map saved/reopened exact677actors: three mesh bindings,276root heights and one
+water material binding; all other world fields exact, with H205 already baseline.
+Map SHA 782d20a0b6b62c2a2e84fe612ac9b407c2602aed88effed095894f49006ad3dd.
+Blender source saved/reopened; SHA 3f4ed32044b99aed143b8c7cd14cb0a7007eb32d4f2036d8eac3fd7c65e18d0f.
+Clay pair, native before/candidate/water, two persisted and SIX actual packaged
+views reviewed. The shelf is less uniform; angular notch/dark underface and broad
+home cliff joins/upper smooth forms remain. See visual-review.json and NEXT-ART.md.
+Build home-shore-beauty-1 PASS, native exit0/full archive integrity finalized.
+Runtime runtime-aaa206-scenery-1 PID23608 exited0.
+Both launchers select D:\SeaplaneVR-Builds\home-shore-beauty-1\archive\Windows.
+Package SHA 5fb9e83d0a548f568d04797c9db9a77aba267c55e9d9d21ead60ac1eb69d4f09;
+selector SHA b744444b0977f39031f510c0120af1ebaa2f03235336902b0cc6ab39282822c7.
+Blender24124, Unreal18624, build and game owners CLOSED. Dispatcher restored,
+OWNER=None;19unrelated files and17reused/old asset bytes exact. closure-audit PASS.
+NI-AAA remains ACTIVE/incomplete; no fullAAA, motion or performance approval.
+NEXT ART: coherent home cliff joins/upper forms. Freshly inspect render/backing
+components at smooth bands seen in persisted-home_water.png against reference
+photo-2.jpg; integrate natural limestone across those real joins. Retain completed
+fine walls, natural shelf, fuller planting, far woodland and compact island.
+Packaged beach view also reveals pebbles over the home timber apron. Inspect
+built-surface footprints and remove inappropriate dressing in the next art pass.
+Do not repeat this completed source/import/package work or resume flight testing.
+
+**AAA205 DELIVERED WITH H206 — fuller home shore planting.**
+H205=artifacts/islands/island_02/home-shore-planting-v001 (D-backed).
+Five home groups now use BeachTufts_V2Trial A–E and GrassCoverage_V1Trial/
+M_BeachGrassSoft01.470poses, cull range and collision retained in H205; required
+surface-height corrections belong to H206. Settled beach/west images reviewed.
+Initial opaque shrub leaves were texture warmup; settled cutouts resolve correctly.
+Editor5576 closed, dispatcher restored, unrelated files exact. H205's standalone
+map receipt is historical; H206 owns the combined saved map/build and closure.
+
+**AAA204 DELIVERED — home woodland visible offshore.**
+Previous turn PROGRESS:cc43a49e24796bd3caf78b54f9da5699c1495437.
+H204=artifacts/islands/island_02/home-canopy-distance-v001 (D-backed).
+The original3770home trees/18groups disappeared beyond their2.2km end cull.
+Authored18six-view crown atlases from current native LOD1 geometry and leaf textures.
+Each2048x1024atlas supplies a12triangle far crown. Saved/reopened18Blender sources;
+explicitcm FBX exports retain216total triangles. Production clone meshes preserve
+exact original LOD0/1 render buffers, original4material slots and bounds/collision.
+New LOD2 has12triangles instead of8116, screens1/.3/.008/0, fade7.5–8km.
+Only18home mesh/cull bindings changed; exact677actors, all instance poses retained.
+All18original asset files match committed bytes; compact island assets unchanged.
+Initial far material failed pixel-stage PreSkinnedPosition compilation. Corrected
+through VertexInterpolator VS/PS; all18new materials now compile without errors.
+No global culling/render variables changed. Offshore before/after views show wooded
+green skyline; near/middle and reopened glade keep detailed foliage.72new native
+assets explicitly saved; map reopened exact and two persisted views reviewed.
+Map SHA f45542c4abcbb8a502174fb00b5acdc24ae33582e9dc555ff3bef1aafff3c44e.
+Blender19768 and Unreal9240 closed; editor waiter95895 completed exit0.
+Build home-canopy-distance-1 PASS, native exit0 and full integrity finalization.
+649 direct/explicit scenery assets cooked; six packaged views actually reviewed.
+Runtime PID9340 exited0. Both launchers select D:\SeaplaneVR-Builds\home-canopy-distance-1\archive\Windows.
+Package SHA 72fb375c54349bb2ffaa256baa38dcf215e181a5a60ae8d391a4e0d499feb9a8;
+selector SHA 08df773ced7ee11871d07a19a1061b2477f1dee128ccf65c75f62c56423ae33d.
+All native/build/game owners CLOSED. Temporary dispatcher restored; OWNER=None.
+All19 unrelated files exact. See closure-audit.json, visual-review.json and REVIEW.md.
+No flight tests or frame-rate/wholeAAA approval claimed. NI-AAA ACTIVE/incomplete.
+NEXT ART: natural home planting/shore transitions, using the compact island's
+accepted plant/rock palette and fresh aerial/shore views. Preserve current woodland
+composition and far representation. Smooth vertical cliff joins and inherited upper
+forms remain; refresh captured home water reflections after remaining scene changes.
+Do not repeat this completed canopy source/import/package work or resume pilot tests.
+
+**AAA203 DELIVERED — finer home beach-side limestone.**
+Previous turn PROGRESS:a0ea90b9f. H203=artifacts/islands/island_02/home-lagoon-geology-v003,
+D-backed. Beach02A now has the compact island's finer limestone relief, original
+perimeter and crest above38m preserved. Source313674triangles, 1914boundary edges exact.
+Shared backing retains343471original faces, replaces368537front faces, adds250152exact
+above-water render faces. 17908source rays: zero protrusions/misses/outside changes.
+First lower-bound filter included triangles crossing2.5m and changed one low region by
+3.85cm; all-vertices-above2.5m filter fixed it. Original submerged/adjacent/back coverage
+preserved. Loose unreferenced vertices pruned without changing faces before final FBX.
+Native import retains exact313674/593623triangles. Beach5LODs313674/125470/47052/15684/4706.
+Three existing render/query/backing bindings updated, all other world fields exact677actors.
+Native181static contacts PASS max0.001964cm. Initial backface ray exposed missing imported
+double-sided collision. Copied original two-sided setting; all rays then pass.
+Fresh inspection found same missing flag on H20102B and three H202walls. Restored those
+FOUR flags too, with256two-direction short contact rays PASS max0.001731cm. First method
+unnecessarily rebuilt render LOD bounds; discarded ONLY those unsaved flags by native
+package reload, then physics-only setter preserves every recorded LOD count/material/bound.
+Thus SIX native assets changed in saved-manifest.json (2new,4flag corrections), plus map.
+Source HomeLagoonBeach.blend b5b0a97e9a6861e1d0824860177b4180335b856e0bd7510f5738ee2fe36bee05.
+Source HomeLagoonBacking.blend a5cfd95ef7263ad272b50ffaf79d0b3635fae24349f41f59a1aec9beaf294293.
+Map saved/reopened exact, SHA 0c876b830209c314292f85235b1591d5b9d3bdd5707d172b719cd75e7ed28350.
+Focused clay pair, native before/preview and two persisted views actually reviewed.
+First clay right-entry camera missed the wall; attempted close camera sat inside terrain.
+Neither is visual approval. Valid home_beach_wall/home_water views show improved ledges;
+smooth joins/upper forms and plant/shore transitions remain. No fullAAA/user acceptance.
+Blender428 closed after clean source receipt. Unreal15728 exited0, waiter47109 completed.
+native.py OWNER=None; temporary dispatcher restored exact. No editor/game owner remains.
+Build home-lagoon-beauty-4 PASS, native BuildCookRun exit0 in 412.15s.
+Full package integrity finalization and wrapper waiter43622 completed.
+595 direct scenery assets cooked. Six actual packaged views reviewed;
+see visual-review.json for findings. Runtime PID24248 exited0. No flight tests.
+Both launchers now select D:\SeaplaneVR-Builds\home-lagoon-beauty-4\archive\Windows.
+Package SHA 63b0954626e7c1d2f21a67d0d4791d9f3bb81ce1f3b83c24af3ceccec8ff77ee;
+selector SHA 9a7bd73f6c3b831b034800886a977e3921b647bf5160645f0936c52f8cec077c.
+All Blender/editor/game/build owners CLOSED. All19 unrelated files exact;
+temporary dispatcher restored; native.py OWNER=None. See closure-audit.json.
+This supersedes H202's held Beach02A queue. Do not repeat the completed source,
+backing, contact or package work. The full NI-AAA goal is ACTIVE and incomplete;
+no full AAA, user visual or performance approval is claimed.
+NEXT ART: improve the home island's distant woodland silhouette, then natural
+plant/shore transitions. Saved composition is3770trees across18groups, unchanged
+since H198. From small_aerial they are4.21–4.74km away; H199 recorded end cull2.2km
+and LOD screens[1,.3,0,0]. Freshly inspect native cull/LOD content before choosing
+a lightweight distant representation; do not blindly extend detailed-tree range.
+See canopy-next-inspection.json. Retain rooted, varied composition and close detail.
+Smooth cliff joins and original upper forms remain an art backlog. Refresh home
+water's captured scenery reflection after remaining scene changes. Preserve accepted
+compact-island scenery. No pilot tuning, flight tests or performance campaign.
+
+**AAA202 DELIVERED — finer home rear and entrance limestone.**
+Previous turn PROGRESS:123bbfc6b. H202=artifacts/islands/island_02/home-lagoon-geology-v002,
+D-backed. Four sources built from the compact island scan with regular cores and fixed
+original perimeters. Three delivered walls: Rear03, East01, West04. Five LODs each;
+nine existing render/query/physical bindings updated, all other world fields exact.
+Three free-band vertices moved 0.1mm to fix float-precision FBX collapse; fixed vertices
+remain exact. Source HomeLagoonFourWalls.blend SHA
+b90231c96a25b83746d5a8cce96370dc23b459e074550133e933511469fd7a95.
+Production assets: HomeLagoonGeology_V2/HomeLagoon_Rear03_02, HomeLagoon_East01_02,
+HomeLagoon_West04_02. Exact native triangle counts 604308/370318/283559.
+104 static contact rays PASS, max error 0.0015cm. No flight tests or aircraft inputs.
+Map saved/reopened exact 677 actors, SHA
+6b56e14b27f5a72b3f4980f01f18a9949241ae896159ee7e692ae1bd3bdd3088.
+Beach02A remains HELD, original beach face/shared backing unchanged in production.
+New visual face exposes 175 backing protrusions, max 1.604m. Rejected displacement
+folded triangles; rejected filtering lost 14 crest rays and retained 9 protrusions.
+Neither backing study was saved as a Blender scene or applied natively. Preserve
+shared back/caps/submerged coverage and pier02B; do not disable the backing wholesale.
+Four clay pairs, initial previews, persisted views and SIX actual packaged scenery
+images reviewed. Rear/entrance ledges improve; smooth vertical joins, inherited upper
+fins, coarse Beach02A and shore/plant transitions remain. Settled and packaged canopy
+has green cutout leaves; early grey opaque cards were texture warmup, not an asset
+defect. Distant home canopy still disappears in the small-island aerial background.
+Build home-lagoon-beauty-3 PASS, native BuildCookRun exit0 in 1005.34s. Full integrity
+finalizer completed; wrapper waiter23371 complete. 595 direct scenery assets cooked.
+Runtime runtime-aaa202-scenery-1 PID7172 exited0, waiter46687 complete; six views.
+Both launchers NOW select D:/SeaplaneVR-Builds/home-lagoon-beauty-3/archive/Windows.
+Package SHA 65ebe287d5e38921f65a670c0e11704671d514f76a5f95fc99d4af6f72ca3a78;
+selector SHA 3b7c86b2f4cfa83c2f51de3df3e00c78d5efc0f6a9336c2c3b1c6656cf55f403.
+All Blender/editor/game/build owners CLOSED. native.py OWNER=None. Temporary dispatcher
+restored. All19 unrelated files exact; generated build logs retained separately.
+See H202/REVIEW.md, visual-review.json, delivery.json and closure-audit.json.
+NI-AAA remains ACTIVE/incomplete. No full AAA, user visual or performance approval.
+NEXT ART: finish held Beach02A in a bounded new source revision. Its difficult crest
+region is 41.25–43.5m high; first study preserving a wider original crest band, e.g.
+upper patch limit near38m, then integrate its shared backing without weakening checks.
+Do not repeat delivered02B or Rear03/East01/West04 export/contact work. Improve visible
+joins and upper forms; add a useful distant canopy silhouette, then finish planting and
+shore transitions. Refresh captured home water reflection after remaining cliff work.
+Remain on both-islands environment art; no flight testing or pilot tuning.
+
+**AAA201 DELIVERED — finer home lagoon limestone behind the jetty.**
+Previous turn PROGRESS:79f6414cb. H201=artifacts/islands/island_02/home-lagoon-geology-v001,
+D-backed. Blender8592 saved/reopened clean then CLOSED; Unreal6228 normal exit0,
+waiter40321 complete. Runtime22412 normal exit0, waiter4856 complete. No owners remain.
+Temporary dispatcher restored; native.py OWNER=None. No flight tests or aircraft inputs.
+Direct-displacement study rejected for jagged triangles. Regular central surface with
+fixed-boundary joining band improves limestone ledges in native/packaged comparisons.
+Source HomeLagoonFaired.blend SHA ddd02753bf499fe4410d4a097b6aab2c5a7e600e23c05bc7eaf4e1054bb6aaeb.
+228862vertices/456045triangles;1677original boundary edges and237697outside faces exact.
+FiveLODs:456045/182417/68407/22802/6840. Existing02B render354 and query160 now share
+new mesh at baked scale1. Same profiles/responses; hidden query inherits new materials.
+All other world fields exact.24static source/contact rays pass max0.000429cm.
+Saved/reopened677actors; map 4c3be0c19134f1fd98f096c9c933bd8b01fca2e31ab3edcfc6d8f56c432101fe.
+HomeLagoonGeology_V1Trial/HomeLagoonFaired is NOW PRODUCTION-BOUND despite folder name.
+Native warns about near-zero tangents and large collision mesh (456041exported triangles).
+First Blender22908 scratch run cancelled after profiling repeated NPZ decompression;
+cached material array fixed it. First build guard stopped before any build while editor
+finished closing. Second build home-lagoon-beauty-2 PASS, waiter54827 complete exit0.
+Full source/cook/stage/archive checks pass;595direct scene assets cooked. Six actual
+packaged views reviewed: home water/garden/aerial/beach and small aerial/beach.
+Both launchers NOW select D:/SeaplaneVR-Builds/home-lagoon-beauty-2/archive/Windows.
+Package SHA 4776e4a541cb70cca94c6a27b440cd18bfb7a6aae73c62bca242e7334c6be24c;
+selector SHA 5b4e5779761871c5b736607f39acfec62cf8000378dece741a20169cb3a1d7a6.
+19unrelated files and dispatcher exact after generated build logs retained/restored.
+See H201/REVIEW.md,visual-review.json,delivery.json,closure-audit.json. Accepted source,
+native asset and scoped evidence checkpointed; intermediates stay D-backed with hashes.
+NI-AAA remains ACTIVE/incomplete. No fullAAA,user visual or performance approval invented.
+NEXT ART: the unchanged home beach/back-lagoon walls still have oversized folds and
+stretched upper forms (delivered-home_beach.png). Identify the dominant remaining wall
+from fresh native view, then rebuild its coarse limestone forms using compact-island
+geology. H201 has five inspected wall sources/metadata for this purpose. Preserve the
+completed02B joins and H200 eastern coast; do not repeat their export/contact work.
+Then improve distant home canopy (currently disappears in small-island aerial) with a
+useful low-detail silhouette, followed by remaining planting/shore/water transitions.
+No flight testing or pilot tuning; remain on both-islands environment art.
+
+**AAA200 DELIVERED — finer home limestone coast in the selected playable build.**
+Previous turn PROGRESS:8d35a1905. H200=artifacts/islands/island_02/home-geology-v003,
+D-backed. All source/editor owners CLOSED: Blender9508/5700 saved clean before owned
+stop exits-1 (waiters73271/86360 complete); Unreal22180/25236 normal exit0 (27333/35041
+complete). Dispatcher restored; native/integrate.py OWNER=None. No flight tests.
+Reviewed H199 limestone interior now joins all1092original perimeter edges; band refined
+and faired with fixed boundary/core. Source1cb5d6d305297096e43bd8e3fe93c97fe07a174303931f7b99774b11ebaa8290.
+Render5LODs [787088,314836,118063,39355,11806], matching full query/physical colliders;
+all17542old above-water faces replaced while remaining old submerged/cap faces retained.
+Source collision9efb6b88b29e488bbcc500836a0039f867b6ec1dbc8a688a84b81c5caf95e368.
+Map941b125668d4a43687beb161433d4c858b1f5ad13fff6d5b85d4cf4a16bb1268 saved/reopened677actors.
+Exact delta:9old render components hidden,4old colliders disabled (+derivedCustomprofile),
+3new actors. All other world fields exact. First save caught new render reverting to
+BlockAll after reload; explicit NoCollision profile fixed, second save/reopen exact.
+24static reference rays pass max0.000792cm; no gameplay/pilot campaign. Initial captures
+used invalid underscored pose runIDs but CaptureViewport explicit cameras were correct;
+helper now checks pose result and valid IDs. persisted-* captures reviewed after save.
+Native builds warn about nearly-zero tangents (world-space material) and large collision
+meshes; some upper folds remain inherited. AAA/full performance approval remains open.
+Three saved assets in HomeGeology_V3Trial, hashes in saved-manifest.json. The Trial
+folder is NOW PRODUCTION-BOUND; do not delete it based on the historical folder name.
+Build home-limestone-beauty-1 PASS; wrapper23128 and integrity waiter69845 completed
+exit0. Full source/cook/stage/archive integrity passed;595direct scene assets checked.
+Six actual packaged static scenery views inspected: home water/coast/close/aerial,
+small aerial/beach. Runtime runtime-aaa200-scenery-1 PID17832 CLOSED normally exit0,
+waiter38321 completed. No flight inputs, flight tests or performance campaign.
+Both launchers NOW select D:/SeaplaneVR-Builds/home-limestone-beauty-1/archive/Windows.
+Package SHA9186a473bfb907819abd2482defe6bbace8d1705cb97524d7f95eaacbbf37094;
+selector SHA54c8bd2b363070ef09ac71990834ca6252abeefa9b457d226ee91cfbcbb49cd9.
+Generated build logs preserved then restored; all19unrelated files exact. No editor,
+Blender, game or build owner remains. See H200/REVIEW.md, visual-review.json,
+delivery.json and closure-audit.json. Sources/native assets/evidence are scoped for
+checkpoint; NI-AAA remains ACTIVE, incomplete. No user/fullAAA approval invented.
+NEXT ART: inspect fresh home-lagoon and remaining coast views against the references.
+Rework the largest coarse upper/inner limestone forms with believable broken masses,
+adapting the accepted smaller island. The new east lower wall is already integrated:
+do not repeat the completed boundary/export/collision work. Preserve its exact joins.
+Home distant canopy still disappears in the small-island aerial background; useful
+low-detail canopy is needed later, rather than extending detailed trees indefinitely.
+Continue improving shoreline/water/plant transitions after the largest rock gaps.
+No flight testing or pilot tuning. Current stage is art, not a performance campaign.
+
+**AAA199 REVIEW — rebuilt home coast held for actual boundary integration.**
+Previous turn PROGRESS:f9d35801a. H199=artifacts/islands/island_02/home-geology-v002,
+D-backed. All owners CLOSED: Blender15216 saved/reopened clean, owned stop exit-1,
+waiter50749 completed; Unreal4328 normal exit0, waiter58258 completed. No game/build run.
+Final study HomeEastGeology.blend d3c1d3eb33108322fd5de98fe7aebe1900003daab73c4c1c6620cee9c59054c5,
+323060vertices/641505triangles. Fresh regular coast chart, world-height rows and the
+smaller island's archived cliff_side scan improve lower-wall strata in native comparisons.
+First3source trials retained locally; repetitive bands/row skew rejected. Final geometry
+is HELD, not production-ready: new thin shoreline gap, unresolved upper/end joins;
+some large upper creases are inherited. Collision and LODs remain unfinished.
+Three paired native views actually reviewed (coast,close,aerial). Explicit raw-centimetre
+FBX fixes prior import unit error: native bounds/triangles match at actor scale1.
+Preview reverted exactly, unsaved new mesh deleted, original674actor map reloaded.
+All22before.json hashes exact, including19unrelated files,map,dispatcher,mainselector.
+Both launchers still select H198 home-canopy-beauty-1. No flight tests or new package.
+Current scripts/compact inputs/evidence preserved; large unaccepted source files remain
+local D-backed with hashes in local-source-manifest.json. See H199/REVIEW.md.
+NEXT: integrate actual original3D shoreline/rim/end edges around the rebuilt wall;
+do not keep tuning the fracture recipe while joins are open. Directed read-only perimeter
+diagnosis walks1092edges once: dominant1042edge circuit,10smallcircuits,4fork junctions.
+Inspect projection overlaps/touching circuits before constrained triangulation. Ray-sampled
+crest/foot are NOT exact boundaries. Source joins first, then same native cameras,
+appropriateLODs/matchingcollision,save/reopen/deliver if improved. No production acceptance.
+Additional canopy finding: all18home broadleaf groups cull at220000cm (2.2km), leaving
+the distant island bare. Existing distantLOD thresholds include disabled levels. Future
+silhouette work needs a useful low-detail canopy, not just increased detailed-tree range.
+NI-AAA remains ACTIVE, latestNI-D15 both-islands art focus; flight testing remains stopped.
+
+**AAA198 DELIVERED — larger-island canopy composition and current playable build.**
+Previous turn PROGRESS:fa8bf495a. H198=artifacts/islands/island_02/home-geology-v001,
+D-backed. Editor15016 CLOSED normally exit0 (waiter92821 completed); Blender20916
+previously saved then closed with owned stop exit-1. Temporary dispatcher restored exactly.
+Map7cc64d9dc1160270ef9acdc2ae5034d6024c569bdcc6a638eba4176c56652e32 saved/reopened674actors.
+18home broadleaf groups now vary canopy height/crown width in coherent patches;35trees
+removed for6small asymmetric openings,3770retained. Existing root XY/Z/yaw retained.
+16grounded limestone outcrops and78shrubs from accepted small-island assets added in19actors.
+Current home scenery reflection captured into HomeCanopy_V1 (4newassets;3runtime).
+No aircraft, flight, physics code, small-island asset or gameplay-system changes.
+Exact world comparison permits only18HISM instance lists,19newglade actors and1waterbinding.
+First save guard caught derived instance-transform hash not yet in expected scope;
+added that derived field after all actual transforms matched the reviewed plan. Save2passed.
+Final native aerial/coast/glade/water and smaller-island views reviewed.
+Cliff source/native study REJECTED: finer detail still has artificial folds; bounded3m
+relief has unresolved discrete creases, LOD/collision integration. Trial removed exactly;
+original9cliff sectors restored. No1.1million-triangle trial mesh ships. FBX import used
+raw metres; native bounds caught100x unit mismatch, actor100scale used for preview only.
+Root-contact study REVERTED: red identity material showed pale patches are separate terrain;
+original18materials/root elevations restored;5experimental materials removed. Keep receipts.
+Build home-canopy-beauty-1 PASS; waiter2466 completed exit0. Archive now selected in
+BOTH launchers: D:/SeaplaneVR-Builds/home-canopy-beauty-1/archive/Windows.
+Package SHA 18d4c4c8735875eaaf8059ce8828798883f8f57f4fdcb88b4c8b1d865acef5e2.
+Selector SHA ac9bbb6273651d913e6554f576a3cb42006850bf84b697f3621918cc57515062.
+592direct scene assets verified cooked. Full build source/cook/stage/archive checks PASS;
+rejected geometry/root-material assets absent from cook. Six actual packaged views reviewed.
+Scenery run runtime-aaa198-scenery-1, PID24468 CLOSED normally exit0; waiter14625 completed.
+No flight/performance/headset campaign. Generated logs restored;19unrelated files exact.
+No Unreal/Blender/game/build owner remains. H198/REVIEW.md and delivery.json own evidence.
+NEXT ART: home outer-cliff geometry remains too rounded/regular. Use retained shoreline/rim
+boundaries for a structurally rebuilt limestone wall, adapting accepted small-island geology,
+with suitable LODs and matching collision. Do not repeat radial displacement of the existing
+folded faces. Also review the distant canopy silhouette: the home island appears bare at the
+small island's aerial distance. Keep beach/lagoon/coast views central. FullAAA remains active;
+no flight/route-tuning prerequisite and no final user visual approval claimed.
+
+**AAA197 DELIVERED — both-island art pass saved and selected in both launchers.**
+The user requests beautiful natural AAA landscapes on BOTH islands; larger/home
+water, cliffs, plants and shoreline must match the smaller island's quality (NI-D15).
+NO further flight tests, route pilots or berth/departure solvers. Historical NEXT
+commands below are superseded. Preserve working gameplay through scoped art changes.
+H197=artifacts/islands/island_02/two-island-art-v001 (D-backed).
+Editor15616 CLOSED normally; OS exit0 recorded in H196/editor-exit.json, waiter46200
+completed. PIE stopped at user direction. Temporary dispatcher restored exactly.
+Fresh baseline/comparisons: before-*, water1/2-*, dressing1-*, trees1-*, coast1-*, final-*.
+Saved/reopened655actors, scope checked against625actor baseline: one water binding,
+99cliff-light slots,15old coastal tree render flags,30new owned scenery actors.
+Home: native1024HDR reflection cube,4096ray measured sunlight field, deeper teal optics;
+1313small beach details in12groups,15detailed coastal replacement trees (original trunk
+collision retained),4rooted ledge plants and12large outer-coast boulders. Both islands:
+reflected cliff-light strength.38→.24 with broad existing coverage. No physics/C++ changes.
+Map4ebe0151dc58c49c77856a372aed51c31e520326af7403697beb574ce5134dc1.
+Eightnewassets in HomeRefresh_V2; manifest H197/saved-manifest.json; rollback retained.
+Initial material compile had a missing copied input connection; repaired and compiled
+cleanly. First save/reopen comparison tripped only regenerated editor Billboard suffixes;
+normalized editor-only identities then exact save/reopen passed. These failures retained.
+Build both-islands-beauty-1 never started UAT: Windows PowerShell5 lacks Path.IsPathFullyQualified.
+Replacement both-islands-beauty-2 PASS using PowerShell7; build waiter86216 exit0.
+Archive D:/SeaplaneVR-Builds/both-islands-beauty-2/archive/Windows now selected in BOTH
+launchers. Package SHA c4c58ce3cfb6c5443d1c93d1044d3eaaf53080cd906072141e3b4d5bc6d1aee1;
+selector SHA 7831a4eb4aa1ec673fb813dc42067ba9cab224bea7809d385df8ac6d315903e7.
+593 direct art assets verified cooked; full build source/cook/archive audit PASS.
+Generated build logs restored; all19unrelated files exact. No runtime source changes.
+Packaged scenery run1 failed EXEC argument concatenation before any capture; owned
+offscreen PID23832 stopped, exit-1 retained. Parenthesized argument fixed it. Run2
+runtime-aaa197-scenery-2, PID22200 closed normally exit0, waiter67295 completed.
+Eight actual packaged views reviewed plus motion frames0/30/59 from60-frame2s sample.
+Delivered PNGs, MP4, visual-review.json, runtime-verification.json and delivery.json in H197.
+No flight/performance campaign. No Unreal/Blender/game/build process remains active.
+NEXT ART: improve larger island outer cliff fracture scale and silhouette, then canopy
+height/density variation and exposed limestone gaps. Use existing accepted smaller-island
+geology/foliage as the reference, inspect source/native data before edits, compare actual
+home coast/aerial/lagoon views. Inspect plant contact and waterline transitions in close
+views. Re-bake home reflection after changing reflected scenery. No route-test prerequisite.
+Full AAA remains active: home outer cliffs still look rounded/regular and canopy too even.
+Do not claim final AAA approval or repeat already-passed build/capture checks without changes.
+AAA196 route work DEFERRED by user; actual outbound59.65314s and TAXI_IN_PASS retained;
+prepared staging/curve/berth scripts NEVER RUN. No route tests are an art prerequisite.
+
+**AAA195 continuation — moving model verified; approach rejected before gameplay.**
+Previous turn PROGRESS:e4460f2fd. H195=artifacts/islands/island_02/departure-model-v001,
+D-backed. Read REVIEW.md, model-summary.json, model-review.png and evidence.zip.
+Editor8504 CLOSED normally with captured OSexit0. No PIE or actor movement this stage;
+fresh625actor world exact before/after (pointer addresses only normalized).
+52protected files and external selector unchanged; GAME-STATE intentional checkpoint.
+Dispatcher restored; native helper unregistered and guards CLOSED8504. No art, asset,
+runtimeC++, physics, config, package or launcher changes. FullAAA remains ACTIVE.
+Current new-island-velocity-1 preserves H181 softer/broader light and home refresh,
+H182skyfix and H191 foliage saving. No publication/headset/perf/route acceptance here.
+OfflineDLL compiles unchanged production force/powerplant/buoyancy with independent
+integration. Current DataAssetde89bb74 exact native-readback identity, freshly matched
+design and .05angular/0linear damping/gyrodisabled. Final diagnostic build clean exit0.
+From-rest prediction REJECTED (native startup differs; cause unproven). Sparse-input
+interpolated replay REJECTED even with exact engine-cut timing. Retain all failures.
+replay-feedback.py recomputes actual pilot equations from observed8s moving state.
+All6 trials/control rates30/60/120Hz pass: worstposition.047951m,heading.192362deg,
+RPM2.51664; thresholds unchanged1m/5deg/20RPM. Trial2 stops46s before contactflag.
+Not a universal error bound, Chaos contact/sleep model or live route pass.
+Proposals splice measured first8s startup (two actual starts differmax.026471m).
+Halfturn: idle/yaw+1, cutengine at113.00293deg thenyaw-1 untilspeed<=.15,
+thenzero.90s total includes wind-down/coast; predicted final179.984deg.
+Native73boxes=38collisionhulls+35savedmeshcomponents; prior74included empty
+noncolliding runtimeGunTracers sphere. Other names explicitlymatch priorrecord;
+400floatvertices retained. Home gangway stayshome.50cm base+rotationpadding;
+not exhaustive model/wave/animatedvisual uncertainty. Everycandidate65554queries.
+Two clear close-gap hypothetical departures: sweep6[-4.8,216.8]m,heading+90deg
+frominbound,gap104.81..191.34cm; sweep7candidate1[-4.65,216.8],88deg,gap85.57..185.01.
+No robust neighbourhood established: nearbycandidates hit paddedjetty/beach.
+arrival-plan predicts90degturn fromrest[19.27444,198.26020] inbound to[-4.8,216.8],
+enginecut49.32129deg. Endpointgap104.26..190.83cm BUT FULLAPPROACHREJECTED:
+2214paddedjettyhits26.21457..62.11457s,float/struts/hulls crossingcentreline too close.
+No actualimpact/gameplay attempted. Do notexecute thisapproach or claimberthpass.
+NEXT design approach crossingjettycentreline fartherseaward before finalberth,
+or another arrivalheading/side; include startup/braking/coast and nativefullpath
+clearance. Arch-to-stagingpose also UNPLANNED. Actualarrival10secgap/departure/
+outwardarch/return remainopen. Recheck departurefromactualreachedpose. No teleports,
+physicschanges or blindsceneedits. EarlierH193actualcloseberth stillvalid but noexit.
+59archivedrawfiles hashverified. FullAAA/userreview/packagedroute/VRperformance
+remainopen; PR/LFS separate. No nativeowner. Resume this model, not failedcircles.
+
+**AAA194 continuation — turning measured; both stopping pilots rejected.**
+Previous turn PROGRESS:4fd564b38. H194=artifacts/islands/island_02/departure-readiness-v001,
+D-backed. Read REVIEW.md, route-summary.json, departure-review.png and native-evidence.zip.
+Editor21400 CLOSED normally, captured OSexit0. All callbacks/Slate observers released;
+PIE stopped, fresh625actor world exact before/after (pointer addresses only normalized).
+All26protected files and external selector exact. Dispatcher restored; stage helper
+unregistered and PID21400 guard now CLOSED. No asset/art/C++/physics/config changes.
+Current new-island-velocity-1 package and launchers retain H181 softer/broader caustics,
+home refresh and H182skyfix. FullAAA remains ACTIVE; no publication this stage.
+Normal home walk/boarding/rampSTOWED/Mrelease passed first attempt. Actual outbound
+landing passed59.65755solver seconds airborne; TAXI_IN passed actual arch passage.
+2143flight/taxi samples finite/ready/valid;276arch samples maxlateral0.345499m.
+Actual cockpit arch PNG inspected. No moving/headset/packaged-route/perf pass.
+Before each turn,360deg circles r3/6/10/20m clear5328queries each,74moving parts,
+25cm base+rotation/chord margins. This DOES NOT bound real startup/braking/coast.
+Trial1 TURN_REVIEW_FAIL: cut340.153deg, coast to410.981deg;138actual80part samples
+clear. Full-rudder60..300deg circle fit7.408m, maxradialresidual1.189m; diagnostic only.
+Trial2 TURN_REVIEW_FAIL: powered counter-rudder continued translating; crossed
+localY192 envelope, guard cut engine; coast reached approx[-42.24,206.19]m.
+3/162actual80part samples flagged PropHub/PropDisc boxes vsStaticMeshActor_380.
+Not exact mesh impact proof. Ends377.678deg; fitted8.255m radius/residual0.555m.
+Both pilots released normally. Final stationary engineoff/14wet/finite/ready,80partsclear.
+No new berth/exit/return. H19310sec closeberth remains valid earlier result.
+H194arrival-pilot.py/berth-config.json UNRUN; hypothetical3m departure NOT demonstrated.
+943nativebedrays/762hits extend survey to both sides x-40..40,y198..242,2mgrid;
+both sides shoal northward. Missing rays are not depth proof; discrete survey only.
+NEXT plan complete approach/turn/coast using actual yaw inertia, engine wind-down
+and movement bounds. Inspect outward-facing/angled arrival with swept clearance,
+or earlier cut/counter-rudder with a stopping area that covers the entire trajectory.
+Do not repeat trial1latecut, trial2poweredheadinghold or treat prescribed circles as
+sufficient actual-path preflight. Do not blindly move jetty/shoreline or change physics.
+Archive41rawfiles verified. FullAAA/finalreview/packagedroute/VRperformance remainopen.
+PR/LFS remains separate. No native owner. Resume with a deliberate bounded route plan.
+
+**AAA193 continuation — actual ten-second close berth passes.**
+Previous turn PROGRESS:fd23f5bdf. H193=artifacts/islands/island_02/berth-arrival-v001,
+D-backed. Read REVIEW.md, route-summary.json, berth-bed.png and native-evidence.zip.
+Editor4020 CLOSED after StopPIE and normal shutdown log; PID absent. Waiter session17458
+completed but exit_code=null, so no OSexit0 claim. All callbacks/Slate observers released.
+Fresh625actor world exact before/after PIE (pointer addresses only normalized).
+All26protected runtime/source files and external selector exact; map7dd1ae6a,
+DefaultEngine90911a31, current new-island-velocity-1 package/launchers unchanged.
+No art, asset, physics, C++ or production-config edits. Temporary dispatcher restored;
+H193 native-pilot.py is unregistered and bound to CLOSED4020; rebind deliberately.
+Normal home walk/boarding/ramp passed. First M was sent before ramp finished, refused;
+pilot stayed moored, reached finite ALIGN deadline and stopped. Retained failure.
+Second M after STOWED/engine/throttle readback accepted; OUTBOUND_LANDING_PASS,
+59.6059437 completed-physics seconds airborne. TAXI_IN_PASS actual arch passage.
+Stage-only arrival targetX-4.1->-3.2m (Y225 retained) compensates measured drift;
+original dirty pilot/config unchanged. All2520 successful route samples valid/finite/ready.
+BERTH_GEOMETRY_PASS:43samples/10.715762s,80actual component queries per sample clear,
+nearest float/fender gap bounded89.133..112.445cm throughout. Final engineoff/stationary
+body local[-4.0315657,224.0707071]m, heading46.7031deg. Close berth verified; no exit yet.
+Turn survey1 flawed: incorrectly swept six WORLD-ANCHORED HOME gangway components
+with aircraft. Rejected source/results retained. Surveys2..5 sweep74moving aircraft
+parts only; actual80part berth queries remain valid. Native529bedrays/2m grid show
+steep beach west/north of berth. Box hits are conservative, NOT exact collision proof.
+One candidate arc clears2664queries: hypothetical start[-4.8315657,218.0707071]m,
+same heading/height,3m-radius left180deg turn;25cm base+rotation/chord margins.
+No actor moved. Actual arrival/floatgap/achievable turn radius/arch exit/return UNRUN.
+187actual cockpit PNGs encoded at recorded simulation intervals in actual-arch-taxi.mp4.
+12s capture hit55s wall deadline after4.1211solver seconds: partial evidence, not pass.
+Capture overhead excluded from performance; three motionframes and two stills viewed,
+not exhaustive video/headset/packaged-input acceptance. Raw PNGs D-backed, hashed.
+NEXT use bed survey/candidate to plan actual ordinary-input arrival nearer outer end,
+calibrating aim/coast rather than forcing desired pose. Verify close gap and feasible
+turn, then outward arch taxi and return flight. If tight turn infeasible, inspect another
+arrival orientation/path before changing accepted scene. Do not teleport/bypass guards,
+blindly relocate jetty, or restart art/construction/full-content SURVEY/perf experiments.
+FullAAA/userreview/packaged-route/VRperformance active. PR/LFS remains separate.
+
+**AAA192 continuation — actual input journey through the current islands.**
+Previous turn PROGRESS:adca8d287. H192=artifacts/islands/island_02/route-readiness-v001,
+D-backed. Read REVIEW.md, route-summary.json, route-contract.json and the evidence ZIP.
+All native owners CLOSED:13972 terminated during redundant read-only broad SURVEY;
+19468 completed the PIE journey, stopped PIE and closed normally with OS exit0.
+No SURVEY_PASS claimed. Fresh625actor world matches H182/H191 after normalizing only
+pointer addresses. Map7dd1ae6a, DefaultEngine90911a31, packagefea6a3d2 and current
+new-island-velocity-1 launchers unchanged. All23 protected/previouslydirty paths exact.
+No asset, art, physics, C++ or production configuration changes in this stage.
+Normal native home walk/pier/approach, boarding and sitting confirmation passed.
+Action-only ramp injection hit raw-key-release guard. Console forced-key trial had
+no ramp effect and timed out; retain rejected-key-pilot.py and receipt, do not reuse.
+SlateInspector normal viewport left-click twice established release then raised ramp;
+PressKey M released mooring. Controls/focus/release guards unchanged; no focus spoof.
+Unmodified existing FLIGHT_OUTBOUND passed:59.7528975 completed-physics seconds
+airborne (not independent wall-clock timing);805samples. Offshore landing/engine-off stop.
+FLIGHT_TAXI_IN passed1348samples.275passage samples localY0..135m, maxlateral.345624m,
+pitch.700917deg,roll.150423deg. Actual arch-crossing cockpit screenshot viewed.
+Fresh native aircraft envelope38convexes/400floatvertices/37meshcomponents retained.
+Old berth target[-4.1,208]m is10.49288m short of new deck beginningY218.49288m.
+Stage-only arrival-pilot.py/config target[-4.1,225], longitudinalguard222->240; original
+dirty scripts/config preserved. Arrival stopped202samples, controls/physics valid.
+Two berth snapshots each80conservative component queries clear. Final stationary
+nearest float/fender gap BOUNDED217.186..244.242cm: FAILS50..200cm close-berth target.
+No10sec close-berth or return-flight pass. Final body approx[-5.37,223.89]m, heading45.17
+versus desired53.13deg. Do not treat TAXI_BERTH_STOP_PASS as successful close-berth gate.
+All2355route samples valid/finite/ready; three actual cockpit PNGs viewed. Native records,
+logs, source identities and screenshots archived/hash-verified. No motionvideo/headset/
+manual/packaged-input/performance qualification. Temporary dispatcher restored; stage
+native-pilot.py guard references CLOSED19468 and is unregistered. Rebind deliberately.
+Unselected legacy gates/journey-package/build-cliff-foot10-1 moved to D-backed junction
+at original path:58files/2,290,915,415bytes hash-exact. C now~2.35GB free; useDfornewoutputs.
+NEXT inspect H192 arrival trajectory and refine ordinary-input lateral/heading approach;
+verify actual50..200cm float/fender separation and80part clearance over10seconds, then
+return route. Resume current real journey using normal Slate release/click/M inputs;
+do not bypass guards, teleport, force transforms, or run old full-content SURVEY hashing.
+Current packaged Gauntlet module is onlystub; boot observer read-only. Old AutoFly uses
+another actor/router and cannot prove boarding journey. Preserve that scope distinction.
+H191 playable includes H181 softer/broader light + home refresh andH182skyfix; both
+launchers unchanged. FullAAA/performance/headset/userreview active; PR/LFS separate.
+
+**AAA191 continuation — 13% home GPU saving, full art and wind retained.**
+Previous turn PROGRESS:695007835. H191=artifacts/islands/island_02/foliage-velocity-v001,
+D-backed. Read REVIEW.md, decision.json, timing-summary.json, engine-findings.json,
+motion-verification.json, delivery-runtime.json and launcher-selection.json.
+All owners CLOSED: runtime13636, motion10532, build8804/root16784/finalizer16644,
+finalruntime22616. Every owned runtime/build captured OS exit0; no live native owner.
+H190 radial-normal shader proposal is ALREADY implemented: Custom_2 feeds
+VertexInterpolator_1; crown attenuation uses VertexInterpolator_0; breeze trig is
+uniform. Do not build that redundant prototype.
+Original H182 package: two fixed home views719/360, 600frames per2/0/2 phase of
+r.Velocity.EnableVertexDeformation. All3600 camera samples and settings verified.
+GPU26.41975->22.87565ms(13.415%, drift0.609%);34.803725->30.1542ms(13.359%, drift0.238%).
+Combined depth+velocity falls50.0%/47.7%; ordinary prepass approximately unchanged.
+Actual Forward1/MSAA method3,count4/motionblur0/Substrate0/GI0/reflection0/RT0/
+OpenXR-motion-vectors false. RefractionBlur1 has no temporal consumer without Substrate.
+Four6sec original/candidate home+island02 clips: all720 adjacent actual camera poses/
+PNGs verified and encoded without interpolation/grading. Eight motion samples plus
+four stills visually inspected; art retained, expected wind/caustic phase variation.
+Not exhaustive continuous temporal, headset or flown-input acceptance.
+Production DefaultEngine.ini adds ONLY four SystemSettings comment/value lines,
+r.Velocity.EnableVertexDeformation=0. SHA90911a31a7bfa5c9d3889f2fbc6f87ac2e4ddefc7a45fa396606a1fd66d3fc36.
+Re-enable if adopting temporal rendering/motion-vector consumers. No geometry,
+materials, WPO animation, shadows, density, bounds, LOD, collision or gameplay changes.
+Build new-island-velocity-1 PASS,433.85s, zeroerrors. Full source/cook/stage/archive
+integrity passes.4168 old inputs exact except DefaultEngine.ini;23 prior unassigned
+prototype sources absent fromcook; all620 selected dependencies present.
+Generated OpenOrder logs preserved;19dirty tracked+31external files remain exact.
+Fresh final package reads setting0 fromSystemSettingsIni withoutconsoleoverride;
+initial player/aircraft/loweredgangway/rival pass. Three600frame actual camera views
+pass, all3PNGviewed; GPU home lagoon22.82445ms, approach29.92030ms, secondarch10.91890ms.
+Both launchers select D:/SeaplaneVR-Builds/new-island-velocity-1/archive/Windows.
+Both selector SHA3dae57ab0178b238ca7714f7a0a4f0b839c8fe2d3e35ca7cb0954a62d8b6352b.
+Package receipt SHAfea6a3d252b4d35d9a77f7b99a8c23af39de1dba8f7adb04269a127747e0cedc;
+complete archive rehashed after runtime. Prior sky-seam-1 archive retained as rollback.
+Map remains7dd1ae6abcef653c3a1b4846b6880a99966d77bce6043e8f55ad1a863c0c42c7;625actor
+world unchanged. Current playable includes H181 softer/broader caustics + home refresh
+and H182 sky fix. Owned746file evidence ZIP verified;720 raw PNGs in D runtime gate,
+perframehashes recorded; four native viewing clips tracked.
+Eight owned islandassetfolders relocated toD junctions with exactpaths/bytes:
+native-storage.json. C about120MB free; large outputs muststayD. Do not rerun H191
+originalpackage/motion scripts afterconfig/selectorchanges: old-input guards
+intentionally fail. No asset/editor owner needed for read-only packaged review.
+NEXT inspect existing journey input/route harness and goal acceptance; use current
+build for outstanding home departure, approx1min flight, offshore landing, naturalarch
+taxi, shortenedjetty arrival and return. Preserve normalinputs/recovery constraints;
+capture actual gameplay/performance evidence, not a debug-camera flight claim.
+Do not restart construction/art or repeat rejected minorleaf/twig/root/bounds/cutoff/
+forcedLOD/thinning/shadowremoval experiments. Home GPU remains above90Hz budget;
+fullAAA, playedroute/headset/userreview open. H180 remains unapplied. PR/LFS publication
+remains separately pending.
+
+**AAA190 continuation — bounded distant twig prototype, no demonstrated scene gain.**
+Previous turn PROGRESS:af0339691. H190=artifacts/islands/island_02/distant-branches-v001;
+read REVIEW.md/decision.json/draw-proof.json/timing-summary.json/current-wind-materials.json.
+All owners11468Blender/24680Unreal/14652freshUnreal CLOSED. Original far8116tri model
+contains1637trunk+3429twigs+3050leaves. Position weld corrects triangle-soup false
+connectivity:1125twigcomponents,1116three-facecones+9compound.1080thincones become two
+opposite-winding faces on an original face, allcomponents retained; far8116->7036(13.307%).
+Independent continuous positional surface bound2.868mm BEFOREinstance scaling; does NOT
+bound shading,UV,wind or arbitrary pixel error. Fullfarleaf/trunk and allnear geometry
+exact. Saved/reopened source e7066b93; native DistantBranches_V1Trial/SM_Island02_
+DistantBranches01 savedUNASSIGNED 7d3440d9; LODs[258427,7036,8116,8116]. Everyoriented
+importedtriangle matches source, maxnormalquantization.358deg. OtherLOD fullbuffers,
+farleaf/trunk buffers, bounds/thresholds/materials/collision/policy exact. Fresh14652
+fullmetadata/buffer verification passed. Initial absent-colour KeyError inspected and
+recovered withoutreimport; graphstatistics API failure read-only/retried, receiptskept.
+IMPORTANT effectivecomponent overrides differ frommeshdefaults: current-wind-materials
+contains actualBreeze/Coverage overrides (branchone-sided); asset-default-materials
+contains unuseddefaults. Breeze waves ALREADYuniform, no per-vertex trig.
+3stillpairs(index1 distant/transition/approach360) and2actual12second camera moves,
+24sparseframes each; viewedmotion004/007/022pairs, comparablefullness/no obvious missing
+limbs. All48actualcamera posesverified. Notcontinuousvideo/headset/playedapproval.
+One canonical281plant pilot ABA600frames/phase, sameinnerapproach: GPU46.117475->
+46.038550ms,0.171% difference vs0.609%baseline drift. NOmeasurable scene gain. Native
+foliage frame confirms reduced2349tri LOD1 branchbatches; gatherBEFOREGPUcull, notexact
+rasterizedtriangles/uniqueplants. RHIprimitivecounterstill excludesindirectfoliage.
+Do NOTexpand thisminor twig reduction to17variants orrevive failednearleaves/root/
+bounds/cutoff/forcedLOD/thinning/shadowremoval experiments. NEXT inspect farleaf radial
+normal Custom_2 effectiveLeaves03 graph; resolveBounds space/exactLoHi outputpins.
+Hypothesis: move ONLYaffine unnormalised radialvector/instance transform viaVertex-
+Interpolator, retainfragmentnormalization/TwoSidedSign blend. Prove expressionequivalence
+numerically underactual nonuniforminstancetransforms beforeonecopiedmaterialpilot,
+compile/save/reopen, movingnative review, bracketedrelevant GPUgain. Keepallgeometry,
+alpha coverage/density/wind/shadows/bounds/LODpolicy. Do not assume thehypothesis works.
+625actorworld restored/reloaded; map7dd1ae6a/builtdata/packagebddfd5b2/bothsky-seam-1
+launchers/21originalmeshes/18sources/4priorprototypes/19tracked/31external exact.
+Ownedlogs/receipts+rawbuffers archived/hashverified. H182 currentplayable includesH181
+softercaustics/home refresh. No newpackage orshippedperformancechange. FullAAA active;
+playedroute/headset/userreview open; H180unapplied; PR/LFSpublication separatelypending.
+Newnativehelper guard points toCLOSED14652 receipt; update deliberately fornextlaunch.
+Storage incident: C filled while writing GAME-STATE, leaving it empty. Reconstructed
+all previous content from HEAD plus this completed stage, atomically restored and
+verified. Current and four previous unassigned native prototypes relocated to D-backed
+junctions, all bytes/hash-identical; see native-storage/prior-prototype-storage.json.
+C has only about50MB headroom; use D-backed storage before further large writes.
+
+
+**AAA189 continuation — native LOD evidence and actual packaged material GPU profiles.**
+Previous turn PROGRESS:10f3e0e60. H189=artifacts/islands/island_02/home-foliage-lod-v001;
+read REVIEW.md/decision.json/draw-summary.json/package-summary.json/engine-findings.json.
+All owners9616(editor)/22324(package) are absent. Fresh9616 verified all4saved near-leaf
+prototype fullbuffers/metadata, including H188new3. Native foliage.LogFoliageFrame
+captured5H186approach poses +B04close +2pilotcontrols: first2approach poses matureLOD1;
+inner3 matureLOD0/1 andshadowfrusta. These are HISM gather batches BEFORE final GPU
+culling, not exact rasterized triangles or uniqueplants; sumsectioninstances is invalid.
+CRITICAL METRIC TRAP (already knownAAA137, do not lose again): D3D11 indirect draws
+increment draws only, not RHI/PrimitivesDrawn. Equal RHI counters do NOT prove nearLOD
+absent or quantify foliage geometry savings. H188 no totalGPU gain stands; its LOD
+inference is superseded. Logprefix is gameFrame%1000, not captured renderFrame.
+Four editor ProfileGPU snapshots caught UI-only frames and are EXCLUDED. CurrentH182
+package runtime-aaa189-foliage-profile-1 captured real scene/material GPU frames321/921,
+verified600actualCSVcamera samples, two1600x900PNGs both viewed. Lagoon26.66ms GPU,
+innerapproach35.33ms; shadow8.29/11.62ms, base10.04/11.63ms, depth3.43/5.55ms,
+velocity3.27/5.16ms. Approximate rounded terminalmaterial sums across4passes:
+wood+roots7.95/12.39ms; distantleaves6.87/9.21ms; nearleaves none/1.31ms.
+Only2instrumented snapshots, not measured optimization/VR/performance acceptance.
+Currentfar8116triangles=1637trunk+3429branches+3050leaves (62.42%wood). AAA137already
+reused lighter authored trunk, keptbranches/leaves. NEXT inspect its exact source/LOD
+assembly; prototype ONE separate Blender-authored distant branch/twig reduction with
+projected silhouette/error budget at actualtransition/approach distances. Preserve all
+near geometry, farleaves/currenttrunk, originalbounds/thresholds/materials/wind/shadows/
+plantcounts/collision. Native moving close/transition/approach review and bracketed
+relevantGPU gain before family expansion. Do not repeat root/cutoff/bounds/forcedLOD/
+thinning/shadowremoval trials or expandnearleaves.
+Runtimekeptwritingfullprofilelogs afterlauncher180s watchdog, observedalive/progressing;
+no restart/kill. Finishedbeforefollowupacquiredhandle: loggedRequestExitWithStatus0,
+engine shutdown/logclosure, processabsent; nativeOSexitcodeUNKNOWN, not a captured
+exit0test. Editor world625actors/settings restored beforeclose. Map7dd1ae6a/builtdata/
+packagebddfd5b2/bothsky-seam-1 launchers/21originalmeshes/18sources/4unassignedprototypes/
+19tracked/31externalfiles exact. Native/packageevidence archived+hashverified. H182
+remains playable withH181 softercaustics/home refresh. No newpackage or shippedchange.
+FullAAA/playedroute/headset remain active; H180unapplied; PR/LFSpublication separate.
+
+**AAA188 continuation — reduced near leaves do not lower the measured lagoon cost.**
+Previous turn PROGRESS:4c50f1d56. H188=artifacts/islands/island_02/near-leaf-family-v001;
+read REVIEW.md/decision.json/timing-summary.json. All owners1168/19724/17304 closed.
+Fresh native1168 verified saved H187 R2 full metadata/renderbuffers. Blender19724
+authored/saved/reopened/independently measured/exported A01/B04/R05; all35885leaf
+components retained, exact bounds/wood/survivingcornerattributes. Near258427 becomes
+235714/213882/233676 (8.79/17.24/9.58%reduction). 5.956M source-space samples <=4mm
+before instance scaling, not continuous error proof. Interpolated normals/UV change;
+maxnormal87.81/102.75/86.54deg. Different family triangulations require explicit
+polygon membership, never triangle-order transfer. A01 failed JSON serialization
+was inspected/recovered; source intact, both attempts retained.
+Native17304 imported three NearLeafFamily_V1Trial copies, every orientedtriangle
+verified against export; nearwood and allfarLOD buffers exact. Interchange LOD0 import
+reset importedbounds to near geometry; read-only inspection/allLOD geometry proof
+explained discrepancy and exact ORIGINAL envelope restored by explicit extensions.
+No culling/LOD/material/wind/shadow policy change. New3 saved unassigned; fresh-editor
+reopen still pending before promotion. Pilot H187canonical+3new =941homeplants.
+Reviewed index1 original/candidate a01,b04,r05,home_water,home_aerial: comparable
+fullness, local shading/shape differences, no conspicuous gaps. Actual sixcamera
+records/view exact. No moving review or full-family approval this stage.
+600frame/phase original-pilot-original homewater monoeditor GPU35.32225->35.35980ms:
+0.1063%slower versus0.1741%baseline drift. RHI medians11,284,246primitives/1387draws
+IDENTICAL. No measurable gain; do NOT extend remaining14 variants blindly. NearLOD
+may not be exercised here, but this is an inference, not proven engine LOD evidence.
+NEXT determine actual submitted foliage LODs/passes along the costly home approach;
+bounded close-view control to prove when pilotLOD0 is exercised. Resume extension
+only with relevant measured gain and retained art. No thinning/bounds/shadow/forcedLOD
+cuts. H188 helper ownerguards still point to closed receipts: update deliberately for
+new owned launch, inspect before mutation. Original625actor world restored/reloaded;
+map7dd1ae6a/packagebddfd5b2/bothsky-seam-1 launchers/21originalmeshes/18sources/parent/
+19tracked/31external files exact. Buffers/logs/receipts archived+hashverified. H182
+remains currentplayable, including H181 softercaustics and home refresh. No newpackage.
+FullAAA/playedroute/headset active; H180unapplied; PR/LFS publication separately pending.
+
+**AAA187 continuation — one mature-tree near-geometry prototype, not promoted.**
+Previous turn PROGRESS:d9cd5f64c. H187=artifacts/islands/island_02/near-leaf-geometry-v001;
+read REVIEW.md/decision.json. Both owners19028Blender/15616Unreal closed and verified.
+R1 whole-polygon re-triangulation rejected before native import: curved interiors
+moved24.96mm despite4mm boundary tolerance. R2 local original-edge collapses preserve
+all35885authored leafcomponents, original retained positions/UV/normals, bark/twigs,
+bounds. Near258427->239915triangles (18512/7.16%reduction), leaves240077->221565.
+Saved/reopened source local/NearLeafGeometry02.blend55d1795d; export local/export-1.
+Independent1.515M surface samples max3.9998mm in source space before instance scaling.
+Median of PER-COMPONENT MAXIMUM normal errors9.12deg, largest76.16deg; do not claim
+unchanged interpolated shading or continuous error bounds. Original sources exact.
+Native separate NearLeafGeometry_V1Trial/SM_Island02_NearLeafGeometry02 saved UNASSIGNED.
+All metadata/bounds/thresholds/materials/collision exact except neartrianglecount;
+all farLOD full buffers and near bark/twig buffers exact. Every imported triangle
+matches source positions/winding/UV/normals within normal quantization0.384deg.
+Only281plant home group NAV_Veg_SM_Veg_broadleaf_a_00 temporarily substituted.
+Reviewed leaf/crown/aerial pairs, restored leaf and baseline/candidate moving014/022.
+Initial softer original leaf texture did not persist in restored original; large
+initial contrast consistent with texture settling, not proof of geometry regression.
+Settled/moving samples show no conspicuous thinning/gaps, small local differences.
+Two12second native camera moves24sparseframes each; actual48camera poses/hashverified.
+Onlylistedimages reviewed, no continuousvideo/performance/gameplay/headset acceptance.
+Original625actor world restored/reloaded; no owner remains. Map7dd1ae6a/packagebddfd5b2/
+both sky-seam-1 launchers/21originalmeshes/2sourceparents/19tracked/31externalfiles exact.
+Native rawbuffers ZIP + owned source/native logs/receipts archived with verified hashes.
+NEXT fresh-editor OPEN then CHECK_SAVED (update exact owner receipt in helper for new
+ownedlaunch), verify R2 persisted. Inspect corresponding original sources for remaining
+mature variants and extend same bounded leaf operation in small batches, preserving
+variant shapes/materials. Full-family artwork + bracketed original/candidate/original
+home-approach GPU timing before promotion.7.16%triangles is NOT7.16%faster rendering;
+no frame-time gain measured yet. No production package this pass. Do not substitute one
+shape everywhere, alter plantcount/bounds/LODthresholds/shadows or repeat rejected cuts.
+FullAAA/playedroute/headset active; H180unapplied; PR/LFSpublication separate unresolved.
+
+**AAA186 continuation — concrete packaged cost/geometry evidence; production unchanged.**
+Previous turn PROGRESS:bddc6a3c1. H186=artifacts/islands/island_02/home-approach-cost-v001;
+read REVIEW.md/decision.json. Runtime19160 exited0. Existing H182 package camera
+approach720poses repeated100/50/100 screen percentage; all2250actualCSVrows verified.
+Sparse shot neighborhoods excluded. FullGPU section medians27.154/32.140/36.141/
+35.392/32.675/29.612ms; quarter nominal pixels saves only8.93–13.57%; drift<0.614%.
+RHI primitives15.1–22.9million across passes; shadowdepth peaks11.972ms sectionmedian.
+Temporary resolution diagnosis only, no actual flight/VR/realtime pacing acceptance.
+Reviewed full offshore/entrance/innerlagoon plus half-resolution entrance stills;
+no continuous-motion approval. Serial editor15700 confirmed complete625actor world,
+all21home meshes/bindings; representative near/far section inventory saved.
+Mature LOD0=258427triangles:240077leaf (92.9%),10917wood,7433twigs. HeldLOD1=8116.
+Native leaf render buffers exported:321949vertices, only6exact exported-attribute
+redundancies. Position-weld analysis35885pieces (not leafcount), median12.92cm extent,
+0.749cm planar error; planar pieces already singletriangles. No lossless cleanup gain.
+NEXT prototype reduced mature NEAR leaf tessellation on one separate Blender-authored
+asset. Retain authored leaf count/placement/envelope/shading, wood/twigs/wind, original
+bounds and LOD thresholds. Quantify geometry deviation, inspect close leaves and moving
+entrance/aerial before expansion and bracketed timing. Do not revive forced far LOD,
+thinning, shadow removal, root/bounds/cutoff trials. Raw leaf buffers retained in
+native-leaf-buffers.zip; analysis reads ZIP if raw localbins absent. Native receipts,
+commands and plan in native-evidence.zip; rawCSVs/PNGs beside REVIEW. Editor reloaded
+exact production and closed; both owners released. Map7dd1ae6a/packagebddfd5b2/both
+sky-seam-1 launchers and21meshfiles unchanged;19tracked/31externalfiles exact. No new
+package or shipped performance change. FullAAAactive; H180unapplied; publication separate.
+
+**AAA185 continuation — home root specialization measured, not promoted.**
+H185=artifacts/islands/island_02/home-root-identity-v001; read REVIEW.md/decision.json.
+Native editor9136 verified zero custom data on all21home canopy groups/4695plants.
+Six HomeRootIdentity_V1 copies bypass identity root normal/WPO calculations only;
+existing wind, bounds, always-evaluate, LOD/cull and shadow policy stay exact.
+All six compile/save; vertex instructions515->452,pixel1387->1245. Native pilot/full
+water/aerial and full beach stills reviewed: no canopy thinning/colour regression.
+Single600frame/phase ABA GPU35.347725->35.173950ms saves0.173775ms/0.491616%, with
+baseline drift0.343304%; draw count unchanged. Too small to justify production forks.
+No motion/VR acceptance claimed. Original scene reloaded and complete625actor world
+verified; editor9136 closed. Map7dd1ae6a/packagebddfd5b2/both sky-seam-1 launchers
+unchanged; six trial assets retained UNASSIGNED.19tracked/31external files preserved.
+No new package. NEXT stop root/bounds/cutoff micro-trials; localize home canopy cost
+along the actual packaged approach before a larger geometry/leaf-shader change.
+Keep full canopy appearance/wind/shadows; do not repeat rejected forced-LOD/visibility
+cuts. No native owner remains. FullAAA active; H180 unapplied; publication separate.
+
+**AAA184 continuation — evidence progress; no optimization promoted.**
+H184=artifacts/islands/island_02/home-wind-distance-v001. Read REVIEW.md and decision.json.
+Serial editor14492 verified all21homecanopy custom arrays empty,numfloats0; twelve
+root custom nodes have default0 and no connected default inputs. Six original root
+output graphs retained for next specialization. Root offsets identity on home only.
+First250/150m cutoff run did not refresh non-Nanite cached proxy state; not effective
+cutoff evidence. Corrected proxy-refresh/materialflag trial saves0.30/0.71% only;
+cutoffs rejected. Six unassigned HomeWindDistance_V1 copies preserve the prototype.
+Separate six HomeWindBounds_V1 copies reduce caps28–195cm to10cm with allwind/graphs
+unchanged. ABA600frames/phase gives34.852->30.334ms (12.97%,bracketdrift0.237%).
+REJECTED visually: settled aerial canopy becomes lighter/thinner; original restored.
+UE HISM uses WPO extent in LOD/cull radius; exactmain/shadowcontribution not isolated.
+Do not call this a free gain or ship it. SAVE_BOUNDS guarded by production_acceptedfalse.
+Six paired water/beach/aerial stills plus two settled aerials inspected.7800CSVrows
+retained across three finite trials. No moving/headset acceptance or new package.
+Complete625actor world restored/reloaded; editor14492 closed. Map7dd1ae6a/packagebddfd5b2
+and both launchersnew-island-sky-seam-1 unchanged; original sixrootmaterialfiles,
+19unrelatedtracked/31externalfiles exact.12compiled unassignedtrialmaterials retained.
+NEXT test home-only identity-root shader specialization on one group: bypass zero
+root-offset/normal correction using inspected original-root-graphs.json connections.
+Keep ORIGINAL caps/always-evaluate/LOD/cull policy and allwind/surfaceoutputs. Measure
+bracketed GPU and close/aerial appearance before expanding or packaging. Do not repeat
+cutoff/bounds trials. No native owner remains. FullAAAactive; H180unapplied.
+
+**AAA183 continuation — diagnostic progress, no performance change shipped.**
+H183=artifacts/islands/island_02/home-render-cost-v001; read REVIEW.md before continuing.
+Six600-frame packaged phases verified, runtime24996 exited0: GPUmedians26.320/39.633/
+7.905/27.272/18.073/26.408ms (baseline/foliageLOD1/allinstanceshidden/globalLOD1/
+shadowshidden/restored). Baseline drift0.334%. ForcedLOD1 worsenscost; do not promote.
+Serial editor16452 confirmed full625actorH182world. Two fivephase experiments,
+600frames/phase,8secondwarmup, exactstart/endpose. Canopy21groups/4695plants costs
+20.088ms marginal against35.238ms baseline; other22groups/1732instances3.079ms against
+35.329ms. Deformationoff6.798ms marginal; canopyshadowsoff7.498ms. All bracketdrifts
+below0.54%. These nonadditive mono diagnostics are not accepted quality reductions
+or VR timings; editor/package view sizes differ. Historical phase wind_disabled
+actually disables ALL WPO including root fitting: do not call it a purewind measure.
+Root custom-data defaults/values not yet inspected. All21canopyWPOcutoffdistances0.
+Actual packaged baseline/foliageLOD1/hiddeninstances/shadowsoff/restored and native
+restoredhomewater images reviewed; no movingtransition approval. The native scene
+was restored, reloaded and compared exact before editor16452 closed without save.
+Map7dd1ae6a, packagebddfd5b2, both launchersnew-island-sky-seam-1 unchanged. All19unrelated
+tracked/31external files exact. No native owner remains; no new package needed.
+NEXT inspect root-fitting graph defaults and actual home custom data, then prototype
+home-only distance-aware deformation retaining root contact/nearwind/plants/shadows.
+Review moving approach across transition and measure bracketing baselines before
+production adoption. Do not repeat broad visibility tests or rejected far-crown LODs.
+Full AAA goal active; H180 unapplied; publication still blocked separately.
+
+**AAA182 continuation — NI-SKY-STREAK-01 isolated and corrected.**
+H182=artifacts/islands/island_02/sky-streak-v001; parent6ee17046a. PROGRESS.
+Serial editor21060 reproduced the white dashed line in the sky above the arch. Hiding
+SkyDome removes it; restoring the original sky material restores it. The panoramic
+longitude wrap produced a false large texture derivative and a bright coarse mip.
+SkySeam_V1 M/MI_RegionalSkySeam01 correct ddx/ddy longitude wrap on the destination
+panorama sample. Existing texture, cloud placement, regional blend, home branch and
+lighting unchanged. Native three-angle sky/home review passed; fixed seam ROI274
+bright pixels ->0, median sky pixel change0/p99=1 of255. Explicit native compiler
+reports no errors. No image retouching. Only SkyDome slot0/override changed in the
+complete625actor comparison; map saved and natively reopened exact. Production map
+7dd1ae6abcef653c3a1b4846b6880a99966d77bce6043e8f55ad1a863c0c42c7;
+BuiltData148e438f unchanged. Rollback inH182/JourneyBeforeSkySeam.umap.rollback.
+Editor21060 closed cleanly. Build new-island-sky-seam-1 nativeexit0 in404.72s;
+zeroerrors/sixwarnings (headless startup notices and slow cache reads). Full4168source
+files/15.37GB, cooked/staged/archive checks pass,620required dependencies present.
+Package receiptbddfd5b2f814804f6e245667a03e4ff6952bd5079eb72ce47db074889b8e02b0.
+Actual packaged home_water/sky/arch views reviewed;1800CSVrows verify actual camera
+poses. Packaged seam ROI226bright pixels->0. Player/aircraft/gangway/rival startup
+contracts pass. Packaged180frame/6second camera sweep verified against210adjacentCSV
+rows; full native samples0/90/179 inspected. H182/sky-seam-fixed.mp4 is an ungraded
+viewing copy, sha c11d0c9da307369bac8ab4b2ff2365486decafa43971e85ce16580182bebb89c.
+This is sampled visual review, not input-driven flight or physical headset acceptance.
+Matched GPUmedians home_water26.371->26.366ms,arch11.000->10.941ms; singlepass,
+no ABBA/stereo/90Hz claim. Original home rendering cost remains open.
+Complete51filearchive and affected source assets rehashed after runtime. Both launchers
+now select D:/SeaplaneVR-Builds/new-island-sky-seam-1/archive/Windows. Previous archive
+home-island-refresh-2 retained. All19unrelatedtracked and31externalfiles exact; all
+native/build/game owners closed. H182 native-evidence.zip preserves native receipts.
+NI-SKY-STREAK-01 closed for tested native/packaged angles and motion. NEXT review the
+user's feedback on H181 softer light/home refresh, or continue measured home-canopy
+performance work while preserving accepted appearance. Do not repeat the closed sky
+diagnosis. H180 remains unapplied; full AAA goal ACTIVE/incomplete. Publication still
+needs H181/H182 included when standard LFS/sign-in is restored; no PR/merge claimed.
+
+**24 September user direction — softer widespread light and home-island refresh.**
+User likes second-island cliffs, water and environment. Reduce reflected-light hotspots
+and replace patchy coverage with a subtle, broad distribution. Then apply the accepted
+second-island visual language to the original/home island: limestone/cliffs, water,
+beach and vegetation need a substantial refresher. This explicitly supersedes the old
+home-appearance freeze; retain layout, controls, boarding, landing/taxi/escape and flight
+route. Do not duplicate the compact-island geometry onto the home island blindly.
+AAA181 implementation saved/reopened: cliff-light-even-v001. Even01 reflected-light
+strength1.25->0.38; removed stationary patch/variable-height coverage while retaining
+animated atlas, waterline/facing/filter and second-island measured beach separation.
+Home refresh:118 material slots use adapted limestone, mineral beach, litter/ground,
+clear turquoise water and soft reflected cliff light. Location-specific second-island
+shore textures/reflections were not projected onto the home island. Home light uses a
+separate artistic back-beach setback mask. Home canopy replaces18,239old low-poly
+instances with4,695detailed accepted second-island trees/shrubs in21HISMgroups, selected
+deterministically from existing rooted positions; original yaw and no-collision retained.
+Native waterline/beach/aerial plus second-island views reviewed. Exact625actor save/reopen
+comparison allows only declared materials and canopy mesh/instances; editor-only hidden
+BillboardComponent suffixes canonicalized after Blueprint reconstruction. All remaining
+scene/collision/gameplay state preserved. Rollback maps and full transform manifests inH181.
+Editor26108 exited cleanly. Build home-island-refresh-1 stopped before launch while
+editor was exiting; replacement home-island-refresh-2 succeeded in434.43s, zeroerrors,
+12warning lines (duplicated startup notices and slow DDC reads). Full4166source files/
+15.37GB, cook/stage/archive verification pass;619scene/material dependencies present.
+Package receipt4fb7e62db7cb076a89430356614550b9989d7047d49f287e42d5ac2bdfef8061.
+Production mape0e3395ed5e1f936e5026601d23b2f1e237d169ac8274bafc5a8f11f58ace8ed.
+Both launchers now select D:/SeaplaneVR-Builds/home-island-refresh-2/archive/Windows.
+Previous archive retained. Five packaged1600x900views visually reviewed;3000CSVframes
+verify actual poses; player/aircraft/gangway/rival startup contracts pass. Separate180frame
+6second native light-motion capture has exact210rowCSVsequence; three full native samples
+reviewed and H181/softer-cliff-light.mp4 viewing copy opened. No generated imagery.
+Matched old/new home-camera comparison: GPUmedian water27.811->26.371ms,
+beach13.419->14.008ms, aerial25.822->27.825ms. One run each, no ABBA/phase lock or
+stereo90Hz claim. Original heavy home cost remains; aerial adds~2ms. Second island
+west9.639ms/arch11.000ms median. Known sky streak and future VR optimization remain open.
+Final complete51filearchive and affected map/material hashes rechecked. All19unrelated
+tracked files and31external/combat files preserved. All native owners closed.
+NEXT user review of softer light/home refresh; iterate requested art fromH181. Do not
+restore old home appearance or repeat closed light patch sweeps. H180 remains unapplied.
+Full AAA goal ACTIVE/incomplete. Publication repo still needs this new checkpoint when
+LFS restoration/sign-in completes; no PR or merge has been claimed.
+
+**Publication handoff — 23 September, user priority.** Previous turn: PROGRESS.
+The user requested pushing everything to a PR and merging main. Publication repository:
+`D:/SeaplaneVR-Authoring/new-island/pr-publication`, branch
+`codex/new-island-aaa-delivery`; content checkpoint `c88108ae9caf8965acc7db4fe6e6e70a22318f01`.
+Original local main/history and working files remain preserved. The isolated branch
+includes all 716 nonignored modified/untracked files (13,739,266,771 bytes), including
+combat source/assets and offline studies. Copies were SHA256 checked; 717 files including
+LFS rules committed. Clean publication tree and no tip ordinary Git blob over100MiB.
+Oversized historical evidence was migrated to LFS with exact binary preservation.
+GitHub rejected asset upload because the repository exceeded its LFS budget; zero
+objects uploaded in that attempt. No PR/merge or paid billing change has happened.
+NEXT await the user's storage choice: standard LFS with restored account budget
+(recommended), or explicitly implement private Release archives plus verified download
+bootstrap. Do not bypass missing assets or merge a pointer-only broken checkout.
+Exact publication receipts: `gates/github/new-island-aaa-delivery/publication.json`;
+full plan and working-file manifest in `D:/SeaplaneVR-Authoring/new-island/`.
+User chose standard LFS on24September; browser billing sign-in remains pending.
+Later user feedback below explicitly resumes art independently of publication.
+
+H180 beach-bank-profile-v001 remains an UNAPPLIED numeric study, not production:
+continuous proposal improves sampled p95 slope40.664->29.975deg and max44.607->37.009deg;
+no authored full-source candidate, Unreal import, collision or visual acceptance.
+Source editor closed cleanly per its source-closed.json. Before later resuming art,
+recheck owners and inspect study README/continuous-proposal.json and reference views.
+NI-AAA remains ACTIVE and incomplete; this publishing dependency is not proof that the
+entire environment goal is blocked or complete.
 
 **AAA179 — flowing cliff light delivered in the current playable build.**
 H179=artifacts/islands/island_02/cliff-light-delivery-v001; parent07d81b58. PROGRESS.

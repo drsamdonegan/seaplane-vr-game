@@ -1,0 +1,493 @@
+{
+  "result": "ACTUAL_TEN_SECOND_CLOSE_BERTH_PASS_RETURN_OPEN",
+  "scope": "Current production scene through ordinary input in desktop PIE. No packaged/headset/performance/full-AAA acceptance.",
+  "flights": {
+    "aaa193-outbound-2": {
+      "result": "OUTBOUND_LANDING_PASS",
+      "samples": 801,
+      "airborne_seconds": 59.60594369471079,
+      "final_position_cm": [
+        198298.46439316406,
+        264616.5244830641,
+        126.5659470673062
+      ],
+      "final_speed_mps": 0.4997253119945526
+    },
+    "aaa193-taxi-in-1": {
+      "result": "TAXI_IN_PASS",
+      "samples": 1527,
+      "airborne_seconds": null,
+      "final_position_cm": [
+        242809.97916504816,
+        323699.84045562695,
+        126.5659924970987
+      ],
+      "final_speed_mps": 0.499925822019577,
+      "passage": {
+        "samples": 448,
+        "max_abs_x_m": 0.3453972412060248,
+        "max_abs_pitch_deg": 0.7009070515632629,
+        "max_abs_roll_deg": 0.15042316913604736
+      }
+    },
+    "aaa193-arrival-1": {
+      "result": "TAXI_BERTH_STOP_PASS",
+      "samples": 192,
+      "airborne_seconds": null,
+      "final_position_cm": [
+        246626.22099667625,
+        329629.67695499415,
+        126.5658988571793
+      ],
+      "final_speed_mps": 0.4995979964733124
+    }
+  },
+  "berth": {
+    "samples": 43,
+    "duration_s": 10.715762000530958,
+    "nearest_gap_lower_bound_min_cm": 89.13310959929771,
+    "nearest_gap_upper_bound_max_cm": 112.44535979614986,
+    "all_part_checks_per_sample": 80,
+    "final_stationary": {
+      "body": {
+        "location_cm": [
+          247121.71717109642,
+          330167.5505070395,
+          126.5010377361239
+        ],
+        "quaternion_xyzw": [
+          0.00136745815446909,
+          -0.0031673561596917673,
+          0.3963695501675087,
+          0.9180845699679088
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "jetty": {
+        "location_cm": [
+          247500.0,
+          330000.0,
+          2.2888163823274947
+        ],
+        "quaternion_xyzw": [
+          -0.00016337715661932128,
+          -0.0004901314942492256,
+          -0.31622770964963415,
+          0.9486831761598651
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "aircraft_in_jetty_cm": [
+        -403.02800792977513,
+        -92.92927967278493,
+        124.6287317988117
+      ],
+      "nearest_gap_lower_bound_cm": 89.15708015903337,
+      "nearest_gap_upper_bound_cm": 98.33941805206865,
+      "surface_ray_pairs": [
+        {
+          "gap_cm": 117.95490429729396,
+          "jetty_cm": [
+            247285.20832359514,
+            329940.2604148191,
+            -7.851705410894262
+          ],
+          "float_cm": [
+            247190.84445088773,
+            330011.0333200893,
+            -7.973586760935049
+          ],
+          "plane_component": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.PhysicsBody"
+        },
+        {
+          "gap_cm": 112.45887151484985,
+          "jetty_cm": [
+            247285.19592414092,
+            329940.2697144087,
+            7.148286581476646
+          ],
+          "float_cm": [
+            247195.22887541054,
+            330007.7450019009,
+            7.032084215375477
+          ],
+          "plane_component": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.PhysicsBody"
+        },
+        {
+          "gap_cm": 112.44038665127322,
+          "jetty_cm": [
+            247285.18352468667,
+            329940.2790139983,
+            22.148278573847506
+          ],
+          "float_cm": [
+            247195.23126383944,
+            330007.74321057845,
+            22.032095307916677
+          ],
+          "plane_component": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.PhysicsBody"
+        },
+        {
+          "gap_cm": 357.7248100268499,
+          "jetty_cm": [
+            247497.20831939325,
+            330222.92709278903,
+            -7.851705420581839
+          ],
+          "float_cm": [
+            247211.02861414794,
+            330437.5618508925,
+            -8.221338108849253
+          ],
+          "plane_component": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.PhysicsBody"
+        },
+        {
+          "gap_cm": 98.33941805206865,
+          "jetty_cm": [
+            247497.1959199391,
+            330222.9363923785,
+            7.148286571789143
+          ],
+          "float_cm": [
+            247418.52442214373,
+            330281.9400045753,
+            7.0466736601984366
+          ],
+          "plane_component": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.PhysicsBody"
+        },
+        {
+          "gap_cm": 98.71512148739598,
+          "jetty_cm": [
+            247497.18352048498,
+            330222.945691968,
+            22.148278564160144
+          ],
+          "float_cm": [
+            247418.21146009493,
+            330282.1747260965,
+            22.046277442755837
+          ],
+          "plane_component": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.PhysicsBody"
+        }
+      ],
+      "all_part_box_queries": 80,
+      "blocked_parts": [],
+      "ground_speed_mps": 0.0,
+      "engine_rpm": 0.0,
+      "wet_probes": 14,
+      "saw_non_finite": false
+    }
+  },
+  "predicted_departure_candidate": {
+    "seaward_offset_m": 6,
+    "outward_offset_m": 0.8,
+    "radius_m": 3,
+    "queries": 2664,
+    "blocked_queries": 0
+  },
+  "departure_candidate_local_m": [
+    -4.831565673465465,
+    218.07070708289427
+  ],
+  "actual_turn_pass": false,
+  "return_flight_pass": false,
+  "candidate_limits": "Fixed-height interpolated 180-degree geometry arc only. Must establish achievable steering radius and new actual berth proximity; do not move or teleport the plane to claim a pass.",
+  "surveys": {
+    "1": {
+      "result": "BERTH_EXIT_ARC_SURVEY",
+      "pid": 4020,
+      "start": {
+        "location_cm": [
+          247121.71717109642,
+          330167.5505070395,
+          126.5010377361239
+        ],
+        "quaternion_xyzw": [
+          0.00136745815446909,
+          -0.0031673561596917673,
+          0.3963695501675087,
+          0.9180845699679088
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "parts": 80,
+      "arcs": [
+        {
+          "radius_m": 6,
+          "queries": 2880,
+          "blocked_queries": 997
+        },
+        {
+          "radius_m": 10,
+          "queries": 2880,
+          "blocked_queries": 1234
+        },
+        {
+          "radius_m": 14,
+          "queries": 2880,
+          "blocked_queries": 797
+        }
+      ],
+      "scope": "Read-only conservative fixed-height swept geometry; no actual turn, dynamic-wave or speed/steering feasibility claim."
+    },
+    "2": {
+      "result": "BERTH_EXIT_ARC_SURVEY",
+      "pid": 4020,
+      "start": {
+        "location_cm": [
+          247121.71717109642,
+          330167.5505070395,
+          126.5010377361239
+        ],
+        "quaternion_xyzw": [
+          0.00136745815446909,
+          -0.0031673561596917673,
+          0.3963695501675087,
+          0.9180845699679088
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "parts": 74,
+      "anchored_home_components": [
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.CrossarmRender",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.CrossarmQuery",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.CrossarmVehicle",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.BoardingStepRender",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.BoardingStepQuery",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.BoardingStepVehicle"
+      ],
+      "arcs": [
+        {
+          "radius_m": 2,
+          "queries": 2664,
+          "blocked_queries": 60
+        },
+        {
+          "radius_m": 3,
+          "queries": 2664,
+          "blocked_queries": 267
+        },
+        {
+          "radius_m": 4,
+          "queries": 2664,
+          "blocked_queries": 601
+        },
+        {
+          "radius_m": 6,
+          "queries": 2664,
+          "blocked_queries": 979
+        }
+      ],
+      "scope": "Read-only conservative fixed-height swept geometry with25cm base margin plus turn-interpolation inflation. Six world-anchored home gangway components stay fixed. No actual turn, dynamic-wave or speed/steering feasibility claim. A blocked box is not proof of exact hull contact."
+    },
+    "3": {
+      "result": "CANDIDATE_BERTH_EXIT_ARC_SURVEY",
+      "pid": 4020,
+      "actual_start": {
+        "location_cm": [
+          247121.71717109642,
+          330167.5505070395,
+          126.5010377361239
+        ],
+        "quaternion_xyzw": [
+          0.00136745815446909,
+          -0.0031673561596917673,
+          0.3963695501675087,
+          0.9180845699679088
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "parts": 74,
+      "anchored_home_components": [
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.CrossarmRender",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.CrossarmQuery",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.CrossarmVehicle",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.BoardingStepRender",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.BoardingStepQuery",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.BoardingStepVehicle"
+      ],
+      "arcs": [
+        {
+          "seaward_offset_m": 5,
+          "radius_m": 6,
+          "queries": 2664,
+          "blocked_queries": 406
+        },
+        {
+          "seaward_offset_m": 5,
+          "radius_m": 10,
+          "queries": 2664,
+          "blocked_queries": 1065
+        },
+        {
+          "seaward_offset_m": 8,
+          "radius_m": 6,
+          "queries": 2664,
+          "blocked_queries": 53
+        },
+        {
+          "seaward_offset_m": 8,
+          "radius_m": 10,
+          "queries": 2664,
+          "blocked_queries": 922
+        }
+      ],
+      "scope": "Hypothetical starts5/8m seaward of actual berth. Read-only conservative fixed-height swept geometry with25cm base margin plus turn-interpolation inflation. No actors moved. Six world-anchored home gangway components stay fixed. No actual arrival, turn, dynamic-wave or speed/steering feasibility claim. A blocked box is not proof of exact hull contact."
+    },
+    "4": {
+      "result": "CANDIDATE_BERTH_EXIT_ARC_SURVEY",
+      "pid": 4020,
+      "actual_start": {
+        "location_cm": [
+          247121.71717109642,
+          330167.5505070395,
+          126.5010377361239
+        ],
+        "quaternion_xyzw": [
+          0.00136745815446909,
+          -0.0031673561596917673,
+          0.3963695501675087,
+          0.9180845699679088
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "parts": 74,
+      "anchored_home_components": [
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.CrossarmRender",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.CrossarmQuery",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.CrossarmVehicle",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.BoardingStepRender",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.BoardingStepQuery",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.BoardingStepVehicle"
+      ],
+      "arcs": [
+        {
+          "seaward_offset_m": 5,
+          "radius_m": 2,
+          "queries": 2664,
+          "blocked_queries": 17
+        },
+        {
+          "seaward_offset_m": 5,
+          "radius_m": 3,
+          "queries": 2664,
+          "blocked_queries": 10
+        },
+        {
+          "seaward_offset_m": 6,
+          "radius_m": 3,
+          "queries": 2664,
+          "blocked_queries": 5
+        },
+        {
+          "seaward_offset_m": 6,
+          "radius_m": 4,
+          "queries": 2664,
+          "blocked_queries": 10
+        }
+      ],
+      "scope": "Hypothetical starts5/6m seaward of actual berth, guided by native bed survey. Read-only conservative fixed-height swept geometry with25cm base margin plus turn-interpolation inflation. No actors moved. Six world-anchored home gangway components stay fixed. No actual arrival, turn, dynamic-wave or speed/steering feasibility claim. A blocked box is not proof of exact hull contact."
+    },
+    "5": {
+      "result": "CANDIDATE_BERTH_EXIT_ARC_SURVEY",
+      "pid": 4020,
+      "actual_start": {
+        "location_cm": [
+          247121.71717109642,
+          330167.5505070395,
+          126.5010377361239
+        ],
+        "quaternion_xyzw": [
+          0.00136745815446909,
+          -0.0031673561596917673,
+          0.3963695501675087,
+          0.9180845699679088
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "parts": 74,
+      "anchored_home_components": [
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.CrossarmRender",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.CrossarmQuery",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.CrossarmVehicle",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.BoardingStepRender",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.BoardingStepQuery",
+        "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.BoardingStepVehicle"
+      ],
+      "arcs": [
+        {
+          "seaward_offset_m": 5,
+          "outward_offset_m": 0.8,
+          "radius_m": 2,
+          "queries": 2664,
+          "blocked_queries": 2
+        },
+        {
+          "seaward_offset_m": 5,
+          "outward_offset_m": 0.8,
+          "radius_m": 3,
+          "queries": 2664,
+          "blocked_queries": 2
+        },
+        {
+          "seaward_offset_m": 6,
+          "outward_offset_m": 0.8,
+          "radius_m": 3,
+          "queries": 2664,
+          "blocked_queries": 0
+        },
+        {
+          "seaward_offset_m": 5,
+          "outward_offset_m": 1,
+          "radius_m": 3,
+          "queries": 2664,
+          "blocked_queries": 5
+        }
+      ],
+      "scope": "Hypothetical starts5/6m seaward and0.8/1m outward of actual berth, guided by native bed survey and specific fender contacts. Read-only conservative fixed-height swept geometry with25cm base margin plus turn-interpolation inflation. No actors moved. Six world-anchored home gangway components stay fixed. No actual arrival, turn, dynamic-wave or speed/steering feasibility claim. A blocked box is not proof of exact hull contact."
+    }
+  },
+  "motion": {
+    "frames": 187,
+    "solver_span_s": 4.121101155877113,
+    "planned_12_second_capture_pass": false
+  },
+  "protected_files_unchanged": 26,
+  "editor_exit": {
+    "pid": 4020,
+    "exit_code": null,
+    "closed_utc": "2026-09-23T23:35:13.0830712Z",
+    "normal_shutdown_log": true,
+    "os_exit_code_available": false,
+    "limit": "WaitForExit completed and PID disappeared, but Get-Process waiter returned null ExitCode. Do not claim OS exit0."
+  },
+  "art_physics_or_package_changes": false
+}

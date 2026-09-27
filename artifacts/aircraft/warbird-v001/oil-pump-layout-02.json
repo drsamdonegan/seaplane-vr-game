@@ -1,0 +1,128 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "gear_pitch_centres",
+      "value": 0.04,
+      "expected": 0.04,
+      "pass": true
+    },
+    {
+      "name": "gear_tip_to_cavity",
+      "value": 0.00015000000000000083,
+      "minimum": 0,
+      "pass": true
+    },
+    {
+      "name": "drive_gear_root_web",
+      "value": 0.008875000000000001,
+      "minimum": 0,
+      "pass": true
+    },
+    {
+      "name": "mount_flange",
+      "value": 0.065,
+      "expected": 0.065,
+      "pass": true
+    },
+    {
+      "name": "mount_bolt_circle",
+      "value": 0.053,
+      "expected": 0.053,
+      "pass": true
+    },
+    {
+      "name": "mount_bolt_radius",
+      "value": 0.003,
+      "expected": 0.003,
+      "pass": true
+    },
+    {
+      "name": "coupling_shoulder_gap",
+      "value": 0.0002999999999999999,
+      "minimum": 0.0001,
+      "pass": true
+    },
+    {
+      "name": "drive_to_accessory_shaft_gap",
+      "value": 0.007400000000000018,
+      "minimum": 0,
+      "pass": true
+    },
+    {
+      "name": "coupling_accessory_round_shoulder_gap",
+      "value": 0.00030000000000002247,
+      "minimum": 0.0001,
+      "pass": true
+    },
+    {
+      "name": "coupling_pad_radial_room",
+      "value": 0.009000000000000001,
+      "minimum": 0,
+      "pass": true
+    },
+    {
+      "name": "housing_gear_side_wall",
+      "value": 0.035350000000000006,
+      "minimum": 0,
+      "pass": true
+    },
+    {
+      "name": "relief_radial_seat_clearance",
+      "value": 9.99999999999994e-05,
+      "minimum": 0,
+      "pass": true
+    },
+    {
+      "name": "relief_spring_bore_clearance",
+      "value": 0.00145,
+      "minimum": 0,
+      "pass": true
+    },
+    {
+      "name": "pressure.front_face_gap",
+      "value": 9.999999999999593e-05,
+      "minimum": 0,
+      "pass": true
+    },
+    {
+      "name": "pressure.rear_face_gap",
+      "value": 9.999999999999593e-05,
+      "minimum": 0,
+      "pass": true
+    },
+    {
+      "name": "pressure.passage_cast_wall",
+      "value": 0.0042000000000000015,
+      "minimum": 0,
+      "pass": true
+    },
+    {
+      "name": "scavenge.front_face_gap",
+      "value": 0.00010000000000000286,
+      "minimum": 0,
+      "pass": true
+    },
+    {
+      "name": "scavenge.rear_face_gap",
+      "value": 0.00010000000000000286,
+      "minimum": 0,
+      "pass": true
+    },
+    {
+      "name": "scavenge.passage_cast_wall",
+      "value": 0.009000000000000006,
+      "minimum": 0,
+      "pass": true
+    },
+    {
+      "name": "scavenge_width_exceeds_pressure",
+      "value": 0.011999999999999997,
+      "minimum": 0,
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "nominal_stage_width_ratio": 1.6451612903225803,
+  "scope": "Original dimensions and nominal assembled fits only; no native mesh, flow or pressure acceptance."
+}

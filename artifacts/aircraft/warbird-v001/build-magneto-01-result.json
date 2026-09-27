@@ -1,0 +1,203 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"build\": {\n      \"schema\": 1,\n      \"units\": \"metres\",\n      \"stage\": \"construction_review\",\n      \"part_count\": 112,\n      \"triangles\": 215056,\n      \"unresolved_service_dependencies\": [],\n      \"design\": \"Original flange-mounted high-tension nine-terminal magneto; service-layout estimates informed by FAA cutaway, not a named manufacturer's replica\",\n      \"magneto\": {\n        \"assembly\": \"powerplant.ignition.magneto.left\",\n        \"parts\": 112,\n        \"distributor_to_rotor_ratio\": -0.2222222222222222,\n        \"distributor_speed_magnitude_to_crank\": 0.5,\n        \"terminals\": [\n          {\n            \"id\": \"powerplant.ignition.magneto.left.terminal.01\",\n            \"kind\": \"high_tension_lead\",\n            \"cylinder\": 1,\n            \"terminal_number\": 1,\n            \"position_in_assembly\": [\n              0.041,\n              0.0594,\n              0.199\n            ],\n            \"axis_in_assembly\": [\n              0,\n              0,\n              1\n            ]\n          },\n          {\n            \"id\": \"powerplant.ignition.magneto.left.terminal.02\",\n            \"kind\": \"high_tension_lead\",\n            \"cylinder\": 3,\n            \"terminal_number\": 2,\n            \"position_in_assembly\": [\n              0.0314078221678781,\n              0.08575429199714811,\n              0.199\n            ],\n            \"axis_in_assembly\": [\n              0,\n              0,\n              1\n            ]\n          },\n          {\n            \"id\": \"powerplant.ignition.magneto.left.terminal.03\",\n            \"kind\": \"high_tension_lead\",\n            \"cylinder\": 5,\n            \"terminal_number\": 3,\n            \"position_in_assembly\": [\n              0.007119575284344148,\n              0.09977711787350053,\n              0.199\n            ],\n            \"axis_in_assembly\": [\n              0,\n              0,\n              1\n            ]\n          },\n          {\n            \"id\": \"powerplant.ignition.magneto.left.terminal.04\",\n            \"kind\": \"high_tension_lead\",\n            \"cylinder\": 7,\n            \"terminal_number\": 4,\n            \"position_in_assembly\": [\n              -0.02049999999999999,\n              0.094907041555162,\n              0.199\n            ],\n            \"axis_in_assembly\": [\n              0,\n              0,\n              1\n            ]\n          },\n          {\n            \"id\": \"powerplant.ignition.magneto.left.terminal.05\",\n            \"kind\": \"high_tension_lead\",\n            \"cylinder\": 9,\n            \"terminal_number\": 5,\n            \"position_in_assembly\": [\n              -0.038527397452222244,\n              0.07342282587635243,\n              0.199\n            ],\n            \"axis_in_assembly\": [\n              0,\n              0,\n              1\n            ]\n          },\n          {\n            \"id\": \"powerplant.ignition.magneto.left.terminal.06\",\n            \"kind\": \"high_tension_lead\",\n            \"cylinder\": 2,\n            \"terminal_number\": 6,\n            \"position_in_assembly\": [\n              -0.038527397452222244,\n              0.045377174123647585,\n              0.199\n            ],\n            \"axis_in_assembly\": [\n              0,\n              0,\n              1\n            ]\n          },\n          {\n            \"id\": \"powerplant.ignition.magneto.left.terminal.07\",\n            \"kind\": \"high_tension_lead\",\n            \"cylinder\": 4,\n            \"terminal_number\": 7,\n            \"position_in_assembly\": [\n              -0.020500000000000018,\n              0.02389295844483802,\n              0.199\n            ],\n            \"axis_in_assembly\": [\n              0,\n              0,\n              1\n            ]\n          },\n          {\n            \"id\": \"powerplant.ignition.magneto.left.terminal.08\",\n            \"kind\": \"high_tension_lead\",\n            \"cylinder\": 6,\n            \"terminal_number\": 8,\n            \"position_in_assembly\": [\n              0.007119575284344129,\n              0.01902288212649947,\n              0.199\n            ],\n            \"axis_in_assembly\": [\n              0,\n              0,\n              1\n            ]\n          },\n          {\n            \"id\": \"powerplant.ignition.magneto.left.terminal.09\",\n            \"kind\": \"high_tension_lead\",\n            \"cylinder\": 8,\n            \"terminal_number\": 9,\n            \"position_in_assembly\": [\n              0.03140782216787809,\n              0.03304570800285188,\n              0.199\n            ],\n            \"axis_in_assembly\": [\n              0,\n              0,\n              1\n            ]\n          }\n        ],\n        \"impulse_coupling\": true,\n        \"known_incomplete\": [\n          \"native fit/render review\",\n          \"impulse release/motion validation\",\n          \"internal lead terminations\",\n          \"external ignition harness\",\n          \"accessory mounting and drive integration\",\n          \"wear/labels/UVs/LODs\"\n        ]\n      },\n      \"source\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\magneto-review-01\\\\Warbird-magneto.blend\"\n    },\n    \"audit\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\magneto-review-01\\\\Warbird-magneto.blend\",\n      \"part_count\": 112,\n      \"issues\": [\n        \"powerplant.ignition.magneto.left.coil.core: geometry or transform requires review\",\n        \"powerplant.ignition.magneto.left.impulse.flyweight.1: geometry or transform requires review\",\n        \"powerplant.ignition.magneto.left.impulse.flyweight.2: geometry or transform requires review\",\n        \"powerplant.ignition.magneto.left.rotor: geometry or transform requires review\"\n      ],\n      \"missing_dependencies\": [],\n      \"status\": \"REVIEW_REQUIRED\",\n      \"scope\": \"Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance\"\n    },\n    \"clearance\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\"\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "build": {
+        "schema": 1,
+        "units": "metres",
+        "stage": "construction_review",
+        "part_count": 112,
+        "triangles": 215056,
+        "unresolved_service_dependencies": [],
+        "design": "Original flange-mounted high-tension nine-terminal magneto; service-layout estimates informed by FAA cutaway, not a named manufacturer's replica",
+        "magneto": {
+          "assembly": "powerplant.ignition.magneto.left",
+          "parts": 112,
+          "distributor_to_rotor_ratio": -0.2222222222222222,
+          "distributor_speed_magnitude_to_crank": 0.5,
+          "terminals": [
+            {
+              "id": "powerplant.ignition.magneto.left.terminal.01",
+              "kind": "high_tension_lead",
+              "cylinder": 1,
+              "terminal_number": 1,
+              "position_in_assembly": [
+                0.041,
+                0.0594,
+                0.199
+              ],
+              "axis_in_assembly": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "id": "powerplant.ignition.magneto.left.terminal.02",
+              "kind": "high_tension_lead",
+              "cylinder": 3,
+              "terminal_number": 2,
+              "position_in_assembly": [
+                0.0314078221678781,
+                0.08575429199714811,
+                0.199
+              ],
+              "axis_in_assembly": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "id": "powerplant.ignition.magneto.left.terminal.03",
+              "kind": "high_tension_lead",
+              "cylinder": 5,
+              "terminal_number": 3,
+              "position_in_assembly": [
+                0.007119575284344148,
+                0.09977711787350053,
+                0.199
+              ],
+              "axis_in_assembly": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "id": "powerplant.ignition.magneto.left.terminal.04",
+              "kind": "high_tension_lead",
+              "cylinder": 7,
+              "terminal_number": 4,
+              "position_in_assembly": [
+                -0.02049999999999999,
+                0.094907041555162,
+                0.199
+              ],
+              "axis_in_assembly": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "id": "powerplant.ignition.magneto.left.terminal.05",
+              "kind": "high_tension_lead",
+              "cylinder": 9,
+              "terminal_number": 5,
+              "position_in_assembly": [
+                -0.038527397452222244,
+                0.07342282587635243,
+                0.199
+              ],
+              "axis_in_assembly": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "id": "powerplant.ignition.magneto.left.terminal.06",
+              "kind": "high_tension_lead",
+              "cylinder": 2,
+              "terminal_number": 6,
+              "position_in_assembly": [
+                -0.038527397452222244,
+                0.045377174123647585,
+                0.199
+              ],
+              "axis_in_assembly": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "id": "powerplant.ignition.magneto.left.terminal.07",
+              "kind": "high_tension_lead",
+              "cylinder": 4,
+              "terminal_number": 7,
+              "position_in_assembly": [
+                -0.020500000000000018,
+                0.02389295844483802,
+                0.199
+              ],
+              "axis_in_assembly": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "id": "powerplant.ignition.magneto.left.terminal.08",
+              "kind": "high_tension_lead",
+              "cylinder": 6,
+              "terminal_number": 8,
+              "position_in_assembly": [
+                0.007119575284344129,
+                0.01902288212649947,
+                0.199
+              ],
+              "axis_in_assembly": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "id": "powerplant.ignition.magneto.left.terminal.09",
+              "kind": "high_tension_lead",
+              "cylinder": 8,
+              "terminal_number": 9,
+              "position_in_assembly": [
+                0.03140782216787809,
+                0.03304570800285188,
+                0.199
+              ],
+              "axis_in_assembly": [
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "impulse_coupling": true,
+          "known_incomplete": [
+            "native fit/render review",
+            "impulse release/motion validation",
+            "internal lead terminations",
+            "external ignition harness",
+            "accessory mounting and drive integration",
+            "wear/labels/UVs/LODs"
+          ]
+        },
+        "source": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\magneto-review-01\\Warbird-magneto.blend"
+      },
+      "audit": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\magneto-review-01\\Warbird-magneto.blend",
+        "part_count": 112,
+        "issues": [
+          "powerplant.ignition.magneto.left.coil.core: geometry or transform requires review",
+          "powerplant.ignition.magneto.left.impulse.flyweight.1: geometry or transform requires review",
+          "powerplant.ignition.magneto.left.impulse.flyweight.2: geometry or transform requires review",
+          "powerplant.ignition.magneto.left.rotor: geometry or transform requires review"
+        ],
+        "missing_dependencies": [],
+        "status": "REVIEW_REQUIRED",
+        "scope": "Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance"
+      },
+      "clearance": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+      }
+    }
+  },
+  "isError": false
+}

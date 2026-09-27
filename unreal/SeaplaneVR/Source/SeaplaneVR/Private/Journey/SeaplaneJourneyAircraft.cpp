@@ -1,4 +1,5 @@
 #include "Journey/SeaplaneJourneyAircraft.h"
+#include "Combat/SeaplaneGunsComponent.h"
 #include "Journey/SeaplaneCockpitInteractionComponent.h"
 
 #include "Components/BoxComponent.h"
@@ -61,6 +62,7 @@ ASeaplaneJourneyAircraft::ASeaplaneJourneyAircraft()
     FlightModel = CreateDefaultSubobject<USeaplaneFlightModelComponent>(TEXT("FlightModel"));
     Hydrodynamics = CreateDefaultSubobject<USeaplaneHydrodynamicsComponent>(TEXT("Hydrodynamics"));
     CockpitControls = CreateDefaultSubobject<USeaplaneCockpitInteractionComponent>(TEXT("CockpitControls"));
+    Guns = CreateDefaultSubobject<USeaplaneGunsComponent>(TEXT("Guns"));
     DockFixture = CreateDefaultSubobject<UPhysicsConstraintComponent>(TEXT("DockTransitionFixture"));
     DockFixture->SetupAttachment(PhysicsBody);
     DockFixture->SetLinearXLimit(LCM_Locked, 0);
@@ -222,6 +224,7 @@ uint64 ASeaplaneJourneyAircraft::ClaimControls(AVRExplorerCharacter* ControlProd
     check(IsInGameThread());
     if (!ControlProducer || (ControlOwner.IsValid() && ControlOwner.Get() != ControlProducer)) return 0;
     ControlOwner = ControlProducer;
+    Guns->IgnoreActor(ControlProducer);
     ++ControlEpoch;
     LastSequence = 0;
     Neutralize();
@@ -250,14 +253,32 @@ bool ASeaplaneJourneyAircraft::SubmitControls(AVRExplorerCharacter* ControlProdu
     InputRouter->SetRoll(Frame.Roll);
     InputRouter->SetYaw(Frame.Yaw);
     InputRouter->SetThrottle(Frame.Throttle);
-    InputRouter->SetEngineRunning(Frame.bEngine);
+    InputRouter->SetEngineRunning(Frame.bEngine && Guns->Health>0);
     InputRouter->SetPitchTrimRate(Frame.PitchTrimRate);
+    Guns->SetFiring(Frame.bFireHeld);
     return true;
 }
 void ASeaplaneJourneyAircraft::Neutralize()
 {
+    Guns->SetFiring(false);
     InputRouter->SetPitch(0); InputRouter->SetRoll(0); InputRouter->SetYaw(0);
     InputRouter->SetThrottle(0); InputRouter->SetEngineRunning(false); InputRouter->SetPitchTrimRate(0);
+}
+bool ASeaplaneJourneyAircraft::IsCombatTarget() const
+{
+    return ControlOwner.IsValid() && ControlOwner->GetJourneyState()==EExplorerState::Seated && Guns->Health>0;
+}
+float ASeaplaneJourneyAircraft::TakeDamage(float Damage,const FDamageEvent&,AController*,AActor*)
+{
+    // Keep shore exploration, boarding and interrupted tracking free from attacks.
+    if(!IsCombatTarget()) return 0;
+    const float Applied=Guns->ReceiveDamage(Damage);
+    if(Guns->Health<=0)
+    {
+        InputRouter->SetEngineRunning(false);
+        ControlOwner->OnJourneyPrompt(EExplorerState::Seated,TEXT("Aircraft disabled. Open the menu and hold Reset to return to shore for repairs."));
+    }
+    return Applied;
 }
 UStaticMeshComponent* ASeaplaneJourneyAircraft::ResolveMooringSocketSource() const
 {

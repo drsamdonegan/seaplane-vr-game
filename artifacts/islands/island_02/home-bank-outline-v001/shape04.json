@@ -1,0 +1,31 @@
+{
+  "revision": "H220",
+  "proposal_stem": "proposal04",
+  "parent_source": "../home-low-shore-v001/HomeLowShore01.blend",
+  "parent_sha256": "89f9d0a04a98330d7c6a644db955504bb32f460051903fffcb2a79a68b8cef3f",
+  "parent_geometry_sha256": "bc3e2bdad5f0e6ae34cf23b716b5152425322a93dd9f0b74d68b5395df9c387b",
+  "lagoon_centre_xy_m": [
+    0,
+    52.5
+  ],
+  "angular_limits_degrees": [
+    135,
+    182
+  ],
+  "angular_fade_degrees": 5,
+  "smoothing_sigma_degrees": 2.0,
+  "retained_detail_sigma_degrees": 0.18,
+  "field_vertical_sigma_m": 0.24,
+  "full_weight_height_m": [
+    -0.6,
+    2.5
+  ],
+  "zero_weight_height_m": [
+    -7,
+    7
+  ],
+  "boundary_fade_m": 1.5,
+  "purpose": "Replace independent height-section offsets with a coherent rock-column planform edit, retaining original vertical shape and easing gradually into unchanged deep and high rock. Pending new Blender source and native comparison; previous trial rejected.",
+  "field_mode": "coherent_column",
+  "reference_height_m": 0.56
+}

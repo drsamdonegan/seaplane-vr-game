@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "from warbird import author,induction_review,review\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/head-fit-04'\nresult={'intake':induction_review.static(out+'/intake-surface-clearance.json')}\nresult['bores']=induction_review.bore_samples(out+'/intake-bore-samples.json')\nresult['placement']=review.mechanism_placement(author.load_config(),out+'/mechanism-placement.json')\nif all(result[name]['status']=='PASS' for name in ('intake','bores','placement')):result['render']=author.render(out,'head_fit_section')"
+  },
+  "tool": "execute_blender_code"
+}

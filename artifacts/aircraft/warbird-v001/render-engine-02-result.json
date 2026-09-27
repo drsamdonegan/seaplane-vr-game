@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"error\",\n  \"message\": \"Traceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\.runtime_logs\\\\blender-mcp-user\\\\extensions\\\\user_default\\\\mcp\\\\mcp_to_blender_server.py\\\", line 230, in _execute_code\\n    exec(code, namespace)\\n    ~~~~^^^^^^^^^^^^^^^^^\\n  File \\\"<string>\\\", line 8, in <module>\\n  File \\\"C:\\\\Users/User/Desktop/seaplane-vr-game/scripts/aircraft\\\\warbird\\\\author.py\\\", line 126, in render\\n    bpy.ops.render.render(write_still=True)\\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\\nRuntimeError: Error: Failed to load OptiX kernel from 'C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\lib/kernel_optix.ptx.zst' (OPTIX_ERROR_INTERNAL_COMPILER_ERROR)\\nError: Failed to load OptiX kernel from 'C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\lib/kernel_optix.ptx.zst' (OPTIX_ERROR_INTERNAL_COMPILER_ERROR)\\n\\n\",\n  \"stdout\": \"Error: Failed to load OptiX kernel from 'C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\lib/kernel_optix.ptx.zst' (OPTIX_ERROR_INTERNAL_COMPILER_ERROR)\\nError: Failed to load OptiX kernel from 'C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\lib/kernel_optix.ptx.zst' (OPTIX_ERROR_INTERNAL_COMPILER_ERROR)\\n\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "error",
+    "message": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\.runtime_logs\\blender-mcp-user\\extensions\\user_default\\mcp\\mcp_to_blender_server.py\", line 230, in _execute_code\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 8, in <module>\n  File \"C:\\Users/User/Desktop/seaplane-vr-game/scripts/aircraft\\warbird\\author.py\", line 126, in render\n    bpy.ops.render.render(write_still=True)\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nRuntimeError: Error: Failed to load OptiX kernel from 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\cycles\\lib/kernel_optix.ptx.zst' (OPTIX_ERROR_INTERNAL_COMPILER_ERROR)\nError: Failed to load OptiX kernel from 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\cycles\\lib/kernel_optix.ptx.zst' (OPTIX_ERROR_INTERNAL_COMPILER_ERROR)\n\n",
+    "stdout": "Error: Failed to load OptiX kernel from 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\cycles\\lib/kernel_optix.ptx.zst' (OPTIX_ERROR_INTERNAL_COMPILER_ERROR)\nError: Failed to load OptiX kernel from 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\cycles\\lib/kernel_optix.ptx.zst' (OPTIX_ERROR_INTERNAL_COMPILER_ERROR)\n"
+  },
+  "isError": false
+}

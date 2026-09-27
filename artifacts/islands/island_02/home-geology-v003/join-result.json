@@ -1,0 +1,13 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"error\",\n  \"message\": \"Traceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\.runtime_logs\\\\blender-mcp-user\\\\extensions\\\\user_default\\\\mcp\\\\mcp_to_blender_server.py\\\", line 230, in _execute_code\\n    exec(code, namespace)\\n    ~~~~^^^^^^^^^^^^^^^^^\\n  File \\\"<string>\\\", line 3, in <module>\\n  File \\\"C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/home-geology-v003/join.py\\\", line 48, in main\\n    assert len(cv)==len(coords) and all(len(x)==1 for x in orig),report\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: {'input_outer_unique_vertices': 1038, 'outer_edges': 1042, 'core_triangles': 505992, 'inner_vertices': 5132, 'cdt_vertices': 6223, 'cdt_faces': 12425, 'new_crossing_vertices': 53, 'merged_input_vertices': 0}\\n\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "error",
+    "message": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\.runtime_logs\\blender-mcp-user\\extensions\\user_default\\mcp\\mcp_to_blender_server.py\", line 230, in _execute_code\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 3, in <module>\n  File \"C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/home-geology-v003/join.py\", line 48, in main\n    assert len(cv)==len(coords) and all(len(x)==1 for x in orig),report\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'input_outer_unique_vertices': 1038, 'outer_edges': 1042, 'core_triangles': 505992, 'inner_vertices': 5132, 'cdt_vertices': 6223, 'cdt_faces': 12425, 'new_crossing_vertices': 53, 'merged_input_vertices': 0}\n"
+  },
+  "isError": false
+}

@@ -2,6 +2,12 @@
 
 ## Current orientation — 2026-09-05 (takes precedence over historical bridge notes below)
 
+Latest user direction NI-D15 (2026-09-24): no more flight testing. Focus on beautiful,
+natural AAA environments on BOTH islands. Bring the larger/home island's water,
+cliffs, shoreline and plants up to the smaller island's quality, reusing and adapting
+its best components. The old home appearance freeze and route-test work orders are
+superseded. GAME-STATE's top art queue owns the next action; do not resume pilot tuning.
+
 New island priority (2026-09-13): the user accepts the second island and barrel jetty as
 intact. `docs/goals/NEW-ISLAND-AAA-GOAL.md` now owns the active environment-art goal:
 AAA game quality matching all seven references as closely as possible; references are NOT

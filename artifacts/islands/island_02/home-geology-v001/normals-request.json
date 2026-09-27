@@ -1,0 +1,1 @@
+{"tool": "execute_blender_code", "arguments": {"code": "import bpy\nm=bpy.data.objects['SM_HomeEastGeology01'].data\nresult=dict(has_custom_normals=m.has_custom_normals,attributes=[dict(name=a.name,type=a.data_type,domain=a.domain) for a in m.attributes],smooth=sum(p.use_smooth for p in m.polygons),total=len(m.polygons))\n"}}

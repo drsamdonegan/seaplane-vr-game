@@ -1,0 +1,41 @@
+{
+  "schema": "warbird-generator-winding-checkpoint-v1",
+  "created_utc": "2026-09-25T08:52:28.2480871Z",
+  "status": "SOURCE_CANDIDATE",
+  "previous_goal_turn": "PROGRESS",
+  "this_goal_turn": "PROGRESS",
+  "files": [
+    {
+      "path": "scripts/aircraft/warbird/generator.py",
+      "sha256": "ad67d75e7e460d5e31d7e0f683291876201d1f0c393f78ca0f5a1d643106742c"
+    },
+    {
+      "path": "scripts/aircraft/warbird/generator.json",
+      "sha256": "3b4edc7b5877af36d71d47dee636ad1130746b8b4f4785d001e940046ffe8188"
+    },
+    {
+      "path": "scripts/aircraft/warbird/generator_layout.py",
+      "sha256": "dc377e7041e128e65b15bd758522f0742b3fef510379036746940ddf4a061454"
+    },
+    {
+      "path": "scripts/aircraft/warbird/author.py",
+      "sha256": "edd3f558c0a352d61a11b19ea0dc9857473a8d7f5d3e5ffd903ba9e987f451f8"
+    },
+    {
+      "path": "scripts/aircraft/warbird/review.py",
+      "sha256": "59428c1d7c63a7b9a8ce1b2fbd0901feb68e72a237b653df0001e5d95a434283"
+    }
+  ],
+  "syntax": "PASS",
+  "layout_result": "PASS",
+  "layout_checks": 22,
+  "winding_result": "PASS",
+  "coil_turns": 2,
+  "relative_route_checks": 23,
+  "self_checks": 2926,
+  "minimum_pair_gap_m": 0.00010260720091703746,
+  "minimum_self_gap_m": 0.0002706264820632008,
+  "native_generated": false,
+  "native_visual_acceptance": false,
+  "next": "Native build/accessory review then generator review after explicit environment handoff"
+}

@@ -1,0 +1,19 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/26/26 02:21:27] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[09/26/26 02:23:40] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"error\",\n  \"message\": \"The `result` variable must be a dict, not list. Wrap your return value: `result = {\\\"key\\\": value}`\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "error",
+    "message": "The `result` variable must be a dict, not list. Wrap your return value: `result = {\"key\": value}`"
+  },
+  "isError": false
+}

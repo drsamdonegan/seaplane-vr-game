@@ -1,0 +1,13 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"returnValue\":\"{\\\"mode\\\": \\\"APPLY\\\", \\\"error\\\": \\\"Traceback (most recent call last):\\\\n  File \\\\\\\"C:\\\\\\\\Users\\\\\\\\User\\\\\\\\Desktop\\\\\\\\seaplane-vr-game\\\\\\\\artifacts\\\\\\\\islands\\\\\\\\island_02\\\\\\\\home-wooded-relief-v001\\\\\\\\native.py\\\\\\\", line 20, in main\\\\n    try:return operate(N,mode,run_id)\\\\n               ^^^^^^^^^^^^^^^^^^^^^^\\\\n  File \\\\\\\"C:\\\\\\\\Users\\\\\\\\User\\\\\\\\Desktop\\\\\\\\seaplane-vr-game\\\\\\\\artifacts\\\\\\\\islands\\\\\\\\island_02\\\\\\\\home-wooded-relief-v001\\\\\\\\native.py\\\\\\\", line 52, in operate\\\\n    c=after['actors'][row['actor']]['components'][row['component']];p=c['instance_local_transforms'][row['index']];assert math.dist(p[:3],row['new_transform'][:3])<.02 and p[3:]==row['old_transform'][3:];controls[row['component']]=dict(actor=row['actor'],instance_local_transforms=c['instance_local_transforms'],instance_transforms_sha256=c['instance_transforms_sha256'])\\\\n                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\\\nAssertionError\\\\n\\\"}\"}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

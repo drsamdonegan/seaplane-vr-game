@@ -30,6 +30,7 @@ const TCHAR* USeaplaneCockpitInteractionComponent::Name(ECockpitControl Id)
 }
 FString USeaplaneCockpitInteractionComponent::Instruction(ECockpitControl Id)
 {
+    if(Id==ECockpitControl::Stick) return TEXT("FLIGHT STICK - hold grip to fly; squeeze this hand's front trigger to fire both guns.");
     if(IsGrabbable(Id))return FString::Printf(TEXT("%s - hold this hand's grip button and move the control."),Name(Id));
     if(Id==ECockpitControl::TrimUp||Id==ECockpitControl::TrimDown)return FString::Printf(TEXT("%s - hold the front trigger while pointing; release to stop."),Name(Id));
     return Id==ECockpitControl::None?TEXT("Point at a cockpit control, or reach for a handle."):
@@ -217,6 +218,9 @@ void USeaplaneCockpitInteractionComponent::Initialize()
             // children of those parts, so visual cues cannot lag behind the grip.
             if(Id==ECockpitControl::Stick)
             {
+                // Curved finger trigger on the forward face; rides with the grip.
+                Handle.Ring(Metal,FVector(1.7,0,1.6),FVector::YAxisVector,2.4,.35,16,-1.2,1.65);
+                Handle.Plate(Red,FVector(1.75,0,2.6),FVector(.5,.85,.7),.25);
                 Handle.Lathe(Rubber,FVector::ZeroVector,FVector::UpVector,
                     {{-3.2,0},{-3.2,1.9},{-2,2.05},{.5,2.05},{2.5,1.65},{3,1.55},{3,0}},32);
                 Handle.Ring(Cue,FVector(0,0,-3),FVector::UpVector,2.02,.16,32);

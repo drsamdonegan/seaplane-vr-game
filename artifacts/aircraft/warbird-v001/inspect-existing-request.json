@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy\nbpy.ops.wm.open_mainfile(filepath='C:/Users/User/Desktop/seaplane-vr-game/artifacts/aircraft/reference-v1/ReferenceFloatplane-contact.blend')\nresult={'file':bpy.data.filepath,'dirty':bpy.data.is_dirty,'objects':[{'name':o.name,'type':o.type,'dimensions':list(o.dimensions),'location':list(o.location)} for o in bpy.context.scene.objects if o.type=='MESH'],'units':bpy.context.scene.unit_settings.system}"
+  }
+}

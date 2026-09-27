@@ -1,0 +1,13 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"error\",\n  \"message\": \"Traceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\.runtime_logs\\\\blender-mcp-user\\\\extensions\\\\user_default\\\\mcp\\\\mcp_to_blender_server.py\\\", line 230, in _execute_code\\n    exec(code, namespace)\\n    ~~~~^^^^^^^^^^^^^^^^^\\n  File \\\"<string>\\\", line 2, in <module>\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\artifacts\\\\islands\\\\island_02\\\\home-crest-v001\\\\author.py\\\", line 15, in main\\n    before=np.cross(base[f[:,1]]-base[f[:,0]],base[f[:,2]]-base[f[:,0]]);after=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]);aa=np.linalg.norm(after,axis=1);ba=np.linalg.norm(before,axis=1);assert not np.any(aa<ba*.10),(key,float((aa/ba).min()))\\n                                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: ('Pier', 0.016004780219397923)\\n\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "error",
+    "message": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\.runtime_logs\\blender-mcp-user\\extensions\\user_default\\mcp\\mcp_to_blender_server.py\", line 230, in _execute_code\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 2, in <module>\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\home-crest-v001\\author.py\", line 15, in main\n    before=np.cross(base[f[:,1]]-base[f[:,0]],base[f[:,2]]-base[f[:,0]]);after=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]);aa=np.linalg.norm(after,axis=1);ba=np.linalg.norm(before,axis=1);assert not np.any(aa<ba*.10),(key,float((aa/ba).min()))\n                                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('Pier', 0.016004780219397923)\n"
+  },
+  "isError": false
+}

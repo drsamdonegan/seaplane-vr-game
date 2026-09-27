@@ -1,0 +1,16 @@
+{
+  "result": "PROTOTYPES_NOT_PROMOTED",
+  "production_accepted": false,
+  "whole_goal_accepted": false,
+  "original_world_restored": true,
+  "distance_cutoffs": {
+    "improvement_250m_percent": 0.3032980166330147,
+    "improvement_150m_percent": 0.7068003226244014,
+    "reason": "Small cost reduction does not justify removing distant wind; not retained."
+  },
+  "tight_bounds": {
+    "improvement_percent": 12.965004637403801,
+    "reason": "Settled aerial images show a lighter, thinner-looking canopy. Native HISM code includes WPO displacement in LOD radius. Bounds change is therefore not an appearance-neutral optimization; exact lighting/LOD contribution not isolated."
+  },
+  "next_action": "Specialize home-only root materials for identity root custom data, keeping original displacement caps, LOD/cull policy, wind and surface response. Inspect the actual output connections in original-root-graphs.json first; test one group before broader rollout."
+}

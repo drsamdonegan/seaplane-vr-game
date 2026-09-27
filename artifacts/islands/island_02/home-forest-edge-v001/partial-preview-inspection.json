@@ -1,0 +1,248 @@
+{
+  "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_155": {
+    "label": "HomeArt_ForestEdge01_Shrubs_00",
+    "class": "/Game/SeaplaneVR/Environment/Blueprints/BP_VegHISM.BP_VegHISM_C",
+    "tags": [
+      "island_02",
+      "island_02:canopy_v2"
+    ],
+    "hidden": false,
+    "editable": true,
+    "transform": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "components": {
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_155.DefaultSceneRoot": {
+        "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_155",
+        "class": "/Script/Engine.SceneComponent",
+        "tags": [],
+        "relative_transform": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "world_transform": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attach_parent": null,
+        "attach_socket": "None",
+        "mobility": "<ComponentMobility.MOVABLE: 2>",
+        "visible": true,
+        "hidden_in_game": false
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_155.BillboardComponent_3": {
+        "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_155",
+        "class": "/Script/Engine.BillboardComponent",
+        "tags": [],
+        "relative_transform": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "world_transform": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "attach_parent": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_155.DefaultSceneRoot",
+        "attach_socket": "None",
+        "mobility": "<ComponentMobility.MOVABLE: 2>",
+        "visible": true,
+        "hidden_in_game": true,
+        "render_in_main_pass": true,
+        "cast_shadow": false,
+        "simulating_physics": false,
+        "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+        "collision_profile": "NoCollision",
+        "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+        "registered": null,
+        "collision_responses": "(ResponseArray=((Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+        "materials": [],
+        "observable_render_eligible": false
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_155.HISM": {
+        "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_155",
+        "class": "/Script/Engine.HierarchicalInstancedStaticMeshComponent",
+        "tags": [],
+        "relative_transform": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "world_transform": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attach_parent": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_155.DefaultSceneRoot",
+        "attach_socket": "None",
+        "mobility": "<ComponentMobility.MOVABLE: 2>",
+        "visible": true,
+        "hidden_in_game": false,
+        "render_in_main_pass": true,
+        "cast_shadow": true,
+        "simulating_physics": false,
+        "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+        "collision_profile": "NoCollision",
+        "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+        "registered": null,
+        "collision_responses": "(ResponseArray=((Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+        "materials": [
+          "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root20_Breeze02.M_Root20_Breeze02",
+          "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Island02_ClusterBranches_SmallPlants_V1_Breeze02.M_Island02_ClusterBranches_SmallPlants_V1_Breeze02",
+          "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves10_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves10_Response01_Crown01_Normals01_Breeze02_Coverage02"
+        ],
+        "observable_render_eligible": true,
+        "mesh": "/Game/SeaplaneVR/Islands/Island02/CompactShrubs_V1Trial/SM_Island02_CompactShrubs01_00.SM_Island02_CompactShrubs01_00",
+        "instance_count": 7,
+        "instance_local_transforms": [
+          [
+            26068.64471888824,
+            -25511.48045916095,
+            3546.783307697981,
+            0.0,
+            0.0,
+            0.7947088478298936,
+            0.6069908130943031,
+            0.7921448042929161,
+            0.7921448042929161,
+            0.8249149691564717
+          ],
+          [
+            26932.295231243792,
+            -27100.96259536312,
+            3660.348962114649,
+            0.0,
+            0.0,
+            0.08449301182094053,
+            0.9964240718456306,
+            0.8107545952841566,
+            0.8107545952841566,
+            0.8440027791634391
+          ],
+          [
+            27027.398339109175,
+            -28306.73405830911,
+            3611.177688746396,
+            0.0,
+            0.0,
+            0.4401357735881848,
+            0.8979312338970789,
+            0.9214264107193778,
+            0.9214264107193778,
+            0.967882839934991
+          ],
+          [
+            26894.18130003266,
+            -29225.17918561888,
+            3643.8407548385185,
+            -0.0,
+            0.0,
+            -0.6026192839389203,
+            0.7980288206731276,
+            0.8526818625544725,
+            0.8526818625544725,
+            0.9987123050776948
+          ],
+          [
+            26582.90276538414,
+            -29182.874990825654,
+            3672.966460440439,
+            -0.0,
+            0.0,
+            -0.5073350114264381,
+            0.861748911331448,
+            0.9599165531495109,
+            0.9599165531495109,
+            0.8254162862638097
+          ],
+          [
+            26384.390807522846,
+            -30352.005012755417,
+            3755.7582329372713,
+            -0.0,
+            0.0,
+            -0.7449331858931432,
+            0.6671390773707473,
+            1.0562110208862816,
+            1.0562110208862816,
+            1.06033444073746
+          ],
+          [
+            26161.53391651581,
+            -31613.325763493856,
+            3849.0952845646207,
+            0.0,
+            0.0,
+            0.9657612441877695,
+            -0.25943249454316936,
+            0.9565608344621394,
+            0.9565608344621394,
+            1.0161873343114947
+          ]
+        ],
+        "instance_transforms_sha256": "1b3741bf58d56d076807d7d33b24e367abd2e8cb1cab4760b7cc2b60ac6153cc",
+        "instance_settings": {},
+        "instance_custom_data_sha256": "adc4c903c996e738580cdedf3be0deb22339f2af957361d5a635ca88f2f851bf",
+        "override_materials": [
+          "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Root20_Breeze02.M_Root20_Breeze02",
+          "/Game/SeaplaneVR/Islands/Island02/TreeBreeze_V1Trial/M_Island02_ClusterBranches_SmallPlants_V1_Breeze02.M_Island02_ClusterBranches_SmallPlants_V1_Breeze02",
+          "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves10_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves10_Response01_Crown01_Normals01_Breeze02_Coverage02"
+        ]
+      }
+    }
+  }
+}

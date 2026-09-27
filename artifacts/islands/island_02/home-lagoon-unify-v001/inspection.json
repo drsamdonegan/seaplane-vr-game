@@ -1,0 +1,1268 @@
+{
+  "targets": [
+    {
+      "key": "Beach02A",
+      "label": "SM_CliffStructure_02A",
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_353",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_353.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeLagoonGeology_V3/HomeLagoon_Beach02A_03.HomeLagoon_Beach02A_03",
+      "materials": [
+        "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+        "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+      ],
+      "transform": [
+        0.0,
+        -9025.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "triangles": 313674,
+      "matches": [
+        {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_159",
+          "label": "NavRuntime_COLQ_SM_NAV_InteriorCliff_02_A",
+          "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_159.StaticMeshComponent0",
+          "facts": {
+            "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_159",
+            "class": "/Script/Engine.StaticMeshComponent",
+            "tags": [
+              "navruntime-part:COLQ_SM_NAV_InteriorCliff_02_A"
+            ],
+            "relative_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "world_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "attach_parent": null,
+            "attach_socket": "None",
+            "mobility": "<ComponentMobility.STATIC: 0>",
+            "visible": false,
+            "hidden_in_game": true,
+            "render_in_main_pass": false,
+            "cast_shadow": false,
+            "simulating_physics": false,
+            "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+            "collision_profile": "IslandTraversalQuery",
+            "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+            "registered": null,
+            "collision_responses": "(ResponseArray=((Channel=\"Camera\",Response=ECR_Ignore),(Channel=\"PhysicsBody\",Response=ECR_Ignore),(Channel=\"VRHand\"),(Channel=\"AircraftBody\",Response=ECR_Ignore)))",
+            "materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ],
+            "observable_render_eligible": false,
+            "mesh": "/Game/SeaplaneVR/Islands/HomeLagoonGeology_V3/HomeLagoon_Beach02A_03.HomeLagoon_Beach02A_03",
+            "override_materials": []
+          }
+        },
+        {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_353",
+          "label": "SM_CliffStructure_02A",
+          "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_353.StaticMeshComponent0",
+          "facts": {
+            "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_353",
+            "class": "/Script/Engine.StaticMeshComponent",
+            "tags": [],
+            "relative_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "world_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "attach_parent": null,
+            "attach_socket": "None",
+            "mobility": "<ComponentMobility.STATIC: 0>",
+            "visible": true,
+            "hidden_in_game": false,
+            "render_in_main_pass": true,
+            "cast_shadow": true,
+            "simulating_physics": false,
+            "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+            "collision_profile": "NoCollision",
+            "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+            "registered": null,
+            "collision_responses": "(ResponseArray=((Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+            "materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ],
+            "observable_render_eligible": true,
+            "mesh": "/Game/SeaplaneVR/Islands/HomeLagoonGeology_V3/HomeLagoon_Beach02A_03.HomeLagoon_Beach02A_03",
+            "override_materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "Pier02B",
+      "label": "SM_ContinuousCliff_02B",
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_354",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_354.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeLagoonGeology_V1Trial/HomeLagoonFaired.HomeLagoonFaired",
+      "materials": [
+        "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+        "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+      ],
+      "transform": [
+        0.0,
+        -9025.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "triangles": 456045,
+      "matches": [
+        {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_160",
+          "label": "NavRuntime_COLQ_SM_NAV_InteriorCliff_02_B",
+          "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_160.StaticMeshComponent0",
+          "facts": {
+            "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_160",
+            "class": "/Script/Engine.StaticMeshComponent",
+            "tags": [
+              "navruntime-part:COLQ_SM_NAV_InteriorCliff_02_B"
+            ],
+            "relative_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "world_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "attach_parent": null,
+            "attach_socket": "None",
+            "mobility": "<ComponentMobility.STATIC: 0>",
+            "visible": false,
+            "hidden_in_game": true,
+            "render_in_main_pass": false,
+            "cast_shadow": false,
+            "simulating_physics": false,
+            "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+            "collision_profile": "IslandTraversalQuery",
+            "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+            "registered": null,
+            "collision_responses": "(ResponseArray=((Channel=\"Camera\",Response=ECR_Ignore),(Channel=\"PhysicsBody\",Response=ECR_Ignore),(Channel=\"VRHand\"),(Channel=\"AircraftBody\",Response=ECR_Ignore)))",
+            "materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ],
+            "observable_render_eligible": false,
+            "mesh": "/Game/SeaplaneVR/Islands/HomeLagoonGeology_V1Trial/HomeLagoonFaired.HomeLagoonFaired",
+            "override_materials": []
+          }
+        },
+        {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_354",
+          "label": "SM_ContinuousCliff_02B",
+          "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_354.StaticMeshComponent0",
+          "facts": {
+            "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_354",
+            "class": "/Script/Engine.StaticMeshComponent",
+            "tags": [],
+            "relative_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "world_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "attach_parent": null,
+            "attach_socket": "None",
+            "mobility": "<ComponentMobility.STATIC: 0>",
+            "visible": true,
+            "hidden_in_game": false,
+            "render_in_main_pass": true,
+            "cast_shadow": true,
+            "simulating_physics": false,
+            "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+            "collision_profile": "BlockAll",
+            "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+            "registered": null,
+            "collision_responses": "(ResponseArray=)",
+            "materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ],
+            "observable_render_eligible": true,
+            "mesh": "/Game/SeaplaneVR/Islands/HomeLagoonGeology_V1Trial/HomeLagoonFaired.HomeLagoonFaired",
+            "override_materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "Rear03",
+      "label": "SM_CliffMass_Rear03",
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_361",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_361.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeShoreFoot_V1/HomeShoreFoot01.HomeShoreFoot01",
+      "materials": [
+        "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+        "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+      ],
+      "transform": [
+        0.0,
+        -9025.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "triangles": 734234,
+      "matches": [
+        {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_161",
+          "label": "NavRuntime_COLQ_SM_NAV_InteriorCliff_03",
+          "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_161.StaticMeshComponent0",
+          "facts": {
+            "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_161",
+            "class": "/Script/Engine.StaticMeshComponent",
+            "tags": [
+              "navruntime-part:COLQ_SM_NAV_InteriorCliff_03"
+            ],
+            "relative_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "world_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "attach_parent": null,
+            "attach_socket": "None",
+            "mobility": "<ComponentMobility.STATIC: 0>",
+            "visible": false,
+            "hidden_in_game": true,
+            "render_in_main_pass": false,
+            "cast_shadow": false,
+            "simulating_physics": false,
+            "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+            "collision_profile": "IslandTraversalQuery",
+            "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+            "registered": null,
+            "collision_responses": "(ResponseArray=((Channel=\"Camera\",Response=ECR_Ignore),(Channel=\"PhysicsBody\",Response=ECR_Ignore),(Channel=\"VRHand\"),(Channel=\"AircraftBody\",Response=ECR_Ignore)))",
+            "materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ],
+            "observable_render_eligible": false,
+            "mesh": "/Game/SeaplaneVR/Islands/HomeShoreFoot_V1/HomeShoreFoot01.HomeShoreFoot01",
+            "override_materials": []
+          }
+        },
+        {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_194",
+          "label": "NavRuntime_COLV_SM_NAV_InteriorCliff_03",
+          "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_194.StaticMeshComponent0",
+          "facts": {
+            "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_194",
+            "class": "/Script/Engine.StaticMeshComponent",
+            "tags": [
+              "navruntime-part:COLV_SM_NAV_InteriorCliff_03"
+            ],
+            "relative_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "world_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "attach_parent": null,
+            "attach_socket": "None",
+            "mobility": "<ComponentMobility.STATIC: 0>",
+            "visible": false,
+            "hidden_in_game": true,
+            "render_in_main_pass": false,
+            "cast_shadow": false,
+            "simulating_physics": false,
+            "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+            "collision_profile": "IslandAircraftSafety",
+            "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+            "registered": null,
+            "collision_responses": "(ResponseArray=((Channel=\"Pawn\",Response=ECR_Ignore),(Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+            "materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ],
+            "observable_render_eligible": false,
+            "mesh": "/Game/SeaplaneVR/Islands/HomeShoreFoot_V1/HomeShoreFoot01.HomeShoreFoot01",
+            "override_materials": []
+          }
+        },
+        {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_361",
+          "label": "SM_CliffMass_Rear03",
+          "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_361.StaticMeshComponent0",
+          "facts": {
+            "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_361",
+            "class": "/Script/Engine.StaticMeshComponent",
+            "tags": [],
+            "relative_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "world_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "attach_parent": null,
+            "attach_socket": "None",
+            "mobility": "<ComponentMobility.STATIC: 0>",
+            "visible": true,
+            "hidden_in_game": false,
+            "render_in_main_pass": true,
+            "cast_shadow": true,
+            "simulating_physics": false,
+            "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+            "collision_profile": "NoCollision",
+            "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+            "registered": null,
+            "collision_responses": "(ResponseArray=((Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+            "materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ],
+            "observable_render_eligible": true,
+            "mesh": "/Game/SeaplaneVR/Islands/HomeShoreFoot_V1/HomeShoreFoot01.HomeShoreFoot01",
+            "override_materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "East01",
+      "label": "SM_CliffMass_01",
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_355",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_355.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeLagoonGeology_V2/HomeLagoon_East01_02.HomeLagoon_East01_02",
+      "materials": [
+        "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+        "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+      ],
+      "transform": [
+        0.0,
+        -9025.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "triangles": 370318,
+      "matches": [
+        {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_158",
+          "label": "NavRuntime_COLQ_SM_NAV_InteriorCliff_01",
+          "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_158.StaticMeshComponent0",
+          "facts": {
+            "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_158",
+            "class": "/Script/Engine.StaticMeshComponent",
+            "tags": [
+              "navruntime-part:COLQ_SM_NAV_InteriorCliff_01"
+            ],
+            "relative_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "world_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "attach_parent": null,
+            "attach_socket": "None",
+            "mobility": "<ComponentMobility.STATIC: 0>",
+            "visible": false,
+            "hidden_in_game": true,
+            "render_in_main_pass": false,
+            "cast_shadow": false,
+            "simulating_physics": false,
+            "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+            "collision_profile": "IslandTraversalQuery",
+            "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+            "registered": null,
+            "collision_responses": "(ResponseArray=((Channel=\"Camera\",Response=ECR_Ignore),(Channel=\"PhysicsBody\",Response=ECR_Ignore),(Channel=\"VRHand\"),(Channel=\"AircraftBody\",Response=ECR_Ignore)))",
+            "materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ],
+            "observable_render_eligible": false,
+            "mesh": "/Game/SeaplaneVR/Islands/HomeLagoonGeology_V2/HomeLagoon_East01_02.HomeLagoon_East01_02",
+            "override_materials": []
+          }
+        },
+        {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_192",
+          "label": "NavRuntime_COLV_SM_NAV_InteriorCliff_01",
+          "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_192.StaticMeshComponent0",
+          "facts": {
+            "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_192",
+            "class": "/Script/Engine.StaticMeshComponent",
+            "tags": [
+              "navruntime-part:COLV_SM_NAV_InteriorCliff_01"
+            ],
+            "relative_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "world_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "attach_parent": null,
+            "attach_socket": "None",
+            "mobility": "<ComponentMobility.STATIC: 0>",
+            "visible": false,
+            "hidden_in_game": true,
+            "render_in_main_pass": false,
+            "cast_shadow": false,
+            "simulating_physics": false,
+            "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+            "collision_profile": "IslandAircraftSafety",
+            "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+            "registered": null,
+            "collision_responses": "(ResponseArray=((Channel=\"Pawn\",Response=ECR_Ignore),(Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+            "materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ],
+            "observable_render_eligible": false,
+            "mesh": "/Game/SeaplaneVR/Islands/HomeLagoonGeology_V2/HomeLagoon_East01_02.HomeLagoon_East01_02",
+            "override_materials": []
+          }
+        },
+        {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_355",
+          "label": "SM_CliffMass_01",
+          "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_355.StaticMeshComponent0",
+          "facts": {
+            "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_355",
+            "class": "/Script/Engine.StaticMeshComponent",
+            "tags": [],
+            "relative_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "world_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "attach_parent": null,
+            "attach_socket": "None",
+            "mobility": "<ComponentMobility.STATIC: 0>",
+            "visible": true,
+            "hidden_in_game": false,
+            "render_in_main_pass": true,
+            "cast_shadow": true,
+            "simulating_physics": false,
+            "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+            "collision_profile": "NoCollision",
+            "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+            "registered": null,
+            "collision_responses": "(ResponseArray=((Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+            "materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ],
+            "observable_render_eligible": true,
+            "mesh": "/Game/SeaplaneVR/Islands/HomeLagoonGeology_V2/HomeLagoon_East01_02.HomeLagoon_East01_02",
+            "override_materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02",
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "West04",
+      "label": "SM_CliffMass_04",
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_356",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_356.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeLagoonGeology_V2/HomeLagoon_West04_02.HomeLagoon_West04_02",
+      "materials": [
+        "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+      ],
+      "transform": [
+        0.0,
+        -9025.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "triangles": 283559,
+      "matches": [
+        {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_162",
+          "label": "NavRuntime_COLQ_SM_NAV_InteriorCliff_04",
+          "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_162.StaticMeshComponent0",
+          "facts": {
+            "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_162",
+            "class": "/Script/Engine.StaticMeshComponent",
+            "tags": [
+              "navruntime-part:COLQ_SM_NAV_InteriorCliff_04"
+            ],
+            "relative_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "world_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "attach_parent": null,
+            "attach_socket": "None",
+            "mobility": "<ComponentMobility.STATIC: 0>",
+            "visible": false,
+            "hidden_in_game": true,
+            "render_in_main_pass": false,
+            "cast_shadow": false,
+            "simulating_physics": false,
+            "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+            "collision_profile": "IslandTraversalQuery",
+            "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+            "registered": null,
+            "collision_responses": "(ResponseArray=((Channel=\"Camera\",Response=ECR_Ignore),(Channel=\"PhysicsBody\",Response=ECR_Ignore),(Channel=\"VRHand\"),(Channel=\"AircraftBody\",Response=ECR_Ignore)))",
+            "materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ],
+            "observable_render_eligible": false,
+            "mesh": "/Game/SeaplaneVR/Islands/HomeLagoonGeology_V2/HomeLagoon_West04_02.HomeLagoon_West04_02",
+            "override_materials": []
+          }
+        },
+        {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_195",
+          "label": "NavRuntime_COLV_SM_NAV_InteriorCliff_04",
+          "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_195.StaticMeshComponent0",
+          "facts": {
+            "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_195",
+            "class": "/Script/Engine.StaticMeshComponent",
+            "tags": [
+              "navruntime-part:COLV_SM_NAV_InteriorCliff_04"
+            ],
+            "relative_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "world_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "attach_parent": null,
+            "attach_socket": "None",
+            "mobility": "<ComponentMobility.STATIC: 0>",
+            "visible": false,
+            "hidden_in_game": true,
+            "render_in_main_pass": false,
+            "cast_shadow": false,
+            "simulating_physics": false,
+            "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+            "collision_profile": "IslandAircraftSafety",
+            "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+            "registered": null,
+            "collision_responses": "(ResponseArray=((Channel=\"Pawn\",Response=ECR_Ignore),(Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+            "materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ],
+            "observable_render_eligible": false,
+            "mesh": "/Game/SeaplaneVR/Islands/HomeLagoonGeology_V2/HomeLagoon_West04_02.HomeLagoon_West04_02",
+            "override_materials": []
+          }
+        },
+        {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_356",
+          "label": "SM_CliffMass_04",
+          "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_356.StaticMeshComponent0",
+          "facts": {
+            "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_356",
+            "class": "/Script/Engine.StaticMeshComponent",
+            "tags": [],
+            "relative_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "world_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "attach_parent": null,
+            "attach_socket": "None",
+            "mobility": "<ComponentMobility.STATIC: 0>",
+            "visible": true,
+            "hidden_in_game": false,
+            "render_in_main_pass": true,
+            "cast_shadow": true,
+            "simulating_physics": false,
+            "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+            "collision_profile": "NoCollision",
+            "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+            "registered": null,
+            "collision_responses": "(ResponseArray=((Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+            "materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ],
+            "observable_render_eligible": true,
+            "mesh": "/Game/SeaplaneVR/Islands/HomeLagoonGeology_V2/HomeLagoon_West04_02.HomeLagoon_West04_02",
+            "override_materials": [
+              "/Game/SeaplaneVR/Islands/HomeRefresh_V2/MI_HomeRockLight02.MI_HomeRockLight02"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "Backing",
+      "label": "NavRuntime_COLV_SM_NAV_InteriorCliff_02",
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_193",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_193.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeLagoonGeology_V3/HomeLagoonBacking_03.HomeLagoonBacking_03",
+      "materials": [
+        "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial"
+      ],
+      "transform": [
+        0.0,
+        -9025.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "triangles": 593623,
+      "matches": [
+        {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_193",
+          "label": "NavRuntime_COLV_SM_NAV_InteriorCliff_02",
+          "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_193.StaticMeshComponent0",
+          "facts": {
+            "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_193",
+            "class": "/Script/Engine.StaticMeshComponent",
+            "tags": [
+              "navruntime-part:COLV_SM_NAV_InteriorCliff_02"
+            ],
+            "relative_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "world_transform": [
+              0.0,
+              -9025.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "attach_parent": null,
+            "attach_socket": "None",
+            "mobility": "<ComponentMobility.STATIC: 0>",
+            "visible": false,
+            "hidden_in_game": true,
+            "render_in_main_pass": false,
+            "cast_shadow": false,
+            "simulating_physics": false,
+            "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+            "collision_profile": "IslandAircraftSafety",
+            "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+            "registered": null,
+            "collision_responses": "(ResponseArray=((Channel=\"Pawn\",Response=ECR_Ignore),(Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+            "materials": [
+              "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial"
+            ],
+            "observable_render_eligible": false,
+            "mesh": "/Game/SeaplaneVR/Islands/HomeLagoonGeology_V3/HomeLagoonBacking_03.HomeLagoonBacking_03",
+            "override_materials": []
+          }
+        }
+      ]
+    }
+  ],
+  "timber": [
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_339",
+      "label": "SM_Pier_BeachRamp_Section_00",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_339.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/PierDistance_V1/SM_Pier_BeachRamp_Section_00.SM_Pier_BeachRamp_Section_00",
+      "local_bounds": [
+        7865.0,
+        -18376.220703125,
+        108.1163558959961,
+        8065.0,
+        -18000.0,
+        119.99608612060547
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_340",
+      "label": "SM_Pier_BeachRamp_Section_01",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_340.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/PierDistance_V1/SM_Pier_BeachRamp_Section_01.SM_Pier_BeachRamp_Section_01",
+      "local_bounds": [
+        7865.0,
+        -18400.0,
+        107.74421691894531,
+        8065.0,
+        -18376.720703125,
+        114.1006851196289
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_341",
+      "label": "SM_Pier_BeachRamp_Bearers",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_341.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/PierDistance_V1/SM_Pier_BeachRamp_Bearers.SM_Pier_BeachRamp_Bearers",
+      "local_bounds": [
+        7879.0,
+        -18400.0,
+        95.74420928955078,
+        8051.0,
+        -18000.0,
+        113.99608612060547
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_342",
+      "label": "SM_Pier_HingeApron_Section_00",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_342.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/PierDistance_V1/SM_Pier_HingeApron_Section_00.SM_Pier_HingeApron_Section_00",
+      "local_bounds": [
+        7865.0,
+        -15220.0,
+        114.00000762939453,
+        8065.0,
+        -15120.0,
+        120.00000762939453
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_343",
+      "label": "SM_Pier_HingeApron_Bearers",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_343.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/PierDistance_V1/SM_Pier_HingeApron_Bearers.SM_Pier_HingeApron_Bearers",
+      "local_bounds": [
+        7879.0,
+        -15220.0,
+        102.0,
+        8051.0,
+        -15120.0,
+        114.00000762939453
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_344",
+      "label": "SM_Pier_Neck_Section_00",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_344.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/PierDistance_V1/SM_Pier_Neck_Section_00.SM_Pier_Neck_Section_00",
+      "local_bounds": [
+        7865.0,
+        -15603.2001953125,
+        114.00000762939453,
+        8065.0,
+        -15220.0009765625,
+        120.00000762939453
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_345",
+      "label": "SM_Pier_Neck_Section_01",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_345.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/PierDistance_V1/SM_Pier_Neck_Section_01.SM_Pier_Neck_Section_01",
+      "local_bounds": [
+        7865.0,
+        -15986.6474609375,
+        114.00000762939453,
+        8065.0,
+        -15603.7001953125,
+        120.00000762939453
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_346",
+      "label": "SM_Pier_Neck_Section_02",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_346.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/PierDistance_V1/SM_Pier_Neck_Section_02.SM_Pier_Neck_Section_02",
+      "local_bounds": [
+        7865.0,
+        -16370.095703125,
+        114.00000762939453,
+        8065.0,
+        -15987.1474609375,
+        120.00000762939453
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_347",
+      "label": "SM_Pier_Neck_Section_03",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_347.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/PierDistance_V1/SM_Pier_Neck_Section_03.SM_Pier_Neck_Section_03",
+      "local_bounds": [
+        7865.0,
+        -16753.54296875,
+        114.00000762939453,
+        8065.0,
+        -16370.5966796875,
+        120.00000762939453
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_348",
+      "label": "SM_Pier_Neck_Section_04",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_348.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/PierDistance_V1/SM_Pier_Neck_Section_04.SM_Pier_Neck_Section_04",
+      "local_bounds": [
+        7865.0,
+        -17136.9921875,
+        114.00000762939453,
+        8065.0,
+        -16754.04296875,
+        120.00000762939453
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_349",
+      "label": "SM_Pier_Neck_Section_05",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_349.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/PierDistance_V1/SM_Pier_Neck_Section_05.SM_Pier_Neck_Section_05",
+      "local_bounds": [
+        7865.0,
+        -17520.439453125,
+        114.00000762939453,
+        8065.0,
+        -17137.4921875,
+        120.00000762939453
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_350",
+      "label": "SM_Pier_Neck_Section_06",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_350.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/PierDistance_V1/SM_Pier_Neck_Section_06.SM_Pier_Neck_Section_06",
+      "local_bounds": [
+        7865.0,
+        -17903.888671875,
+        114.00000762939453,
+        8065.0,
+        -17520.939453125,
+        120.00000762939453
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_351",
+      "label": "SM_Pier_Neck_Section_07",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_351.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/PierDistance_V1/SM_Pier_Neck_Section_07.SM_Pier_Neck_Section_07",
+      "local_bounds": [
+        7865.0,
+        -18000.0,
+        114.00000762939453,
+        8065.0,
+        -17904.388671875,
+        120.00000762939453
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_352",
+      "label": "SM_Pier_Neck_Bearers",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_352.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/PierDistance_V1/SM_Pier_Neck_Bearers.SM_Pier_Neck_Bearers",
+      "local_bounds": [
+        7879.0,
+        -18000.0,
+        102.0,
+        8051.0,
+        -15220.0009765625,
+        114.00000762939453
+      ]
+    }
+  ],
+  "dressing": [
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_134",
+      "label": "HomeArt_Dressing_pebble_2",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_134.HISM",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/SM_BeachLimestone02_2.SM_BeachLimestone02_2",
+      "local_bounds": [
+        -12.83128833770752,
+        -11.004199028015137,
+        -5.941093444824219,
+        14.28866958618164,
+        10.736871719360352,
+        6.300988674163818
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_135",
+      "label": "HomeArt_Dressing_pebble_3",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_135.HISM",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/SM_BeachLimestone02_3.SM_BeachLimestone02_3",
+      "local_bounds": [
+        -13.87913990020752,
+        -10.996849060058594,
+        -5.936934471130371,
+        13.974907875061035,
+        9.884562492370605,
+        6.300988674163818
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_136",
+      "label": "HomeArt_Dressing_pebble_1",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_136.HISM",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/SM_BeachLimestone02_1.SM_BeachLimestone02_1",
+      "local_bounds": [
+        -12.468938827514648,
+        -10.233952522277832,
+        -5.941795825958252,
+        14.203727722167969,
+        11.42838191986084,
+        6.300988674163818
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_137",
+      "label": "HomeArt_Dressing_grass_C",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_137.HISM",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BeachTufts_V2Trial/SM_BeachTuft02_C.SM_BeachTuft02_C",
+      "local_bounds": [
+        -13.893021583557129,
+        -16.092985153198242,
+        -0.5509788990020752,
+        12.27469253540039,
+        9.828466415405273,
+        22.615169525146484
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_138",
+      "label": "HomeArt_Dressing_grass_D",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_138.HISM",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BeachTufts_V2Trial/SM_BeachTuft02_D.SM_BeachTuft02_D",
+      "local_bounds": [
+        -18.1136531829834,
+        -15.386726379394531,
+        -0.5133261680603027,
+        16.184843063354492,
+        20.80584716796875,
+        25.524324417114258
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_140",
+      "label": "HomeArt_Dressing_pebble_0",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_140.HISM",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BeachLimestone_V2Trial/SM_BeachLimestone02_0.SM_BeachLimestone02_0",
+      "local_bounds": [
+        -13.522759437561035,
+        -9.400613784790039,
+        -5.939034938812256,
+        13.14990520477295,
+        11.635635375976562,
+        6.300988674163818
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_141",
+      "label": "HomeArt_Dressing_grass_E",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_141.HISM",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BeachTufts_V2Trial/SM_BeachTuft02_E.SM_BeachTuft02_E",
+      "local_bounds": [
+        -21.328847885131836,
+        -17.54019546508789,
+        -0.3431674838066101,
+        17.868478775024414,
+        25.784460067749023,
+        39.980445861816406
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_142",
+      "label": "HomeArt_Dressing_grass_B",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_142.HISM",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BeachTufts_V2Trial/SM_BeachTuft02_B.SM_BeachTuft02_B",
+      "local_bounds": [
+        -9.518645286560059,
+        -10.509302139282227,
+        -0.4036383330821991,
+        11.896357536315918,
+        9.417535781860352,
+        17.552762985229492
+      ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_143",
+      "label": "HomeArt_Dressing_grass_A",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_143.HISM",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/BeachTufts_V2Trial/SM_BeachTuft02_A.SM_BeachTuft02_A",
+      "local_bounds": [
+        -5.960856914520264,
+        -5.657349586486816,
+        -0.2838333249092102,
+        6.355194568634033,
+        6.318892002105713,
+        15.409204483032227
+      ]
+    }
+  ]
+}

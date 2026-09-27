@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import importlib\nfrom warbird import head_fit,head_fit_review,review,author\nimportlib.reload(head_fit);importlib.reload(head_fit_review)\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/head-fit-03'\nresult={'build':head_fit.build(out),'audit':review.audit(out+'/solid-audit.json')}\nresult['fit']=head_fit_review.check(out+'/head-interface-checks.json')\nresult['state']=author.inspect()"
+  },
+  "tool": "execute_blender_code"
+}

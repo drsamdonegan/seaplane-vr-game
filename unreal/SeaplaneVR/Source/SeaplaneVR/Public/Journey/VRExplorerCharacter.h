@@ -15,6 +15,7 @@ class UJourneyPromptLayer;
 class USeaplaneTeleportComponent;
 class USeaplanePointerComponent;
 class USeaplaneSenseControllerComponent;
+class ASeaplaneMaintenanceBay;
 
 UENUM(BlueprintType)
 enum class EExplorerState : uint8
@@ -102,7 +103,9 @@ private:
     friend class FSeaplaneSenseReleaseTest;
     friend class FSeaplaneSenseMappedInputTest;
     friend class FSeaplaneSenseFlightControlsTest;
+    friend class FSeaplaneCombatInputTest;
     friend class FSeaplaneStartupTest;
+    friend class FSeaplaneRepairInputTest;
     friend class USeaplaneTeleportComponent;
     friend class URecoveryWorldSubsystem;
     void HandleAction(const FInputActionValue& Value, EJourneyAction Id);
@@ -116,6 +119,9 @@ private:
     bool ApplySeatRecenter(const FTransform& Head);
     ECockpitControl PickCockpitControl(int32 Hand, FHitResult& Hit, bool GrabsOnly=false) const;
     void UpdateInteractionGuide(float DeltaSeconds);
+    bool UpdateMaintenance(float DeltaSeconds);
+    bool UseMaintenance(int32 Hand);
+    FTransform MaintenanceHandPose(int32 Hand) const;
     void UpdateSenseVisuals();
     void SetState(EExplorerState Next, const FString& Message);
     void ApplyContexts();
@@ -149,6 +155,8 @@ private:
     bool TryAdjustedSeatEye(FTransform& EyeInPhysics) const;
 
     UPROPERTY() TObjectPtr<ASeaplaneJourneyAircraft> Aircraft;
+    UPROPERTY() TObjectPtr<ASeaplaneMaintenanceBay> MaintenanceBay;
+    float MaintenanceHoldDistance[2]={75,75};
     UPROPERTY() TObjectPtr<UEnhancedInputComponent> BoundInput;
     TArray<uint32> BindingHandles;
     TArray<EJourneyContext> OwnedContexts;
@@ -165,6 +173,8 @@ private:
     bool bAnalogReleaseRequired[20] = {};
     bool bGripArmed[2] = {false, false};
     bool bGrabbed[2] = {false, false};
+    bool bStickFireArmed[2] = {false, false};
+    bool bDesktopFireArmed = false;
     ECockpitControl HandControl[2] = {ECockpitControl::None,ECockpitControl::None};
     ECockpitControl HeldSwitch[2] = {ECockpitControl::None,ECockpitControl::None};
     ECockpitControl HoverControl[2] = {ECockpitControl::None,ECockpitControl::None};

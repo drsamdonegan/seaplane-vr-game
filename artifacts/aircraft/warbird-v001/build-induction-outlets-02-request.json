@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import importlib\nfrom warbird import induction,induction_review,review,author\nimportlib.reload(induction);importlib.reload(induction_review)\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/induction-outlets-02'\nresult={'build':induction.build(out),'audit':review.audit(out+'/solid-audit.json')}\nresult['static']=induction_review.static(out+'/surface-clearance.json')\nresult['service']=induction_review.service(out+'/service-samples.json')\nresult['state']=author.inspect()"
+  }
+}

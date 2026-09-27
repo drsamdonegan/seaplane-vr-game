@@ -1,0 +1,46 @@
+{
+  "result": "NEAR_LEAF_PROTOTYPE_SAVED_REOPENED",
+  "pid": 19028,
+  "source_sha256": "d106234537ce74c03e0a7222f735b1e0ed1031f4954e016f38529c3cd5aac53f",
+  "blend_sha256": "0324813da0a94f0ece9ec91ede4dca0fd37ae614d72a7f38ed76c8eff53bf2c9",
+  "source_leaf_polygons": 35885,
+  "candidate_leaf_polygons": 35885,
+  "before_triangles": 258427,
+  "after_triangles": 236729,
+  "before_leaf_triangles": 240077,
+  "after_leaf_triangles": 218379,
+  "maximum_outline_error_m": 0.003999972347670064,
+  "modified_leaf_polygons": 14777,
+  "retained_vertex_positions_exact": true,
+  "wood_uv_topology_exact": true,
+  "bounds_exact": true,
+  "seconds": 14.084446600056253,
+  "lods": [
+    {
+      "name": "SM_Island02_NearLeafGeometry01",
+      "replaces": "SM_Island02_Twig01_CrownLOD01",
+      "lod": 0,
+      "triangles": 236729,
+      "materials": [
+        "island_tree_02.001",
+        "IndividualLeaves",
+        "ClusterBranches",
+        "LeafClusters"
+      ],
+      "bounds_unreal_cm": [
+        [
+          -148.03630113601685,
+          -264.3739938735962,
+          -1.3395586982369423
+        ],
+        [
+          389.27173614501953,
+          251.5058994293213,
+          599.0859508514404
+        ]
+      ]
+    }
+  ],
+  "production_accepted": false,
+  "scope": "Per-leaf outline simplification with original XYZ/UV extrema protected, retained positions/UV/normals and all polygons. Maximum original boundary-to-chord distance <=4mm local. Interior surface and interpolated shading deviation still require verification; no native visual/performance acceptance yet."
+}

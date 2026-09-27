@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import importlib\nfrom warbird import geometry,timing,magneto,author,review\nfor module in (geometry,timing,magneto,author,review):importlib.reload(module)\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/magneto-review-02'\nresult={'build':author.build_magneto(out),'audit':review.audit(out+'/solid-audit.json'),'clearance':review.magneto_clearance(out+'/surface-clearance.json')}"
+  },
+  "tool": "execute_blender_code"
+}

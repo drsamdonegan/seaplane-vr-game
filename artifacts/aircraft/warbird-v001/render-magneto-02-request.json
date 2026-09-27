@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import bpy,importlib\nfrom warbird import author\nimportlib.reload(author)\nbpy.context.scene.cycles.device='CPU'\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/magneto-review-02'\nresult={'assembled':author.render(out,'magneto_assembled'),'internals':author.render(out,'magneto_internals')}"
+  },
+  "tool": "execute_blender_code"
+}

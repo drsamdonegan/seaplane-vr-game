@@ -1,0 +1,63 @@
+{
+  "result": "REJECTED_NATIVE",
+  "previous_object": "SM_CliffMass_Beach02A",
+  "candidate_object": "SM_ScannedBeachFace_76",
+  "source": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\environment\\continuation\\cliff-mass-v59\\CliffMass.blend",
+  "source_sha256": "57afa00d034b9a3d5317f9362be3d12295d9b09ac08987dd7d37bb5738bb055f",
+  "scan_sha256": "bedc41d93fc9d7e621a3ffe8bea24ffd5db96a5fadfc96e85e4d24f5985fd28d",
+  "vertices": 340368,
+  "triangles": 653482,
+  "uv_channels": 3,
+  "changed_backing_vertices": 0,
+  "scan_triangles": 248388,
+  "physical_face_scale": 1,
+  "depth_gain": 0.1184928642661876,
+  "removed_scan_plane": [
+    -0.4192019363471553,
+    0.902226169810419,
+    -7.644175702692162
+  ],
+  "arc_start_m": 16.45723458499171,
+  "arc_end_m": 46.45723458499171,
+  "angle_bounds_deg": [
+    52.57994605924053,
+    69.45649232029437
+  ],
+  "material_sections": [
+    611630,
+    41852
+  ],
+  "scope": "Original backing unchanged; one outward blended scan section. Rejected after three actual Unreal views for thin ledges and local bulge. Native preview restored; no collision integration or map save.",
+  "settings": {
+    "revision": 76,
+    "source_directory": "artifacts/environment/continuation/cliff-mass-v76",
+    "previous_directory": "artifacts/environment/continuation/cliff-mass-v59",
+    "scan_file": "artifacts/environment/coastal-cliff-04-source/coastal_cliff_04_8k.blend",
+    "scan_sha256": "bedc41d93fc9d7e621a3ffe8bea24ffd5db96a5fadfc96e85e4d24f5985fd28d",
+    "scan_object": "coastal_cliff_04_LOD1",
+    "crop_x_m": [
+      -12,
+      18
+    ],
+    "crop_z_m": [
+      1.2,
+      8.2
+    ],
+    "centre_angle_deg": 60,
+    "target_angle_range_deg": [
+      45.5,
+      89.5
+    ],
+    "edge_blend_m": 1.8,
+    "maximum_relief_m": 2.5,
+    "maximum_depth_gain": 0.65,
+    "face_offset_m": 0,
+    "backing_retreat_m": 0,
+    "outward_blend": true,
+    "intent": "Preserve the original wall and blend a continuous scan outward along irregular margins, avoiding the rectangular recessed join seen in source75. Full three-dimensional scan topology retained. Source and native visual review required."
+  },
+  "embedded_perimeter_degenerate_faces_removed": 1,
+  "source_ray_edge_fallbacks": [],
+  "native_review": "gates/environment-art-next/cliff76-candidate",
+  "restore": "D:/SeaplaneVR-Authoring/environment-gates/native/cliff76-restore-1"
+}

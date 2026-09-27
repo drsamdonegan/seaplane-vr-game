@@ -1,0 +1,72 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"build\": {\n      \"schema\": 1,\n      \"units\": \"metres\",\n      \"stage\": \"construction_review\",\n      \"part_count\": 58,\n      \"triangles\": 158402,\n      \"unresolved_service_dependencies\": [],\n      \"oil_pump\": {\n        \"assembly\": \"powerplant.lubrication.oil_pump\",\n        \"design\": \"Original two-stage dry-sump gear oil pump; estimated construction dimensions, no rated flow or pressure claim\",\n        \"known_incomplete\": [\n          \"No rated oil flow, pressure, thermal performance, wear or strength simulation.\",\n          \"Oil tank, sump pickups, filter, cooler, hoses and engine galleries still require installation.\",\n          \"Thread flanks, final wear/UVs, complete removal sweeps and dynamic gear contact remain unfinished.\"\n        ],\n        \"part_count\": 58\n      },\n      \"source\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\oil-pump-review-02\\\\Warbird-oil-pump.blend\"\n    },\n    \"audit\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\oil-pump-review-02\\\\Warbird-oil-pump.blend\",\n      \"part_count\": 58,\n      \"issues\": [],\n      \"missing_dependencies\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance\"\n    },\n    \"clearance\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\",\n      \"mating_contacts\": [\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.pressure.port.inlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.pressure\",\n          \"separating_plane_gap_m\": 0.0,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.pressure.port.outlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.pressure\",\n          \"separating_plane_gap_m\": 0.0,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.scavenge.port.inlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.scavenge\",\n          \"separating_plane_gap_m\": 0.0,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.scavenge.port.outlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.scavenge\",\n          \"separating_plane_gap_m\": 0.0,\n          \"pass\": true\n        }\n      ]\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "build": {
+        "schema": 1,
+        "units": "metres",
+        "stage": "construction_review",
+        "part_count": 58,
+        "triangles": 158402,
+        "unresolved_service_dependencies": [],
+        "oil_pump": {
+          "assembly": "powerplant.lubrication.oil_pump",
+          "design": "Original two-stage dry-sump gear oil pump; estimated construction dimensions, no rated flow or pressure claim",
+          "known_incomplete": [
+            "No rated oil flow, pressure, thermal performance, wear or strength simulation.",
+            "Oil tank, sump pickups, filter, cooler, hoses and engine galleries still require installation.",
+            "Thread flanks, final wear/UVs, complete removal sweeps and dynamic gear contact remain unfinished."
+          ],
+          "part_count": 58
+        },
+        "source": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\oil-pump-review-02\\Warbird-oil-pump.blend"
+      },
+      "audit": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\oil-pump-review-02\\Warbird-oil-pump.blend",
+        "part_count": 58,
+        "issues": [],
+        "missing_dependencies": [],
+        "status": "PASS",
+        "scope": "Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance"
+      },
+      "clearance": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.",
+        "mating_contacts": [
+          {
+            "washer": "powerplant.lubrication.oil_pump.pressure.port.inlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.pressure",
+            "separating_plane_gap_m": 0.0,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.pressure.port.outlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.pressure",
+            "separating_plane_gap_m": 0.0,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.scavenge.port.inlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.scavenge",
+            "separating_plane_gap_m": 0.0,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.scavenge.port.outlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.scavenge",
+            "separating_plane_gap_m": 0.0,
+            "pass": true
+          }
+        ]
+      }
+    }
+  },
+  "isError": false
+}

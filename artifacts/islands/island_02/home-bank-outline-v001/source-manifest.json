@@ -1,0 +1,64 @@
+{
+  "result": "HOME_BANK_OUTLINE_SOURCE_SAVED_REOPENED",
+  "source": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\home-bank-outline-v001\\HomeBankOutline01.blend",
+  "sha256": "7dc410dd00f2a62afbdf0d6f234b1a1b833fbde3499e980d2a3936a02c0a8ed2",
+  "parent_sha256": "89f9d0a04a98330d7c6a644db955504bb32f460051903fffcb2a79a68b8cef3f",
+  "mesh": "HomeBankOutline01",
+  "pid": 26292,
+  "other_objects_exact": 11,
+  "proposal": {
+    "result": "BANK_OUTLINE_PROPOSAL_ONLY",
+    "source_authored": false,
+    "native_changed": false,
+    "vertices_changed": 37206,
+    "triangles_affected": 75619,
+    "max_change_m": 0.7503550991822943,
+    "changed_height_bounds_m": [
+      -1.9999780654907227,
+      2.95900821685791
+    ],
+    "boundary_exact": true,
+    "heights_exact": true,
+    "deep_foot_exact": true,
+    "upper_cliff_exact": true,
+    "collapsed_faces": 0,
+    "radial_orientation_reversals": 1,
+    "reversed_normal_faces": 16,
+    "radial_reversal_normal_cosines": [
+      0.9999999736754914
+    ],
+    "minimum_area_ratio": 0.14291014022281714,
+    "note": "Read-only proposal from current source arrays. Geometry/shape and dressing must be reviewed before adoption.",
+    "parameters": {
+      "revision": "H220",
+      "proposal_stem": "proposal03",
+      "parent_source": "../home-low-shore-v001/HomeLowShore01.blend",
+      "parent_sha256": "89f9d0a04a98330d7c6a644db955504bb32f460051903fffcb2a79a68b8cef3f",
+      "parent_geometry_sha256": "bc3e2bdad5f0e6ae34cf23b716b5152425322a93dd9f0b74d68b5395df9c387b",
+      "lagoon_centre_xy_m": [
+        0,
+        52.5
+      ],
+      "angular_limits_degrees": [
+        135,
+        182
+      ],
+      "angular_fade_degrees": 5,
+      "smoothing_sigma_degrees": 2.0,
+      "retained_detail_sigma_degrees": 0.18,
+      "field_vertical_sigma_m": 0.24,
+      "full_weight_height_m": [
+        0.4,
+        1.2
+      ],
+      "zero_weight_height_m": [
+        -2.0,
+        3.0
+      ],
+      "boundary_fade_m": 1.5,
+      "purpose": "Round the visibly abrupt low-bank plan bends while retaining finer surface texture, the deep rock foot, upper cliff and shared seams. This proposal requires Blender authoring, affected dressing refits and native visual review."
+    }
+  },
+  "dressing_transport_rows": 195,
+  "native_visual_review_pending": true
+}

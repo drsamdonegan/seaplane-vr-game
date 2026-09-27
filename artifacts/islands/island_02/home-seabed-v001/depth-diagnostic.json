@@ -1,0 +1,21 @@
+{
+  "scope": "Read-only diagnostic, current three entrance beds only; not a full-island replacement atlas",
+  "world_bounds_cm": [
+    [
+      -11000.0,
+      10000.0
+    ],
+    [
+      11000.0,
+      20500.0
+    ]
+  ],
+  "coverage_fraction": 1.0,
+  "central_entrance": {
+    "samples": 17640,
+    "median_abs_error_cm": 3484.286009322799,
+    "max_abs_error_cm": 3878.043955259521,
+    "atlas_deeper_than_actual_fraction": 0.9314625850340136
+  },
+  "note": "Runtime uses min(scene depth, atlas depth); an overly deep atlas alone does not prove it causes the remaining facets. Verify native attribution before editing."
+}

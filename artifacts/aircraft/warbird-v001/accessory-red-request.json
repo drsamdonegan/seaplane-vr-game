@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import bpy\nmat=bpy.data.materials['WB_black_enamel'];shader=mat.node_tree.nodes['Principled BSDF']\nresult={'links':[(l.from_node.name,l.from_socket.name,l.to_node.name,l.to_socket.name) for l in mat.node_tree.links],'color':list(shader.inputs['Base Color'].default_value),'exposure':bpy.context.scene.view_settings.exposure,'compositor':str(getattr(bpy.context.scene,'compositing_node_group',None))}\nold=shader.inputs['Base Color'].default_value[:];oldmetal=shader.inputs['Metallic'].default_value\nshader.inputs['Base Color'].default_value=(1,0,0,1);shader.inputs['Metallic'].default_value=0\nsc=bpy.context.scene;sc.render.filepath='D:/SeaplaneVR-Assets/aircraft/warbird-v001/accessory-review-01/red-diagnostic.png'\nbpy.context.view_layer.update();bpy.ops.render.render(write_still=True)\nshader.inputs['Base Color'].default_value=old;shader.inputs['Metallic'].default_value=oldmetal"
+  },
+  "tool": "execute_blender_code"
+}

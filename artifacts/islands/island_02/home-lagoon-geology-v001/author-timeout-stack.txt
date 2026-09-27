@@ -1,0 +1,18 @@
+Process 22908: "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --online-mode --background --command blender_mcp --host 127.0.0.1 --port 9876
+Python v3.13.13 (C:\Program Files\Blender Foundation\Blender 5.2\blender.exe)
+
+Thread 26584 (active): "MainThread"
+    _read1 (zipfile\__init__.py:1107)
+    read (zipfile\__init__.py:1031)
+    _read_bytes (numpy\lib\_format_impl.py:1013)
+    read_array (numpy\lib\_format_impl.py:869)
+    __getitem__ (numpy\lib\_npyio_impl.py:257)
+    main (author.py:62)
+    <module> (<string>:3)
+    _execute_code (mcp\mcp_to_blender_server.py:230)
+    _execute_code_from_request (mcp\mcp_to_blender_server.py:328)
+    _handle_blocking_client (mcp\mcp_to_blender_server.py:505)
+    poll_blocking (mcp\mcp_to_blender_server.py:551)
+    run (mcp\execute_blocking.py:30)
+    cli_execute (mcp\cli.py:55)
+    _cli_execute_handler (mcp\__init__.py:310)

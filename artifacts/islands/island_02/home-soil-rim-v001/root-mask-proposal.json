@@ -1,0 +1,663 @@
+{
+  "result": "ROOT_SOIL_CHART_MASK_PROPOSED",
+  "rectangles": [
+    [
+      0.15,
+      0.044,
+      0.292,
+      0.307
+    ],
+    [
+      0.896,
+      0.744,
+      0.987,
+      0.996
+    ]
+  ],
+  "maximum_local_z_cm": 45,
+  "code": "// Remove only the scanned soil atlas charts at the foot of the tree.\n// The original trunk, root fit, normal correction and crown breeze stay intact.\nfloat a=step(0.15,UV.x)*step(UV.x,0.292)*step(0.044,UV.y)*step(UV.y,0.307);\nfloat b=step(0.896,UV.x)*step(UV.x,0.987)*step(0.744,UV.y)*step(UV.y,0.996);\nreturn 1.0-max(a,b)*(1.0-step(45.0,P.z));\n",
+  "groups": [
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_49",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_49.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_a_00",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_00.SM_HomeCanopy_00",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot01_Breeze02.M_HomeRoot01_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_50",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_50.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_a_01",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_01.SM_HomeCanopy_01",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot04_Breeze02.M_HomeRoot04_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_51",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_51.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_a_02",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_02.SM_HomeCanopy_02",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot08_Breeze02.M_HomeRoot08_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_52",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_52.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_a_03",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_03.SM_HomeCanopy_03",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot08_Breeze02.M_HomeRoot08_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_53",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_53.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_a_04",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_04.SM_HomeCanopy_04",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot08_Breeze02.M_HomeRoot08_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_54",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_54.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_a_05",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_05.SM_HomeCanopy_05",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot08_Breeze02.M_HomeRoot08_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_55",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_55.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_b_00",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_06.SM_HomeCanopy_06",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot12_Breeze02.M_HomeRoot12_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_56",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_56.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_b_01",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_07.SM_HomeCanopy_07",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot12_Breeze02.M_HomeRoot12_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_57",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_57.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_b_02",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_08.SM_HomeCanopy_08",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot12_Breeze02.M_HomeRoot12_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_58",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_58.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_b_03",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_09.SM_HomeCanopy_09",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot12_Breeze02.M_HomeRoot12_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_59",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_59.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_b_04",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_10.SM_HomeCanopy_10",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot12_Breeze02.M_HomeRoot12_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_60",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_60.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_b_05",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_11.SM_HomeCanopy_11",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot12_Breeze02.M_HomeRoot12_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_61",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_61.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_rim_00",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_12.SM_HomeCanopy_12",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot16_Breeze02.M_HomeRoot16_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_62",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_62.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_rim_01",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_13.SM_HomeCanopy_13",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot16_Breeze02.M_HomeRoot16_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_63",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_63.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_rim_02",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_14.SM_HomeCanopy_14",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot16_Breeze02.M_HomeRoot16_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_64",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_64.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_rim_03",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_15.SM_HomeCanopy_15",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot16_Breeze02.M_HomeRoot16_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_65",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_65.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_rim_04",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_16.SM_HomeCanopy_16",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot16_Breeze02.M_HomeRoot16_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_66",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_66.HISM",
+      "label": "NAV_Veg_SM_Veg_broadleaf_rim_05",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_17.SM_HomeCanopy_17",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot16_Breeze02.M_HomeRoot16_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_146",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_146.HISM",
+      "label": "HomeArt_CoastalTrees_0",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/CanopyDistance_V1Trial/SM_Island02_Twig01_Crown_R00_MidHold01_WoodLite01.SM_Island02_Twig01_Crown_R00_MidHold01_WoodLite01",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot16_Breeze02.M_HomeRoot16_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_147",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_147.HISM",
+      "label": "HomeArt_CoastalTrees_1",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/CanopyDistance_V1Trial/SM_Island02_Twig01_Crown_R01_MidHold01_WoodLite01.SM_Island02_Twig01_Crown_R01_MidHold01_WoodLite01",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot16_Breeze02.M_HomeRoot16_Breeze02",
+      "slot": 0
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_148",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_148.HISM",
+      "label": "HomeArt_CoastalTrees_2",
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/CanopyDistance_V1Trial/SM_Island02_Twig01_Crown_R02_MidHold01_WoodLite01.SM_Island02_Twig01_Crown_R02_MidHold01_WoodLite01",
+      "material": "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot16_Breeze02.M_HomeRoot16_Breeze02",
+      "slot": 0
+    }
+  ],
+  "materials": [
+    "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot01_Breeze02.M_HomeRoot01_Breeze02",
+    "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot04_Breeze02.M_HomeRoot04_Breeze02",
+    "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot08_Breeze02.M_HomeRoot08_Breeze02",
+    "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot12_Breeze02.M_HomeRoot12_Breeze02",
+    "/Game/SeaplaneVR/Islands/HomeRootContacts_V2/M_HomeRoot16_Breeze02.M_HomeRoot16_Breeze02"
+  ],
+  "mesh_checks": [
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_00.SM_HomeCanopy_00",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 19.438491821289062,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_00.SM_HomeCanopy_00",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 21.907115936279297,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_00.SM_HomeCanopy_00",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 21.907115936279297,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_01.SM_HomeCanopy_01",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 19.439496994018555,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_01.SM_HomeCanopy_01",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 21.908246994018555,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_01.SM_HomeCanopy_01",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 21.908246994018555,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_02.SM_HomeCanopy_02",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 14.93660831451416,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_02.SM_HomeCanopy_02",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.833505630493164,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_02.SM_HomeCanopy_02",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.833505630493164,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_03.SM_HomeCanopy_03",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 16.313440322875977,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_03.SM_HomeCanopy_03",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 18.38519287109375,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_03.SM_HomeCanopy_03",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 18.38519287109375,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_04.SM_HomeCanopy_04",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 16.497055053710938,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_04.SM_HomeCanopy_04",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 18.592124938964844,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_04.SM_HomeCanopy_04",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 18.592124938964844,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_05.SM_HomeCanopy_05",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 16.319747924804688,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_05.SM_HomeCanopy_05",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 18.39229965209961,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_05.SM_HomeCanopy_05",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 18.39229965209961,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_06.SM_HomeCanopy_06",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 14.791110038757324,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_06.SM_HomeCanopy_06",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.669530868530273,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_06.SM_HomeCanopy_06",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.669530868530273,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_07.SM_HomeCanopy_07",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 14.205707550048828,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_07.SM_HomeCanopy_07",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.009784698486328,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_07.SM_HomeCanopy_07",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.009784698486328,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_08.SM_HomeCanopy_08",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 13.264107704162598,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_08.SM_HomeCanopy_08",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 14.948603630065918,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_08.SM_HomeCanopy_08",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 14.948603630065918,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_09.SM_HomeCanopy_09",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 12.408346176147461,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_09.SM_HomeCanopy_09",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 13.984163284301758,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_09.SM_HomeCanopy_09",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 13.984163284301758,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_10.SM_HomeCanopy_10",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 12.103448867797852,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_10.SM_HomeCanopy_10",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 13.640544891357422,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_10.SM_HomeCanopy_10",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 13.640544891357422,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_11.SM_HomeCanopy_11",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 13.021145820617676,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_11.SM_HomeCanopy_11",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 14.674787521362305,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_11.SM_HomeCanopy_11",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 14.674787521362305,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_12.SM_HomeCanopy_12",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 15.058602333068848,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_12.SM_HomeCanopy_12",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.970993041992188,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_12.SM_HomeCanopy_12",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.970993041992188,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_13.SM_HomeCanopy_13",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 14.729791641235352,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_13.SM_HomeCanopy_13",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.600425720214844,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_13.SM_HomeCanopy_13",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.600425720214844,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_14.SM_HomeCanopy_14",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 14.387041091918945,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_14.SM_HomeCanopy_14",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.21414566040039,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_14.SM_HomeCanopy_14",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.21414566040039,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_15.SM_HomeCanopy_15",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 17.929967880249023,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_15.SM_HomeCanopy_15",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 20.207014083862305,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_15.SM_HomeCanopy_15",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 20.207014083862305,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_16.SM_HomeCanopy_16",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 16.491716384887695,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_16.SM_HomeCanopy_16",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 18.586109161376953,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_16.SM_HomeCanopy_16",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 18.586109161376953,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_17.SM_HomeCanopy_17",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 17.60683822631836,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_17.SM_HomeCanopy_17",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 19.842845916748047,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/HomeCanopyDistance_V1/SM_HomeCanopy_17.SM_HomeCanopy_17",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 19.842845916748047,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/CanopyDistance_V1Trial/SM_Island02_Twig01_Crown_R00_MidHold01_WoodLite01.SM_Island02_Twig01_Crown_R00_MidHold01_WoodLite01",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 15.058602333068848,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/CanopyDistance_V1Trial/SM_Island02_Twig01_Crown_R00_MidHold01_WoodLite01.SM_Island02_Twig01_Crown_R00_MidHold01_WoodLite01",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.970993041992188,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/CanopyDistance_V1Trial/SM_Island02_Twig01_Crown_R00_MidHold01_WoodLite01.SM_Island02_Twig01_Crown_R00_MidHold01_WoodLite01",
+      "lod": 2,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.970993041992188,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/CanopyDistance_V1Trial/SM_Island02_Twig01_Crown_R00_MidHold01_WoodLite01.SM_Island02_Twig01_Crown_R00_MidHold01_WoodLite01",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.970993041992188,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/CanopyDistance_V1Trial/SM_Island02_Twig01_Crown_R01_MidHold01_WoodLite01.SM_Island02_Twig01_Crown_R01_MidHold01_WoodLite01",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 14.729791641235352,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/CanopyDistance_V1Trial/SM_Island02_Twig01_Crown_R01_MidHold01_WoodLite01.SM_Island02_Twig01_Crown_R01_MidHold01_WoodLite01",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.600425720214844,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/CanopyDistance_V1Trial/SM_Island02_Twig01_Crown_R01_MidHold01_WoodLite01.SM_Island02_Twig01_Crown_R01_MidHold01_WoodLite01",
+      "lod": 2,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.600425720214844,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/CanopyDistance_V1Trial/SM_Island02_Twig01_Crown_R01_MidHold01_WoodLite01.SM_Island02_Twig01_Crown_R01_MidHold01_WoodLite01",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.600425720214844,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/CanopyDistance_V1Trial/SM_Island02_Twig01_Crown_R02_MidHold01_WoodLite01.SM_Island02_Twig01_Crown_R02_MidHold01_WoodLite01",
+      "lod": 0,
+      "ground_triangles": 299,
+      "maximum_ground_local_z_cm": 14.387041091918945,
+      "total_root_triangles": 10917
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/CanopyDistance_V1Trial/SM_Island02_Twig01_Crown_R02_MidHold01_WoodLite01.SM_Island02_Twig01_Crown_R02_MidHold01_WoodLite01",
+      "lod": 1,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.21414566040039,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/CanopyDistance_V1Trial/SM_Island02_Twig01_Crown_R02_MidHold01_WoodLite01.SM_Island02_Twig01_Crown_R02_MidHold01_WoodLite01",
+      "lod": 2,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.21414566040039,
+      "total_root_triangles": 1637
+    },
+    {
+      "mesh": "/Game/SeaplaneVR/Islands/Island02/CanopyDistance_V1Trial/SM_Island02_Twig01_Crown_R02_MidHold01_WoodLite01.SM_Island02_Twig01_Crown_R02_MidHold01_WoodLite01",
+      "lod": 3,
+      "ground_triangles": 54,
+      "maximum_ground_local_z_cm": 16.21414566040039,
+      "total_root_triangles": 1637
+    }
+  ],
+  "scope": "Remove scanned soil skirt fragments that protrude through the larger island cliff; keep all tree placement, terrain, root deformation, bark normals and foliage unchanged.",
+  "whole_goal_accepted": false,
+  "geometry_study_rejected_for_delivery": true
+}

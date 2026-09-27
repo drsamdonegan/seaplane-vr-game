@@ -43,7 +43,7 @@ def main():
     assert len(edges)>10
     edges=chains(edges)
     settings={'bEnabled':'True','Maps':'', 'WavesVolume':.28,'BreezeVolume':.09,'LeavesVolume':.45,
-              'BirdVolume':.45,'EngineVolume':.65,'ShoreRangeCm':5500,'TreeRangeCm':2800,
+              'BirdVolume':.45,'EngineVolume':.65,'EngineWear':.65,'ShoreRangeCm':5500,'TreeRangeCm':2800,
               'BirdRangeCm':6500,'BreezeRangeCm':80000,
               'BreezeMinQuietSeconds':18,'BreezeMaxQuietSeconds':35,
               'BreezeMinGustSeconds':6,'BreezeMaxGustSeconds':10,'BreezeSeed':92731,

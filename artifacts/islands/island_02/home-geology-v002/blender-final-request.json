@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import bpy,os\nassert os.getpid()==15216 and not bpy.data.is_dirty\nresult={'pid':os.getpid(),'file':bpy.data.filepath,'dirty':bpy.data.is_dirty,'source_saved':True}"
+  },
+  "tool": "execute_blender_code"
+}

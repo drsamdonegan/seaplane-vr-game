@@ -1,0 +1,44 @@
+{
+  "result": "SOURCE_CANDIDATE",
+  "sources": {
+    "artifacts/environment/continuation/cliff-mass-v49/CliffMass.blend": "ab1a6341b6902f4445abb5567d0d5b67ce448a4a6bfb607559fc13418680e0f7",
+    "artifacts/environment/cliff-mass-v38/CliffMass.blend": "8350f3d5959a2ae00d7ab3c230f3544e358fb0833f0eecb8fab8d3e5f61e49c1",
+    "artifacts/environment/lagoon-reshape-v1/LagoonReshape.blend": "ce5d3d8bb1fade00d722bfd34b61cc5261be2aaea8084495796ee2fdf3f0423a"
+  },
+  "meshes": [
+    {
+      "previous": "SM_CliffMass_EntranceUpper_SupportPrevious",
+      "candidate": "SM_CliffMass_EntranceUpper_Support",
+      "vertices": 137174,
+      "triangles": 272664,
+      "uv_channels": 2,
+      "changed_vertices": 32427,
+      "max_displacement_m": 10.77338164582784,
+      "minimum_sampled_y_derivative": 0.03496513892855546,
+      "positions_above36m_and_below18m_preserved": true
+    },
+    {
+      "previous": "SM_CliffMass_OuterFront_R_SupportPrevious",
+      "candidate": "SM_CliffMass_OuterFront_R_Support",
+      "vertices": 336824,
+      "triangles": 671469,
+      "uv_channels": 2,
+      "changed_vertices": 33943,
+      "max_displacement_m": 9.967883170829055,
+      "minimum_sampled_y_derivative": 0.03496541712308954,
+      "positions_above36m_and_below18m_preserved": true
+    },
+    {
+      "previous": "SM_NAV_Plateau_R_SupportPrevious",
+      "candidate": "SM_NAV_Plateau_R_Support",
+      "vertices": 101178,
+      "triangles": 200821,
+      "uv_channels": 2,
+      "changed_vertices": 53413,
+      "max_displacement_m": 15.391961624680278,
+      "minimum_sampled_y_derivative": 0.11858543080904838,
+      "positions_above36m_and_below18m_preserved": true
+    }
+  ],
+  "scope": "Shared continuous Y deformation adds supporting mass beneath right entrance/plateau ledges. Upper ground at or above36m, all XZ positions and lower faces at or below18m stay fixed. Three separate meshes retain their material/UV provenance. Source join, vegetation contact and native review required; no acceptance."
+}

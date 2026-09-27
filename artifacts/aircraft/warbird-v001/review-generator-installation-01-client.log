@@ -1,0 +1,260 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/25/26 21:59:24] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[09/25/26 22:01:34] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"views\": [\n      {\n        \"view\": \"accessory_generator_installed\",\n        \"path\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\generator-installation-01\\\\accessory_generator_installed.png\"\n      },\n      {\n        \"view\": \"accessory_generator_bolts\",\n        \"path\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\generator-installation-01\\\\accessory_generator_bolts.png\"\n      },\n      {\n        \"view\": \"accessory_generator_detached\",\n        \"path\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\generator-installation-01\\\\accessory_generator_detached.png\"\n      }\n    ],\n    \"post_render_audit\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\generator-installation-01\\\\Warbird-accessory-generator-oil-pump.blend\",\n      \"part_count\": 355,\n      \"issues\": [],\n      \"missing_dependencies\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance\"\n    },\n    \"state\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\generator-installation-01\\\\Warbird-accessory-generator-oil-pump.blend\",\n      \"dirty\": false,\n      \"parts\": 355,\n      \"assemblies\": 4,\n      \"triangles_raw\": 228550,\n      \"names\": [\n        \"powerplant.accessory.cover\",\n        \"powerplant.accessory.cover_bolt.01\",\n        \"powerplant.accessory.cover_bolt.02\",\n        \"powerplant.accessory.cover_bolt.03\",\n        \"powerplant.accessory.cover_bolt.04\",\n        \"powerplant.accessory.cover_bolt.05\",\n        \"powerplant.accessory.cover_bolt.06\",\n        \"powerplant.accessory.cover_bolt.07\",\n        \"powerplant.accessory.cover_bolt.08\",\n        \"powerplant.accessory.cover_bolt.09\",\n        \"powerplant.accessory.cover_bolt.10\",\n        \"powerplant.accessory.cover_bolt.11\"\n      ]\n    },\n    \"audit\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\generator-installation-01\\\\Warbird-accessory-generator-oil-pump.blend\",\n      \"part_count\": 355,\n      \"issues\": [],\n      \"missing_dependencies\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance\"\n    },\n    \"accessory\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\"\n    },\n    \"generator\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\"\n    },\n    \"pump\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\",\n      \"mating_contacts\": [\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.pressure.port.inlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.pressure\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.pressure.port.outlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.pressure\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.scavenge.port.inlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.scavenge\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.scavenge.port.outlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.scavenge\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        }\n      ]\n    },\n    \"pump_mount\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\",\n      \"mount_face_gap_m\": 0.0,\n      \"shaft_end_gap_m\": 0.007400006055831909,\n      \"mount_contact_pass\": true\n    },\n    \"generator_mount\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\",\n      \"mount_face_gap_m\": 0.0,\n      \"shaft_end_gap_m\": 0.007400006055831909,\n      \"mount_contact_pass\": true\n    },\n    \"service\": {\n      \"status\": \"PASS\",\n      \"samples\": [\n        {\n          \"operation\": \"mount_bolt_withdrawal\",\n          \"offset_m\": 0.001,\n          \"pairs\": 752,\n          \"overlap_candidates\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"mount_bolt_withdrawal\",\n          \"offset_m\": 0.005,\n          \"pairs\": 752,\n          \"overlap_candidates\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"mount_bolt_withdrawal\",\n          \"offset_m\": 0.015,\n          \"pairs\": 752,\n          \"overlap_candidates\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"mount_bolt_withdrawal\",\n          \"offset_m\": 0.025,\n          \"pairs\": 752,\n          \"overlap_candidates\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"mount_bolt_withdrawal\",\n          \"offset_m\": 0.05,\n          \"pairs\": 752,\n          \"overlap_candidates\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"mount_bolt_withdrawal\",\n          \"offset_m\": 0.1,\n          \"pairs\": 752,\n          \"overlap_candidates\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"mount_bolt_withdrawal\",\n          \"offset_m\": 0.2,\n          \"pairs\": 752,\n          \"overlap_candidates\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"mount_bolt_withdrawal\",\n          \"offset_m\": 0.3,\n          \"pairs\": 752,\n          \"overlap_candidates\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.0005,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.002,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.005,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.01,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 5,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.02,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.04,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 2,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.08,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.16,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.3,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 0,\n          \"triangle_crossings\": 0\n        }\n      ],\n      \"failures\": [],\n      \"socket_to_casing_nominal_gap_m\": 0.0030000000000000027,\n      \"mount_origin\": [\n        0.12727922201156616,\n        0.12727922201156616,\n        0.2054000049829483\n      ],\n      \"scope\": \"Discrete axial poses only. Thread engagement and initial washer contact are excluded from bolt withdrawal checks; no continuous sweep, containment, full tool/hand access or operating acceptance.\"\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "views": [
+        {
+          "view": "accessory_generator_installed",
+          "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\accessory_generator_installed.png"
+        },
+        {
+          "view": "accessory_generator_bolts",
+          "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\accessory_generator_bolts.png"
+        },
+        {
+          "view": "accessory_generator_detached",
+          "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\accessory_generator_detached.png"
+        }
+      ],
+      "post_render_audit": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\Warbird-accessory-generator-oil-pump.blend",
+        "part_count": 355,
+        "issues": [],
+        "missing_dependencies": [],
+        "status": "PASS",
+        "scope": "Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance"
+      },
+      "state": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\Warbird-accessory-generator-oil-pump.blend",
+        "dirty": false,
+        "parts": 355,
+        "assemblies": 4,
+        "triangles_raw": 228550,
+        "names": [
+          "powerplant.accessory.cover",
+          "powerplant.accessory.cover_bolt.01",
+          "powerplant.accessory.cover_bolt.02",
+          "powerplant.accessory.cover_bolt.03",
+          "powerplant.accessory.cover_bolt.04",
+          "powerplant.accessory.cover_bolt.05",
+          "powerplant.accessory.cover_bolt.06",
+          "powerplant.accessory.cover_bolt.07",
+          "powerplant.accessory.cover_bolt.08",
+          "powerplant.accessory.cover_bolt.09",
+          "powerplant.accessory.cover_bolt.10",
+          "powerplant.accessory.cover_bolt.11"
+        ]
+      },
+      "audit": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\Warbird-accessory-generator-oil-pump.blend",
+        "part_count": 355,
+        "issues": [],
+        "missing_dependencies": [],
+        "status": "PASS",
+        "scope": "Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance"
+      },
+      "accessory": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+      },
+      "generator": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+      },
+      "pump": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.",
+        "mating_contacts": [
+          {
+            "washer": "powerplant.lubrication.oil_pump.pressure.port.inlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.pressure",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.pressure.port.outlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.pressure",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.scavenge.port.inlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.scavenge",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.scavenge.port.outlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.scavenge",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          }
+        ]
+      },
+      "pump_mount": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.",
+        "mount_face_gap_m": 0.0,
+        "shaft_end_gap_m": 0.007400006055831909,
+        "mount_contact_pass": true
+      },
+      "generator_mount": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.",
+        "mount_face_gap_m": 0.0,
+        "shaft_end_gap_m": 0.007400006055831909,
+        "mount_contact_pass": true
+      },
+      "service": {
+        "status": "PASS",
+        "samples": [
+          {
+            "operation": "mount_bolt_withdrawal",
+            "offset_m": 0.001,
+            "pairs": 752,
+            "overlap_candidates": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "mount_bolt_withdrawal",
+            "offset_m": 0.005,
+            "pairs": 752,
+            "overlap_candidates": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "mount_bolt_withdrawal",
+            "offset_m": 0.015,
+            "pairs": 752,
+            "overlap_candidates": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "mount_bolt_withdrawal",
+            "offset_m": 0.025,
+            "pairs": 752,
+            "overlap_candidates": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "mount_bolt_withdrawal",
+            "offset_m": 0.05,
+            "pairs": 752,
+            "overlap_candidates": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "mount_bolt_withdrawal",
+            "offset_m": 0.1,
+            "pairs": 752,
+            "overlap_candidates": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "mount_bolt_withdrawal",
+            "offset_m": 0.2,
+            "pairs": 752,
+            "overlap_candidates": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "mount_bolt_withdrawal",
+            "offset_m": 0.3,
+            "pairs": 752,
+            "overlap_candidates": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.0005,
+            "pairs": 30528,
+            "overlap_candidates": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.002,
+            "pairs": 30528,
+            "overlap_candidates": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.005,
+            "pairs": 30528,
+            "overlap_candidates": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.01,
+            "pairs": 30528,
+            "overlap_candidates": 5,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.02,
+            "pairs": 30528,
+            "overlap_candidates": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.04,
+            "pairs": 30528,
+            "overlap_candidates": 2,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.08,
+            "pairs": 30528,
+            "overlap_candidates": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.16,
+            "pairs": 30528,
+            "overlap_candidates": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.3,
+            "pairs": 30528,
+            "overlap_candidates": 0,
+            "triangle_crossings": 0
+          }
+        ],
+        "failures": [],
+        "socket_to_casing_nominal_gap_m": 0.0030000000000000027,
+        "mount_origin": [
+          0.12727922201156616,
+          0.12727922201156616,
+          0.2054000049829483
+        ],
+        "scope": "Discrete axial poses only. Thread engagement and initial washer contact are excluded from bolt withdrawal checks; no continuous sweep, containment, full tool/hand access or operating acceptance."
+      }
+    }
+  },
+  "isError": false
+}

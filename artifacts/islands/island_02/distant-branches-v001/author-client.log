@@ -1,0 +1,58 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/24/26 06:35:21] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[09/24/26 06:35:22] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"result\": \"DISTANT_BRANCH_SOURCE_SAVED_REOPENED\",\n    \"pid\": 11468,\n    \"blend_sha256\": \"e7066b93bf88d2dae98ba7c77d93df1d7942a449eaf4b35621baa53cc4c4c88c\",\n    \"source_sha256\": \"d106234537ce74c03e0a7222f735b1e0ed1031f4954e016f38529c3cd5aac53f\",\n    \"before_triangles\": 8116,\n    \"after_triangles\": 7036,\n    \"modified_components\": 1080,\n    \"all_branch_components_retained\": 1125,\n    \"leaves_and_trunk_exact\": true,\n    \"bounds_exact\": true,\n    \"maximum_surface_error_m\": 0.002867851730166953,\n    \"lods\": [\n      {\n        \"name\": \"SM_Island02_DistantBranches01_LOD1\",\n        \"replaces\": \"SM_Island02_Twig01_CrownLOD01_LOD2\",\n        \"lod\": 1,\n        \"triangles\": 7036,\n        \"materials\": [\n          \"island_tree_02.001\",\n          \"IndividualLeaves\",\n          \"ClusterBranches\",\n          \"LeafClusters\"\n        ],\n        \"bounds_unreal_cm\": [\n          [\n            -141.84679985046387,\n            -266.6738271713257,\n            -1.333858072757721\n          ],\n          [\n            389.41261768341064,\n            253.73108386993408,\n            599.0207195281982\n          ]\n        ]\n      }\n    ],\n    \"production_accepted\": false\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "result": "DISTANT_BRANCH_SOURCE_SAVED_REOPENED",
+      "pid": 11468,
+      "blend_sha256": "e7066b93bf88d2dae98ba7c77d93df1d7942a449eaf4b35621baa53cc4c4c88c",
+      "source_sha256": "d106234537ce74c03e0a7222f735b1e0ed1031f4954e016f38529c3cd5aac53f",
+      "before_triangles": 8116,
+      "after_triangles": 7036,
+      "modified_components": 1080,
+      "all_branch_components_retained": 1125,
+      "leaves_and_trunk_exact": true,
+      "bounds_exact": true,
+      "maximum_surface_error_m": 0.002867851730166953,
+      "lods": [
+        {
+          "name": "SM_Island02_DistantBranches01_LOD1",
+          "replaces": "SM_Island02_Twig01_CrownLOD01_LOD2",
+          "lod": 1,
+          "triangles": 7036,
+          "materials": [
+            "island_tree_02.001",
+            "IndividualLeaves",
+            "ClusterBranches",
+            "LeafClusters"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -141.84679985046387,
+              -266.6738271713257,
+              -1.333858072757721
+            ],
+            [
+              389.41261768341064,
+              253.73108386993408,
+              599.0207195281982
+            ]
+          ]
+        }
+      ],
+      "production_accepted": false
+    }
+  },
+  "isError": false
+}

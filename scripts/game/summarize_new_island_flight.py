@@ -16,6 +16,9 @@ def summary(p):
         approximate_max_sample_interval_s=max(b['seconds']-a['seconds'] for a,b in zip(samples,samples[1:])),
         max_speed_mps=max(s['telemetry']['airspeed_mps'] for s in samples),nonfinite=any(s['telemetry']['saw_non_finite'] for s in samples),
         last_speed_mps=last['telemetry']['airspeed_mps'],last_engine_rpm=last['telemetry']['engine_rpm'],last_position_cm=last['position_cm'])
+    if r.get('after'):
+        after=r['after']
+        result.update(final_readback_speed_mps=after['telemetry']['airspeed_mps'],final_readback_engine_rpm=after['telemetry']['engine_rpm'],final_readback_position_cm=after['position_cm'])
     if lift is not None and takeoff:
         result['takeoff_approx_horizontal_m']=distance(nearest(takeoff['solver_seconds']),nearest(lift))
         result['liftoff_speed_mps']=nearest(lift)['telemetry']['airspeed_mps']

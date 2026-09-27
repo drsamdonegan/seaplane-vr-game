@@ -1,7 +1,9 @@
 #include "Journey/SeaplaneJourneyGameMode.h"
+#include "Combat/SeaplaneRivalAircraft.h"
 
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
+#include "UObject/Package.h"
 #include "EngineUtils.h"
 #include "Flight/SeaplaneAircraft.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -25,6 +27,18 @@ void ASeaplaneJourneyGameMode::StartPlay()
     // Map actors must have completed BeginPlay/configuration before readiness is evaluated.
     for (FConstPlayerControllerIterator It = GetWorld()->GetPlayerControllerIterator(); It; ++It)
         if (APlayerController* PC = It->Get(); PC && !PC->GetPawn()) RestartPlayer(PC);
+    if(bEnableAerialCombat && GetWorld()->GetOutermost()->GetName().EndsWith(TEXT("L_IslandJourney_V1")))
+    {
+        ASeaplaneJourneyAircraft* PlayerAircraft=nullptr;
+        int32 PlayerAircraftCount=0;
+        for(TActorIterator<ASeaplaneJourneyAircraft> It(GetWorld());It;++It) { PlayerAircraft=*It; ++PlayerAircraftCount; }
+        TActorIterator<ASeaplaneRivalAircraft> Existing(GetWorld());
+        if(PlayerAircraftCount==1 && !Existing)
+        {
+            auto* Rival=GetWorld()->SpawnActor<ASeaplaneRivalAircraft>();
+            if(Rival) Rival->InitializeFrom(PlayerAircraft);
+        }
+    }
 }
 void ASeaplaneJourneyGameMode::HandleStartingNewPlayer_Implementation(APlayerController* NewPlayer)
 {

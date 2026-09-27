@@ -1,0 +1,489 @@
+{
+  "result": "SOURCE_CANDIDATE",
+  "sources": {
+    "artifacts/environment/continuation/cliff-mass-v54/CliffMass.blend": "ab48fb643b08b31fcc9870aeaab4e41c18f12c41f92f758ebb8053847d7254f3",
+    "artifacts/environment/flat-lighting-v1/plateau/FlatLighting.blend": "f71ccd2860c4e1b6dc338105b1d28ac34e99c8e0e725a605a4cf6cd105db4252",
+    "artifacts/environment/outer-cliff-lighting-v1/nav/OuterCliffLighting.blend": "69aafae7e436cc17c00bc7471976fba7d98e1fa28934b5e1ee9fcc2f6d9ab5e5",
+    "artifacts/environment/cliff-mass-v27/CliffMass.blend": "4cb6a0c9df9822f38ca9f3470dda2d79b0af474cb3f4bbc52b7ab588dfd2c77b"
+  },
+  "meshes": [
+    {
+      "previous": "SM_CliffMass_EntranceUpper_Support_Previous64",
+      "candidate": "SM_CliffMass_EntranceUpper_Support_Left64",
+      "triangles": 319232,
+      "vertices": 160528,
+      "uv_channels": 2,
+      "changed_vertices": 47588,
+      "max_displacement_m": 12.21531523711343,
+      "minimum_y_derivative": 0.17999999999744887
+    },
+    {
+      "previous": "SM_LM_Flat_Plateau_L_Previous64",
+      "candidate": "SM_LM_Flat_Plateau_L_Left64",
+      "triangles": 192371,
+      "vertices": 97057,
+      "uv_channels": 4,
+      "changed_vertices": 85840,
+      "max_displacement_m": 12.215316671094854,
+      "minimum_y_derivative": 0.17999999999744887
+    },
+    {
+      "previous": "SM_LM_OuterCliff_F_L_Above_Previous64",
+      "candidate": "SM_LM_OuterCliff_F_L_Above_Left64",
+      "triangles": 146194,
+      "vertices": 73657,
+      "uv_channels": 4,
+      "changed_vertices": 73450,
+      "max_displacement_m": 12.215316459065434,
+      "minimum_y_derivative": 0.17999999999744887
+    },
+    {
+      "previous": "SM_CliffMass_Cave_L_Previous64",
+      "candidate": "SM_CliffMass_Cave_L_Left64",
+      "triangles": 555591,
+      "vertices": 278459,
+      "uv_channels": 2,
+      "changed_vertices": 23856,
+      "max_displacement_m": 10.576665625972453,
+      "minimum_y_derivative": 0.17999999999744887
+    }
+  ],
+  "scan_missing_filled": 1690,
+  "scope": "Shared monotone compression of oversized left shelves across entrance, plateau, outer front and cave. XZ positions, all surfaces below water and distant sides remain fixed. Joins, tree contacts, visual and native collision review required.",
+  "seam_source": "artifacts\\environment\\continuation\\cliff-mass-v63",
+  "seam_source_sha256": "b1cf86c1835bb0f21eb5f378f1d9aae1085c4a1f7b80beb81f330c5c16f49d5a",
+  "seam_repairs": [
+    {
+      "source": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "target": "SM_LM_Flat_Plateau_L_Left63",
+      "vertex": 1503,
+      "before_gap_m": 0.07746196538209915,
+      "after_gap_m": 0.0,
+      "delta_y_m": -0.07958984375
+    },
+    {
+      "source": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "target": "SM_LM_Flat_Plateau_L_Left63",
+      "vertex": 5531,
+      "before_gap_m": 0.028271116316318512,
+      "after_gap_m": 3.104938514297828e-05,
+      "delta_y_m": -0.0364227294921875
+    },
+    {
+      "source": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "target": "SM_LM_Flat_Plateau_L_Left63",
+      "vertex": 9329,
+      "before_gap_m": 0.026119571179151535,
+      "after_gap_m": 5.7220458984375e-06,
+      "delta_y_m": 0.03964408676927178
+    },
+    {
+      "source": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 5544,
+      "before_gap_m": 0.021031295880675316,
+      "after_gap_m": 4.76837158203125e-06,
+      "delta_y_m": 0.02296176730794741
+    },
+    {
+      "source": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 9342,
+      "before_gap_m": 0.008956130594015121,
+      "after_gap_m": 0.0,
+      "delta_y_m": -0.01007080078125
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 143063,
+      "before_gap_m": 0.0003628226404543966,
+      "after_gap_m": 3.0651393899461254e-05,
+      "delta_y_m": -0.0007182092001585261
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 143268,
+      "before_gap_m": 0.03466017544269562,
+      "after_gap_m": 0.0,
+      "delta_y_m": -0.048677241410189254
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 143272,
+      "before_gap_m": 0.004580668639391661,
+      "after_gap_m": 3.4332275390625e-05,
+      "delta_y_m": -0.007250687432986069
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 143485,
+      "before_gap_m": 0.003947063814848661,
+      "after_gap_m": 7.68876816437114e-06,
+      "delta_y_m": 0.005264120021308827
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 144528,
+      "before_gap_m": 0.00024875366943888366,
+      "after_gap_m": 0.0,
+      "delta_y_m": -0.0004892581946478458
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 144724,
+      "before_gap_m": 0.0032905153930187225,
+      "after_gap_m": 3.4119690099032596e-05,
+      "delta_y_m": -0.00459013590335644
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 144728,
+      "before_gap_m": 0.036196786910295486,
+      "after_gap_m": 9.5367431640625e-07,
+      "delta_y_m": -0.059978588055003
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 144926,
+      "before_gap_m": 0.0016121555818244815,
+      "after_gap_m": 0.0,
+      "delta_y_m": 0.001983024444143666
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 148530,
+      "before_gap_m": 0.0067575289867818356,
+      "after_gap_m": 0.0,
+      "delta_y_m": -0.014252892690308272
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 148718,
+      "before_gap_m": 0.004989649634808302,
+      "after_gap_m": 0.0,
+      "delta_y_m": 0.005218505859375
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 148722,
+      "before_gap_m": 0.011306549422442913,
+      "after_gap_m": 7.864199687901419e-06,
+      "delta_y_m": -0.017181985388788235
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 148912,
+      "before_gap_m": 0.0016907943645492196,
+      "after_gap_m": 7.62939453125e-06,
+      "delta_y_m": 0.00212361466111588
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 149915,
+      "before_gap_m": 0.0020568904001265764,
+      "after_gap_m": 1.9073486328125e-06,
+      "delta_y_m": -0.0039529997623048985
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 150103,
+      "before_gap_m": 0.000707125524058938,
+      "after_gap_m": 7.864199687901419e-06,
+      "delta_y_m": -0.0009770382151259582
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 150107,
+      "before_gap_m": 0.0056573376059532166,
+      "after_gap_m": 7.864199687901419e-06,
+      "delta_y_m": -0.00875497748950238
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 150300,
+      "before_gap_m": 0.0006796594243496656,
+      "after_gap_m": 8.14819668448763e-06,
+      "delta_y_m": 0.0008279178982775193
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 150473,
+      "before_gap_m": 0.0015442107105627656,
+      "after_gap_m": 8.996945325634442e-06,
+      "delta_y_m": 0.0018007321720006075
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 162920,
+      "before_gap_m": 0.003425628412514925,
+      "after_gap_m": 0.0,
+      "delta_y_m": 0.015944445306047328
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 163075,
+      "before_gap_m": 0.004854082129895687,
+      "after_gap_m": 1.52587890625e-05,
+      "delta_y_m": -0.007549443678499301
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 163079,
+      "before_gap_m": 0.0012057581916451454,
+      "after_gap_m": 8.529922524758149e-06,
+      "delta_y_m": 0.0015597576810364444
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 163248,
+      "before_gap_m": 0.002988096559420228,
+      "after_gap_m": 9.5367431640625e-07,
+      "delta_y_m": 0.0038586128549695786
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 164138,
+      "before_gap_m": 0.00029854729655198753,
+      "after_gap_m": 0.0,
+      "delta_y_m": -0.000565497256729941
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 164304,
+      "before_gap_m": 0.02636321261525154,
+      "after_gap_m": 7.68876816437114e-06,
+      "delta_y_m": -0.0413360595703125
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 164308,
+      "before_gap_m": 0.03913121670484543,
+      "after_gap_m": 0.0,
+      "delta_y_m": 0.039715562276796845
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 164483,
+      "before_gap_m": 0.004605526104569435,
+      "after_gap_m": 9.5367431640625e-07,
+      "delta_y_m": -0.005634036358856065
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 167655,
+      "before_gap_m": 0.0017103188438341022,
+      "after_gap_m": 7.864199687901419e-06,
+      "delta_y_m": 0.00747572433044752
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 167819,
+      "before_gap_m": 0.00019407214131206274,
+      "after_gap_m": 3.151456985506229e-05,
+      "delta_y_m": -0.0003219437215875587
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 167823,
+      "before_gap_m": 0.004977464210242033,
+      "after_gap_m": 1.2971373507753015e-05,
+      "delta_y_m": -0.007429736510118801
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 167998,
+      "before_gap_m": 0.0028942343778908253,
+      "after_gap_m": 7.864199687901419e-06,
+      "delta_y_m": 0.0035548623255294842
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 168903,
+      "before_gap_m": 0.0015878516715019941,
+      "after_gap_m": 7.864199687901419e-06,
+      "delta_y_m": 0.007903130777322076
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 169070,
+      "before_gap_m": 0.002408183878287673,
+      "after_gap_m": 6.67572021484375e-06,
+      "delta_y_m": -0.003568061965495417
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 169074,
+      "before_gap_m": 0.005685209762305021,
+      "after_gap_m": 9.5367431640625e-07,
+      "delta_y_m": -0.008743565516908802
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "vertex": 169249,
+      "before_gap_m": 0.001233416493050754,
+      "after_gap_m": 7.864199687901419e-06,
+      "delta_y_m": 0.001510187521091666
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 12301,
+      "before_gap_m": 0.01176606584340334,
+      "after_gap_m": 0.0,
+      "delta_y_m": -0.013458251953125
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 14590,
+      "before_gap_m": 0.039605725556612015,
+      "after_gap_m": 1.4543533325195312e-05,
+      "delta_y_m": 0.06828795525206033
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 18296,
+      "before_gap_m": 0.019557097926735878,
+      "after_gap_m": 0.0,
+      "delta_y_m": -0.02069091796875
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 20585,
+      "before_gap_m": 0.02309381775557995,
+      "after_gap_m": 0.0,
+      "delta_y_m": 0.05357412109935922
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 143025,
+      "before_gap_m": 0.0028472861740738153,
+      "after_gap_m": 0.0,
+      "delta_y_m": 0.0078125
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 144498,
+      "before_gap_m": 0.009820293635129929,
+      "after_gap_m": 5.4836273193359375e-06,
+      "delta_y_m": -0.0248870849609375
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 197289,
+      "before_gap_m": 0.02913852035999298,
+      "after_gap_m": 3.337860107421875e-06,
+      "delta_y_m": -0.02993394557756801
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 197317,
+      "before_gap_m": 0.012642146088182926,
+      "after_gap_m": 3.814697265625e-06,
+      "delta_y_m": 0.01330573084385378
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 197344,
+      "before_gap_m": 0.01833426207304001,
+      "after_gap_m": 0.0,
+      "delta_y_m": 0.021945503554434254
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 197419,
+      "before_gap_m": 0.05927174165844917,
+      "after_gap_m": 6.198883056640625e-06,
+      "delta_y_m": 0.07063315486692545
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 197446,
+      "before_gap_m": 0.02458755299448967,
+      "after_gap_m": 0.0,
+      "delta_y_m": -0.02557373046875
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 199061,
+      "before_gap_m": 0.014744485728442669,
+      "after_gap_m": 0.0,
+      "delta_y_m": 0.015975472377363076
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 199089,
+      "before_gap_m": 0.013987348414957523,
+      "after_gap_m": 3.814697265625e-06,
+      "delta_y_m": 0.014984708889130616
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 199116,
+      "before_gap_m": 0.031388428062200546,
+      "after_gap_m": 7.864199687901419e-06,
+      "delta_y_m": 0.0331205962914396
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 199191,
+      "before_gap_m": 0.11212483793497086,
+      "after_gap_m": 3.165943780913949e-05,
+      "delta_y_m": 0.1347198486328125
+    },
+    {
+      "source": "SM_CliffMass_Cave_L_Left63",
+      "target": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "vertex": 199218,
+      "before_gap_m": 0.059290651232004166,
+      "after_gap_m": 0.0,
+      "delta_y_m": -0.060411844349573585
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import sys,json\nsys.path.insert(0,'C:/Users/User/Desktop/seaplane-vr-game/scripts/aircraft')\nfrom warbird import generator_installation,review,author\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/generator-installation-01'\nresult={'build':generator_installation.build(out)}\nresult['audit']=review.audit(out+'/solid-audit.json')\nresult['accessory']=review.accessory_clearance(out+'/accessory-surface-clearance.json')\nresult['generator']=review.generator_clearance(out+'/generator-surface-clearance.json')\nresult['pump']=review.oil_pump_clearance(out+'/pump-surface-clearance.json')\nresult['pump_mount']=review.oil_pump_mount_clearance(out+'/pump-mount-surface-clearance.json')\nresult['generator_mount']=review.generator_mount_clearance(out+'/generator-mount-surface-clearance.json')\nresult['service']=review.generator_service_samples(out+'/generator-service-samples.json')\nresult['state']=author.inspect()"
+  }
+}

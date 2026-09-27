@@ -1,0 +1,71 @@
+{
+  "engine": "Unreal5.8.2 installed source",
+  "sources": [
+    {
+      "path": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Windows\\D3D11RHI\\Private\\D3D11Commands.cpp",
+      "sha256": "9fe9aca8e47557e6188925566c827dec69ae898bb9bcce4bf15c03e74599ea45",
+      "lines": [
+        1095,
+        1118,
+        1133,
+        1173
+      ],
+      "finding": "Direct draws call RHI_DRAW_CALL_STATS; indirect draws call RHI_DRAW_CALL_INC only."
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\RHI\\Public\\RHIStats.h",
+      "sha256": "312da6e2c2870b1143163574c7986d3abc7044ac5d8690f830d24bf930af00f3",
+      "lines": [
+        137,
+        145
+      ],
+      "finding": "STATS counts primitives and vertices; INC increments NumDraws only."
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Core\\Private\\Misc\\OutputDeviceHelper.cpp",
+      "sha256": "29af3f86faafdb5ba70c37aff18b9e302ab1ccb25929de8c98c20a6493d8681a",
+      "lines": [
+        24,
+        30,
+        35,
+        39
+      ],
+      "finding": "Log prefix uses game-thread GFrameCounter modulo1000; it is not the captured render-thread frame ID."
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Engine\\Private\\HierarchicalInstancedStaticMesh.cpp",
+      "sha256": "c66dce2abdc160e49daa4d4d018583107cdec9e57fbcc1c91220b9c0579fc830",
+      "lines": [
+        1039,
+        1043,
+        1047,
+        1313,
+        1317,
+        1416,
+        1420
+      ],
+      "finding": "LogFoliageFrame selects render-thread frame+2; HISM batches report LOD, section, aggregate instances/triangles and shadow-frustum state before final GPU culling."
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Renderer\\Private\\InstanceCulling\\InstanceCullingContext.cpp",
+      "sha256": "90954915edaa79d301a343f970b47dc0e1df820294c256783cb440666d7ab43b",
+      "lines": [
+        1770,
+        1787,
+        1795
+      ],
+      "finding": "Instance culling can submit indirect draw arguments and material/resource debug events."
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\RHI\\Private\\GPUProfiler.cpp",
+      "sha256": "491d174fe878e8dac49af70063a8cffe14bf13d9fda9d196f1e35c4df3c0f942",
+      "lines": [
+        112,
+        2198
+      ],
+      "finding": "ProfileGPU logs captured frame work; ShowUI can be disabled."
+    }
+  ],
+  "correction": "Equal D3D11 RHI/PrimitivesDrawn values do not prove equal HISM geometry work. Near LOD0 batches do appear on the inner approach. H188 total GPU timing still shows no measured pilot gain at its camera; its unchanged primitive counter must not justify an absent-near-LOD claim.",
+  "scope": "Source-grounded diagnostic semantics; final rasterized instance counts are not read back here."
+}

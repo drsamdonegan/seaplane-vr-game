@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy,importlib\nfrom warbird import author,review\nimportlib.reload(author);importlib.reload(review)\nassert bpy.data.filepath.replace('\\\\','/').endswith('magneto-review-02/Warbird-magneto.blend')\nbpy.context.scene.cycles.device='CPU'\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/magneto-review-02'\nresult={'before':author.inspect(),'image':author.render(out,'magneto_impulse_exploded'),'restored':review.audit(out+'/post-render-audit.json')}"
+  }
+}

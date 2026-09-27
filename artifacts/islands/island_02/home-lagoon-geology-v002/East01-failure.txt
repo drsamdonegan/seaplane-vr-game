@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+  File "C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/home-lagoon-geology-v002/author.py", line 109, in run
+    ce=np.sort(np.concatenate([cf[:,[0,1]],cf[:,[1,2]],cf[:,[2,0]]]),axis=1);ce,count=np.unique(ce,axis=0,return_counts=True);cloops=rings(ce[count==1]);inner=np.concatenate(cloops);coords=np.r_[q,cq[inner]];offset=len(q);cps=[]
+                                                                                                                                     ~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\seaplane-vr-game\artifacts\islands\island_02\home-geology-v003\join.py", line 17, in rings
+    assert all(len(x)==2 for x in adj.values()),'Inset must have simple boundary rings'
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Inset must have simple boundary rings

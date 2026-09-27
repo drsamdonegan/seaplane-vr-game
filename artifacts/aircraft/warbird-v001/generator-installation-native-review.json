@@ -1,0 +1,133 @@
+{
+  "schema": "aircraft-generator-installation-native-review-v1",
+  "created_utc": "2026-09-25T12:04:36.083517+00:00",
+  "result": "CONSTRUCTION_CHECKPOINT",
+  "whole_aircraft_complete": false,
+  "source": {
+    "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\Warbird-accessory-generator-oil-pump.blend",
+    "sha256": "07d09686c1ab7208e1dead6a278b8d0cd76fe0d998c0390a68ecebc24c0c56de"
+  },
+  "parts": 355,
+  "evaluated_triangles": 584830,
+  "reopen_audit": {
+    "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\reopen-solid-audit.json",
+    "sha256": "dd5703ac2686d37209109464613e978b59f98c8877c6be0386f1102da6af4ee7"
+  },
+  "surface_reports": [
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\reopen-accessory-surface-clearance.json",
+      "sha256": "176a8c19a41b1254d100696986a0a353bdffebebe8f02b09e13477b1f2f4d6a3",
+      "selected_pairs": 40,
+      "status": "PASS",
+      "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\reopen-generator-surface-clearance.json",
+      "sha256": "1743db8525bf5d6e50b8647546dc41f590b3a42b62499176822688f1fb75f1d6",
+      "selected_pairs": 439,
+      "status": "PASS",
+      "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\reopen-pump-surface-clearance.json",
+      "sha256": "fbf2a47e67bc85d23fafbbcfa55611d8a98939809dea4eeca30f88d2872aff65",
+      "selected_pairs": 50,
+      "status": "PASS",
+      "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\reopen-pump-mount-surface-clearance.json",
+      "sha256": "c912958f77039724ac256e0c068f1c68efcfd9e485e4fa7ed098dd02bc36c893",
+      "selected_pairs": 141,
+      "status": "PASS",
+      "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\reopen-generator-mount-surface-clearance.json",
+      "sha256": "4e78719475828b6783577a4e53b731c8b7c5fc48f6eca3a61c528a2c799516e2",
+      "selected_pairs": 13337,
+      "status": "PASS",
+      "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+    }
+  ],
+  "service_samples": {
+    "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\reopen-generator-service-samples.json",
+    "sha256": "3aac1d1b43537c4e1f65e44913e3f065feccf39278c9ed05ed6c6fd5c87ed952",
+    "bolt_offsets": 8,
+    "generator_offsets": 9,
+    "scope": "Discrete axial poses only. Thread engagement and initial washer contact are excluded from bolt withdrawal checks; no continuous sweep, containment, full tool/hand access or operating acceptance."
+  },
+  "images_visually_reviewed": [
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\accessory_generator_installed.png",
+      "sha256": "63bef8b40b1ae4d1e468e5da968d76396b90fb962572ac18d48a75ae62d2f176"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\accessory_generator_bolts.png",
+      "sha256": "82801895b439a1c44ac4c0cd856886cebf4c1f82d08fc3ad855d10a1e9163d33"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\accessory_generator_detached.png",
+      "sha256": "4ca351187615b1d2a804529d464cf9ae09924658c16dabac2a41a37f2e505481"
+    }
+  ],
+  "source_hashes": {
+    "generator_installation.py": "9dd018a3351ea11deabc500769329194749aaa682d9ef0d595bc93de3b6dac00",
+    "generator.py": "a3eefee940f26d40670f7e3514ac42a7a6720e52da7429d53daa889e30b50374",
+    "generator.json": "a4f7f8ec9de09c60d8518fdfd1f047e2cffd885b13522c4e2a68983106795a96",
+    "generator_layout.py": "a3619a2a51c00589b9ba4a7f793a372b99e63d641f84bdeb4719cb61415b176e",
+    "accessory.py": "6aac627c60bac057e8d4b3077f9ffbe9275396e22fe73241eaa6b49f4aea5dd6",
+    "accessory.json": "7a3fec152e2087247d50526ca683e254d956fb58ee12c9e0f0b61d91032cf60e",
+    "accessory_layout.py": "b2d7690127cdf80170526398f5b1339d2cae090ab873b1bf914ebb6c35a9e3b1",
+    "oil_pump.py": "d759a8384ad4332dc95465fa12bd31eb4cc3456ed8cd334119f11aa82dd84b27",
+    "oil_pump.json": "e99fb17ecaee6e377ebee9853129d347eec45a1e0e0ce6a775a38a4cbdff0b24",
+    "oil_pump_installation.py": "1781ba3115248077445563bf6b4c6d5ded8c90e7372866e760b7d1847e572218",
+    "geometry.py": "3aa9d745b516d89f2d410b0e7a956ed668f274b4fc835842807701082975dbec",
+    "review.py": "d756de220ef21cec5b6011f80dbbc2ab94cb0f494f4e2267908a8a86652dc7eb",
+    "author.py": "f6966156c682d854db45ba6bff0d5033860c59bdb7be6fe9b727a397e15cea2c"
+  },
+  "corrections": [
+    "Widened generator flange and matching case pad to 88 mm radius; moved bolt circle to 81 mm for direct withdrawal access.",
+    "Shortened coupling entry 1.9 mm for gearbox shaft shoulder room.",
+    "Added four separate mount bolts/washers and matched actual connector/service metadata."
+  ],
+  "limitations": [
+    "Original estimated dimensions, not rated engineering.",
+    "Discrete axial poses only. Thread engagement and initial washer contact are excluded from bolt withdrawal checks; no continuous sweep, containment, full tool/hand access or operating acceptance.",
+    "Generator wiring/cooling and winding finish remain incomplete.",
+    "Engine induction/starter, complete oil system, main-engine integration and aircraft construction remain incomplete.",
+    "No new Unreal pump/generator gameplay, final texture/UV/LOD work or headset acceptance."
+  ],
+  "unreal_or_package_changes": false,
+  "preserved": {
+    "journey_h225": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_IslandJourney_V1.umap",
+      "sha256": "029d07fb2507d6940e6bb12cff0762dd5d8071264d4d4fbdeb1968638ae3f022"
+    },
+    "workshop": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_EngineWorkshop_Prototype.umap",
+      "sha256": "5dbefe8e97e357e8ae561046beff163e375298bf3e55140df87b599baca32a9b"
+    },
+    "accessory02": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\accessory-review-02\\Warbird-accessory.blend",
+      "sha256": "56047b9d10dccb6f078b1835e2f6d70919978c8759d5501b1b546dab923e897a"
+    },
+    "generator02": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-review-02\\Warbird-generator.blend",
+      "sha256": "4ea0f5907677f0d81c982e6f2a38ad087f562716896de1c291929e8a6cfdf14d"
+    },
+    "oil-pump-review-04": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\oil-pump-review-04\\Warbird-oil-pump.blend",
+      "sha256": "b513955b113662c65481f1853f679c4ed6886790dd697966240babf04a6eddfe"
+    },
+    "oil-pump-installation-02": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\oil-pump-installation-02\\Warbird-accessory-oil-pump.blend",
+      "sha256": "606d885a84bab8e8892b9ca92f47668435c846eb80ce82e8dd94877d791ca581"
+    },
+    "normal_main_and_playtest": [
+      "D:\\SeaplaneVR-Builds\\home-rocky-crown-1\\archive\\Windows",
+      "D:\\SeaplaneVR-Builds\\home-rocky-crown-1\\archive\\Windows"
+    ],
+    "repair_build": "D:/SeaplaneVR-Builds/repair-prototype-2/archive/Windows"
+  }
+}

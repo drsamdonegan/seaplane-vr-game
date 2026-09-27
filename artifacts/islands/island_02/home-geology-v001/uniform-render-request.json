@@ -1,0 +1,1 @@
+{"tool": "execute_blender_code", "arguments": {"code": "import runpy\nfrom pathlib import Path\nH=Path('C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/home-geology-v001')\nfn=runpy.run_path(str(H/'author.py'))['render'];fn.__globals__['H']=H/'uniform/bounded';result=fn()\n"}}

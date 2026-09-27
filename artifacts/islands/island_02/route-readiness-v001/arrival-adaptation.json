@@ -1,0 +1,18 @@
+{
+  "original_sha256": "88affd3379a838e0317f1e9dbd4988b3cbdd2f34df3752fca004f6b6d4d9d6e1",
+  "changes": {
+    "ROOT=Path(__file__).resolve().parents[2]": "ROOT=Path('C:/Users/User/Desktop/seaplane-vr-game')",
+    "file=ROOT/'scripts/game/new_island_taxi_review.json'": "file=ROOT/'artifacts/islands/island_02/route-readiness-v001/berth-config.json'",
+    "local[1]>(222 if berth else 190)": "local[1]>(240 if berth else 190)"
+  },
+  "original_target": [
+    -4.1,
+    208
+  ],
+  "candidate_target": [
+    -4.1,
+    225
+  ],
+  "inference": "Aligned level floats give approx109cm separation to fender extremes at lateral body offset -410cm. This is a planning estimate; runtime berth sampler must validate full actual transforms and component traces.",
+  "art_or_physics_changes": false
+}

@@ -14,6 +14,7 @@ class USeaplaneHydrodynamicsComponent;
 class UStaticMeshComponent;
 class ASeaplaneGangway;
 class USeaplaneCockpitInteractionComponent;
+class USeaplaneGunsComponent;
 
 // Game-thread ingress for the one seated producer. The shared flight component
 // copies accepted values into the measured POD command queue at PrePhysics.
@@ -23,6 +24,7 @@ struct FJourneyControlFrame
     uint64 Sequence = 0;
     float Pitch = 0, Roll = 0, Yaw = 0, Throttle = 0, PitchTrimRate = 0;
     bool bEngine = false;
+    bool bFireHeld = false;
 };
 
 // Independent production-path actor. There is no pawn, possession, HMD, input binding,
@@ -37,6 +39,8 @@ public:
     ASeaplaneJourneyAircraft();
     virtual void BeginPlay() override;
     virtual void Tick(float DeltaSeconds) override;
+    virtual float TakeDamage(float Damage,const FDamageEvent& Event,AController* Instigator,AActor* Causer) override;
+    bool IsCombatTarget() const;
 
     UPROPERTY(EditAnywhere, Category="Flight") TObjectPtr<USeaplaneAircraftDataAsset> Data;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Flight") TObjectPtr<UBoxComponent> PhysicsBody;
@@ -45,6 +49,7 @@ public:
     UPROPERTY(VisibleAnywhere, Category="Flight") TObjectPtr<USeaplaneFlightModelComponent> FlightModel;
     UPROPERTY(VisibleAnywhere, Category="Flight") TObjectPtr<USeaplaneHydrodynamicsComponent> Hydrodynamics;
     UPROPERTY(VisibleAnywhere, Category="Controls") TObjectPtr<USeaplaneCockpitInteractionComponent> CockpitControls;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat") TObjectPtr<USeaplaneGunsComponent> Guns;
     UPROPERTY(VisibleAnywhere, Category="Boarding") TObjectPtr<UPhysicsConstraintComponent> DockFixture;
     UPROPERTY(VisibleAnywhere, Category="Boarding|Gangway") TObjectPtr<UBoxComponent> GangwayClearanceVolume;
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Boarding|Gangway") TObjectPtr<ASeaplaneGangway> Gangway;

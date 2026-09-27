@@ -1,0 +1,163 @@
+{
+  "result": "SKY_MATERIAL_SCOPE_PASS",
+  "unchanged_original_nodes": 10,
+  "changed_original_nodes": [
+    {
+      "before": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/M_RegionalSky01.M_RegionalSky01:MaterialExpressionTextureSample_0",
+        "class": "MaterialExpressionTextureSample",
+        "properties": {
+          "texture": "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/T_SunflowersSky01.T_SunflowersSky01",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/M_RegionalSky01.M_RegionalSky01:MaterialExpressionCustom_0",
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/M_RegionalSky01.M_RegionalSky01:MaterialExpressionCustom_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      "after": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/M_RegionalSky01.M_RegionalSky01:MaterialExpressionTextureSample_0",
+        "class": "MaterialExpressionTextureSample",
+        "properties": {
+          "texture": "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/T_SunflowersSky01.T_SunflowersSky01",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Tex",
+          "DDX(UVs)",
+          "DDY(UVs)",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/M_RegionalSky01.M_RegionalSky01:MaterialExpressionCustom_0",
+          null,
+          "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/M_RegionalSky01.M_RegionalSky01:MaterialExpressionCustom_2",
+          "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/M_RegionalSky01.M_RegionalSky01:MaterialExpressionCustom_3",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/M_RegionalSky01.M_RegionalSky01:MaterialExpressionCustom_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/M_RegionalSky01.M_RegionalSky01:MaterialExpressionCustom_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/M_RegionalSky01.M_RegionalSky01:MaterialExpressionCustom_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      }
+    }
+  ],
+  "new_derivative_nodes": [
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/M_RegionalSky01.M_RegionalSky01:MaterialExpressionCustom_2",
+      "class": "MaterialExpressionCustom",
+      "properties": {
+        "description": "Continuous panorama ddx across longitude wrap",
+        "code": "float2 d=ddx(UV); d.x-=round(d.x); return d;"
+      },
+      "input_pin_names": [
+        "UV"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/M_RegionalSky01.M_RegionalSky01:MaterialExpressionCustom_0"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/M_RegionalSky01.M_RegionalSky01:MaterialExpressionCustom_0",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    },
+    {
+      "node": "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/M_RegionalSky01.M_RegionalSky01:MaterialExpressionCustom_3",
+      "class": "MaterialExpressionCustom",
+      "properties": {
+        "description": "Continuous panorama ddy across longitude wrap",
+        "code": "float2 d=ddy(UV); d.x-=round(d.x); return d;"
+      },
+      "input_pin_names": [
+        "UV"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/M_RegionalSky01.M_RegionalSky01:MaterialExpressionCustom_0"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/M_RegionalSky01.M_RegionalSky01:MaterialExpressionCustom_0",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    }
+  ],
+  "material_settings_and_outputs_exact": true,
+  "recorded_mip_mode": "<TextureMipValueMode.TMVM_DERIVATIVE: 3>",
+  "limitations": "graph_proof is a recorded graph subset; native helper separately sets and reads mip_value_mode and material recompilation succeeds. No exhaustive engine serializer equivalence claim."
+}

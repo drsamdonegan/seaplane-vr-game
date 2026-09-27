@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import importlib\nfrom warbird import author,review\nimportlib.reload(review)\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/engine-review-02'\nresult={'placement':review.mechanism_placement(author.load_config(),out+'/mechanism-placement.json'),'render':author.render(out,'engine_rotating')}"
+  }
+}

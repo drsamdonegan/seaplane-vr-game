@@ -7,6 +7,7 @@ class ASeaplaneJourneyAircraft;
 class UPrimitiveComponent;
 class UTextRenderComponent;
 class UMaterialInstanceDynamic;
+struct FHitResult;
 
 enum class ECockpitControl : uint8 { None, Engine, Mooring, Ramp, TrimUp, TrimDown, Exit, Recenter, Throttle, Stick, Rudder };
 

@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import bpy,bmesh\nobj=bpy.data.objects['powerplant.cylinder.01.head'];bm=bmesh.new();bm.from_mesh(obj.data)\ninitial=[len([e for e in bm.edges if not e.is_manifold]),len([f for f in bm.faces if f.calc_area()<1e-13])]\nbmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=1e-7)\nbmesh.ops.dissolve_degenerate(bm,edges=list(bm.edges),dist=1e-8)\nresult={'initial':initial,'after_cleanup':[len([e for e in bm.edges if not e.is_manifold]),len([f for f in bm.faces if f.calc_area()<1e-13])],'bad_edges':[{'faces':len(e.link_faces),'positions':[list(v.co) for v in e.verts]} for e in bm.edges if not e.is_manifold][:15]}\nbm.free()"
+  },
+  "tool": "execute_blender_code"
+}

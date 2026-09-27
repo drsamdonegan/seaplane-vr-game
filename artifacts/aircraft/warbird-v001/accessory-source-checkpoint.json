@@ -1,0 +1,45 @@
+{
+  "schema": "warbird-accessory-source-checkpoint-v1",
+  "created_utc": "2026-09-25T08:26:29.4139162Z",
+  "status": "SOURCE_CANDIDATE",
+  "previous_goal_turn": "PROGRESS",
+  "this_goal_turn": "PROGRESS",
+  "files": [
+    {
+      "path": "scripts/aircraft/warbird/accessory.py",
+      "sha256": "6aac627c60bac057e8d4b3077f9ffbe9275396e22fe73241eaa6b49f4aea5dd6"
+    },
+    {
+      "path": "scripts/aircraft/warbird/accessory.json",
+      "sha256": "ac4cc349a6a49facbab8c7b5e2e8c8b54d0fb48750f1263022150aaa4b6b2422"
+    },
+    {
+      "path": "scripts/aircraft/warbird/accessory_layout.py",
+      "sha256": "b2d7690127cdf80170526398f5b1339d2cae090ab873b1bf914ebb6c35a9e3b1"
+    },
+    {
+      "path": "scripts/aircraft/warbird/author.py",
+      "sha256": "7e4b5d74b8cc4a99fcb9d49bfd9d72c8eaf9ca14b7a3d93ed2672282480bab04"
+    },
+    {
+      "path": "scripts/aircraft/warbird/review.py",
+      "sha256": "de0118a5d5bed75b5ae554f772f353748026677a72fb8bad3e5a1712e7e02418"
+    }
+  ],
+  "syntax": "PASS",
+  "layout": "artifacts/aircraft/warbird-v001/accessory-layout-offline.json",
+  "layout_checks": 44,
+  "layout_result": "PASS",
+  "native_generated": false,
+  "native_visual_acceptance": false,
+  "native_owner_thread": "01a099e6-8286-7080-9e11-e1a188f77df7",
+  "native_process_observed": [
+    {
+      "ProcessId": 23812,
+      "Name": "UnrealEditor.exe",
+      "CommandLine": "\"C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe\" \"C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/SeaplaneVR.uproject\" /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -NoHMD -nosplash -nosound -unattended -d3d11 -sm5 -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\home-canopy-composition-v002/editor.log"
+    }
+  ],
+  "next_request": "artifacts/aircraft/warbird-v001/build-accessory-01-request.json",
+  "next": "Await explicit environment handoff, inspect Blender, then generate and review actual solids/40 selected surface pairs/three images. No new Unreal build required for source-only work."
+}

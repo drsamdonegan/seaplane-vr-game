@@ -1,0 +1,225 @@
+{
+  "mode": "OPEN_REPAIR",
+  "pid": 24216,
+  "result": "CURRENT_ENTRANCE_REPAIR_TARGETS_REINSPECTED",
+  "targets": [
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_157",
+      "label": "NavRuntime_COLQ_SM_NAV_EntranceSeabed",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_157.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeSeabed_V1/COLQ_HomeEntranceSeabed_01.COLQ_HomeEntranceSeabed_01",
+      "facts": {
+        "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_157",
+        "class": "/Script/Engine.StaticMeshComponent",
+        "tags": [
+          "navruntime-part:COLQ_SM_NAV_EntranceSeabed"
+        ],
+        "relative_transform": [
+          0.0,
+          -9025.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.7,
+          0.5249999999999999,
+          1.0
+        ],
+        "world_transform": [
+          0.0,
+          -9025.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.7,
+          0.5249999999999999,
+          1.0
+        ],
+        "attach_parent": null,
+        "attach_socket": "None",
+        "mobility": "<ComponentMobility.STATIC: 0>",
+        "visible": false,
+        "hidden_in_game": true,
+        "render_in_main_pass": false,
+        "cast_shadow": false,
+        "simulating_physics": false,
+        "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+        "collision_profile": "IslandTraversalQuery",
+        "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+        "registered": null,
+        "collision_responses": "(ResponseArray=((Channel=\"Camera\",Response=ECR_Ignore),(Channel=\"PhysicsBody\",Response=ECR_Ignore),(Channel=\"VRHand\"),(Channel=\"AircraftBody\",Response=ECR_Ignore)))",
+        "materials": [
+          "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial"
+        ],
+        "observable_render_eligible": false,
+        "mesh": "/Game/SeaplaneVR/Islands/HomeSeabed_V1/COLQ_HomeEntranceSeabed_01.COLQ_HomeEntranceSeabed_01",
+        "override_materials": []
+      },
+      "bounds_cm": [
+        [
+          -7559.999999999999,
+          -6190.0,
+          -1347.15625
+        ],
+        [
+          7559.999999999999,
+          15334.999999999996,
+          -136.79989624023438
+        ]
+      ],
+      "trace_flag": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>",
+      "double_sided": false,
+      "lods": 1,
+      "triangles": 16463
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_191",
+      "label": "NavRuntime_COLV_SM_NAV_EntranceSeabed",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_191.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeSeabed_V1/COLV_HomeEntranceSeabed_01.COLV_HomeEntranceSeabed_01",
+      "facts": {
+        "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_191",
+        "class": "/Script/Engine.StaticMeshComponent",
+        "tags": [
+          "navruntime-part:COLV_SM_NAV_EntranceSeabed"
+        ],
+        "relative_transform": [
+          0.0,
+          -9025.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.7,
+          0.5249999999999999,
+          1.0
+        ],
+        "world_transform": [
+          0.0,
+          -9025.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.7,
+          0.5249999999999999,
+          1.0
+        ],
+        "attach_parent": null,
+        "attach_socket": "None",
+        "mobility": "<ComponentMobility.STATIC: 0>",
+        "visible": false,
+        "hidden_in_game": true,
+        "render_in_main_pass": false,
+        "cast_shadow": false,
+        "simulating_physics": false,
+        "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+        "collision_profile": "IslandAircraftSafety",
+        "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+        "registered": null,
+        "collision_responses": "(ResponseArray=((Channel=\"Pawn\",Response=ECR_Ignore),(Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+        "materials": [
+          "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial"
+        ],
+        "observable_render_eligible": false,
+        "mesh": "/Game/SeaplaneVR/Islands/HomeSeabed_V1/COLV_HomeEntranceSeabed_01.COLV_HomeEntranceSeabed_01",
+        "override_materials": []
+      },
+      "bounds_cm": [
+        [
+          -7559.999999999999,
+          -6190.0,
+          -1347.15625
+        ],
+        [
+          7559.999999999999,
+          15334.999999999996,
+          -136.79989624023438
+        ]
+      ],
+      "trace_flag": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>",
+      "double_sided": false,
+      "lods": 1,
+      "triangles": 16463
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_224",
+      "label": "NavRuntime_SM_NAV_EntranceSeabed",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_224.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeSeabed_V1/HomeEntranceSeabed_01.HomeEntranceSeabed_01",
+      "facts": {
+        "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_224",
+        "class": "/Script/Engine.StaticMeshComponent",
+        "tags": [
+          "navruntime-part:SM_NAV_EntranceSeabed"
+        ],
+        "relative_transform": [
+          0.0,
+          -9025.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.7,
+          0.5249999999999999,
+          1.0
+        ],
+        "world_transform": [
+          0.0,
+          -9025.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.7,
+          0.5249999999999999,
+          1.0
+        ],
+        "attach_parent": null,
+        "attach_socket": "None",
+        "mobility": "<ComponentMobility.STATIC: 0>",
+        "visible": true,
+        "hidden_in_game": false,
+        "render_in_main_pass": true,
+        "cast_shadow": true,
+        "simulating_physics": false,
+        "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+        "collision_profile": "NoCollision",
+        "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+        "registered": null,
+        "collision_responses": "(ResponseArray=((Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+        "materials": [
+          "/Game/SeaplaneVR/Islands/HomeRefresh_V1/MI_HomeBeach01.MI_HomeBeach01"
+        ],
+        "observable_render_eligible": true,
+        "mesh": "/Game/SeaplaneVR/Islands/HomeSeabed_V1/HomeEntranceSeabed_01.HomeEntranceSeabed_01",
+        "override_materials": [
+          "/Game/SeaplaneVR/Islands/HomeRefresh_V1/MI_HomeBeach01.MI_HomeBeach01"
+        ]
+      },
+      "bounds_cm": [
+        [
+          -7559.999999999999,
+          -6190.0,
+          -1347.15625
+        ],
+        [
+          7559.999999999999,
+          15334.999999999996,
+          -136.79989624023438
+        ]
+      ],
+      "trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+      "double_sided": false,
+      "lods": 4,
+      "triangles": 16463
+    }
+  ]
+}

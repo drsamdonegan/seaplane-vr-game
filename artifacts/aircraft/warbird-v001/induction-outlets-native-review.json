@@ -1,0 +1,161 @@
+{
+  "schema": "aircraft-induction-outlets-native-review-v1",
+  "created_utc": "2026-09-25T16:25:39.626148+00:00",
+  "result": "INTAKE_CONSTRUCTION_CHECKPOINT_WITH_INHERITED_HEAD_FINDINGS",
+  "whole_aircraft_complete": false,
+  "source": {
+    "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-03\\Warbird-engine-intake-pipes.blend",
+    "sha256": "f3a40701164228cc845c11890c6e29ad4570d73a94e3af6f885fcb4add10aa76"
+  },
+  "parts": 1949,
+  "assemblies": 32,
+  "evaluated_triangles": 4162990,
+  "new_induction_parts": 153,
+  "reopen_audit": {
+    "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-03\\reopen-solid-audit.json",
+    "sha256": "b07b5f518dcc119b86d59825bfc87e2ef3a1a43965fea0edde9c2a79a657d6cd"
+  },
+  "surface_reports": [
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-03\\reopen-surface-clearance.json",
+      "sha256": "27b35d30ccef4ba37a6f232a4ef1ed169eb3a7bf9869a162ef0837db66943170",
+      "selected_pairs": 324,
+      "scope": "New intake parts against evaluated engine surfaces at rest, with AABB separation before triangle crossings. Named gasket/packing contacts are measured separately. Nominal threaded receivers and washer seats excluded. No containment, flow simulation, flexible deformation or operating acceptance."
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-03\\reopen-joint-surface-clearance.json",
+      "sha256": "f6fe17a59e4c72918e8bacd731480267aebd1b6927ed9f5cb323a2ac0cd260d0",
+      "selected_pairs": 2316,
+      "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance. Thread-flank contact is excluded; gasket-plane checks are listed separately. No continuous service-path or fluid-system acceptance."
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-03\\reopen-magneto-mount-surface-clearance.json",
+      "sha256": "facdff32c66ffbb43c4738bb8c9a1faafc0314ea159af1134e09b4cab30fddb7",
+      "selected_pairs": 139,
+      "scope": "Selected drive/fastener interfaces plus bounding-box separation and triangle crossings against external engine parts and the other magneto. Nominal thread contact is excluded; mating gasket planes are listed separately. No containment, operating timing or continuous motion acceptance."
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-03\\reopen-changed-head-region.json",
+      "sha256": "5929dfb730539d0125be7765553fa0168d34cb0f0d18090ffb439622070b102b",
+      "selected_pairs": 900,
+      "scope": "Only the intake boss, machined face and receiving-bore region, clipped to the documented local box, against each cylinder component. Whole-head valve/plug intersections also occur in the inherited source and remain unresolved; see baseline-head-neighbour-clearance.json."
+    }
+  ],
+  "service": {
+    "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-03\\reopen-service-samples.json",
+    "sha256": "d7b88f5b6b0aafb1bbfeb31ee9a2f8bed8b87c8a13eedf8571d54457d9cb17f9",
+    "samples": 108,
+    "scope": "Six aft elbow withdrawal and six radial riser withdrawal positions per cylinder, after their retaining hardware and flexible sleeve are removed. No continuous sweep, flexible sleeve deformation, hardware removal, tool/hand access or fluid-system acceptance."
+  },
+  "bores": {
+    "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-03\\reopen-bore-samples.json",
+    "sha256": "66a6cc7e8530832a4269f3120f5367bb700b175dfa4906e2b5b3a91ed5ba6069",
+    "samples": 234,
+    "minimum_clear_radius_m": 0.017913129180669785,
+    "scope": "26 sampled bore centres per cylinder from the open rear chamber outlet to the head port; nearest evaluated solid distance at least 17.5 mm and ray parity outside material. This does not verify continuous flow area, chamber feed, valve flow, sealing compression or fluid performance."
+  },
+  "mechanism_placement": {
+    "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-03\\reopen-mechanism-placement.json",
+    "sha256": "c0b82e2521f1798837574ddb948f91a81c33c7edff33c72644ef46605f980093"
+  },
+  "unresolved_head_interfaces": {
+    "candidate": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-03\\reopen-head-neighbour-clearance.json",
+      "sha256": "ad3c0c8cf7f4e1b7e16df10f976bc2ada882b50d6ae0c1a1d9068bca65f496aa"
+    },
+    "baseline": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-03\\baseline-head-neighbour-clearance.json",
+      "sha256": "57454640c5f9b949283dd898f7052a327a17b3bf46c1752bb1899c67e0c73866"
+    },
+    "affected_pairs": 36,
+    "status": "REVIEW_REQUIRED",
+    "next_action": "Dedicated valve and spark-plug fit correction; no whole-head acceptance."
+  },
+  "images_visually_reviewed": [
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-03\\engine_rear_integrated.png",
+      "sha256": "47dda9c608d64528b13a3b657caf424aae95b1885145efcac400ad81b16650aa"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-03\\engine_rear_intake_connection.png",
+      "sha256": "40de1cf6d4e820557ce71b51f25274297f80a53617be58313ba222e85871caad"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-03\\engine_rear_intake_exploded.png",
+      "sha256": "9cfc303e9fa6dc7dbe67866da974879dd283fc4b368f43837b5a4b065b47e8b5"
+    }
+  ],
+  "source_hashes": {
+    "induction.py": "97ec14a22f60f133a4c8bf76c9653a36d4d1af4a75d6efdb176458b53048ee53",
+    "induction.json": "ca719208361eb9ed7af529b6fd48dab089d5c0c6022a5e70c7f98edeea0a6eec",
+    "induction_review.py": "d91580d2d4ea2565eadf3a5dc19b1ed2bcbae2df4414f2197e1256a21392fc35",
+    "author.py": "95b0b857fdf5b667c39e77b9870a08a9df7a2e4f71240baac43a29e6841e873b"
+  },
+  "limitations": [
+    "Inherited whole-head valve/spark-plug contacts require a dedicated correction; new intake-region checks do not accept the whole head.",
+    "Distribution impeller, drive, casing changes and carburetor feed remain unfinished.",
+    "Flexible sleeve deformation and complete tool/hand service paths are not accepted.",
+    "Ignition, starter, complete fuel/oil/electrical/cooling connections, engine mounts and full aircraft remain unfinished.",
+    "Source construction only; no new Unreal gameplay, runtime LODs, UVs or final finish.",
+    "Discrete static/sampled checks only, no full flow or continuous service-path acceptance."
+  ],
+  "execution_notes": [
+    "All three final images were written before the render call reported a return-value schema error (list instead of dict). The images were visually inspected, then the restored source was saved/reopened and audited through a successful separate MCP call."
+  ],
+  "preserved": {
+    "workshop": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_EngineWorkshop_Prototype.umap",
+      "sha256": "5dbefe8e97e357e8ae561046beff163e375298bf3e55140df87b599baca32a9b"
+    },
+    "accessory02": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\accessory-review-02\\Warbird-accessory.blend",
+      "sha256": "56047b9d10dccb6f078b1835e2f6d70919978c8759d5501b1b546dab923e897a"
+    },
+    "generator02": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-review-02\\Warbird-generator.blend",
+      "sha256": "4ea0f5907677f0d81c982e6f2a38ad087f562716896de1c291929e8a6cfdf14d"
+    },
+    "oil-pump-review-04": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\oil-pump-review-04\\Warbird-oil-pump.blend",
+      "sha256": "b513955b113662c65481f1853f679c4ed6886790dd697966240babf04a6eddfe"
+    },
+    "oil-pump-installation-02": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\oil-pump-installation-02\\Warbird-accessory-oil-pump.blend",
+      "sha256": "606d885a84bab8e8892b9ca92f47668435c846eb80ce82e8dd94877d791ca581"
+    },
+    "engine-review-03": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-review-03\\Warbird-engine.blend",
+      "sha256": "706b589af4f551eae7a38f89bb92bb61de0067d67237be981e0e43e6918c2c18"
+    },
+    "generator-installation-01": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\Warbird-accessory-generator-oil-pump.blend",
+      "sha256": "07d09686c1ab7208e1dead6a278b8d0cd76fe0d998c0390a68ecebc24c0c56de"
+    },
+    "engine-integration-02": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\Warbird-engine-accessories.blend",
+      "sha256": "566c341c2e58648fad99af7cf9573d55734b2c0af723b991f675d60cccf688b2"
+    },
+    "magneto-review-02": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\magneto-review-02\\Warbird-magneto.blend",
+      "sha256": "74a8f5abe3f37ec6cb658f66f4b0242c02b723b004f3b01cd4e2136595a7042b"
+    },
+    "magneto-installation-03": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\magneto-installation-03\\Warbird-engine-magnetos.blend",
+      "sha256": "5ecf6009a7175c4e14939621814bb13df66e82b70c7c316b0e4f163f647676e4"
+    },
+    "journey_h229": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_IslandJourney_V1.umap",
+      "sha256": "3ec8c3658f2c609eba16b1470225fb2e2540e8cc0cfa5df4d91956e21e9eb313"
+    },
+    "normal_main_and_playtest": [
+      "D:\\SeaplaneVR-Builds\\home-cliff-structure-1\\archive\\Windows",
+      "D:\\SeaplaneVR-Builds\\home-cliff-structure-1\\archive\\Windows"
+    ],
+    "package_receipt": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\build-home-cliff-structure-1\\package.json",
+      "sha256": "10c3fe51328b71c0f793a8c9866f9abf5cf14d2fdc030835eaad8a1743430a9b"
+    },
+    "repair_build": "D:/SeaplaneVR-Builds/repair-prototype-2/archive/Windows"
+  },
+  "unreal_or_package_changes": false
+}

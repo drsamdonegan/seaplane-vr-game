@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "Analytic mounting pattern, rotor spacing and tang-coupling envelopes only. No winding, native mesh, electrical output or visual acceptance.",
+  "checks": [
+    {
+      "name": "mount.flange_radius",
+      "actual": 0.065,
+      "expected": 0.065,
+      "pass": true
+    },
+    {
+      "name": "mount.bolt_circle",
+      "actual": 0.053,
+      "expected": 0.053,
+      "pass": true
+    },
+    {
+      "name": "mount.bolt_count",
+      "actual": 4,
+      "expected": 4,
+      "pass": true
+    },
+    {
+      "name": "mount.bolt_radius",
+      "actual": 0.003,
+      "expected": 0.003,
+      "pass": true
+    },
+    {
+      "name": "rotor.pole_air_gap",
+      "value_m": 0.0010000000000000009,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "armature.shaft_web",
+      "value_m": 0.024999999999999994,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "armature.slot_pitch_margin",
+      "value_m": 0.004075781070963506,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "commutator.insulated_hub_wall",
+      "value_m": 0.008000000000000002,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "commutator.segment_gap",
+      "value_m": 0.01,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "commutator.brush_axial_margin",
+      "value_m": 0.011,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "rear_bearing.end_frame_containment",
+      "value_m": 0.003000000000000007,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "armature.front_bearing_room",
+      "value_m": 0.04700000000000001,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "shaft_to_shaft_axial_gap",
+      "value_m": 0.007000000000000006,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "coupling.boss_radial_room",
+      "value_m": 0.009000000000000001,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "coupling.case_axial_room",
+      "value_m": 0.02949999999999997,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "coupling.generator_tang_radial_clearance",
+      "value_m": 0.00015000000000000083,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "coupling.accessory_tang_radial_clearance",
+      "value_m": 0.0001499999999999991,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "coupling.tang_flat_clearance",
+      "value_m": 0.00014999999999999996,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "coupling.central_torque_web",
+      "value_m": 0.006600000000000002,
+      "minimum_m": 0.003,
+      "pass": true
+    },
+    {
+      "name": "installation.magneto_left.envelope_gap",
+      "value_m": 0.09019319889535048,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "installation.magneto_right.envelope_gap",
+      "value_m": 0.18799999999999994,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "installation.oil_pump.envelope_gap",
+      "value_m": 0.11955844122715709,
+      "minimum_m": 0,
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "config_sha256": {
+    "generator.json": "78c99a719eae04daacbd97c5353a33db5f44420376e8a5b892513aea3b89002a",
+    "accessory.json": "ac4cc349a6a49facbab8c7b5e2e8c8b54d0fb48750f1263022150aaa4b6b2422"
+  },
+  "known_incomplete": [
+    "Armature coil routes show one representative conductor per coil; final winding fill and fine-turn geometry require refinement.",
+    "No electrical output, commutation, thermal or mechanical strength simulation is claimed.",
+    "Drive coupling has a dimensional contract but integrated native assembly acceptance is pending. Field interconnects, brush bus/output wiring, forced cooling duct and aircraft regulator remain unfinished.",
+    "Native solid, surface, service-clearance and visual acceptance pending."
+  ]
+}

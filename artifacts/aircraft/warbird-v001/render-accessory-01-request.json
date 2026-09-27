@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import bpy\nfrom warbird import author\nbpy.context.scene.cycles.device='CPU'\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/accessory-review-01'\nresult={'views':[author.render(out,v) for v in ('accessory_assembled','accessory_gears','accessory_exploded')],'state':author.inspect()}"
+  },
+  "tool": "execute_blender_code"
+}

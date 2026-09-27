@@ -1,6 +1,11 @@
 # The cove, flown — master plan for the PSVR2 seaplane game
 
 <!-- NEW-ISLAND-PLAN-ENTRY -->
+**NI-D15, 24 September:** the user requests environment art on BOTH islands and no
+further flight testing. Match the reference landscapes and bring the larger island's
+water, cliffs and planting up to the smaller island's quality. This takes precedence
+over the historical route and home-preservation work orders below.
+
 **New island AAA goal — 2026-09-13:** The user accepts the new island and floating barrel
 jetty as intact. [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md) now owns the goal and ordered
 art progression: make the existing second island and lagoon a AAA game-quality environment

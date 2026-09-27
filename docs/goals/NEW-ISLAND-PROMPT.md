@@ -1,37 +1,41 @@
-# Resume NI-AAA
-Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and GAME-STATE first.
+# Resume NI-AAA — both-island environment art
 
-**AAA179 — flowing cliff light delivered in the current playable build.**
-H179=artifacts/islands/island_02/cliff-light-delivery-v001; parent07d81b58. PROGRESS.
-Production map266e4c7bcd4e0db111fcf39ed2856c4f55d5e8196ff00d480475eb76b12c335b
-binds reviewed Coverage01 to terrain slot0; graph4970b7c7. Exact625actor world diff:
-only slot0 material/override changed. Geometry/collision, other materials, water,
-1757plants, beach, jetty, home and controls unchanged. BuiltData148e438f exact.
-33selected packages; source remains H168ArchContinuity01, sha9d67657d.
-Editors4180/19172 saved/reopened exact scene and exited normally. Fresh cliff image
-reviewed. New build new-island-cliff-coverage-1: nativeexit0,351.75s,0errors/6warnings,
-659required cook dependencies, full source/cook/archive hashes reverified after runtime.
-Package receipt a1fad7232c5a5f991dd9000574301a1147d3fbb11c063077b518be83a1c799fd.
-Both launcher configs now select D:/SeaplaneVR-Builds/new-island-cliff-coverage-1/archive/Windows.
-Previous shallow-blend-1 archive51files preserved. Rollback: H179/JourneyBeforeCliffCoverage.umap.rollback
-(oldmap e7c640e1), old cliff binding and launcher settings in baseline/launcher-selection.
-Runtime952exit0: west/arch/beach/home_water native1600x900 stills all opened;
-2400CSVrows exact requested camera poses; startup/gangway/rival contracts pass.
-Runtime17856exit0:420explicit named native SHOT frames with420distinct actual poses
-in exact450CSVsequence. Fourteen seconds at fixed30fps; no invented/interpolated imagery.
-All420lossless-master frames decoded pixel-exact. Preview packaged-motion-review.mp4
-sha2ca4e78f, queued to open. Two full native frames and15contact-sheet samples opened;
-this is sampled visual review, not user approval or input-driven flight/stereo.
-H179/native-evidence.zip retains487native/build/runtime files with each member rehashed.
-69pins,19unrelatedtracked/31externalfiles, selected old/new assets and old payload exact.
-All native owners closed. H179/REVIEW.md,STATE.json,continuation.json own details.
-Pacing: westGPUmedian9.0926ms,arch10.4115,beach6.913,home12.63055 at1600x900 mono.
-Beach noninitial row384Frame111.2237ms,rows386/387GPU94.9965ms retained/unattributed.
-Earlier H173/H176/H178 outliers remain open; typical shader-cost ABBA evidence inH178
-is comparable, not stereo/90Hz acceptance. NI-SKY-STREAK-01 still visible above arch.
-NEXT prioritize user review of this delivered light. Continue remaining NI-AAA art from
-current33package manifest: deeper beach-bank silhouette NI-SHORE-01 remains open;
-inspect current source and references before a bounded shore change. Preserve accepted
-cliffs/light; do not restart closed wet/cavity/AO/fairing/foam or caustic-coverage sweeps.
-Full NI-AAA ACTIVE: final user visual acceptance, played arrival/taxi/berth/escape,
-stereo and resolved pacing remain open. Do not manufacture technical or visual approval.
+Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and the top NEW-ISLAND block in GAME-STATE. NI-D15: no flight tests. Both islands should be beautiful, natural environments following the original seven and compact six references. The accepted smaller-island lagoon, limestone cliffs, natural arch, clear water, beach and short rickety barrel jetty remain the benchmark. References are not to scale.
+
+**AAA232 DELIVERED — clean tree bases along the larger island cliffs.**
+H232 = artifacts/islands/island_02/home-soil-rim-v001 (D-backed).
+Native isolation corrected the initial diagnosis: the large slit/oval marks were
+scanned soil skirts on mature trees projecting through the rock, not terrain holes.
+Hiding trees removed them; disabling tree shadows retained them. Source topological
+and clay checks found no boundary holes at those marks. A separate thin soil cap
+still exists. The constrained terrain relaxation study was not accepted or shipped.
+Five home-only root material clones mask the two low scanned soil atlas charts
+below 45 local cm. Applied to 21 home tree groups. All original material graph nodes,
+bark outputs, normal correction and root/crown motion remain exact; 66 source LOD
+sections checked. All geometry, planting, lights and small-island bindings unchanged.
+Six loaded native views and six actual packaged views personally reviewed. Large
+projecting soil patches removed; small root fragments, thin terrain ledges, repeated
+trunks and bare forest-floor transitions remain art work. Whole NI-AAA incomplete.
+Source HomeSoilRim01.blend saved/reopened; all 189 H231 source objects exact.
+Source SHA b6d427d9a9b2ea720c0c1041478725aefd51de86a3290ef3f03c328f6cd46012.
+Journey saved/reopened: 685 actors, only 21 root material overrides changed.
+Map SHA b2753fdce154a1042287594df66b2ee0a997326a833a79d54df357edbfbd814c.
+Both normal launchers select D:\SeaplaneVR-Builds\home-soil-rim-1\archive\Windows.
+Package SHA 6c85532b9482186cc0eb9fa02df97b8f6b8ebe328dc0a17d83a97c6f9d244610. Repair launchers unchanged.
+Blenders 1616/11396 and editors 21204/25664/14944 closed; dispatcher restored.
+All 56 protected files exact. No flight tests. Foreign aircraft/audio/combat work
+and shared index preserved. Native/build slot released in H232/native-slot-release.json.
+H232/NEXT.md owns continuation. Next: a bounded coherent soil/cliff rim reconstruction
+with source-ground refitting if needed; improve forest-floor/trunk variation and
+remaining broad geology. Keep both-island NI-D15 art priority and reference style.
+
+
+Read H232/source-manifest.json, saved-manifest.json, root-mask-verification.json, visual-review.json, delivery.json and closure-audit.json before continuing. Do not replay closed H232 mutations.
+
+Next art priorities:
+
+1. Refine the actual thin soil/cliff rim coherently in source. Geometry01 is a rejected study. The prominent oval marks were tree-base soil skirts, already corrected; do not mistake them for missing cliff triangles. Preserve planted ground contacts or refit them coherently if terrain changes.
+2. Improve exposed trunk repetition and forest-floor transitions with natural ground and rock pockets, preserving the wooded rise and open gaps.
+3. Review broader cliff-shape variation and both islands against the references. No broad clearings, detached giant props or radial bulges.
+
+Native processes and build ownership are released. Aircraft explicitly returned the slot after H231; survey live owners before resuming. Preserve foreign aircraft, audio, combat and repair work and the shared index. Judge fully loaded images: initial persisted H232 images were still loading bark textures; accepted root-clean and delivered images own the appearance. Keep the playable package current after each accepted source/native batch.

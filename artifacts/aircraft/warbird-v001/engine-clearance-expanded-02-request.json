@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import importlib\nfrom warbird import author,review\nimportlib.reload(review)\nresult=review.mechanism_surface_clearance(author.load_config(),'D:/SeaplaneVR-Assets/aircraft/warbird-v001/engine-review-02/surface-clearance-expanded.json')"
+  }
+}

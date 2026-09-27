@@ -1,0 +1,11 @@
+{
+  "result": "TESTED_DEFORMATION_VELOCITY_SETTING_APPLIED",
+  "config": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultEngine.ini",
+  "before_sha256": "6edc2cba849373e82f5c195aee5755ffccfd054e3a2672cf5846d29c74e4b69f",
+  "after_sha256": "90911a31a7bfa5c9d3889f2fbc6f87ac2e4ddefc7a45fa396606a1fd66d3fc36",
+  "only_change": "; Forward/MSAA uses no temporal accumulation or motion blur. Keep wind WPO,\r\n; but omit its unused deformation velocities (AAA191 measured on both islands).\r\n; Re-enable if adopting a temporal renderer or a motion-vector consumer.\r\nr.Velocity.EnableVertexDeformation=0\r\n",
+  "previous_package": "new-island-sky-seam-1",
+  "new_package": "new-island-velocity-1",
+  "native_assets_changed": false,
+  "scope": "Runtime SystemSettings only. Keep current Forward/MSAA/no motion blur/no Substrate temporal refraction renderer. Fresh package and startup verification required before launcher selection."
+}

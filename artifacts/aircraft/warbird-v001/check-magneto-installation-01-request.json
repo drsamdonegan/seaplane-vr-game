@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "from warbird import magneto_fit\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/magneto-installation-01'\nresult={'mounts':magneto_fit.static_mounts(out+'/mount-surface-clearance.json'),'service':magneto_fit.service_samples(out+'/service-samples.json')}"
+  }
+}

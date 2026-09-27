@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import bpy\nfrom warbird import author,review\nbpy.context.scene.cycles.device='CPU'\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/oil-pump-installation-02'\nviews=[author.render(out,v) for v in ('accessory_oil_installed','accessory_oil_detached')]\nbpy.ops.wm.save_as_mainfile(filepath=out+'/Warbird-accessory-oil-pump.blend')\nbpy.ops.wm.open_mainfile(filepath=out+'/Warbird-accessory-oil-pump.blend')\nresult={'views':views,'state':author.inspect(),'audit':review.audit(out+'/reopen-solid-audit.json'),'accessory_clearance':review.accessory_clearance(out+'/reopen-accessory-surface-clearance.json'),'pump_clearance':review.oil_pump_clearance(out+'/reopen-pump-surface-clearance.json'),'mount_clearance':review.oil_pump_mount_clearance(out+'/reopen-mount-surface-clearance.json')}"
+  },
+  "tool": "execute_blender_code"
+}
