@@ -1,0 +1,34 @@
+{
+  "result": "REJECTED_NATIVE_WOODLAND_TRIAL",
+  "scene_restored": true,
+  "map_sha256": "ef0b3dd952579566bd59efd38532f7b1238fc22dbedf2783c87b14290ee0fd1c",
+  "reasons": [
+    "Removing567trees produces broad bare plateau clearings, not the reference wooded rocky crowns.",
+    "Local pale-rock shader reads as pale smooth ground, insufficient relief.",
+    "Largest eastern outcrops omitted because terrain variation leaves under50cm visible; remaining14props do not fix the broad composition."
+  ],
+  "source_saved": true,
+  "source_accepted": false,
+  "trial_materials_unassigned": true,
+  "root_custom_data_preserved": true,
+  "root_fit_requalification": false,
+  "flight_tests": false,
+  "views_reviewed": [
+    {
+      "file": "baseline-canopy_east.png",
+      "sha256": "9011ddf16e38358ac0593098aa6f2463d44dd1cda68edf1a8de500406c85d58c"
+    },
+    {
+      "file": "candidate-home_aerial.png",
+      "sha256": "e34087e58de793eb9fdf8d4a7a2649bb90118bbd23d657b4924931c689d23fcf"
+    },
+    {
+      "file": "outcrop01-canopy_east.png",
+      "sha256": "aec3d7b8fb5792e1111a365e139928f5bd878a6dcc31707bd9d23cd9f7ee9c1f"
+    },
+    {
+      "file": "restored-home_aerial.png",
+      "sha256": "4ec7bd983a0308e40cc947e170be57d1a0272b2f0c4275d3264009320a1c3350"
+    }
+  ]
+}

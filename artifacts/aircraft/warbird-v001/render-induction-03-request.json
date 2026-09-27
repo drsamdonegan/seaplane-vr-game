@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import json\nfrom pathlib import Path\nimport bpy\nfrom warbird import author\nout=Path('D:/SeaplaneVR-Assets/aircraft/warbird-v001/induction-outlets-03')\nnote='Inherited whole-head valve/spark-plug contacts require a dedicated correction; new intake-region checks do not accept the whole head.'\nbpy.data.objects['powerplant']['known_unresolved_head_contacts']='Whole-head surface checks flag inherited valve and spark-plug contacts on all nine cylinders; dedicated correction remains required.'\nmanifest=json.loads((out/'induction-manifest.json').read_text());manifest['known_incomplete'].insert(0,note)\n(out/'induction-manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')\nresult=[author.render(str(out),view) for view in ('engine_rear_integrated','engine_rear_intake_connection','engine_rear_intake_exploded')]"
+  },
+  "tool": "execute_blender_code"
+}

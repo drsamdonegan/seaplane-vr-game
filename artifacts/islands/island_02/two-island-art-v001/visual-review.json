@@ -1,0 +1,35 @@
+{
+  "reviewed": true,
+  "result": "ART_PASS_REVIEWED_WITH_REMAINING_GAPS",
+  "whole_goal_accepted": false,
+  "images": [
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\two-island-art-v001\\delivered-home_water.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\two-island-art-v001\\delivered-home_beach.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\two-island-art-v001\\delivered-home_coast.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\two-island-art-v001\\delivered-home_garden.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\two-island-art-v001\\delivered-home_aerial.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\two-island-art-v001\\delivered-small_west.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\two-island-art-v001\\delivered-small_arch.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\two-island-art-v001\\delivered-small_beach.png"
+  ],
+  "motion_samples_reviewed": [
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-aaa197-scenery-2\\Frames\\motion-000.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-aaa197-scenery-2\\Frames\\motion-030.png",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\runtime-aaa197-scenery-2\\Frames\\motion-059.png"
+  ],
+  "observations": {
+    "home_water": "Richer teal and cliff reflections; shallow bed remains visible near shore. Lagoon background and sun reflections are local to home scenery.",
+    "home_beach": "Uneven pebbles and low plants interrupt the formerly bare beach while retaining open sand. The cliff base transition remains broad and comparatively smooth.",
+    "home_garden": "Three visible replacement broadleaf trees have articulated trunks and fine foliage. Shallower water shows bed stones and small plants.",
+    "home_coast": "Large coastal rocks appear along the cliff foot. Main outer cliff mass still looks rounded and overly regular; requires a dedicated geometry pass.",
+    "home_aerial": "Lagoon, beach and wooded coast read coherently, but canopy is too uniformly dense/flat against references.",
+    "small_island": "Accepted layered cliffs, arch, clear turquoise water and compact beach retained. Caustics are quieter across a broad lower cliff band.",
+    "motion": "Samples 0,30,59 show changes in water ripples and cliff caustic pattern without changing the camera. Full encoded video retained; sample review is not an exhaustive temporal/stereo assessment."
+  },
+  "next": [
+    "Refine large island outer cliff fracture scale and silhouette using the accepted smaller island geology as reference.",
+    "Vary canopy height, density and exposed limestone gaps, preserving rooted trees and useful terrain.",
+    "Inspect ledge/shore plant contact and waterline transitions during the next close art pass."
+  ],
+  "scope": "Scenery cameras only. No flight, route, berth or performance tests."
+}

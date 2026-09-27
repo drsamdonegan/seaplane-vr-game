@@ -1,0 +1,28 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/26/26 03:46:14] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[09/26/26 03:47:56] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"plugs\": {\n      \"view\": \"head_fit_plugs_exploded\",\n      \"path\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\head-fit-04\\\\head_fit_plugs_exploded.png\"\n    },\n    \"engine\": {\n      \"view\": \"engine_rear_integrated\",\n      \"path\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\head-fit-04\\\\engine_rear_integrated.png\"\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "plugs": {
+        "view": "head_fit_plugs_exploded",
+        "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\head-fit-04\\head_fit_plugs_exploded.png"
+      },
+      "engine": {
+        "view": "engine_rear_integrated",
+        "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\head-fit-04\\engine_rear_integrated.png"
+      }
+    }
+  },
+  "isError": false
+}

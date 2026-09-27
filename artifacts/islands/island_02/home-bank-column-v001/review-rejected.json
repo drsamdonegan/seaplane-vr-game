@@ -1,0 +1,40 @@
+{
+  "result": "COHERENT_BANK_TRIAL_REJECTED",
+  "reviewed": true,
+  "native_accepted_for_delivery": false,
+  "views": [
+    {
+      "file": "baseline-home_low_above.png",
+      "sha256": "27717794277b56a71a75dfff93954dafb2d782248e38000fc2b5463c1c94d694"
+    },
+    {
+      "file": "baseline-home_low_oblique.png",
+      "sha256": "a5d78748f010c56294bcac806c6b05951977fbd62703baea733fbe0ed8c14d79"
+    },
+    {
+      "file": "baseline-home_shore_wide.png",
+      "sha256": "941c76485232faa26d3bbb6500b272205c70012efae2631802f65831d77f582b"
+    },
+    {
+      "file": "candidate-home_low_above.png",
+      "sha256": "c1484353d37808bf9b10ed72d86d6bd47dabe7a11a7fa2533fdafb3f6d1591f9"
+    },
+    {
+      "file": "candidate-home_low_oblique.png",
+      "sha256": "ea208d41c6a8d6f6fc989608c24857ec620d2f04ab426ac31a3a25d616587edd"
+    },
+    {
+      "file": "candidate-home_shore_wide.png",
+      "sha256": "222d6d986be49c0f16ea00385e7d96dda506583d75c10484bea67b1888d137d7"
+    }
+  ],
+  "comparison": "All three terrain components explicitly forced to detail1/sourceLOD0 before both captures.",
+  "observations": [
+    "Candidate still has repeated projecting lobes and recesses in the overhead shoreline.",
+    "Vertical coherence avoids the first trial rolling lip but does not produce reference-like limestone structure.",
+    "Broad smooth bank-to-wall transition remains unchanged and visually weak."
+  ],
+  "decision": "Restore saved H221 map. Do not build LODs, run full contact/fidelity checks, save candidate bindings, or package this rejected mesh.",
+  "next_art": "Rebuild the localized bank as irregular limestone masses and bedding integrated into the accepted cliff foot; do not repeat radial smoothing.",
+  "flight_tests": false
+}

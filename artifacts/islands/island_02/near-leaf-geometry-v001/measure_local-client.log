@@ -1,0 +1,46 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/24/26 04:29:15] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[09/24/26 04:30:13] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"result\": \"NEAR_LEAF_SURFACE_SAMPLES_MEASURED\",\n    \"changed_polygons\": 13785,\n    \"samples\": 1514772,\n    \"metrics\": {\n      \"sampled_surface_distance_m\": {\n        \"50\": 0.0032691352535039186,\n        \"90\": 0.0038629071321338417,\n        \"99\": 0.003984931167215109,\n        \"100\": 0.003999802283942699\n      },\n      \"sampled_normal_angle_deg\": {\n        \"50\": 9.12177178675089,\n        \"90\": 32.091425512720285,\n        \"99\": 48.089074186699015,\n        \"100\": 76.15852368214486\n      },\n      \"sampled_uv_error\": {\n        \"50\": 0.00994143960977018,\n        \"90\": 0.014564646933625353,\n        \"99\": 0.017264030536472595,\n        \"100\": 0.02119311494950694\n      }\n    },\n    \"seconds\": 55.137014299980365,\n    \"scope\": \"Per-corresponding-leaf symmetric nearest-surface samples at vertices, edge midpoints and centroids. This is sampled deviation, not a continuous Hausdorff bound. Normals/UVs compared by barycentric interpolation at nearest points. Native visual review still required.\",\n    \"production_accepted\": false\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "result": "NEAR_LEAF_SURFACE_SAMPLES_MEASURED",
+      "changed_polygons": 13785,
+      "samples": 1514772,
+      "metrics": {
+        "sampled_surface_distance_m": {
+          "50": 0.0032691352535039186,
+          "90": 0.0038629071321338417,
+          "99": 0.003984931167215109,
+          "100": 0.003999802283942699
+        },
+        "sampled_normal_angle_deg": {
+          "50": 9.12177178675089,
+          "90": 32.091425512720285,
+          "99": 48.089074186699015,
+          "100": 76.15852368214486
+        },
+        "sampled_uv_error": {
+          "50": 0.00994143960977018,
+          "90": 0.014564646933625353,
+          "99": 0.017264030536472595,
+          "100": 0.02119311494950694
+        }
+      },
+      "seconds": 55.137014299980365,
+      "scope": "Per-corresponding-leaf symmetric nearest-surface samples at vertices, edge midpoints and centroids. This is sampled deviation, not a continuous Hausdorff bound. Normals/UVs compared by barycentric interpolation at nearest points. Native visual review still required.",
+      "production_accepted": false
+    }
+  },
+  "isError": false
+}

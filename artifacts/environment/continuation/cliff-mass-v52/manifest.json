@@ -1,0 +1,65 @@
+{
+  "result": "SOURCE_CANDIDATE",
+  "sources": {
+    "artifacts/environment/continuation/cliff-mass-v49/CliffMass.blend": "ab1a6341b6902f4445abb5567d0d5b67ce448a4a6bfb607559fc13418680e0f7",
+    "artifacts/environment/cliff-mass-v38/CliffMass.blend": "8350f3d5959a2ae00d7ab3c230f3544e358fb0833f0eecb8fab8d3e5f61e49c1",
+    "artifacts/environment/lagoon-reshape-v1/LagoonReshape.blend": "ce5d3d8bb1fade00d722bfd34b61cc5261be2aaea8084495796ee2fdf3f0423a",
+    "artifacts/environment/cliff-mass-v35/CliffMass.blend": "5301e538f469641d53cb1130f0a2a83264fec3b1356f84198114df31a4c53f94"
+  },
+  "meshes": [
+    {
+      "previous": "SM_CliffMass_EntranceUpper_SupportPrevious",
+      "candidate": "SM_CliffMass_EntranceUpper_Support",
+      "vertices": 141169,
+      "triangles": 280571,
+      "uv_channels": 2,
+      "changed_vertices": 46407,
+      "max_displacement_m": 12.024332233818768,
+      "minimum_sampled_y_derivative": 0.03496513299410253,
+      "preserved_ceiling_m": 55,
+      "preserved_floor_m": -12,
+      "positions_outside_height_band_preserved": true
+    },
+    {
+      "previous": "SM_CliffMass_OuterFront_R_SupportPrevious",
+      "candidate": "SM_CliffMass_OuterFront_R_Support",
+      "vertices": 394829,
+      "triangles": 787471,
+      "uv_channels": 2,
+      "changed_vertices": 193700,
+      "max_displacement_m": 12.024332486583432,
+      "minimum_sampled_y_derivative": 0.034965129114539195,
+      "preserved_ceiling_m": 55,
+      "preserved_floor_m": -12,
+      "positions_outside_height_band_preserved": true
+    },
+    {
+      "previous": "SM_NAV_Plateau_R_SupportPrevious",
+      "candidate": "SM_NAV_Plateau_R_Support",
+      "vertices": 113324,
+      "triangles": 225052,
+      "uv_channels": 2,
+      "changed_vertices": 53985,
+      "max_displacement_m": 12.024332425381772,
+      "minimum_sampled_y_derivative": 0.03496512969434207,
+      "preserved_ceiling_m": 55,
+      "preserved_floor_m": -12,
+      "positions_outside_height_band_preserved": true
+    },
+    {
+      "previous": "SM_CliffMass_Cave_R_SupportPrevious",
+      "candidate": "SM_CliffMass_Cave_R_Support",
+      "vertices": 320568,
+      "triangles": 639441,
+      "uv_channels": 2,
+      "changed_vertices": 32961,
+      "max_displacement_m": 12.024321173508724,
+      "minimum_sampled_y_derivative": 0.034965830192845715,
+      "preserved_ceiling_m": 55,
+      "preserved_floor_m": -12,
+      "positions_outside_height_band_preserved": true
+    }
+  ],
+  "scope": "Refine rejected51 with the same continuous column deformation through the cliff foot, including accepted Cave_R35. Underwater fade-12m to0m; upper fade45m to55m. Inland return narrows from20-60m to12-32m behind the measured front contour. Four separate terrain meshes and affected visible tree-ground heights must migrate together; source silhouette and shared-boundary repair/review required.",
+  "scan_missing_filled": 1690
+}

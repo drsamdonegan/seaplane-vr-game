@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy,importlib\nfrom warbird import author,review\nimportlib.reload(review)\npost=review.audit('D:/SeaplaneVR-Assets/aircraft/warbird-v001/cylinder-review-09/post-render-audit.json')\nbpy.ops.wm.open_mainfile(filepath='D:/SeaplaneVR-Assets/aircraft/warbird-v001/cylinder-review-09/Warbird-cylinder.blend')\nresult={'post_render':post,'reopened':review.audit('D:/SeaplaneVR-Assets/aircraft/warbird-v001/cylinder-review-09/reopen-audit.json'),'source':author.inspect()}"
+  }
+}

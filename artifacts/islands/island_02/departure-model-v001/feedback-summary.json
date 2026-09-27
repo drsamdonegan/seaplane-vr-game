@@ -1,0 +1,89 @@
+{
+  "result": "MOVING_FEEDBACK_REPLAY_PASS",
+  "thresholds": {
+    "max_horizontal_m": 1,
+    "max_yaw_deg": 5,
+    "max_rpm": 20
+  },
+  "runs": [
+    {
+      "trial": 1,
+      "control_hz": 30,
+      "start_s": 8.009012524039463,
+      "end_s": 69.90842510387915,
+      "predicted_cut_s": 27.94234585737336,
+      "native_cut_s": 27.93535264581658,
+      "horizontal_max_error_m": 0.03308512572589948,
+      "yaw_max_error_deg": 0.10720058914907327,
+      "rpm_max_error": 1.3650876108448529,
+      "wall_s": 0.9193155000684783,
+      "replay_pass": true
+    },
+    {
+      "trial": 1,
+      "control_hz": 60,
+      "start_s": 8.009012524039463,
+      "end_s": 69.90842510387915,
+      "predicted_cut_s": 27.942345857372516,
+      "native_cut_s": 27.93535264581658,
+      "horizontal_max_error_m": 0.04795003372823961,
+      "yaw_max_error_deg": 0.1923606846357302,
+      "rpm_max_error": 1.3648323209528144,
+      "wall_s": 0.9529822000768036,
+      "replay_pass": true
+    },
+    {
+      "trial": 1,
+      "control_hz": 120,
+      "start_s": 8.009012524039463,
+      "end_s": 69.90842510387915,
+      "predicted_cut_s": 27.93401252403833,
+      "native_cut_s": 27.93535264581658,
+      "horizontal_max_error_m": 0.005526748156087437,
+      "yaw_max_error_deg": 0.01889842374748696,
+      "rpm_max_error": 0.26095933297517604,
+      "wall_s": 1.2953971999231726,
+      "replay_pass": true
+    },
+    {
+      "trial": 2,
+      "control_hz": 30,
+      "start_s": 8.004363026470628,
+      "end_s": 45.987183794369,
+      "predicted_cut_s": 40.23769635980425,
+      "native_cut_s": 40.22488513960275,
+      "horizontal_max_error_m": 0.028856958768909632,
+      "yaw_max_error_deg": 0.053011257517709964,
+      "rpm_max_error": 2.5166425099686194,
+      "wall_s": 0.5293717999011278,
+      "replay_pass": true
+    },
+    {
+      "trial": 2,
+      "control_hz": 60,
+      "start_s": 8.004363026470628,
+      "end_s": 45.987183794369,
+      "predicted_cut_s": 40.2210296931363,
+      "native_cut_s": 40.22488513960275,
+      "horizontal_max_error_m": 0.020964315958173087,
+      "yaw_max_error_deg": 0.06546952244775639,
+      "rpm_max_error": 0.7538513474677302,
+      "wall_s": 0.5551084999460727,
+      "replay_pass": true
+    },
+    {
+      "trial": 2,
+      "control_hz": 120,
+      "start_s": 8.004363026470628,
+      "end_s": 45.987183794369,
+      "predicted_cut_s": 40.22102969313546,
+      "native_cut_s": 40.22488513960275,
+      "horizontal_max_error_m": 0.011026424685965014,
+      "yaw_max_error_deg": 0.029638315754056066,
+      "rpm_max_error": 0.7538040907231789,
+      "wall_s": 0.7595538999885321,
+      "replay_pass": true
+    }
+  ],
+  "limits": "Independent integrator and exact recorded pilot feedback equations. Starts at observed8s moving state, not a from-rest prediction. No Chaos collision/contact/sleep emulation. Trial2 ends before first sampled propeller-box contact.30/60/120Hz control-rate sensitivity is not an exhaustive uncertainty bound or native route acceptance."
+}

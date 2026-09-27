@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import sys\nsys.path.insert(0,'C:/Users/User/Desktop/seaplane-vr-game/scripts/aircraft')\nfrom warbird import engine_integration,review,author\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/engine-integration-01'\nresult={'build':engine_integration.build(out)}\nresult['audit']=review.audit(out+'/solid-audit.json')\nresult['joint']=review.rear_joint_clearance(out+'/joint-surface-clearance.json')\nresult['state']=author.inspect()"
+  }
+}

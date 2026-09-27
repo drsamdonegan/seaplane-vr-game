@@ -1,0 +1,13 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"error\",\n  \"message\": \"Traceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\.runtime_logs\\\\blender-mcp-user\\\\extensions\\\\user_default\\\\mcp\\\\mcp_to_blender_server.py\\\", line 230, in _execute_code\\n    exec(code, namespace)\\n    ~~~~^^^^^^^^^^^^^^^^^\\n  File \\\"<string>\\\", line 3, in <module>\\n  File \\\"C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/home-geology-v003/join.py\\\", line 91, in main\\n    e=np.sort(np.concatenate([faces[:,[0,1]],faces[:,[1,2]],faces[:,[2,0]]]),axis=1);edges,counts=np.unique(e,axis=0,return_counts=True);assert counts.max()==2,int(counts.max())\\n                                                                                                                                                ^^^^^^^^^^^^^^^\\nAssertionError: 3\\n\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "error",
+    "message": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\.runtime_logs\\blender-mcp-user\\extensions\\user_default\\mcp\\mcp_to_blender_server.py\", line 230, in _execute_code\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 3, in <module>\n  File \"C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/home-geology-v003/join.py\", line 91, in main\n    e=np.sort(np.concatenate([faces[:,[0,1]],faces[:,[1,2]],faces[:,[2,0]]]),axis=1);edges,counts=np.unique(e,axis=0,return_counts=True);assert counts.max()==2,int(counts.max())\n                                                                                                                                                ^^^^^^^^^^^^^^^\nAssertionError: 3\n"
+  },
+  "isError": false
+}

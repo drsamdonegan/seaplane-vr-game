@@ -1,0 +1,3247 @@
+{
+  "schema": 1,
+  "units": "metres",
+  "stage": "construction_review",
+  "part_count": 58,
+  "triangles": 158402,
+  "assemblies": [
+    {
+      "id": "powerplant",
+      "label": "Lubrication construction stand",
+      "parent": null
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump",
+      "label": "Two-stage pressure and scavenge oil pump",
+      "parent": "powerplant"
+    }
+  ],
+  "parts": [
+    {
+      "id": "powerplant.lubrication.oil_pump.bearing.front",
+      "label": "Front drive-shaft bearing bush",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "bronze",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.019999999552965164,
+        0.019999999552965164,
+        0.01360000018030405
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.032999999821186066,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.plate.front"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.bearing.rear",
+      "label": "Rear drive-shaft bearing bush",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "bronze",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.019999999552965164,
+        0.019999999552965164,
+        0.012600000016391277
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.10209999978542328,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.plate.rear"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.bearing.separator",
+      "label": "Separator drive-shaft bearing bush",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "bronze",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.019999999552965164,
+        0.019999999552965164,
+        0.00559999980032444
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.061799999326467514,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.plate.separator"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.body.pressure",
+      "label": "Pressure gear chamber casting with oil passages",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "cast_alloy",
+      "process": "cast, bored and ground",
+      "role": "service_part",
+      "triangles": 7950,
+      "shared_geometry_template": null,
+      "vertices": 3951,
+      "dimensions_m": [
+        0.12800000607967377,
+        0.11599999666213989,
+        0.017999999225139618
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.019999999552965164,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.049400001764297485,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.pressure.gear.drive",
+        "powerplant.lubrication.oil_pump.pressure.gear.idler",
+        "powerplant.lubrication.oil_pump.pressure.port.inlet.washer",
+        "powerplant.lubrication.oil_pump.pressure.port.outlet.washer",
+        "powerplant.lubrication.oil_pump.plate.separator",
+        "powerplant.lubrication.oil_pump.relief.seat",
+        "powerplant.lubrication.oil_pump.relief.cap_washer"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.body.scavenge",
+      "label": "Scavenge gear chamber casting with oil passages",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "cast_alloy",
+      "process": "cast, bored and ground",
+      "role": "service_part",
+      "triangles": 5870,
+      "shared_geometry_template": null,
+      "vertices": 2915,
+      "dimensions_m": [
+        0.12800000607967377,
+        0.11599999666213989,
+        0.029999999329447746
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.019999999552965164,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.08020000159740448,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.scavenge.gear.drive",
+        "powerplant.lubrication.oil_pump.scavenge.gear.idler",
+        "powerplant.lubrication.oil_pump.scavenge.port.inlet.washer",
+        "powerplant.lubrication.oil_pump.scavenge.port.outlet.washer",
+        "powerplant.lubrication.oil_pump.plate.rear"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.cover_bolt.01",
+      "label": "Bolt",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.00817826483398676,
+        0.007144709583371878,
+        0.08274999260902405
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.03500000014901161,
+        0.0,
+        1.0,
+        0.0,
+        -0.04899999871850014,
+        0.0,
+        0.0,
+        1.0,
+        0.11067499965429306,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.cover_bolt.02",
+      "label": "Bolt",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.00817826483398676,
+        0.007144709583371878,
+        0.08274999260902405
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.03500000014901161,
+        0.0,
+        1.0,
+        0.0,
+        0.04899999871850014,
+        0.0,
+        0.0,
+        1.0,
+        0.11067499965429306,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.cover_bolt.03",
+      "label": "Bolt",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.00817826483398676,
+        0.007144709583371878,
+        0.08274999260902405
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.07500000298023224,
+        0.0,
+        1.0,
+        0.0,
+        -0.04899999871850014,
+        0.0,
+        0.0,
+        1.0,
+        0.11067499965429306,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.cover_bolt.04",
+      "label": "Bolt",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.00817826483398676,
+        0.007144709583371878,
+        0.08274999260902405
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.07500000298023224,
+        0.0,
+        1.0,
+        0.0,
+        0.04899999871850014,
+        0.0,
+        0.0,
+        1.0,
+        0.11067499965429306,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.cover_bolt.05",
+      "label": "Bolt",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.00817826483398676,
+        0.007144709583371878,
+        0.08274999260902405
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.05000000074505806,
+        0.0,
+        1.0,
+        0.0,
+        -0.04899999871850014,
+        0.0,
+        0.0,
+        1.0,
+        0.11067499965429306,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.cover_bolt.06",
+      "label": "Bolt",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.00817826483398676,
+        0.007144709583371878,
+        0.08274999260902405
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.05000000074505806,
+        0.0,
+        1.0,
+        0.0,
+        0.04899999871850014,
+        0.0,
+        0.0,
+        1.0,
+        0.11067499965429306,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.cover_bolt.07",
+      "label": "Bolt",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.00817826483398676,
+        0.007144709583371878,
+        0.08274999260902405
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.03799999877810478,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.11067499965429306,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.cover_bolt.08",
+      "label": "Bolt",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.00817826483398676,
+        0.007144709583371878,
+        0.08274999260902405
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.07800000160932541,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.11067499965429306,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.cover_washer.01",
+      "label": "Washer",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 960,
+      "shared_geometry_template": null,
+      "vertices": 480,
+      "dimensions_m": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.000699999975040555
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.03500000014901161,
+        0.0,
+        1.0,
+        0.0,
+        -0.04899999871850014,
+        0.0,
+        0.0,
+        1.0,
+        0.10894999653100967,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.cover_bolt.01"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.cover_washer.02",
+      "label": "Washer",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 960,
+      "shared_geometry_template": null,
+      "vertices": 480,
+      "dimensions_m": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.000699999975040555
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.03500000014901161,
+        0.0,
+        1.0,
+        0.0,
+        0.04899999871850014,
+        0.0,
+        0.0,
+        1.0,
+        0.10894999653100967,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.cover_bolt.02"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.cover_washer.03",
+      "label": "Washer",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 960,
+      "shared_geometry_template": null,
+      "vertices": 480,
+      "dimensions_m": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.000699999975040555
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.07500000298023224,
+        0.0,
+        1.0,
+        0.0,
+        -0.04899999871850014,
+        0.0,
+        0.0,
+        1.0,
+        0.10894999653100967,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.cover_bolt.03"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.cover_washer.04",
+      "label": "Washer",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 960,
+      "shared_geometry_template": null,
+      "vertices": 480,
+      "dimensions_m": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.000699999975040555
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.07500000298023224,
+        0.0,
+        1.0,
+        0.0,
+        0.04899999871850014,
+        0.0,
+        0.0,
+        1.0,
+        0.10894999653100967,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.cover_bolt.04"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.cover_washer.05",
+      "label": "Washer",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 960,
+      "shared_geometry_template": null,
+      "vertices": 480,
+      "dimensions_m": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.000699999975040555
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.05000000074505806,
+        0.0,
+        1.0,
+        0.0,
+        -0.04899999871850014,
+        0.0,
+        0.0,
+        1.0,
+        0.10894999653100967,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.cover_bolt.05"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.cover_washer.06",
+      "label": "Washer",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 960,
+      "shared_geometry_template": null,
+      "vertices": 480,
+      "dimensions_m": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.000699999975040555
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.05000000074505806,
+        0.0,
+        1.0,
+        0.0,
+        0.04899999871850014,
+        0.0,
+        0.0,
+        1.0,
+        0.10894999653100967,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.cover_bolt.06"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.cover_washer.07",
+      "label": "Washer",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 960,
+      "shared_geometry_template": null,
+      "vertices": 480,
+      "dimensions_m": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.000699999975040555
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.03799999877810478,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.10894999653100967,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.cover_bolt.07"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.cover_washer.08",
+      "label": "Washer",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 960,
+      "shared_geometry_template": null,
+      "vertices": 480,
+      "dimensions_m": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.000699999975040555
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.07800000160932541,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.10894999653100967,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.cover_bolt.08"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.drive.clip",
+      "label": "Drive shaft external circlip",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1620,
+      "shared_geometry_template": null,
+      "vertices": 812,
+      "dimensions_m": [
+        0.017447665333747864,
+        0.017999999225139618,
+        0.0007999986410140991
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_in_assembly": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.drive.washer",
+      "label": "Drive shaft thrust washer",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "bronze",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.017999999225139618,
+        0.017999999225139618,
+        0.0007999999797903001
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.10904999822378159,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.drive.clip"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.drive_coupling",
+      "label": "Removable double-tang oil-pump coupling",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1324,
+      "shared_geometry_template": null,
+      "vertices": 664,
+      "dimensions_m": [
+        0.03799999877810478,
+        0.03799999877810478,
+        0.03869999945163727
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.027650000527501106,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_after": [],
+      "connectors": [
+        {
+          "id": "powerplant.lubrication.oil_pump.input",
+          "kind": "blind_drive_tang_socket",
+          "position_local": [
+            0,
+            0,
+            -0.047
+          ],
+          "axis_local": [
+            0,
+            0,
+            -1
+          ],
+          "mate": "powerplant.accessory.oil_pump.output"
+        }
+      ]
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.drive_seal",
+      "label": "Replaceable drive-shaft seal cartridge",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "black_enamel",
+      "process": "assembled radial seal",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.024000000208616257,
+        0.024000000208616257,
+        0.007600000128149986
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.013000000268220901,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.drive_coupling"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.drive_shaft",
+      "label": "Ground pump drive shaft with separate gear keys",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 2708,
+      "shared_geometry_template": null,
+      "vertices": 1356,
+      "dimensions_m": [
+        0.014000000432133675,
+        0.014000000432133675,
+        0.1362999975681305
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.04414999857544899,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.pressure.gear.drive",
+        "powerplant.lubrication.oil_pump.scavenge.gear.drive",
+        "powerplant.lubrication.oil_pump.pressure.key",
+        "powerplant.lubrication.oil_pump.scavenge.key",
+        "powerplant.lubrication.oil_pump.drive.clip",
+        "powerplant.lubrication.oil_pump.drive.washer",
+        "powerplant.lubrication.oil_pump.drive_seal"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.gasket.1",
+      "label": "Pump split-face gasket 1",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "gasket",
+      "process": "die-cut gasket sheet",
+      "role": "service_part",
+      "triangles": 4186,
+      "shared_geometry_template": null,
+      "vertices": 2077,
+      "dimensions_m": [
+        0.12800000607967377,
+        0.11599999666213989,
+        0.00039999998989515007
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.019999999552965164,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.04019999876618385,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.body.pressure"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.gasket.2",
+      "label": "Pump split-face gasket 2",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "gasket",
+      "process": "die-cut gasket sheet",
+      "role": "service_part",
+      "triangles": 4186,
+      "shared_geometry_template": null,
+      "vertices": 2077,
+      "dimensions_m": [
+        0.12800000607967377,
+        0.11599999666213989,
+        0.00039999998989515007
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.019999999552965164,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.05860000103712082,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.plate.separator"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.gasket.3",
+      "label": "Pump split-face gasket 3",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "gasket",
+      "process": "die-cut gasket sheet",
+      "role": "service_part",
+      "triangles": 4186,
+      "shared_geometry_template": null,
+      "vertices": 2077,
+      "dimensions_m": [
+        0.12800000607967377,
+        0.11599999666213989,
+        0.00039999998989515007
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.019999999552965164,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.06499999761581421,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.body.scavenge"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.gasket.4",
+      "label": "Pump split-face gasket 4",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "gasket",
+      "process": "die-cut gasket sheet",
+      "role": "service_part",
+      "triangles": 4186,
+      "shared_geometry_template": null,
+      "vertices": 2077,
+      "dimensions_m": [
+        0.12800000607967377,
+        0.11599999666213989,
+        0.00039999998989515007
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.019999999552965164,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.09539999812841415,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.plate.rear"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.idler.clip",
+      "label": "Idler shaft external circlip",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1620,
+      "shared_geometry_template": null,
+      "vertices": 812,
+      "dimensions_m": [
+        0.015507973730564117,
+        0.01600000075995922,
+        0.0007999986410140991
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.03999999910593033,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_in_assembly": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.idler.washer",
+      "label": "Idler shaft thrust washer",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "bronze",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.01600000075995922,
+        0.01600000075995922,
+        0.0007999999797903001
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.03999999910593033,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.10904999822378159,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.idler.clip"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.idler_spindle",
+      "label": "Stationary idler spindle",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 2300,
+      "shared_geometry_template": null,
+      "vertices": 1152,
+      "dimensions_m": [
+        0.012000000104308128,
+        0.012000000104308128,
+        0.08529999852180481
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.03999999910593033,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.06965000182390213,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.pressure.gear.idler",
+        "powerplant.lubrication.oil_pump.scavenge.gear.idler",
+        "powerplant.lubrication.oil_pump.idler.clip",
+        "powerplant.lubrication.oil_pump.idler.washer"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.plate.front",
+      "label": "Integral mounting flange and drive-end bearing plate",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "cast_alloy",
+      "process": "cast, bored and ground",
+      "role": "service_part",
+      "triangles": 11828,
+      "shared_geometry_template": null,
+      "vertices": 5888,
+      "dimensions_m": [
+        0.14899998903274536,
+        0.12999999523162842,
+        0.03999999910593033
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.019999999552965164,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.032999999821186066,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.body.pressure"
+      ],
+      "connectors": [
+        {
+          "id": "powerplant.lubrication.oil_pump.mount.1",
+          "kind": "accessory_pad_hole",
+          "position_local": [
+            0.053,
+            0.0,
+            0
+          ],
+          "axis_local": [
+            0,
+            0,
+            -1
+          ],
+          "mate": "powerplant.accessory.oil_pump mounting pad"
+        },
+        {
+          "id": "powerplant.lubrication.oil_pump.mount.2",
+          "kind": "accessory_pad_hole",
+          "position_local": [
+            3.2453140177404857e-18,
+            0.053,
+            0
+          ],
+          "axis_local": [
+            0,
+            0,
+            -1
+          ],
+          "mate": "powerplant.accessory.oil_pump mounting pad"
+        },
+        {
+          "id": "powerplant.lubrication.oil_pump.mount.3",
+          "kind": "accessory_pad_hole",
+          "position_local": [
+            -0.053,
+            6.4906280354809715e-18,
+            0
+          ],
+          "axis_local": [
+            0,
+            0,
+            -1
+          ],
+          "mate": "powerplant.accessory.oil_pump mounting pad"
+        },
+        {
+          "id": "powerplant.lubrication.oil_pump.mount.4",
+          "kind": "accessory_pad_hole",
+          "position_local": [
+            -9.735942053221456e-18,
+            -0.053,
+            0
+          ],
+          "axis_local": [
+            0,
+            0,
+            -1
+          ],
+          "mate": "powerplant.accessory.oil_pump mounting pad"
+        }
+      ]
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.plate.rear",
+      "label": "Removable rear bearing cover",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "cast_alloy",
+      "process": "cast, bored and ground",
+      "role": "service_part",
+      "triangles": 4254,
+      "shared_geometry_template": null,
+      "vertices": 2109,
+      "dimensions_m": [
+        0.12800000607967377,
+        0.11599999666213989,
+        0.013000000268220901
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.019999999552965164,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.10209999978542328,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.cover_bolt.01",
+        "powerplant.lubrication.oil_pump.cover_bolt.02",
+        "powerplant.lubrication.oil_pump.cover_bolt.03",
+        "powerplant.lubrication.oil_pump.cover_bolt.04",
+        "powerplant.lubrication.oil_pump.cover_bolt.05",
+        "powerplant.lubrication.oil_pump.cover_bolt.06",
+        "powerplant.lubrication.oil_pump.cover_bolt.07",
+        "powerplant.lubrication.oil_pump.cover_bolt.08",
+        "powerplant.lubrication.oil_pump.drive.clip",
+        "powerplant.lubrication.oil_pump.drive.washer",
+        "powerplant.lubrication.oil_pump.idler.clip",
+        "powerplant.lubrication.oil_pump.idler.washer"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.plate.separator",
+      "label": "Ground interstage bearing and separator plate",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "machined_alloy",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 4254,
+      "shared_geometry_template": null,
+      "vertices": 2109,
+      "dimensions_m": [
+        0.12800000607967377,
+        0.11599999666213989,
+        0.006000000052154064
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.019999999552965164,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.061799999326467514,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.body.scavenge",
+        "powerplant.lubrication.oil_pump.scavenge.gear.drive",
+        "powerplant.lubrication.oil_pump.scavenge.gear.idler"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.pressure.gear.drive",
+      "label": "Pressure drive pumping gear",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "hobbed and ground steel",
+      "role": "service_part",
+      "triangles": 7040,
+      "shared_geometry_template": null,
+      "vertices": 3520,
+      "dimensions_m": [
+        0.044996846467256546,
+        0.044996846467256546,
+        0.01860000006854534
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.049400001764297485,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.plate.separator"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.pressure.gear.idler",
+      "label": "Pressure idler pumping gear",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "hobbed and ground steel",
+      "role": "service_part",
+      "triangles": 6784,
+      "shared_geometry_template": null,
+      "vertices": 3392,
+      "dimensions_m": [
+        0.04440201818943024,
+        0.04440201818943024,
+        0.01860000006854534
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.03999999910593033,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.049400001764297485,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.plate.separator"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.pressure.idler_bush",
+      "label": "Pressure idler gear bronze bush",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "bronze",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.017999999225139618,
+        0.017999999225139618,
+        0.018400000408291817
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.03999999910593033,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.049400001764297485,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.pressure.gear.idler"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.pressure.key",
+      "label": "Pressure gear parallel key",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 108,
+      "shared_geometry_template": null,
+      "vertices": 56,
+      "dimensions_m": [
+        0.002400000113993883,
+        0.002400000113993883,
+        0.017799999564886093
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.006800000090152025,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.049400001764297485,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_in_assembly": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.pressure.gear.drive"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.pressure.port.inlet",
+      "label": "Pressure inlet open oil-line union",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "bronze",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 4760,
+      "shared_geometry_template": null,
+      "vertices": 2380,
+      "dimensions_m": [
+        0.02368757128715515,
+        0.021172000095248222,
+        0.03099999949336052
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.019999999552965164,
+        0.0,
+        7.549790126404332e-08,
+        -1.0,
+        -0.05860000103712082,
+        0.0,
+        1.0,
+        7.549790126404332e-08,
+        0.049400001764297485,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        -7.549790126404332e-08,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "remove_after": [],
+      "connectors": [
+        {
+          "id": "powerplant.lubrication.oil_pump.pressure.port.inlet.hose",
+          "kind": "oil_line_union",
+          "position_local": [
+            0.02,
+            -0.0816,
+            0.0494
+          ],
+          "axis_local": [
+            0,
+            -1,
+            0
+          ],
+          "mate": "External oil system installation pending"
+        }
+      ]
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.pressure.port.inlet.washer",
+      "label": "Pressure inlet sealing washer",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "copper",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.021330000832676888,
+        0.021330000832676888,
+        0.0006000000284984708
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.019999999552965164,
+        0.0,
+        0.0,
+        -1.0,
+        -0.05829999968409538,
+        0.0,
+        1.0,
+        0.0,
+        0.049400001764297485,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        -1.0,
+        7.549790126404332e-08
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.pressure.port.inlet"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.pressure.port.outlet",
+      "label": "Pressure outlet open oil-line union",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "bronze",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 4760,
+      "shared_geometry_template": null,
+      "vertices": 2380,
+      "dimensions_m": [
+        0.02368757128715515,
+        0.021172000095248222,
+        0.03099999949336052
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.019999999552965164,
+        0.0,
+        7.549790126404332e-08,
+        1.0,
+        0.05860000103712082,
+        0.0,
+        -1.0,
+        7.549790126404332e-08,
+        0.049400001764297485,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        7.549790126404332e-08,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "remove_after": [],
+      "connectors": [
+        {
+          "id": "powerplant.lubrication.oil_pump.pressure.port.outlet.hose",
+          "kind": "oil_line_union",
+          "position_local": [
+            0.02,
+            0.0816,
+            0.0494
+          ],
+          "axis_local": [
+            0,
+            1,
+            0
+          ],
+          "mate": "External oil system installation pending"
+        }
+      ]
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.pressure.port.outlet.washer",
+      "label": "Pressure outlet sealing washer",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "copper",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.021330000832676888,
+        0.021330000832676888,
+        0.0006000000284984708
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.019999999552965164,
+        0.0,
+        0.0,
+        1.0,
+        0.05829999968409538,
+        0.0,
+        -1.0,
+        0.0,
+        0.049400001764297485,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        1.0,
+        7.549790126404332e-08
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.pressure.port.outlet"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.relief.ball",
+      "label": "Relief-valve steel ball",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 3968,
+      "shared_geometry_template": null,
+      "vertices": 1986,
+      "dimensions_m": [
+        0.008999999612569809,
+        0.008999999612569809,
+        0.008999999612569809
+      ],
+      "assembled_matrix": [
+        0.0,
+        0.0,
+        1.0,
+        0.0021215728484094143,
+        1.0,
+        0.0,
+        0.0,
+        0.035999998450279236,
+        0.0,
+        1.0,
+        0.0,
+        0.049400001764297485,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        -1.0,
+        -4.371138828673793e-08,
+        4.371138828673793e-08
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.relief.cup"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.relief.cap",
+      "label": "Relief spring retaining plug",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "machined threaded plug",
+      "role": "service_part",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.01893739402294159,
+        0.016454482451081276,
+        0.011399999260902405
+      ],
+      "assembled_matrix": [
+        -4.371138828673793e-08,
+        4.371138828673793e-08,
+        1.0,
+        -0.04800000041723251,
+        1.0,
+        1.910685676922942e-15,
+        4.371138828673793e-08,
+        0.035999998450279236,
+        0.0,
+        1.0,
+        -4.371138828673793e-08,
+        0.049400001764297485,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        4.371138828673793e-08,
+        -4.371138828673793e-08,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        -1.0,
+        -8.602678370551488e-23,
+        0.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.relief.cap_washer",
+      "label": "Relief-plug copper sealing washer",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "copper",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.018799999728798866,
+        0.018799999728798866,
+        0.0007999999797903001
+      ],
+      "assembled_matrix": [
+        0.0,
+        0.0,
+        1.0,
+        -0.04439999908208847,
+        1.0,
+        0.0,
+        0.0,
+        0.035999998450279236,
+        0.0,
+        1.0,
+        0.0,
+        0.049400001764297485,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        -1.0,
+        -4.371138828673793e-08,
+        4.371138828673793e-08
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.relief.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.relief.cup",
+      "label": "Relief spring thrust cup",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1790,
+      "shared_geometry_template": null,
+      "vertices": 897,
+      "dimensions_m": [
+        0.01119999960064888,
+        0.01119999960064888,
+        0.004800000227987766
+      ],
+      "assembled_matrix": [
+        -4.371138828673793e-08,
+        4.371138828673793e-08,
+        1.0,
+        -0.004100000020116568,
+        1.0,
+        1.910685676922942e-15,
+        4.371138828673793e-08,
+        0.035999998450279236,
+        0.0,
+        1.0,
+        -4.371138828673793e-08,
+        0.049400001764297485,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        4.371138828673793e-08,
+        -4.371138828673793e-08,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        -1.0,
+        -8.602678370551488e-23,
+        0.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.relief.spring"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.relief.seat",
+      "label": "Replaceable relief-valve seat",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "bronze",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.012199999764561653,
+        0.012199999764561653,
+        0.003000000026077032
+      ],
+      "assembled_matrix": [
+        0.0,
+        0.0,
+        1.0,
+        0.006500000134110451,
+        1.0,
+        0.0,
+        0.0,
+        0.035999998450279236,
+        0.0,
+        1.0,
+        0.0,
+        0.049400001764297485,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        -1.0,
+        -4.371138828673793e-08,
+        4.371138828673793e-08
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.relief.ball"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.relief.spring",
+      "label": "Oil-pressure relief spring",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "wound spring steel",
+      "role": "service_part",
+      "triangles": 7696,
+      "shared_geometry_template": null,
+      "vertices": 3850,
+      "dimensions_m": [
+        0.00949997827410698,
+        0.009499819949269295,
+        0.03366849571466446
+      ],
+      "assembled_matrix": [
+        0.0,
+        0.0,
+        1.0,
+        -0.039500001817941666,
+        1.0,
+        0.0,
+        0.0,
+        0.035999998450279236,
+        0.0,
+        1.0,
+        0.0,
+        0.049400001764297485,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        -1.0,
+        -4.371138828673793e-08,
+        4.371138828673793e-08
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.relief.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.scavenge.gear.drive",
+      "label": "Scavenge drive pumping gear",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "hobbed and ground steel",
+      "role": "service_part",
+      "triangles": 7040,
+      "shared_geometry_template": null,
+      "vertices": 3520,
+      "dimensions_m": [
+        0.044996846467256546,
+        0.044996846467256546,
+        0.03060000017285347
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.08020000159740448,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.plate.rear"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.scavenge.gear.idler",
+      "label": "Scavenge idler pumping gear",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "hobbed and ground steel",
+      "role": "service_part",
+      "triangles": 6784,
+      "shared_geometry_template": null,
+      "vertices": 3392,
+      "dimensions_m": [
+        0.04440201818943024,
+        0.04440201818943024,
+        0.03060000203549862
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.03999999910593033,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.08020000159740448,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.plate.rear"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.scavenge.idler_bush",
+      "label": "Scavenge idler gear bronze bush",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "bronze",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.017999999225139618,
+        0.017999999225139618,
+        0.030400000512599945
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.03999999910593033,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.08020000159740448,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.scavenge.gear.idler"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.scavenge.key",
+      "label": "Scavenge gear parallel key",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 108,
+      "shared_geometry_template": null,
+      "vertices": 56,
+      "dimensions_m": [
+        0.002400000113993883,
+        0.002400000113993883,
+        0.02979999966919422
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.006800000090152025,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.08020000159740448,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_in_assembly": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.scavenge.gear.drive"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.scavenge.port.inlet",
+      "label": "Scavenge inlet open oil-line union",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "bronze",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 4760,
+      "shared_geometry_template": null,
+      "vertices": 2380,
+      "dimensions_m": [
+        0.02788536809384823,
+        0.02492400072515011,
+        0.03099999949336052
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.019999999552965164,
+        0.0,
+        7.549790126404332e-08,
+        -1.0,
+        -0.05860000103712082,
+        0.0,
+        1.0,
+        7.549790126404332e-08,
+        0.08020000159740448,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        -7.549790126404332e-08,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "remove_after": [],
+      "connectors": [
+        {
+          "id": "powerplant.lubrication.oil_pump.scavenge.port.inlet.hose",
+          "kind": "oil_line_union",
+          "position_local": [
+            0.02,
+            -0.0816,
+            0.0802
+          ],
+          "axis_local": [
+            0,
+            -1,
+            0
+          ],
+          "mate": "External oil system installation pending"
+        }
+      ]
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.scavenge.port.inlet.washer",
+      "label": "Scavenge inlet sealing washer",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "copper",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.025110000744462013,
+        0.025110000744462013,
+        0.0006000000284984708
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.019999999552965164,
+        0.0,
+        0.0,
+        -1.0,
+        -0.05829999968409538,
+        0.0,
+        1.0,
+        0.0,
+        0.08020000159740448,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        -1.0,
+        7.549790126404332e-08
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.scavenge.port.inlet"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.scavenge.port.outlet",
+      "label": "Scavenge outlet open oil-line union",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "bronze",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 4760,
+      "shared_geometry_template": null,
+      "vertices": 2380,
+      "dimensions_m": [
+        0.02788536809384823,
+        0.02492400072515011,
+        0.03099999949336052
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.019999999552965164,
+        0.0,
+        7.549790126404332e-08,
+        1.0,
+        0.05860000103712082,
+        0.0,
+        -1.0,
+        7.549790126404332e-08,
+        0.08020000159740448,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        7.549790126404332e-08,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "remove_after": [],
+      "connectors": [
+        {
+          "id": "powerplant.lubrication.oil_pump.scavenge.port.outlet.hose",
+          "kind": "oil_line_union",
+          "position_local": [
+            0.02,
+            0.0816,
+            0.0802
+          ],
+          "axis_local": [
+            0,
+            1,
+            0
+          ],
+          "mate": "External oil system installation pending"
+        }
+      ]
+    },
+    {
+      "id": "powerplant.lubrication.oil_pump.scavenge.port.outlet.washer",
+      "label": "Scavenge outlet sealing washer",
+      "assembly": "powerplant.lubrication.oil_pump",
+      "material": "copper",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.025110000744462013,
+        0.025110000744462013,
+        0.0006000000284984708
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.019999999552965164,
+        0.0,
+        0.0,
+        1.0,
+        0.05829999968409538,
+        0.0,
+        -1.0,
+        0.0,
+        0.08020000159740448,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        1.0,
+        7.549790126404332e-08
+      ],
+      "remove_after": [
+        "powerplant.lubrication.oil_pump.scavenge.port.outlet"
+      ],
+      "connectors": []
+    }
+  ],
+  "unresolved_service_dependencies": [],
+  "oil_pump": {
+    "assembly": "powerplant.lubrication.oil_pump",
+    "design": "Original two-stage dry-sump gear oil pump; estimated construction dimensions, no rated flow or pressure claim",
+    "known_incomplete": [
+      "No rated oil flow, pressure, thermal performance, wear or strength simulation.",
+      "Oil tank, sump pickups, filter, cooler, hoses and engine galleries still require installation.",
+      "Thread flanks, final wear/UVs, complete removal sweeps and dynamic gear contact remain unfinished."
+    ],
+    "part_count": 58
+  }
+}

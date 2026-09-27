@@ -1,0 +1,28 @@
+{
+  "result": "MATCHED_HOME_CAMERA_COMPARISON_RECORDED",
+  "rows": [
+    {
+      "view": "home_water",
+      "old_gpu_ms": 27.81135,
+      "new_gpu_ms": 26.37055,
+      "delta_ms": -1.4407999999999994,
+      "percent": -5.180618704234064
+    },
+    {
+      "view": "home_beach",
+      "old_gpu_ms": 13.4185,
+      "new_gpu_ms": 14.0083,
+      "delta_ms": 0.5898000000000003,
+      "percent": 4.3954242277452815
+    },
+    {
+      "view": "home_aerial",
+      "old_gpu_ms": 25.821649999999998,
+      "new_gpu_ms": 27.8246,
+      "delta_ms": 2.002950000000002,
+      "percent": 7.756862942530796
+    }
+  ],
+  "scope": "600 frames/view at1600x900 mono D3D11/SM5, one run of each archived build. Native CSV pose verified; not phase-locked ABBA or stereo/90Hz acceptance.",
+  "assessment": "Home water about5percent faster, beach about0.6ms slower, aerial about2ms slower. Baseline itself already26-28ms in heavy home views; broader VR optimization remains open."
+}

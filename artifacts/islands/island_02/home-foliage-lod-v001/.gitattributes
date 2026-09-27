@@ -1,0 +1,4 @@
+*.zip filter=lfs diff=lfs merge=lfs -text
+*.csv -text
+*.log -text whitespace=-blank-at-eol
+**/executed-*.py -text whitespace=cr-at-eol

@@ -1,0 +1,229 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/26/26 02:05:57] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[09/26/26 02:06:48] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"build\": {\n      \"schema\": 1,\n      \"units\": \"metres\",\n      \"stage\": \"construction_review\",\n      \"part_count\": 1949,\n      \"triangles\": 4106883,\n      \"unresolved_service_dependencies\": [],\n      \"source_files\": [\n        {\n          \"path\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\magneto-installation-03\\\\Warbird-engine-magnetos.blend\",\n          \"sha256\": \"5ecf6009a7175c4e14939621814bb13df66e82b70c7c316b0e4f163f647676e4\"\n        }\n      ],\n      \"outlets\": [\n        {\n          \"cylinder\": 1,\n          \"assembly\": \"powerplant.induction.cylinder.01\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            -0.04699999839067459,\n            0.5400000214576721\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            -0.04699999839067459,\n            0.26899999380111694\n          ],\n          \"parts\": 17\n        },\n        {\n          \"cylinder\": 2,\n          \"assembly\": \"powerplant.induction.cylinder.02\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            0.3111012876033783,\n            0.4438750147819519\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            0.13690580427646637,\n            0.23627695441246033\n          ],\n          \"parts\": 17\n        },\n        {\n          \"cylinder\": 3,\n          \"assembly\": \"powerplant.induction.cylinder.03\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            0.5236347317695618,\n            0.14005599915981293\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            0.25675180554389954,\n            0.09299732744693756\n          ],\n          \"parts\": 17\n        },\n        {\n          \"cylinder\": 4,\n          \"assembly\": \"powerplant.induction.cylinder.04\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            0.4911537170410156,\n            -0.22929684817790985\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            0.2564608156681061,\n            -0.09379681944847107\n          ],\n          \"parts\": 17\n        },\n        {\n          \"cylinder\": 5,\n          \"assembly\": \"powerplant.induction.cylinder.05\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            0.22885647416114807,\n            -0.49135905504226685\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            0.13616898655891418,\n            -0.2367023527622223\n          ],\n          \"parts\": 17\n        },\n        {\n          \"cylinder\": 6,\n          \"assembly\": \"powerplant.induction.cylinder.06\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            -0.14052525162696838,\n            -0.5235090255737305\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            -0.04783782735466957,\n            -0.2688522934913635\n          ],\n          \"parts\": 17\n        },\n        {\n          \"cylinder\": 7,\n          \"assembly\": \"powerplant.induction.cylinder.07\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            -0.4441537857055664,\n            -0.3107031285762787\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            -0.20946085453033447,\n            -0.1752031445503235\n          ],\n          \"parts\": 17\n        },\n        {\n          \"cylinder\": 8,\n          \"assembly\": \"powerplant.induction.cylinder.08\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            -0.5399577021598816,\n            0.047484081238508224\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            -0.2730747163295746,\n            0.0004254095256328583\n          ],\n          \"parts\": 17\n        },\n        {\n          \"cylinder\": 9,\n          \"assembly\": \"powerplant.induction.cylinder.09\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            -0.38310953974723816,\n            0.3834528625011444\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            -0.20891401171684265,\n            0.1758548468351364\n          ],\n          \"parts\": 17\n        }\n      ],\n      \"known_incomplete\": [\n        \"Distribution impeller, drive, casing changes and carburetor feed remain unfinished.\",\n        \"Flexible sleeve deformation and complete tool/hand service paths are not accepted.\",\n        \"Ignition, starter, complete fuel/oil/electrical/cooling connections, engine mounts and full aircraft remain unfinished.\",\n        \"Source construction only; no new Unreal gameplay, runtime LODs, UVs or final finish.\"\n      ],\n      \"source\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\induction-outlets-01\\\\Warbird-engine-intake-pipes.blend\"\n    },\n    \"audit\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\induction-outlets-01\\\\Warbird-engine-intake-pipes.blend\",\n      \"part_count\": 1949,\n      \"issues\": [\n        \"powerplant.induction.cylinder.02.elbow: geometry or transform requires review\",\n        \"powerplant.induction.cylinder.05.elbow: geometry or transform requires review\",\n        \"powerplant.induction.cylinder.09.elbow: geometry or transform requires review\"\n      ],\n      \"missing_dependencies\": [],\n      \"status\": \"REVIEW_REQUIRED\",\n      \"scope\": \"Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance\"\n    },\n    \"state\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\induction-outlets-01\\\\Warbird-engine-intake-pipes.blend\",\n      \"dirty\": false,\n      \"parts\": 1949,\n      \"assemblies\": 32,\n      \"triangles_raw\": 1763249,\n      \"names\": [\n        \"powerplant.accessory.cover\",\n        \"powerplant.accessory.cover_bolt.01\",\n        \"powerplant.accessory.cover_bolt.02\",\n        \"powerplant.accessory.cover_bolt.03\",\n        \"powerplant.accessory.cover_bolt.04\",\n        \"powerplant.accessory.cover_bolt.05\",\n        \"powerplant.accessory.cover_bolt.06\",\n        \"powerplant.accessory.cover_bolt.07\",\n        \"powerplant.accessory.cover_bolt.08\",\n        \"powerplant.accessory.cover_bolt.09\",\n        \"powerplant.accessory.cover_bolt.10\",\n        \"powerplant.accessory.cover_bolt.11\"\n      ]\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "build": {
+        "schema": 1,
+        "units": "metres",
+        "stage": "construction_review",
+        "part_count": 1949,
+        "triangles": 4106883,
+        "unresolved_service_dependencies": [],
+        "source_files": [
+          {
+            "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\magneto-installation-03\\Warbird-engine-magnetos.blend",
+            "sha256": "5ecf6009a7175c4e14939621814bb13df66e82b70c7c316b0e4f163f647676e4"
+          }
+        ],
+        "outlets": [
+          {
+            "cylinder": 1,
+            "assembly": "powerplant.induction.cylinder.01",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              -0.04699999839067459,
+              0.5400000214576721
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              -0.04699999839067459,
+              0.26899999380111694
+            ],
+            "parts": 17
+          },
+          {
+            "cylinder": 2,
+            "assembly": "powerplant.induction.cylinder.02",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              0.3111012876033783,
+              0.4438750147819519
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              0.13690580427646637,
+              0.23627695441246033
+            ],
+            "parts": 17
+          },
+          {
+            "cylinder": 3,
+            "assembly": "powerplant.induction.cylinder.03",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              0.5236347317695618,
+              0.14005599915981293
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              0.25675180554389954,
+              0.09299732744693756
+            ],
+            "parts": 17
+          },
+          {
+            "cylinder": 4,
+            "assembly": "powerplant.induction.cylinder.04",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              0.4911537170410156,
+              -0.22929684817790985
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              0.2564608156681061,
+              -0.09379681944847107
+            ],
+            "parts": 17
+          },
+          {
+            "cylinder": 5,
+            "assembly": "powerplant.induction.cylinder.05",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              0.22885647416114807,
+              -0.49135905504226685
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              0.13616898655891418,
+              -0.2367023527622223
+            ],
+            "parts": 17
+          },
+          {
+            "cylinder": 6,
+            "assembly": "powerplant.induction.cylinder.06",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              -0.14052525162696838,
+              -0.5235090255737305
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              -0.04783782735466957,
+              -0.2688522934913635
+            ],
+            "parts": 17
+          },
+          {
+            "cylinder": 7,
+            "assembly": "powerplant.induction.cylinder.07",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              -0.4441537857055664,
+              -0.3107031285762787
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              -0.20946085453033447,
+              -0.1752031445503235
+            ],
+            "parts": 17
+          },
+          {
+            "cylinder": 8,
+            "assembly": "powerplant.induction.cylinder.08",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              -0.5399577021598816,
+              0.047484081238508224
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              -0.2730747163295746,
+              0.0004254095256328583
+            ],
+            "parts": 17
+          },
+          {
+            "cylinder": 9,
+            "assembly": "powerplant.induction.cylinder.09",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              -0.38310953974723816,
+              0.3834528625011444
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              -0.20891401171684265,
+              0.1758548468351364
+            ],
+            "parts": 17
+          }
+        ],
+        "known_incomplete": [
+          "Distribution impeller, drive, casing changes and carburetor feed remain unfinished.",
+          "Flexible sleeve deformation and complete tool/hand service paths are not accepted.",
+          "Ignition, starter, complete fuel/oil/electrical/cooling connections, engine mounts and full aircraft remain unfinished.",
+          "Source construction only; no new Unreal gameplay, runtime LODs, UVs or final finish."
+        ],
+        "source": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-01\\Warbird-engine-intake-pipes.blend"
+      },
+      "audit": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-01\\Warbird-engine-intake-pipes.blend",
+        "part_count": 1949,
+        "issues": [
+          "powerplant.induction.cylinder.02.elbow: geometry or transform requires review",
+          "powerplant.induction.cylinder.05.elbow: geometry or transform requires review",
+          "powerplant.induction.cylinder.09.elbow: geometry or transform requires review"
+        ],
+        "missing_dependencies": [],
+        "status": "REVIEW_REQUIRED",
+        "scope": "Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance"
+      },
+      "state": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-01\\Warbird-engine-intake-pipes.blend",
+        "dirty": false,
+        "parts": 1949,
+        "assemblies": 32,
+        "triangles_raw": 1763249,
+        "names": [
+          "powerplant.accessory.cover",
+          "powerplant.accessory.cover_bolt.01",
+          "powerplant.accessory.cover_bolt.02",
+          "powerplant.accessory.cover_bolt.03",
+          "powerplant.accessory.cover_bolt.04",
+          "powerplant.accessory.cover_bolt.05",
+          "powerplant.accessory.cover_bolt.06",
+          "powerplant.accessory.cover_bolt.07",
+          "powerplant.accessory.cover_bolt.08",
+          "powerplant.accessory.cover_bolt.09",
+          "powerplant.accessory.cover_bolt.10",
+          "powerplant.accessory.cover_bolt.11"
+        ]
+      }
+    }
+  },
+  "isError": false
+}

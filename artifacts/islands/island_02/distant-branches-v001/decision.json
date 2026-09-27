@@ -1,0 +1,41 @@
+{
+  "result": "DISTANT_BRANCH_PROTOTYPE_RETAINED_UNASSIGNED",
+  "source_triangles_before": 8116,
+  "source_triangles_after": 7036,
+  "reduction_percent": 13.30704780680138,
+  "changed_twig_components": 1080,
+  "total_twig_components_retained": 1125,
+  "maximum_source_surface_error_m": 0.0028678132221102715,
+  "pilot_home_plants": 281,
+  "comparison": {
+    "baseline_median_ms": 46.117475,
+    "candidate_median_ms": 46.03855,
+    "reduction_ms": 0.07892499999999814,
+    "reduction_percent": 0.1711390313541627,
+    "bracket_drift_percent": 0.6094219165294728,
+    "metric_reductions": {
+      "FrameTime": 0.11092500000000882,
+      "GameThreadTime": 0.06754999999999978,
+      "RenderThreadTime": 0.0,
+      "GPUTime": 0.07892499999999814,
+      "GPU/Translucency": -0.00045000000000000595,
+      "GPU/Basepass": 0.040475000000000705,
+      "GPU/ShadowDepths": 0.004675000000000651,
+      "GPU/ShadowProjection": -4.999999999999449e-05,
+      "RHI/DrawCalls": 0.0,
+      "RHI/PrimitivesDrawn": 0.0,
+      "GPUMem/LocalUsedMB": 0.15625
+    }
+  },
+  "reason": "0.171% GPU difference is below 0.609% bracketing baseline drift; no measurable total-scene gain. Reduced LOD1 branch batches are confirmed. Do not expand this small geometric reduction to all eighteen variants.",
+  "fresh_saved": {
+    "mode": "CHECK_SAVED",
+    "pid": 14652,
+    "result": "DISTANT_BRANCH_FRESH_SAVED_VERIFIED",
+    "sha256": "7d3440d98f18d390bc54665a7962e3af89d3f7ec703f68928757731a7e03226c"
+  },
+  "production_changed": false,
+  "performance_gain_claimed": false,
+  "next_action": "Inspect the effective far-leaf radial-normal graph (current-wind-materials.json, Leaves03 Custom_2). Resolve Bounds space and duplicate Lo/Hi output indices through native properties. Test whether its affine unnormalised vector and instance transform can move to a VertexInterpolator while retaining normalization and TwoSidedSign blending in the pixel stage. First prove the affine split numerically under original nonuniform instance transforms; then one separate material pilot, compile/save/fresh-reopen, actual native moving appearance and relevant bracketed GPU timing. Keep all geometry, alpha coverage, wind, shadows, bounds, density and LOD policy. Reject if semantics, interpolator budget, quality or measured gain fail. This is a hypothesis, not an accepted optimization.",
+  "whole_goal_accepted": false
+}

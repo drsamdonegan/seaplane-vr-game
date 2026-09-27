@@ -1,0 +1,24 @@
+__pycache__/
+*.log
+*.blend1
+map-before.umap
+export-initial/
+initial-*.fbx
+zero-normal-*.fbx
+*.npz
+!*-final-source.npz
+!upper-geometry17.npz
+!coast-geometry17.npz
+!rebuild-plan07.npz
+!coast-cut10.npz
+!lip-deformation16.npz
+!limestone-relief-source.npz
+# Rejected studies remain on disk; ship the chosen editable source and exports.
+HomeUpperLimestone*.blend
+!HomeUpperLimestone17.blend
+HomeCoastEnvironment*.blend
+!HomeCoastEnvironment18.blend
+HomeUpperLimestone*.fbx
+!HomeUpperLimestone17.fbx
+HomeCoastLower*.fbx
+!HomeCoastLower17.fbx

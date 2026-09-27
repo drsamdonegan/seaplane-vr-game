@@ -1,0 +1,54 @@
+"""Serial home-instance inspection and finite diagnostic visibility comparisons."""
+from pathlib import Path
+import json,gzip,re,os,runpy,traceback
+H=Path(__file__).parent;KEY='_home_cost_183'
+def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def normal(v):return json.loads(re.sub(r'0x[0-9A-Fa-f]+','ADDR',json.dumps(v)))
+def main(N,mode,run_id):
+ U=N.U;ed=U.get_editor_subsystem(U.UnrealEditorSubsystem);level=U.get_editor_subsystem(U.LevelEditorSubsystem)
+ V=N.module('make_navigation_scene');O=N.module('assign_production_cockpit');P=N.module('probe_production_water')
+ assert os.getpid()==read(N.ROOT/'gates/mcp/aaa183-home-cost-native-1/editor-process.json')['pid']
+ s=getattr(U,KEY,None)
+ if mode in ('STATUS','CANCEL'):
+  assert s and s.get('timing')
+  if mode=='CANCEL' and s['timing']['active']:s['timing']['finish']('Explicit cancellation')
+  return json.dumps(s['timing']['record'])
+ assert not s or not s.get('timing',{}).get('active')
+ N.clean_world(mode=='OPEN');out=H/run_id;out.mkdir(exist_ok=False);(out/'executed-helper.py').write_bytes(Path(__file__).read_bytes())
+ result=dict(mode=mode,pid=os.getpid())
+ def observe():return normal(O.observe(U,V))
+ def verify():
+  N.clean_world(False);V.C.equal(observe(),s['before'],'All home diagnosis scene fields restored')
+  assert N.sha(N.ROOT/'unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap')==read(H/'baseline.json')['map_sha256']
+ try:
+  if mode=='OPEN':
+   assert not s
+   actual=observe();expected=normal(json.loads(gzip.decompress((H.with_name('sky-streak-v001')/'production-world.json.gz').read_bytes())))
+   V.C.equal(actual,expected,'Delivered H182 world exact before home cost diagnosis')
+   sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem);groups={'canopy':[],'other_instances':[]};meshes={}
+   for row in read(H/'visible-home-instances.json'):
+    c=U.find_object(None,row['component']);mesh=c.static_mesh;assert mesh.get_path_name()==row['mesh']
+    group='canopy' if row['label'].startswith('NAV_Veg_') else 'other_instances';props={}
+    for key in ('forced_lod_model','instance_start_cull_distance','instance_end_cull_distance','cast_shadow','cast_dynamic_shadow','bounds_scale','min_lod','override_min_lod','evaluate_world_position_offset'):
+     try:props[key]=P.encode(c.get_editor_property(key))
+     except Exception:pass
+    groups[group].append(dict(row,path=row['component'],visible=c.is_visible(),lod_scale=c.get_lod_distance_scale() if isinstance(c,U.HierarchicalInstancedStaticMeshComponent) else None,properties=props))
+    if row['mesh'] not in meshes:
+     meshes[row['mesh']]=dict(triangles=[mesh.get_num_triangles(i) for i in range(mesh.get_num_lods())],screen_sizes=list(sub.get_lod_screen_sizes(mesh)),minimum_lod_platforms={str(k):v for k,v in mesh.get_minimum_lod_for_platforms().items()})
+   assert len(groups['canopy'])==21 and sum(r['instances'] for r in groups['canopy'])==4695
+   s=dict(before=actual,groups=groups,camera=ed.get_level_viewport_camera_info(),game=level.editor_get_game_view());setattr(U,KEY,s)
+   N.write(H/'native-inventory.json',dict(groups=groups,meshes=meshes));result.update(result='HOME_INSTANCE_RENDER_STATE_INSPECTED',groups={k:len(v) for k,v in groups.items()},meshes=len(meshes));verify()
+  elif mode.startswith('POSE_'):
+   assert s;verify();name=mode[5:].lower()
+   v=next(v for v in read(N.ROOT/'gates/journey-package/runtime-home-refresh-review-1/review-plan.json')['views'] if v['name']==name)
+   p=U.Vector(*v['position_cm']);pitch,yaw,roll=v['rotation_deg'];rot=U.Rotator(pitch=pitch,yaw=yaw,roll=roll)
+   ed.set_level_viewport_camera_info(p,rot);level.editor_set_game_view(True);level.editor_invalidate_viewports();result.update(result='POSE_SET',position_cm=N.xyz(p),rotation=[pitch,yaw,roll])
+  elif mode=='TIMING':
+   assert s;verify();return runpy.run_path(str(H/'perf.py'))['start'](N,s,out,run_id,verify)
+  elif mode=='CLOSE':
+   assert s;verify();assert U.EditorLoadingAndSavingUtils.load_map(N.MAP);N.clean_world();verify()
+   ed.set_level_viewport_camera_info(*s['camera']);level.editor_set_game_view(s['game']);result.update(result='HOME_DIAGNOSIS_UNCHANGED_CLOSED');N.write(out/'result.json',result)
+   U.SystemLibrary.execute_console_command(ed.get_editor_world(),'QUIT_EDITOR');return json.dumps(result)
+  else:raise ValueError(mode)
+  N.write(out/'result.json',result);return json.dumps(result)
+ except Exception:result.update(error=traceback.format_exc());N.write(out/'result.json',result);raise

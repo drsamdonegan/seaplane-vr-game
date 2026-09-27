@@ -1,0 +1,36 @@
+{
+  "result": "SOURCE_CANDIDATE",
+  "source": "artifacts\\navigation\\island-nav-900x30-runtime-v1\\Island_Navigable_Runtime.blend",
+  "source_sha256": "2aabed0fb74245bd38cca73bbb3821cd17098b7b9e6f2938d9d299b79124de56",
+  "original_object": "SM_NAV_EntranceCliffs_Previous",
+  "candidate_object": "SM_CliffMass_EntranceUpper",
+  "vertices": 86769,
+  "triangles": 171925,
+  "boundary_vertices": 1613,
+  "uv_channels": 2,
+  "all_heights_preserved": true,
+  "boundary_positions_preserved": true,
+  "changed_vertices": 49364,
+  "max_displacement_m": 33.916026127449655,
+  "charts": [
+    {
+      "side": 1,
+      "centre": [
+        120,
+        -220
+      ],
+      "stations": 120
+    },
+    {
+      "side": -1,
+      "centre": [
+        -120,
+        -260
+      ],
+      "stations": 170
+    }
+  ],
+  "scope": "Refine rejected46/47 using an8m unchanged actual boundary band plus8m geodesic transition; protect narrow tree-supporting joins while reducing the interior cap. All heights/boundaries and accepted43 lower faces preserved. Native review required.",
+  "max_displacement_from43_m": 33.43049414464224,
+  "accepted_baseline": "artifacts/environment/continuation/cliff-mass-v43/native-export/source.npz"
+}

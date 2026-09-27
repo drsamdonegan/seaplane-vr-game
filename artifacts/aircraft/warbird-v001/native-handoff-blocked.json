@@ -1,0 +1,25 @@
+{
+  "schema": "aircraft-native-handoff-blocker-v1",
+  "created_utc": "2026-09-25T08:52:28.3689455Z",
+  "condition": "Environment retains exclusive native/build slot for finite home-bank-ledges-1 package; required Blender geometry and appearance review cannot run until explicit release",
+  "consecutive_goal_turns": 3,
+  "prior_observations": [
+    "accessory-source-checkpoint.json",
+    "generator-source-checkpoint.json"
+  ],
+  "current_live_processes": [
+    {
+      "ProcessId": 18616,
+      "Name": "pwsh.exe",
+      "CommandLine": "\"C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe\" -Command \"try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}\n& scripts/game/build_journey_package.ps1 -RunId home-bank-ledges-1 -EngineRoot 'C:/Program Files/Epic Games/UE_5.8' -ArchiveDirectory 'D:/SeaplaneVR-Builds/home-bank-ledges-1/archive' -NoUba\""
+    }
+  ],
+  "owner_thread": "01a099e6-8286-7080-9e11-e1a188f77df7",
+  "source_progress": "Generator two-turn winding and service-dependency refinement saved; native verification is the next required action",
+  "next_requests": [
+    "build-accessory-01-request.json",
+    "build-generator-01-request.json"
+  ],
+  "package_bound_files_unchanged": true,
+  "whole_aircraft_complete": false
+}

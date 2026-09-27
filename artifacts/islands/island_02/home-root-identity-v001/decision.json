@@ -1,0 +1,29 @@
+{
+  "result": "HOME_IDENTITY_ROOT_NOT_PROMOTED",
+  "production_accepted": false,
+  "whole_goal_accepted": false,
+  "visual_result": "Reviewed native stills preserve the canopy appearance.",
+  "performance": {
+    "hidden_group": "all",
+    "baseline_median_ms": 35.347725,
+    "hidden_median_ms": 35.173950000000005,
+    "reduction_ms": 0.17377499999999202,
+    "reduction_percent": 0.49161579705622366,
+    "bracket_drift_percent": 0.3433035647980365,
+    "metric_reductions": {
+      "FrameTime": 0.23499999999999233,
+      "GameThreadTime": -0.05557500000000015,
+      "RenderThreadTime": 0.0,
+      "GPUTime": 0.17377499999999202,
+      "GPU/Translucency": 0.0009000000000000119,
+      "GPU/Basepass": 0.14902500000000174,
+      "GPU/ShadowDepths": 0.014274999999999594,
+      "GPU/ShadowProjection": -0.0005000000000000004,
+      "RHI/DrawCalls": 0.0,
+      "GPUMem/LocalUsedMB": -29.56055000000015
+    }
+  },
+  "reason": "0.174ms / 0.492% measured saving with 0.343% bracketing baseline drift is too small to justify production material forks. No broad speedup established.",
+  "production": "H182 map, package and launcher selection retained.",
+  "next_action": "Stop home root/cutoff/bounds micro-optimization trials. Use the existing packaged route to localize the remaining home canopy bottleneck before any further quality-preserving geometry or leaf-shader change. Retain full canopy density, wind and shadow appearance; no blind LOD/cull/shadow reductions."
+}

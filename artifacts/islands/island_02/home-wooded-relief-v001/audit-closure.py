@@ -1,0 +1,24 @@
+"""Verify source, native scene, delivery identity, foreign files and native closure."""
+from pathlib import Path
+import json,hashlib,subprocess,gzip
+H=Path(__file__).parent;R=H.parents[3]
+def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def sha(p):
+ with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+saved=read(H/'saved-manifest.json');delivery=read(H/'delivery.json');review=read(H/'visual-review.json');source=read(H/'source-manifest.json')
+assert sha(R/'unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap')==saved['map_sha256']==delivery['map_sha256']
+assert sha(Path(source['source']))==source['sha256'] and sha(H/source['dressing_file'])==source['dressing_proposal_sha256']
+for p,d in saved['packages'].items():assert sha(R/p)==d
+protected=read(H/'protected-current.json')
+for path,digest in protected.items():assert sha(R/path)==digest,path
+assert sha(R/'scripts/game/new_island_rock_patch_native.py')==read(H/'before.json')['dispatcher_sha256']
+assert sha(R/'gates/journey-package/build-home-wooded-relief-2/package.json')==delivery['package_sha256']
+assert not review['packaged_review_pending'] and not review['whole_goal_accepted']
+for row in review['packaged_views_reviewed']:assert sha(H/row['file'])==row['sha256']
+for row in delivery['selectors']:assert read(Path(row['file']))['packaged_build']==delivery['archive']
+assert read(R/'gates/journey-package/runtime-aaa227-scenery-1/result.json')['exit_code']==0 and read(H/'editor-exit.json')['exit_code']==0
+assert read(H/'blender-closed.json')['result']=='CLEAN_SAVED_BLENDER_CLOSED'
+assert subprocess.check_output(['powershell','-NoProfile','-Command',"@(Get-Process -Name 'UnrealEditor*','SeaplaneVR*','blender','UnrealBuildTool*' -ErrorAction SilentlyContinue).Count"],text=True).strip()=='0'
+contacts=read(H/'contacts-final.json');world=json.loads(gzip.decompress((H/'world-after.json.gz').read_bytes()));assert len(world['actors'])==682
+r=dict(result='SCOPED_DELIVERY_CLOSED',accepted_revision='H227',map_sha256=saved['map_sha256'],source_sha256=source['sha256'],scene_actors=682,protected_files_exact=len(protected),package_sha256=delivery['package_sha256'],packaged_scenery_views=6,terrain_contact_rays=contacts['rays'],fitted_roots=contacts['roots'],native_processes=0,flight_tests=False,whole_goal_accepted=False)
+(H/'closure-audit.json').write_text(json.dumps(r,indent=2)+'\n',encoding='utf-8');print('H227 packaged scenery delivery closed. NI-AAA incomplete.')

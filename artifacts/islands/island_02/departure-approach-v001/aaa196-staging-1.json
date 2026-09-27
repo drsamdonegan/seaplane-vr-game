@@ -1,0 +1,38 @@
+{
+  "result": "PREDICTED_STAGING_SWEEP",
+  "pid": 15616,
+  "settings": {
+    "data": "/Game/SeaplaneVR/Aircraft/Reference_V1/DA_ReferenceAircraft.DA_ReferenceAircraft",
+    "angular_damping": 0.05000000074505806,
+    "linear_damping": 0.0,
+    "gyroscopic": false
+  },
+  "parts": 73,
+  "path_duration_s": 109.91456807959008,
+  "gap_at": "arrival/staging end / departure start",
+  "candidates": [
+    {
+      "candidate_id": 0,
+      "role": "staging",
+      "candidate": {
+        "offset": 0.18674640072683246,
+        "start_local": [
+          0.2574211693137869,
+          153.80098103338779
+        ],
+        "role": "staging"
+      },
+      "start_local_m": [
+        0.2574211693137869,
+        153.80098103338779
+      ],
+      "heading_offset_deg": 0.18674640072683246,
+      "gap_lower_cm": -26.80271314657756,
+      "gap_upper_cm": 1425.294935161143,
+      "queries": 80154,
+      "blocked_queries": 0
+    }
+  ],
+  "blocked": [],
+  "scope": "Read-only complete90s empirical-startup/model path, including coast.38 collision hull boxes +35 saved mesh component boxes; empty noncolliding runtime GunTracers omitted explicitly. Fixed home gangway remains home.50cm base padding plus intersample rotation bound; model/10Hz interpolation/wave/animated-visual uncertainty is not exhaustively bounded. Hypothetical starting gap uses separating X plane and native vertex pairs. No actors moved; no actual arrival/departure or gameplay pass."
+}

@@ -1,0 +1,26 @@
+{
+  "source": "D:\\SeaplaneVR-Authoring\\environment-gates\\native\\lagoon-depth-boundary-inspect-1\\seabed.json.gz",
+  "source_sha256": "f4cdacb00706e0f1fc51ef1ba858d53c2d7a5eec590a362277c346b2ef7c4ed0",
+  "image_sha256": "998af8a327b9ff0f8fa0b6e0b2b260d36b63bc2154b2f65e954918cae9156016",
+  "size": 1024,
+  "bounds_cm": [
+    [
+      -40000.0,
+      -46000.0
+    ],
+    [
+      40000.0,
+      30000.0
+    ]
+  ],
+  "encoding": "linear R8; depth_cm = R * R * 5000",
+  "filter_sigma_pixels": 1.0,
+  "coverage_fraction": 0.9477262496948242,
+  "owners": [
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_216",
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_219",
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_230",
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_237"
+  ],
+  "scope": "Highest native opaque bed surface from four inspected owners. Water geometry, collision and physical provider unchanged. Outside atlas uses original scene depth."
+}

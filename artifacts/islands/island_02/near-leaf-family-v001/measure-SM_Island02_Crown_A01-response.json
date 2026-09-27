@@ -1,0 +1,40 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"result\": \"VARIANT_INDEPENDENT_SURFACE_SAMPLES_PASS\",\n    \"name\": \"SM_Island02_Crown_A01\",\n    \"changed_components\": 15810,\n    \"samples\": 1703849,\n    \"per_component_maxima_percentiles\": {\n      \"surface_error_m\": {\n        \"50\": 0.00309347128495574,\n        \"90\": 0.0038287278264760973,\n        \"99\": 0.003982644928619265,\n        \"100\": 0.003999942913651466\n      },\n      \"normal_angle_deg\": {\n        \"50\": 9.382272962971417,\n        \"90\": 30.22114935442025,\n        \"99\": 61.23461294306234,\n        \"100\": 87.81100515321359\n      },\n      \"uv_error\": {\n        \"50\": 0.010631614346172727,\n        \"90\": 0.015141406717904354,\n        \"99\": 0.019079426107886842,\n        \"100\": 0.03441589770255307\n      }\n    },\n    \"seconds\": 62.56358390010428,\n    \"scope\": \"Original versus saved candidate, symmetric nearest-point samples per corresponding component; source-space units, not continuous bounds. Per-component maxima, not all-sample percentiles. Native visual acceptance pending.\"\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "result": "VARIANT_INDEPENDENT_SURFACE_SAMPLES_PASS",
+      "name": "SM_Island02_Crown_A01",
+      "changed_components": 15810,
+      "samples": 1703849,
+      "per_component_maxima_percentiles": {
+        "surface_error_m": {
+          "50": 0.00309347128495574,
+          "90": 0.0038287278264760973,
+          "99": 0.003982644928619265,
+          "100": 0.003999942913651466
+        },
+        "normal_angle_deg": {
+          "50": 9.382272962971417,
+          "90": 30.22114935442025,
+          "99": 61.23461294306234,
+          "100": 87.81100515321359
+        },
+        "uv_error": {
+          "50": 0.010631614346172727,
+          "90": 0.015141406717904354,
+          "99": 0.019079426107886842,
+          "100": 0.03441589770255307
+        }
+      },
+      "seconds": 62.56358390010428,
+      "scope": "Original versus saved candidate, symmetric nearest-point samples per corresponding component; source-space units, not continuous bounds. Per-component maxima, not all-sample percentiles. Native visual acceptance pending."
+    }
+  },
+  "isError": false
+}

@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import sys, importlib\nsys.path.insert(0,'C:/Users/User/Desktop/seaplane-vr-game/scripts/aircraft')\nfrom warbird import geometry, cylinder, mechanism, crankcase, timing, author, review\nfor module in (geometry,cylinder,mechanism,crankcase,timing,author,review): importlib.reload(module)\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/engine-review-02'\nresult={'build':author.build(out,mode='engine'),'audit':review.audit(out+'/solid-audit.json')}"
+  }
+}

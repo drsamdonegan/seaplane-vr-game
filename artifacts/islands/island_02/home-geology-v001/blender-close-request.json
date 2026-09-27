@@ -1,0 +1,1 @@
+{"tool": "execute_blender_code", "arguments": {"code": "import bpy,os\nassert os.getpid()==20916 and not bpy.data.is_dirty\nbpy.ops.wm.quit_blender()\nresult=dict(closed=True)"}}

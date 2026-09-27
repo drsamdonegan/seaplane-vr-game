@@ -1,0 +1,20 @@
+{
+  "scope": "Failures observed through serial Unreal MCP; retained without changing acceptance criteria",
+  "failures": [
+    {
+      "operation": "IMPORT",
+      "reason": "Native mesh bounds were one hundredth of the required centimetre bounds.",
+      "resolution": "Verified raw-metre bounds and used actor scale100 for the rejected visual preview only. No production geometry saved."
+    },
+    {
+      "operation": "SAVE",
+      "reason": "instance_transforms_sha256 differed on the first changed HISM; derived hash omitted from expected scope.",
+      "resolution": "After each native transform matched its approved placement, included the derived hash in the allowed fields. Save2 and exact reopen passed."
+    },
+    {
+      "operation": "CLOSE",
+      "reason": "Clean-world guard found the unsaved rejected cliff import.",
+      "resolution": "Removed the exact unreferenced trial asset before checking clean state. Close2 completed normally with captured editor exit0."
+    }
+  ]
+}

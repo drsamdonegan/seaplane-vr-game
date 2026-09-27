@@ -1,0 +1,88 @@
+{
+  "reviewed": true,
+  "scope": "Agent visual review of native scenery for a bounded submerged geometry repair",
+  "native_views_reviewed": [
+    {
+      "file": "before-home_arcs.png",
+      "sha256": "1f2aae6dc070396cc8faad5f1633efe5974a5e6eacff54b2575a18b5e13733c7"
+    },
+    {
+      "file": "join-candidate-home_arcs.png",
+      "sha256": "94edf0f7772656c2e175b94fabf1bc05ab6608fd07ec382b6e9045595631d665"
+    },
+    {
+      "file": "join-candidate-home_aerial.png",
+      "sha256": "794afe614b14ac841e313e1e32387aaf81f100cb9a89125a6c30b6fe5cefff33"
+    },
+    {
+      "file": "lod-candidate-home_arcs.png",
+      "sha256": "60370a484bfeba2e01861e06ed03cf0e5341e005981f990d1883ec0959d8658f"
+    },
+    {
+      "file": "lod-candidate-home_water.png",
+      "sha256": "59158a36d163056ed01a257e4790e109ef8214173d79a2adb0a070aed19f9e72"
+    },
+    {
+      "file": "lod-candidate-small_beach.png",
+      "sha256": "a4def4ec3a68166b8277dc1f0e2358fb8311350f2c43ebe1129640bd9017a375"
+    },
+    {
+      "file": "persisted-home_arcs.png",
+      "sha256": "7392baa362deb74e7f7e505ad52bde148b6c0263e8a702b306c5e96a54966ae8"
+    },
+    {
+      "file": "persisted-home_water.png",
+      "sha256": "01071c2563ca068e91f78d6f795442dc7c8544c6fd1a1b4d4bb0749cfcf6e591"
+    },
+    {
+      "file": "persisted-home_aerial.png",
+      "sha256": "9214a9283b0a45e2936b8f712757e72b26084c10a96790d207de7676698bf0a7"
+    },
+    {
+      "file": "persisted-small_beach.png",
+      "sha256": "607f56499c78566360989e10ed51c532fc788c84e4d105a1b0774a4021e71755"
+    }
+  ],
+  "findings": [
+    "Bright entrance seam triangles removed in matched close native views.",
+    "Original cliffs, clear turquoise water, beach and compact scenery remain intact.",
+    "Broad underwater colour facets remain; recorded separately in NEXT-ART.md.",
+    "Immediate post-reload home aerial has grey foliage; package warmup review must confirm restored colour."
+  ],
+  "packaged_review_pending": false,
+  "packaged_views_reviewed": [
+    {
+      "file": "delivered-home_water.png",
+      "sha256": "85fd8868a9d280ccaff6c456867543ba8c597352050324ff55556026a64923e1"
+    },
+    {
+      "file": "delivered-home_arcs.png",
+      "sha256": "32b40c77f4b4d2a6f56f3a5feda40c3fd25ed5ed9bed2a10979d8628b4e7d1e6"
+    },
+    {
+      "file": "delivered-home_aerial.png",
+      "sha256": "404a468ccfe9516e67fe4c388718c09bc7ce22eb1bb8c649a8a141f2878df89f"
+    },
+    {
+      "file": "delivered-small_aerial.png",
+      "sha256": "af477f94f707467c964ab560a66e872fdb852077aaeec00e433bbafa5e9e39a6"
+    },
+    {
+      "file": "delivered-small_west.png",
+      "sha256": "c5473bdeb1d983b7889c5d5c078430a7b2b9954a11119082306ac7ef86baf423"
+    },
+    {
+      "file": "delivered-small_beach.png",
+      "sha256": "ed352a2f501ea90df45cc45471f8826f33008e9bf583fe86fbb8d1b41ce2d048"
+    }
+  ],
+  "flight_tests": false,
+  "whole_goal_accepted": false,
+  "user_visual_approval": false,
+  "packaged_findings": [
+    "The home entrance bright triangular gaps remain removed in the actual package.",
+    "Home aerial foliage is green after packaged scene warmup; post-reload grey editor view does not persist.",
+    "Compact island aerial, waterline and beach retain their accepted environment.",
+    "Broad underwater facets and home root skirts remain recorded art work."
+  ]
+}

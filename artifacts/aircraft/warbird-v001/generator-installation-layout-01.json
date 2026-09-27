@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "Analytic mounting pattern, rotor spacing and tang-coupling envelopes only. No winding, native mesh, electrical output or visual acceptance.",
+  "checks": [
+    {
+      "name": "mount.flange_radius",
+      "actual": 0.088,
+      "expected": 0.088,
+      "pass": true
+    },
+    {
+      "name": "mount.bolt_circle",
+      "actual": 0.081,
+      "expected": 0.081,
+      "pass": true
+    },
+    {
+      "name": "mount.bolt_count",
+      "actual": 4,
+      "expected": 4,
+      "pass": true
+    },
+    {
+      "name": "mount.bolt_radius",
+      "actual": 0.003,
+      "expected": 0.003,
+      "pass": true
+    },
+    {
+      "name": "mount.washer_outer_seat_margin",
+      "value_m": 0.0009999999999999922,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "mount.socket_to_casing_radial_gap",
+      "value_m": 0.0030000000000000027,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "rotor.pole_air_gap",
+      "value_m": 0.0010000000000000009,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "armature.shaft_web",
+      "value_m": 0.024999999999999994,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "armature.slot_pitch_margin",
+      "value_m": 0.004075781070963506,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "commutator.insulated_hub_wall",
+      "value_m": 0.008000000000000002,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "commutator.segment_gap",
+      "value_m": 0.01,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "commutator.brush_axial_margin",
+      "value_m": 0.011,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "rear_bearing.end_frame_containment",
+      "value_m": 0.003000000000000007,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "armature.front_bearing_room",
+      "value_m": 0.04700000000000001,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "shaft_to_shaft_axial_gap",
+      "value_m": 0.007400000000000018,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "coupling.accessory_round_shoulder_clearance",
+      "value_m": 0.00030000000000002247,
+      "minimum_m": 0.0001,
+      "pass": true
+    },
+    {
+      "name": "coupling.boss_radial_room",
+      "value_m": 0.009000000000000001,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "coupling.case_axial_room",
+      "value_m": 0.031399999999999983,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "coupling.generator_tang_radial_clearance",
+      "value_m": 0.00015000000000000083,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "coupling.accessory_tang_radial_clearance",
+      "value_m": 0.0001499999999999991,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "coupling.tang_flat_clearance",
+      "value_m": 0.00014999999999999996,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "coupling.generator_round_shoulder_clearance",
+      "value_m": 0.0002999999999999999,
+      "minimum_m": 0.0001,
+      "pass": true
+    },
+    {
+      "name": "coupling.central_torque_web",
+      "value_m": 0.006600000000000002,
+      "minimum_m": 0.003,
+      "pass": true
+    },
+    {
+      "name": "installation.magneto_left.envelope_gap",
+      "value_m": 0.09019319889535048,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "installation.magneto_right.envelope_gap",
+      "value_m": 0.18799999999999994,
+      "minimum_m": 0,
+      "pass": true
+    },
+    {
+      "name": "installation.oil_pump.envelope_gap",
+      "value_m": 0.11955844122715709,
+      "minimum_m": 0,
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "config_sha256": {
+    "generator.json": "a4f7f8ec9de09c60d8518fdfd1f047e2cffd885b13522c4e2a68983106795a96",
+    "accessory.json": "7a3fec152e2087247d50526ca683e254d956fb58ee12c9e0f0b61d91032cf60e"
+  },
+  "known_incomplete": [
+    "Armature uses twenty-four continuous two-turn lap coils. Electrical sizing, production winding fill, bindings and complete insulation installation remain unfinished.",
+    "No electrical output, commutation, thermal or mechanical strength simulation is claimed.",
+    "Integrated mounting evidence is candidate-specific. Field interconnects, brush bus/output wiring, forced cooling duct and aircraft regulator remain unfinished.",
+    "Consult the candidate's native audit and images for selected construction checks. Full containment, service-removal and dynamic clearance acceptance remains pending."
+  ]
+}

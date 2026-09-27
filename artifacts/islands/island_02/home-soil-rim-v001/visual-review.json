@@ -1,0 +1,69 @@
+{
+  "reviewed": true,
+  "native_accepted_for_delivery": true,
+  "whole_goal_accepted": false,
+  "packaged_review_pending": false,
+  "views": [
+    {
+      "file": "root-clean-forest_edge_south.png",
+      "sha256": "9c2f7488f237e466e5315bba2714352ab68d3fb144bc998bf69261d8559a5601"
+    },
+    {
+      "file": "root-clean-forest_edge_north.png",
+      "sha256": "e8d272a8b1538e459cc4ea9546d72879fc8426ad705695f61ebbfe0edadc257d"
+    },
+    {
+      "file": "root-clean-forest_edge_near.png",
+      "sha256": "1444db983575632a8d20545630f1dc68812706384d9fc79c97fffa8560c44a3d"
+    },
+    {
+      "file": "root-clean-forest_edge_walk.png",
+      "sha256": "ca48e005c847b19aacf4605e0465da81e65bb775cb4f732cbf63f9cc92316c93"
+    },
+    {
+      "file": "root-clean-root_beach.png",
+      "sha256": "a013a7bb2676baf6ac413f23a25a15b6f506fdf6901e52c945a3a87611b863f7"
+    },
+    {
+      "file": "root-clean-buttress_coast.png",
+      "sha256": "b0ee87ca20ecbb15ac2f0e63688eb2f8fd5d57c0d153dbd90f089a607a189194"
+    }
+  ],
+  "improvement": "Six actual native views reviewed: large oval scanned soil fragments and the central slit-like fragment no longer project through the cliff. The trees, planted forest edge and shoreline remain grounded. Root/beach contact retains the bark base; the coastal canopy silhouette is unchanged.",
+  "limitations": "Small root fragments and the independent thin terrain rim remain visible in the southern close view. This material correction does not claim a new terrain mesh or complete AAA acceptance. Further geological shape and forest-floor variation remain queued.",
+  "diagnosis": "One-sided/two-sided clay retained marks. Source terrain has no boundary holes at the marks. Hiding mature trees removed marks; disabling only tree shadows retained them. Therefore the large marks are scanned tree-base soil geometry, not missing cliff triangles.",
+  "discarded_geometry_study": "Constrained under-rim relaxation left the thin cap and is not included. All terrain geometry is unchanged.",
+  "flight_tests": false,
+  "packaged_views_reviewed": [
+    {
+      "file": "delivered-forest_edge_south.png",
+      "sha256": "fd31bee5f16c9ea4df00e99f6d47d6be6d3e259f73550be33cc32f3be5605a5b"
+    },
+    {
+      "file": "delivered-forest_edge_north.png",
+      "sha256": "71c6ca32fad795974a8e0c91865f2cfcda854a520f2796337ae7d8de2fb8f785"
+    },
+    {
+      "file": "delivered-root_beach.png",
+      "sha256": "ec968007ca9b8df263c3cea5bab1ae0a5394ce5b413e38d0c97e1cab3c5bf2c2"
+    },
+    {
+      "file": "delivered-home_aerial.png",
+      "sha256": "cc29c26e0cfffdc740fec2f9609f21fb1d659ad5a114382409add7fea1464a34"
+    },
+    {
+      "file": "delivered-small_aerial.png",
+      "sha256": "d5af2b9333005a3cee5afdd40b03b09bc4a1a92915f42629d923328deba3fbc9"
+    },
+    {
+      "file": "delivered-small_beach.png",
+      "sha256": "fca87722c73242075457aa1b5ab161f4a5f6e5a4294ea3d59271a916103c3aa9"
+    }
+  ],
+  "packaged_findings": [
+    "The larger-island forest-edge views retain bark and foliage shading with the large protruding soil charts removed. Thin soil ledges and small remnants remain queued.",
+    "The home beach roots remain grounded and the larger island aerial silhouette and water are preserved.",
+    "The smaller island lagoon, arch, beach and jetty retain the accepted environment."
+  ],
+  "persisted_view_note": "Initial persisted editor shots had incomplete bark texture streaming and are not used for surface-quality acceptance. Six loaded native root-clean images and six packaged images own the visual review."
+}

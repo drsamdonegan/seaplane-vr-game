@@ -1,0 +1,79 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/25/26 23:36:46] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[09/25/26 23:36:49] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"joint\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance. Thread-flank contact is excluded; gasket-plane checks are listed separately. No continuous service-path or fluid-system acceptance.\",\n      \"contacts\": [\n        {\n          \"name\": \"crankcase_to_gasket\",\n          \"gap_m\": 2.2118911147117615e-9,\n          \"pass\": true\n        },\n        {\n          \"name\": \"gasket_to_front\",\n          \"gap_m\": -3.23052518069745e-9,\n          \"pass\": true\n        },\n        {\n          \"name\": \"front_to_outer_gasket\",\n          \"gap_m\": -1.4901161193847656e-8,\n          \"pass\": true\n        },\n        {\n          \"name\": \"outer_gasket_to_cover\",\n          \"gap_m\": 1.4901161193847656e-8,\n          \"pass\": true\n        },\n        {\n          \"name\": \"cover_to_accessory_gasket\",\n          \"gap_m\": 0.0,\n          \"pass\": true\n        },\n        {\n          \"name\": \"gasket_to_accessory\",\n          \"gap_m\": 1.4901161193847656e-8,\n          \"pass\": true\n        }\n      ],\n      \"shaft_end_gap_m\": 0.028000015765428543\n    },\n    \"state\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\engine-integration-02\\\\Warbird-engine-accessories.blend\",\n      \"dirty\": false,\n      \"parts\": 1586,\n      \"assemblies\": 17,\n      \"triangles_raw\": 1431928,\n      \"names\": [\n        \"powerplant.accessory.cover\",\n        \"powerplant.accessory.cover_bolt.01\",\n        \"powerplant.accessory.cover_bolt.02\",\n        \"powerplant.accessory.cover_bolt.03\",\n        \"powerplant.accessory.cover_bolt.04\",\n        \"powerplant.accessory.cover_bolt.05\",\n        \"powerplant.accessory.cover_bolt.06\",\n        \"powerplant.accessory.cover_bolt.07\",\n        \"powerplant.accessory.cover_bolt.08\",\n        \"powerplant.accessory.cover_bolt.09\",\n        \"powerplant.accessory.cover_bolt.10\",\n        \"powerplant.accessory.cover_bolt.11\"\n      ]\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "joint": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance. Thread-flank contact is excluded; gasket-plane checks are listed separately. No continuous service-path or fluid-system acceptance.",
+        "contacts": [
+          {
+            "name": "crankcase_to_gasket",
+            "gap_m": 2.2118911147117615e-09,
+            "pass": true
+          },
+          {
+            "name": "gasket_to_front",
+            "gap_m": -3.23052518069745e-09,
+            "pass": true
+          },
+          {
+            "name": "front_to_outer_gasket",
+            "gap_m": -1.4901161193847656e-08,
+            "pass": true
+          },
+          {
+            "name": "outer_gasket_to_cover",
+            "gap_m": 1.4901161193847656e-08,
+            "pass": true
+          },
+          {
+            "name": "cover_to_accessory_gasket",
+            "gap_m": 0.0,
+            "pass": true
+          },
+          {
+            "name": "gasket_to_accessory",
+            "gap_m": 1.4901161193847656e-08,
+            "pass": true
+          }
+        ],
+        "shaft_end_gap_m": 0.028000015765428543
+      },
+      "state": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\Warbird-engine-accessories.blend",
+        "dirty": false,
+        "parts": 1586,
+        "assemblies": 17,
+        "triangles_raw": 1431928,
+        "names": [
+          "powerplant.accessory.cover",
+          "powerplant.accessory.cover_bolt.01",
+          "powerplant.accessory.cover_bolt.02",
+          "powerplant.accessory.cover_bolt.03",
+          "powerplant.accessory.cover_bolt.04",
+          "powerplant.accessory.cover_bolt.05",
+          "powerplant.accessory.cover_bolt.06",
+          "powerplant.accessory.cover_bolt.07",
+          "powerplant.accessory.cover_bolt.08",
+          "powerplant.accessory.cover_bolt.09",
+          "powerplant.accessory.cover_bolt.10",
+          "powerplant.accessory.cover_bolt.11"
+        ]
+      }
+    }
+  },
+  "isError": false
+}

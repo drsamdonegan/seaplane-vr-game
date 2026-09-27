@@ -1,0 +1,46 @@
+[
+  {
+    "label": "NavRuntime_COLQ_SM_NAV_InteriorCliff_02_B",
+    "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_160.StaticMeshComponent0",
+    "mesh": "/Game/SeaplaneVR/Environment/ContinuousCliff_V43/SM_FullPierLimestone_70.SM_FullPierLimestone_70",
+    "transform": [
+      0.0,
+      -9025.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.5249999999999999,
+      0.5249999999999999,
+      1.0
+    ],
+    "collision": "<CollisionEnabled.QUERY_ONLY: 1>",
+    "profile": "IslandTraversalQuery",
+    "responses": "(ResponseArray=((Channel=\"Camera\",Response=ECR_Ignore),(Channel=\"PhysicsBody\",Response=ECR_Ignore),(Channel=\"VRHand\"),(Channel=\"AircraftBody\",Response=ECR_Ignore)))",
+    "visible": false,
+    "hidden": true
+  },
+  {
+    "label": "SM_ContinuousCliff_02B",
+    "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_354.StaticMeshComponent0",
+    "mesh": "/Game/SeaplaneVR/Environment/ContinuousCliff_V43/SM_FullPierLimestone_70.SM_FullPierLimestone_70",
+    "transform": [
+      0.0,
+      -9025.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.5249999999999999,
+      0.5249999999999999,
+      1.0
+    ],
+    "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+    "profile": "BlockAll",
+    "responses": "(ResponseArray=)",
+    "visible": true,
+    "hidden": false
+  }
+]

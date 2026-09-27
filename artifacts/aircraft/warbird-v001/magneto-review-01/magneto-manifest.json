@@ -1,0 +1,6269 @@
+{
+  "schema": 1,
+  "units": "metres",
+  "stage": "construction_review",
+  "part_count": 112,
+  "triangles": 215056,
+  "assemblies": [
+    {
+      "id": "powerplant",
+      "label": "Accessory construction stand",
+      "parent": null
+    },
+    {
+      "id": "powerplant.ignition.magneto.left",
+      "label": "Left nine-terminal magneto",
+      "parent": "powerplant"
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.impulse",
+      "label": "Magneto impulse starting coupling",
+      "parent": "powerplant.ignition.magneto.left"
+    }
+  ],
+  "parts": [
+    {
+      "id": "powerplant.ignition.magneto.left.bearing.front",
+      "label": "Rotor front bearing cartridge",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.02979999966919422,
+        0.02979999966919422,
+        0.00800000037997961
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.008999999612569809,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.shaft"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.bearing.rear",
+      "label": "Rotor rear bearing cartridge",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.02979999966919422,
+        0.02979999966919422,
+        0.00800000037997961
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.10700000077486038,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.shaft"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.bearing_plate",
+      "label": "Rear rotor and distributor bearing plate",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "cast_alloy",
+      "process": "cast and bored",
+      "role": "service_part",
+      "triangles": 6370,
+      "shared_geometry_template": null,
+      "vertices": 3165,
+      "dimensions_m": [
+        0.12999999523162842,
+        0.1793999969959259,
+        0.00800000037997961
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.10700000077486038,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.bearing_plate_bolt.1",
+        "powerplant.ignition.magneto.left.bearing_plate_bolt.2",
+        "powerplant.ignition.magneto.left.bearing_plate_bolt.3",
+        "powerplant.ignition.magneto.left.bearing_plate_bolt.4",
+        "powerplant.ignition.magneto.left.bearing_plate_bolt.5",
+        "powerplant.ignition.magneto.left.bearing_plate_bolt.6",
+        "powerplant.ignition.magneto.left.pinion",
+        "powerplant.ignition.magneto.left.distributor_gear"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.bearing_plate_bolt.1",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.004906959366053343,
+        0.004286825656890869,
+        0.013650000095367432
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.05412658676505089,
+        0.0,
+        1.0,
+        0.0,
+        0.03125,
+        0.0,
+        0.0,
+        1.0,
+        0.11182500422000885,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.gear_cover"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.bearing_plate_bolt.2",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.004906959366053343,
+        0.004286825656890869,
+        0.013650000095367432
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        3.8270214143286495e-18,
+        0.0,
+        1.0,
+        0.0,
+        0.0625,
+        0.0,
+        0.0,
+        1.0,
+        0.11182500422000885,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.gear_cover"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.bearing_plate_bolt.3",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.004906959366053343,
+        0.004286825656890869,
+        0.013650000095367432
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.05412658676505089,
+        0.0,
+        1.0,
+        0.0,
+        0.03125,
+        0.0,
+        0.0,
+        1.0,
+        0.11182500422000885,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.gear_cover"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.bearing_plate_bolt.4",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.004906959366053343,
+        0.004286825656890869,
+        0.013650000095367432
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.05412658676505089,
+        0.0,
+        1.0,
+        0.0,
+        -0.03125,
+        0.0,
+        0.0,
+        1.0,
+        0.11182500422000885,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.gear_cover"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.bearing_plate_bolt.5",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.004906959366053343,
+        0.004286825656890869,
+        0.013650000095367432
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -1.1481063415805336e-17,
+        0.0,
+        1.0,
+        0.0,
+        -0.0625,
+        0.0,
+        0.0,
+        1.0,
+        0.11182500422000885,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.gear_cover"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.bearing_plate_bolt.6",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.004906959366053343,
+        0.004286825656890869,
+        0.013650000095367432
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.05412658676505089,
+        0.0,
+        1.0,
+        0.0,
+        -0.03125,
+        0.0,
+        0.0,
+        1.0,
+        0.11182500422000885,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.gear_cover"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.breaker.arm",
+      "label": "Sprung breaker contact arm",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 544,
+      "shared_geometry_template": null,
+      "vertices": 278,
+      "dimensions_m": [
+        0.028999999165534973,
+        0.004000000189989805,
+        0.0020000000949949026
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.007499999832361937,
+        0.0,
+        1.0,
+        0.0,
+        -0.017000000923871994,
+        0.0,
+        0.0,
+        1.0,
+        0.13600000739097595,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.breaker.arm_screw"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.breaker.arm_screw",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 928,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.003925567027181387,
+        0.003429460572078824,
+        0.01032000407576561
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.019999999552965164,
+        0.0,
+        1.0,
+        0.0,
+        -0.017000000923871994,
+        0.0,
+        0.0,
+        1.0,
+        0.14066000282764435,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.breaker.cover"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.breaker.cam",
+      "label": "Two-lobe contact-breaker cam",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 2494,
+      "shared_geometry_template": null,
+      "vertices": 1247,
+      "dimensions_m": [
+        0.018799999728798866,
+        0.01600000075995922,
+        0.006000000052154064
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.13500000536441803,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.gear_cover"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.breaker.contact.fixed",
+      "label": "Fixed breaker contact",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 764,
+      "shared_geometry_template": null,
+      "vertices": 384,
+      "dimensions_m": [
+        0.003599999938160181,
+        0.003599999938160181,
+        0.0017999999690800905
+      ],
+      "assembled_matrix": [
+        0.0,
+        0.0,
+        1.0,
+        0.010599999688565731,
+        1.0,
+        0.0,
+        0.0,
+        -0.017000000923871994,
+        0.0,
+        1.0,
+        0.0,
+        0.13600000739097595,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        1.0,
+        4.371138828673793e-08,
+        -4.371138828673793e-08
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.breaker.arm"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.breaker.contact.moving",
+      "label": "Moving breaker contact",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 764,
+      "shared_geometry_template": null,
+      "vertices": 384,
+      "dimensions_m": [
+        0.003599999938160181,
+        0.003599999938160181,
+        0.0017999999690800905
+      ],
+      "assembled_matrix": [
+        0.0,
+        0.0,
+        1.0,
+        0.00800000037997961,
+        1.0,
+        0.0,
+        0.0,
+        -0.017000000923871994,
+        0.0,
+        1.0,
+        0.0,
+        0.13600000739097595,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        1.0,
+        4.371138828673793e-08,
+        -4.371138828673793e-08
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.breaker.arm"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.breaker.cover",
+      "label": "Breaker access cover",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "black_enamel",
+      "process": "formed metal",
+      "role": "service_part",
+      "triangles": 2748,
+      "shared_geometry_template": null,
+      "vertices": 1372,
+      "dimensions_m": [
+        0.07560000568628311,
+        0.05400000140070915,
+        0.00800000037997961
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -0.023000000044703484,
+        0.0,
+        0.0,
+        1.0,
+        0.14900000393390656,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.breaker.cover_screw.1",
+        "powerplant.ignition.magneto.left.breaker.cover_screw.2"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.breaker.cover_screw.1",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.0045798285864293575,
+        0.0040010372176766396,
+        0.013539999723434448
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.03400000184774399,
+        0.0,
+        1.0,
+        0.0,
+        -0.023000000044703484,
+        0.0,
+        0.0,
+        1.0,
+        0.15376999974250793,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.breaker.cover_screw.2",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.0045798285864293575,
+        0.0040010372176766396,
+        0.013539999723434448
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.03400000184774399,
+        0.0,
+        1.0,
+        0.0,
+        -0.023000000044703484,
+        0.0,
+        0.0,
+        1.0,
+        0.15376999974250793,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.breaker.fixed_bracket",
+      "label": "Adjustable stationary contact bracket",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 108,
+      "shared_geometry_template": null,
+      "vertices": 56,
+      "dimensions_m": [
+        0.00800000037997961,
+        0.006000000052154064,
+        0.00800000037997961
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.014999999664723873,
+        0.0,
+        1.0,
+        0.0,
+        -0.017000000923871994,
+        0.0,
+        0.0,
+        1.0,
+        0.13500000536441803,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.breaker.fixed_screw"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.breaker.fixed_screw",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.003925567027181387,
+        0.003429460572078824,
+        0.01131999772042036
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.014999999664723873,
+        0.0,
+        1.0,
+        0.0,
+        -0.017000000923871994,
+        0.0,
+        0.0,
+        1.0,
+        0.14066000282764435,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.breaker.cover"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.breaker.pivot",
+      "label": "Contact arm pivot pin",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 764,
+      "shared_geometry_template": null,
+      "vertices": 384,
+      "dimensions_m": [
+        0.004000000189989805,
+        0.004000000189989805,
+        0.010999999940395355
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.019999999552965164,
+        0.0,
+        1.0,
+        0.0,
+        -0.017000000923871994,
+        0.0,
+        0.0,
+        1.0,
+        0.13300000131130219,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.breaker.arm"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.breaker.plate",
+      "label": "Breaker-point mounting plate",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 3444,
+      "shared_geometry_template": null,
+      "vertices": 1716,
+      "dimensions_m": [
+        0.0560000017285347,
+        0.057999998331069946,
+        0.006799996364861727
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -0.023000000044703484,
+        0.0,
+        0.0,
+        1.0,
+        0.12999999523162842,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.breaker.plate_screw.1",
+        "powerplant.ignition.magneto.left.breaker.plate_screw.2"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.breaker.plate_screw.1",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 928,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.003925567027181387,
+        0.003429460572078824,
+        0.007320008240640163
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.02199999988079071,
+        0.0,
+        1.0,
+        0.0,
+        -0.02800000086426735,
+        0.0,
+        0.0,
+        1.0,
+        0.13165999948978424,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.breaker.cover"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.breaker.plate_screw.2",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 928,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.003925567027181387,
+        0.003429460572078824,
+        0.007320008240640163
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.02199999988079071,
+        0.0,
+        1.0,
+        0.0,
+        -0.02800000086426735,
+        0.0,
+        0.0,
+        1.0,
+        0.13165999948978424,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.breaker.cover"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.breaker.rubbing_block",
+      "label": "Insulating cam rubbing block",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "bakelite",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 108,
+      "shared_geometry_template": null,
+      "vertices": 56,
+      "dimensions_m": [
+        0.006000000052154064,
+        0.008999999612569809,
+        0.004000000189989805
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.007499999832361937,
+        0.0,
+        1.0,
+        0.0,
+        -0.009999999776482582,
+        0.0,
+        0.0,
+        1.0,
+        0.13500000536441803,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.breaker.arm"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.breaker.spring",
+      "label": "Breaker arm return spring",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "formed spring",
+      "role": "service_part",
+      "triangles": 28,
+      "shared_geometry_template": null,
+      "vertices": 16,
+      "dimensions_m": [
+        0.0252305269241333,
+        0.008266454562544823,
+        0.002499997615814209
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.breaker.arm_screw"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.cap_screw.1",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 928,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.004906959366053343,
+        0.004286825656890869,
+        0.04765000566840172
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.017785048112273216,
+        0.0,
+        1.0,
+        0.0,
+        0.1082640141248703,
+        0.0,
+        0.0,
+        1.0,
+        0.1788250058889389,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.cap_screw.2",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 928,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.004906959366053343,
+        0.004286825656890869,
+        0.04765000566840172
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.05121000483632088,
+        0.0,
+        1.0,
+        0.0,
+        0.050370294600725174,
+        0.0,
+        0.0,
+        1.0,
+        0.1788250058889389,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.cap_screw.3",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 928,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.004906959366053343,
+        0.004286825656890869,
+        0.04765000566840172
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.03342495486140251,
+        0.0,
+        1.0,
+        0.0,
+        0.01956568844616413,
+        0.0,
+        0.0,
+        1.0,
+        0.1788250058889389,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.coil.bobbin",
+      "label": "Insulating coil bobbin",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "bakelite",
+      "process": "wound and insulated",
+      "role": "service_part",
+      "triangles": 672,
+      "shared_geometry_template": null,
+      "vertices": 336,
+      "dimensions_m": [
+        0.02800000086426735,
+        0.012000000104308128,
+        0.03799999877810478
+      ],
+      "assembled_matrix": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.0,
+        0.0,
+        -0.0430000014603138,
+        1.0,
+        0.0,
+        0.0,
+        0.054999999701976776,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        1.0,
+        -8.742277657347586e-08,
+        -7.549790126404332e-08
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.coil.core"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.coil.core",
+      "label": "Laminated core and fixed pole shoes",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "magnet_steel",
+      "process": "lamination stack",
+      "role": "service_part",
+      "triangles": 3835,
+      "shared_geometry_template": null,
+      "vertices": 1709,
+      "dimensions_m": [
+        0.07800000160932541,
+        0.07467932999134064,
+        0.02500000037252903
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -0.0430000014603138,
+        0.0,
+        0.0,
+        1.0,
+        0.054999999701976776,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.coil.core_bolt.1",
+        "powerplant.ignition.magneto.left.coil.core_bolt.2",
+        "powerplant.ignition.magneto.left.rotor"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.coil.core_bolt.1",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 928,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.004906959366053343,
+        0.004286825656890869,
+        0.03565000370144844
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.03449999913573265,
+        0.0,
+        1.0,
+        0.0,
+        -0.017000000923871994,
+        0.0,
+        0.0,
+        1.0,
+        0.06832500547170639,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.bearing_plate"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.coil.core_bolt.2",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 928,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.004906959366053343,
+        0.004286825656890869,
+        0.03565000370144844
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.03449999913573265,
+        0.0,
+        1.0,
+        0.0,
+        -0.017000000923871994,
+        0.0,
+        0.0,
+        1.0,
+        0.06832500547170639,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.bearing_plate"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.coil.feedthrough.1",
+      "label": "Coil lead insulated feedthrough",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "electrical_insulation",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.004800000227987766,
+        0.004800000227987766,
+        0.009999999776482582
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.024000000208616257,
+        0.0,
+        1.0,
+        0.0,
+        -0.04100000113248825,
+        0.0,
+        0.0,
+        1.0,
+        0.10700000077486038,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.bearing_plate"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.coil.feedthrough.2",
+      "label": "Coil lead insulated feedthrough",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "electrical_insulation",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.004800000227987766,
+        0.004800000227987766,
+        0.009999999776482582
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.024000000208616257,
+        0.0,
+        1.0,
+        0.0,
+        -0.04100000113248825,
+        0.0,
+        0.0,
+        1.0,
+        0.10700000077486038,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.bearing_plate"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.coil.primary",
+      "label": "Primary copper winding pack",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "copper",
+      "process": "wound and insulated",
+      "role": "service_part",
+      "triangles": 672,
+      "shared_geometry_template": null,
+      "vertices": 336,
+      "dimensions_m": [
+        0.03099999949336052,
+        0.014999999664723873,
+        0.03799999877810478
+      ],
+      "assembled_matrix": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.0,
+        0.0,
+        -0.0430000014603138,
+        1.0,
+        0.0,
+        0.0,
+        0.054999999701976776,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        1.0,
+        -8.742277657347586e-08,
+        -7.549790126404332e-08
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.coil.secondary"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.coil.secondary",
+      "label": "Fine secondary winding pack",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "coil_varnish",
+      "process": "wound and insulated",
+      "role": "service_part",
+      "triangles": 672,
+      "shared_geometry_template": null,
+      "vertices": 336,
+      "dimensions_m": [
+        0.03700000047683716,
+        0.020999999716877937,
+        0.03799999877810478
+      ],
+      "assembled_matrix": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.0,
+        0.0,
+        -0.0430000014603138,
+        1.0,
+        0.0,
+        0.0,
+        0.054999999701976776,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        1.0,
+        -8.742277657347586e-08,
+        -7.549790126404332e-08
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.coil.wrap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.coil.wrap",
+      "label": "Coil insulating wrap",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "electrical_insulation",
+      "process": "wound and insulated",
+      "role": "service_part",
+      "triangles": 672,
+      "shared_geometry_template": null,
+      "vertices": 336,
+      "dimensions_m": [
+        0.039000000804662704,
+        0.023000000044703484,
+        0.03799999877810478
+      ],
+      "assembled_matrix": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.0,
+        0.0,
+        -0.0430000014603138,
+        1.0,
+        0.0,
+        0.0,
+        0.054999999701976776,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        1.0,
+        -8.742277657347586e-08,
+        -7.549790126404332e-08
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.coil.core"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.condenser.can",
+      "label": "Ignition condenser can",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "machined_alloy",
+      "process": "drawn alloy",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.013000000268220901,
+        0.013000000268220901,
+        0.024000000208616257
+      ],
+      "assembled_matrix": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -0.039000000804662704,
+        0.0,
+        1.0,
+        0.0,
+        0.13850000500679016,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        1.0,
+        4.371138828673793e-08,
+        -4.371138828673793e-08
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.condenser.clamp_screw.1",
+        "powerplant.ignition.magneto.left.condenser.clamp_screw.2"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.condenser.clamp",
+      "label": "Condenser retaining saddle",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "formed sheet",
+      "role": "service_part",
+      "triangles": 2856,
+      "shared_geometry_template": null,
+      "vertices": 1424,
+      "dimensions_m": [
+        0.017999999225139618,
+        0.014799999073147774,
+        0.0400000661611557
+      ],
+      "assembled_matrix": [
+        -4.371138828673793e-08,
+        4.371138828673793e-08,
+        1.0,
+        0.0,
+        1.0,
+        1.910685676922942e-15,
+        4.371138828673793e-08,
+        -0.039000000804662704,
+        0.0,
+        1.0,
+        -4.371138828673793e-08,
+        0.13850000500679016,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        9.256246512273182e-30,
+        8.602678370551488e-23,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        1.0,
+        4.371138828673793e-08,
+        -4.371138828673793e-08
+      ],
+      "remove_vector_world": [
+        1.0,
+        4.371138828673793e-08,
+        -4.371138828673793e-08
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.condenser.clamp_screw.1",
+        "powerplant.ignition.magneto.left.condenser.clamp_screw.2"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.condenser.clamp_screw.1",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 928,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.0042526982724666595,
+        0.0037152490112930536,
+        0.008430002257227898
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.017000000923871994,
+        0.0,
+        1.0,
+        0.0,
+        -0.039000000804662704,
+        0.0,
+        0.0,
+        1.0,
+        0.13271500170230865,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.breaker.cover"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.condenser.clamp_screw.2",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 928,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.0042526982724666595,
+        0.0037152490112930536,
+        0.008430002257227898
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.017000000923871994,
+        0.0,
+        1.0,
+        0.0,
+        -0.039000000804662704,
+        0.0,
+        0.0,
+        1.0,
+        0.13271500170230865,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.breaker.cover"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.condenser.core",
+      "label": "Rolled condenser dielectric and foil pack",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "bakelite",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 764,
+      "shared_geometry_template": null,
+      "vertices": 384,
+      "dimensions_m": [
+        0.01080000028014183,
+        0.01080000028014183,
+        0.020999999716877937
+      ],
+      "assembled_matrix": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -0.039000000804662704,
+        0.0,
+        1.0,
+        0.0,
+        0.13850000500679016,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        1.0,
+        4.371138828673793e-08,
+        -4.371138828673793e-08
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.condenser.can"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.condenser.end.ground",
+      "label": "Condenser ground end",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "machined_alloy",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 764,
+      "shared_geometry_template": null,
+      "vertices": 384,
+      "dimensions_m": [
+        0.012799999676644802,
+        0.012799999676644802,
+        0.001500000013038516
+      ],
+      "assembled_matrix": [
+        0.0,
+        0.0,
+        1.0,
+        -0.01140000019222498,
+        1.0,
+        0.0,
+        0.0,
+        -0.039000000804662704,
+        0.0,
+        1.0,
+        0.0,
+        0.13850000500679016,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        1.0,
+        4.371138828673793e-08,
+        -4.371138828673793e-08
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.condenser.can"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.condenser.end.terminal",
+      "label": "Condenser terminal end",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "machined_alloy",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 764,
+      "shared_geometry_template": null,
+      "vertices": 384,
+      "dimensions_m": [
+        0.012799999676644802,
+        0.012799999676644802,
+        0.001500000013038516
+      ],
+      "assembled_matrix": [
+        0.0,
+        0.0,
+        1.0,
+        0.01140000019222498,
+        1.0,
+        0.0,
+        0.0,
+        -0.039000000804662704,
+        0.0,
+        1.0,
+        0.0,
+        0.13850000500679016,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        1.0,
+        4.371138828673793e-08,
+        -4.371138828673793e-08
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.condenser.can"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.distributor.bearing",
+      "label": "Distributor spindle bearing",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "bronze",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.01979999989271164,
+        0.01979999989271164,
+        0.006000000052154064
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.05939999967813492,
+        0.0,
+        0.0,
+        1.0,
+        0.10700000077486038,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.shaft"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.distributor.brush",
+      "label": "Spring-loaded coil-feed carbon brush",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "carbon",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 764,
+      "shared_geometry_template": null,
+      "vertices": 384,
+      "dimensions_m": [
+        0.004999999888241291,
+        0.004999999888241291,
+        0.015599999576807022
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.05939999967813492,
+        0.0,
+        0.0,
+        1.0,
+        0.164000004529953,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.distributor.brush_spring",
+      "label": "Distributor brush spring",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "wound spring",
+      "role": "service_part",
+      "triangles": 4816,
+      "shared_geometry_template": null,
+      "vertices": 2410,
+      "dimensions_m": [
+        0.004692884162068367,
+        0.004699956625699997,
+        0.011682271957397461
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.05939999967813492,
+        0.0,
+        0.0,
+        1.0,
+        0.1720000058412552,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.brush"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.distributor.cap",
+      "label": "Nine-terminal distributor block",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "bakelite",
+      "process": "moulded phenolic",
+      "role": "service_part",
+      "triangles": 11496,
+      "shared_geometry_template": null,
+      "vertices": 5724,
+      "dimensions_m": [
+        0.10999999940395355,
+        0.10999999940395355,
+        0.039000004529953
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.05939999967813492,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.cap_screw.1",
+        "powerplant.ignition.magneto.left.cap_screw.2",
+        "powerplant.ignition.magneto.left.cap_screw.3"
+      ],
+      "connectors": [
+        {
+          "id": "powerplant.ignition.magneto.left.terminal.01",
+          "kind": "high_tension_lead",
+          "cylinder": 1,
+          "terminal_number": 1,
+          "position_in_assembly": [
+            0.041,
+            0.0594,
+            0.199
+          ],
+          "axis_in_assembly": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "powerplant.ignition.magneto.left.terminal.02",
+          "kind": "high_tension_lead",
+          "cylinder": 3,
+          "terminal_number": 2,
+          "position_in_assembly": [
+            0.0314078221678781,
+            0.08575429199714811,
+            0.199
+          ],
+          "axis_in_assembly": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "powerplant.ignition.magneto.left.terminal.03",
+          "kind": "high_tension_lead",
+          "cylinder": 5,
+          "terminal_number": 3,
+          "position_in_assembly": [
+            0.007119575284344148,
+            0.09977711787350053,
+            0.199
+          ],
+          "axis_in_assembly": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "powerplant.ignition.magneto.left.terminal.04",
+          "kind": "high_tension_lead",
+          "cylinder": 7,
+          "terminal_number": 4,
+          "position_in_assembly": [
+            -0.02049999999999999,
+            0.094907041555162,
+            0.199
+          ],
+          "axis_in_assembly": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "powerplant.ignition.magneto.left.terminal.05",
+          "kind": "high_tension_lead",
+          "cylinder": 9,
+          "terminal_number": 5,
+          "position_in_assembly": [
+            -0.038527397452222244,
+            0.07342282587635243,
+            0.199
+          ],
+          "axis_in_assembly": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "powerplant.ignition.magneto.left.terminal.06",
+          "kind": "high_tension_lead",
+          "cylinder": 2,
+          "terminal_number": 6,
+          "position_in_assembly": [
+            -0.038527397452222244,
+            0.045377174123647585,
+            0.199
+          ],
+          "axis_in_assembly": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "powerplant.ignition.magneto.left.terminal.07",
+          "kind": "high_tension_lead",
+          "cylinder": 4,
+          "terminal_number": 7,
+          "position_in_assembly": [
+            -0.020500000000000018,
+            0.02389295844483802,
+            0.199
+          ],
+          "axis_in_assembly": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "powerplant.ignition.magneto.left.terminal.08",
+          "kind": "high_tension_lead",
+          "cylinder": 6,
+          "terminal_number": 8,
+          "position_in_assembly": [
+            0.007119575284344129,
+            0.01902288212649947,
+            0.199
+          ],
+          "axis_in_assembly": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "powerplant.ignition.magneto.left.terminal.09",
+          "kind": "high_tension_lead",
+          "cylinder": 8,
+          "terminal_number": 9,
+          "position_in_assembly": [
+            0.03140782216787809,
+            0.03304570800285188,
+            0.199
+          ],
+          "axis_in_assembly": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.distributor.coil_terminal",
+      "label": "High-voltage coil feed and spring seat",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "copper",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 764,
+      "shared_geometry_template": null,
+      "vertices": 384,
+      "dimensions_m": [
+        0.006800000090152025,
+        0.006800000090152025,
+        0.006000000052154064
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.05939999967813492,
+        0.0,
+        0.0,
+        1.0,
+        0.1860000044107437,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.distributor.finger",
+      "label": "Insulated high-voltage rotor contact finger",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "copper",
+      "process": "stamped conductor",
+      "role": "service_part",
+      "triangles": 1642,
+      "shared_geometry_template": null,
+      "vertices": 819,
+      "dimensions_m": [
+        0.04740000143647194,
+        0.017999999225139618,
+        0.0012000000569969416
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.05939999967813492,
+        0.0,
+        0.0,
+        1.0,
+        0.15559999644756317,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.finger_screw.1",
+        "powerplant.ignition.magneto.left.distributor.finger_screw.2"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.distributor.finger_screw.1",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 928,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.003271306399255991,
+        0.0028578839264810085,
+        0.005600002594292164
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.004999999888241291,
+        0.0,
+        1.0,
+        0.0,
+        0.05939999967813492,
+        0.0,
+        0.0,
+        1.0,
+        0.15675000846385956,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.distributor.finger_screw.2",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 928,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.003271306399255991,
+        0.0028578839264810085,
+        0.005600002594292164
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.004999999888241291,
+        0.0,
+        1.0,
+        0.0,
+        0.05939999967813492,
+        0.0,
+        0.0,
+        1.0,
+        0.15675000846385956,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.distributor.gear_nut",
+      "label": "Nut",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 336,
+      "shared_geometry_template": null,
+      "vertices": 168,
+      "dimensions_m": [
+        0.01308522466570139,
+        0.011431535705924034,
+        0.006000000052154064
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.05939999967813492,
+        0.0,
+        0.0,
+        1.0,
+        0.1264999955892563,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.gear_cover"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.distributor.rotor",
+      "label": "Distributor insulating rotor",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "bakelite",
+      "process": "moulded phenolic",
+      "role": "service_part",
+      "triangles": 1560,
+      "shared_geometry_template": null,
+      "vertices": 780,
+      "dimensions_m": [
+        0.03999999910593033,
+        0.03999999910593033,
+        0.00800000037997961
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.05939999967813492,
+        0.0,
+        0.0,
+        1.0,
+        0.1509999930858612,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.set_screw"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.distributor.set_screw",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.003271306399255991,
+        0.0028578839264810085,
+        0.017100000753998756
+      ],
+      "assembled_matrix": [
+        -4.371138828673793e-08,
+        4.371138828673793e-08,
+        1.0,
+        0.020549999549984932,
+        1.0,
+        1.910685676922942e-15,
+        4.371138828673793e-08,
+        0.05939999967813492,
+        0.0,
+        1.0,
+        -4.371138828673793e-08,
+        0.14900000393390656,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        9.256246512273182e-30,
+        8.602678370551488e-23,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        1.0,
+        4.371138828673793e-08,
+        -4.371138828673793e-08
+      ],
+      "remove_vector_world": [
+        1.0,
+        4.371138828673793e-08,
+        -4.371138828673793e-08
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.distributor.shaft",
+      "label": "Distributor spindle",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 764,
+      "shared_geometry_template": null,
+      "vertices": 384,
+      "dimensions_m": [
+        0.00800000037997961,
+        0.00800000037997961,
+        0.052000001072883606
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.05939999967813492,
+        0.0,
+        0.0,
+        1.0,
+        0.12399999797344208,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.rotor",
+        "powerplant.ignition.magneto.left.distributor_gear"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.distributor_gear",
+      "label": "81-tooth distributor reduction gear",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "hobbed steel",
+      "role": "service_part",
+      "triangles": 38232,
+      "shared_geometry_template": null,
+      "vertices": 19116,
+      "dimensions_m": [
+        0.09959285706281662,
+        0.09957556426525116,
+        0.004999999888241291
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.05939999967813492,
+        0.0,
+        0.0,
+        1.0,
+        0.12099999934434891,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.gear_nut"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.drive_seal",
+      "label": "Drive-shaft oil seal",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "electrical_insulation",
+      "process": "moulded seal",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.02979999966919422,
+        0.02979999966919422,
+        0.003000000026077032
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0010000000474974513,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.shaft"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.gear_cover",
+      "label": "Removable gear and breaker housing",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "black_enamel",
+      "process": "cast and machined",
+      "role": "service_part",
+      "triangles": 6406,
+      "shared_geometry_template": null,
+      "vertices": 3183,
+      "dimensions_m": [
+        0.12999999523162842,
+        0.18039999902248383,
+        0.03400000184774399
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.12800000607967377,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.gear_cover_bolt.1",
+        "powerplant.ignition.magneto.left.gear_cover_bolt.2",
+        "powerplant.ignition.magneto.left.gear_cover_bolt.3",
+        "powerplant.ignition.magneto.left.gear_cover_bolt.4"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.gear_cover_bolt.1",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.004906959366053343,
+        0.004286825656890869,
+        0.04164999723434448
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.061000000685453415,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.14582499861717224,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.gear_cover_bolt.2",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.004906959366053343,
+        0.004286825656890869,
+        0.04164999723434448
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.061000000685453415,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.14582499861717224,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.gear_cover_bolt.3",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.004906959366053343,
+        0.004286825656890869,
+        0.04164999723434448
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.03500000014901161,
+        0.0,
+        1.0,
+        0.0,
+        0.10040000081062317,
+        0.0,
+        0.0,
+        1.0,
+        0.14582499861717224,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.gear_cover_bolt.4",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.004906959366053343,
+        0.004286825656890869,
+        0.04164999723434448
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.03500000014901161,
+        0.0,
+        1.0,
+        0.0,
+        0.10040000081062317,
+        0.0,
+        0.0,
+        1.0,
+        0.14582499861717224,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.housing",
+      "label": "Flanged magneto housing with timing slots",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "black_enamel",
+      "process": "cast and machined",
+      "role": "service_part",
+      "triangles": 11820,
+      "shared_geometry_template": null,
+      "vertices": 5902,
+      "dimensions_m": [
+        0.15600000321865082,
+        0.15600000321865082,
+        0.10300000011920929
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.mount_bolt.1",
+        "powerplant.ignition.magneto.left.mount_bolt.2",
+        "powerplant.ignition.magneto.left.bearing_plate",
+        "powerplant.ignition.magneto.left.rotor",
+        "powerplant.ignition.magneto.left.coil.core"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.impulse.body",
+      "label": "Impulse drive cup, journal and drive dogs",
+      "assembly": "powerplant.ignition.magneto.left.impulse",
+      "material": "forged_steel",
+      "process": "machined or formed steel",
+      "role": "service_part",
+      "triangles": 4762,
+      "shared_geometry_template": null,
+      "vertices": 2383,
+      "dimensions_m": [
+        0.07800000160932541,
+        0.07800000160932541,
+        0.044999998062849045
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.impulse.shaft_nut"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.impulse.cam",
+      "label": "Impulse output cam and spring anchor",
+      "assembly": "powerplant.ignition.magneto.left.impulse",
+      "material": "polished_steel",
+      "process": "machined or formed steel",
+      "role": "service_part",
+      "triangles": 3714,
+      "shared_geometry_template": null,
+      "vertices": 1851,
+      "dimensions_m": [
+        0.06199999898672104,
+        0.06199999898672104,
+        0.012000000104308128
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.029999999329447746,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.impulse.pivot_bolt.1",
+        "powerplant.ignition.magneto.left.impulse.pivot_bolt.2",
+        "powerplant.ignition.magneto.left.impulse.shaft_nut",
+        "powerplant.ignition.magneto.left.impulse.body"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.impulse.flyweight.1",
+      "label": "Impulse latch flyweight 1",
+      "assembly": "powerplant.ignition.magneto.left.impulse",
+      "material": "forged_steel",
+      "process": "machined or formed steel",
+      "role": "service_part",
+      "triangles": 2942,
+      "shared_geometry_template": null,
+      "vertices": 1261,
+      "dimensions_m": [
+        0.03872034698724747,
+        0.048028986901044846,
+        0.003000000026077032
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.025800000876188278,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.impulse.pivot_bolt.1",
+        "powerplant.ignition.magneto.left.impulse.body"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.impulse.flyweight.2",
+      "label": "Impulse latch flyweight 2",
+      "assembly": "powerplant.ignition.magneto.left.impulse",
+      "material": "forged_steel",
+      "process": "machined or formed steel",
+      "role": "service_part",
+      "triangles": 2941,
+      "shared_geometry_template": null,
+      "vertices": 1264,
+      "dimensions_m": [
+        0.03872034698724747,
+        0.048028986901044846,
+        0.003000000026077032
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.025800000876188278,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.impulse.pivot_bolt.2",
+        "powerplant.ignition.magneto.left.impulse.body"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.impulse.pivot_bolt.1",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left.impulse",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 928,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.007851134054362774,
+        0.006858921144157648,
+        0.011140001937747002
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.024000000208616257,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.022179998457431793,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.impulse.body"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.impulse.pivot_bolt.2",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left.impulse",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 928,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.007851134054362774,
+        0.006858921144157648,
+        0.011140001937747002
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.024000000208616257,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.022179998457431793,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.impulse.body"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.impulse.pivot_washer.1",
+      "label": "Flyweight thrust washer 1",
+      "assembly": "powerplant.ignition.magneto.left.impulse",
+      "material": "polished_steel",
+      "process": "machined or formed steel",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.008999999612569809,
+        0.008999999612569809,
+        0.0006000000284984708
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.024000000208616257,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.023900000378489494,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.impulse.pivot_bolt.1"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.impulse.pivot_washer.2",
+      "label": "Flyweight thrust washer 2",
+      "assembly": "powerplant.ignition.magneto.left.impulse",
+      "material": "polished_steel",
+      "process": "machined or formed steel",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.008999999612569809,
+        0.008999999612569809,
+        0.0006000000284984708
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.024000000208616257,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.023900000378489494,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.impulse.pivot_bolt.2"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.impulse.shaft_nut",
+      "label": "Nut",
+      "assembly": "powerplant.ignition.magneto.left.impulse",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 336,
+      "shared_geometry_template": null,
+      "vertices": 168,
+      "dimensions_m": [
+        0.022899145260453224,
+        0.020005187019705772,
+        0.010499999858438969
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.020999999716877937,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.impulse.spring",
+      "label": "Wound flat impulse spring with anchor tongues",
+      "assembly": "powerplant.ignition.magneto.left.impulse",
+      "material": "polished_steel",
+      "process": "machined or formed steel",
+      "role": "service_part",
+      "triangles": 1940,
+      "shared_geometry_template": null,
+      "vertices": 972,
+      "dimensions_m": [
+        0.06484813988208771,
+        0.05669627711176872,
+        0.005000002682209015
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.impulse.body",
+        "powerplant.ignition.magneto.left.impulse.cam"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.impulse.stop_pin.1",
+      "label": "Fixed low-speed latch stop 1",
+      "assembly": "powerplant.ignition.magneto.left.impulse",
+      "material": "polished_steel",
+      "process": "machined or formed steel",
+      "role": "service_part",
+      "triangles": 764,
+      "shared_geometry_template": null,
+      "vertices": 384,
+      "dimensions_m": [
+        0.003599999938160181,
+        0.003599999938160181,
+        0.03500000014901161
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.039000000804662704,
+        0.0,
+        0.0,
+        1.0,
+        -0.010999999940395355,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.impulse.body"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.impulse.stop_pin.2",
+      "label": "Fixed low-speed latch stop 2",
+      "assembly": "powerplant.ignition.magneto.left.impulse",
+      "material": "polished_steel",
+      "process": "machined or formed steel",
+      "role": "service_part",
+      "triangles": 764,
+      "shared_geometry_template": null,
+      "vertices": 384,
+      "dimensions_m": [
+        0.003599999938160181,
+        0.003599999938160181,
+        0.03500000014901161
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -0.039000000804662704,
+        0.0,
+        0.0,
+        1.0,
+        -0.010999999940395355,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.impulse.body"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.mount_bolt.1",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.009813918732106686,
+        0.008573651313781738,
+        0.025299999862909317
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.07100000232458115,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.008489999920129776,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.mount_bolt.2",
+      "label": "Bolt",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 932,
+      "shared_geometry_template": null,
+      "vertices": 468,
+      "dimensions_m": [
+        0.009813918732106686,
+        0.008573651313781738,
+        0.025299999862909317
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.07100000232458115,
+        0.0,
+        1.0,
+        0.0,
+        8.694992554093018e-18,
+        0.0,
+        0.0,
+        1.0,
+        0.008489999920129776,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.mount_washer.1",
+      "label": "Washer",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 960,
+      "shared_geometry_template": null,
+      "vertices": 480,
+      "dimensions_m": [
+        0.012000000104308128,
+        0.012000000104308128,
+        0.0008399999933317304
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.07100000232458115,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0064199999906122684,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.mount_bolt.1"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.mount_washer.2",
+      "label": "Washer",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "forged and threaded",
+      "role": "fastener",
+      "triangles": 960,
+      "shared_geometry_template": null,
+      "vertices": 480,
+      "dimensions_m": [
+        0.012000000104308128,
+        0.012000000104308128,
+        0.0008399999933317304
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.07100000232458115,
+        0.0,
+        1.0,
+        0.0,
+        8.694992554093018e-18,
+        0.0,
+        0.0,
+        1.0,
+        0.0064199999906122684,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.mount_bolt.2"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.pinion",
+      "label": "18-tooth distributor drive pinion",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "hobbed steel",
+      "role": "service_part",
+      "triangles": 8176,
+      "shared_geometry_template": null,
+      "vertices": 4088,
+      "dimensions_m": [
+        0.023998567834496498,
+        0.023758521303534508,
+        0.005000000353902578
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.12099999934434891,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.pinion_retainer"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.pinion_key",
+      "label": "Timing pinion key",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 108,
+      "shared_geometry_template": null,
+      "vertices": 56,
+      "dimensions_m": [
+        0.002899999963119626,
+        0.0020000000949949026,
+        0.00800000037997961
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.006800000090152025,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.12099999934434891,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_in_assembly": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_vector_world": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.pinion"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.pinion_retainer",
+      "label": "Pinion retaining ring",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "spring steel",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.017999999225139618,
+        0.017999999225139618,
+        0.001500000013038516
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.12520000338554382,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.gear_cover"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.rotor",
+      "label": "Two-pole permanent-magnet rotor",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "magnet_steel",
+      "process": "magnet and pole assembly",
+      "role": "service_part",
+      "triangles": 2866,
+      "shared_geometry_template": null,
+      "vertices": 1250,
+      "dimensions_m": [
+        0.05359999090433121,
+        0.043815724551677704,
+        0.052000001072883606
+      ],
+      "assembled_matrix": [
+        0.9848077297210693,
+        -0.1736481487751007,
+        0.0,
+        0.0,
+        0.1736481487751007,
+        0.9848077297210693,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.054999999701976776,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.shaft"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.shaft",
+      "label": "Ground magneto input shaft and drive tang",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 1480,
+      "shared_geometry_template": null,
+      "vertices": 742,
+      "dimensions_m": [
+        0.014000000432133675,
+        0.014000000432133675,
+        0.2029999941587448
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.04650000110268593,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.pinion",
+        "powerplant.ignition.magneto.left.breaker.cam",
+        "powerplant.ignition.magneto.left.bearing_plate",
+        "powerplant.ignition.magneto.left.impulse.cam"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.01",
+      "label": "Distributor terminal 1",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "copper",
+      "process": "turned conductor",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.006000000052154064,
+        0.006000000052154064,
+        0.039500001817941666
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.04100000113248825,
+        0.0,
+        1.0,
+        0.0,
+        0.05939999967813492,
+        0.0,
+        0.0,
+        1.0,
+        0.17675000429153442,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.01.gland",
+      "label": "Shielded lead gland 1",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 336,
+      "shared_geometry_template": null,
+      "vertices": 168,
+      "dimensions_m": [
+        0.013937395997345448,
+        0.012124355882406235,
+        0.006000000052154064
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.04100000113248825,
+        0.0,
+        1.0,
+        0.0,
+        0.05939999967813492,
+        0.0,
+        0.0,
+        1.0,
+        0.19599999487400055,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.01.insulator",
+      "label": "Lead socket insulator 1",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "bakelite",
+      "process": "moulded insulation",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.01119999960064888,
+        0.01119999960064888,
+        0.017000000923871994
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.04100000113248825,
+        0.0,
+        1.0,
+        0.0,
+        0.05939999967813492,
+        0.0,
+        0.0,
+        1.0,
+        0.18799999356269836,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.terminal.01.gland"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.02",
+      "label": "Distributor terminal 2",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "copper",
+      "process": "turned conductor",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.006000000052154064,
+        0.006000000052154064,
+        0.039500001817941666
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.03140782192349434,
+        0.0,
+        1.0,
+        0.0,
+        0.08575429022312164,
+        0.0,
+        0.0,
+        1.0,
+        0.17675000429153442,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.02.gland",
+      "label": "Shielded lead gland 2",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 336,
+      "shared_geometry_template": null,
+      "vertices": 168,
+      "dimensions_m": [
+        0.013937395997345448,
+        0.012124355882406235,
+        0.006000000052154064
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.03140782192349434,
+        0.0,
+        1.0,
+        0.0,
+        0.08575429022312164,
+        0.0,
+        0.0,
+        1.0,
+        0.19599999487400055,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.02.insulator",
+      "label": "Lead socket insulator 2",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "bakelite",
+      "process": "moulded insulation",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.01119999960064888,
+        0.01119999960064888,
+        0.017000000923871994
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.03140782192349434,
+        0.0,
+        1.0,
+        0.0,
+        0.08575429022312164,
+        0.0,
+        0.0,
+        1.0,
+        0.18799999356269836,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.terminal.02.gland"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.03",
+      "label": "Distributor terminal 3",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "copper",
+      "process": "turned conductor",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.006000000052154064,
+        0.006000000052154064,
+        0.039500001817941666
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0071195755153894424,
+        0.0,
+        1.0,
+        0.0,
+        0.09977711737155914,
+        0.0,
+        0.0,
+        1.0,
+        0.17675000429153442,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.03.gland",
+      "label": "Shielded lead gland 3",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 336,
+      "shared_geometry_template": null,
+      "vertices": 168,
+      "dimensions_m": [
+        0.013937395997345448,
+        0.012124355882406235,
+        0.006000000052154064
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0071195755153894424,
+        0.0,
+        1.0,
+        0.0,
+        0.09977711737155914,
+        0.0,
+        0.0,
+        1.0,
+        0.19599999487400055,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.03.insulator",
+      "label": "Lead socket insulator 3",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "bakelite",
+      "process": "moulded insulation",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.01119999960064888,
+        0.01119999960064888,
+        0.017000000923871994
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0071195755153894424,
+        0.0,
+        1.0,
+        0.0,
+        0.09977711737155914,
+        0.0,
+        0.0,
+        1.0,
+        0.18799999356269836,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.terminal.03.gland"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.04",
+      "label": "Distributor terminal 4",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "copper",
+      "process": "turned conductor",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.006000000052154064,
+        0.006000000052154064,
+        0.039500001817941666
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.020500000566244125,
+        0.0,
+        1.0,
+        0.0,
+        0.09490703791379929,
+        0.0,
+        0.0,
+        1.0,
+        0.17675000429153442,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.04.gland",
+      "label": "Shielded lead gland 4",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 336,
+      "shared_geometry_template": null,
+      "vertices": 168,
+      "dimensions_m": [
+        0.013937395997345448,
+        0.012124355882406235,
+        0.006000000052154064
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.020500000566244125,
+        0.0,
+        1.0,
+        0.0,
+        0.09490703791379929,
+        0.0,
+        0.0,
+        1.0,
+        0.19599999487400055,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.04.insulator",
+      "label": "Lead socket insulator 4",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "bakelite",
+      "process": "moulded insulation",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.01119999960064888,
+        0.01119999960064888,
+        0.017000000923871994
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.020500000566244125,
+        0.0,
+        1.0,
+        0.0,
+        0.09490703791379929,
+        0.0,
+        0.0,
+        1.0,
+        0.18799999356269836,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.terminal.04.gland"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.05",
+      "label": "Distributor terminal 5",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "copper",
+      "process": "turned conductor",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.006000000052154064,
+        0.006000000052154064,
+        0.039500001817941666
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.03852739930152893,
+        0.0,
+        1.0,
+        0.0,
+        0.07342282682657242,
+        0.0,
+        0.0,
+        1.0,
+        0.17675000429153442,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.05.gland",
+      "label": "Shielded lead gland 5",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 336,
+      "shared_geometry_template": null,
+      "vertices": 168,
+      "dimensions_m": [
+        0.013937395997345448,
+        0.012124355882406235,
+        0.006000000052154064
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.03852739930152893,
+        0.0,
+        1.0,
+        0.0,
+        0.07342282682657242,
+        0.0,
+        0.0,
+        1.0,
+        0.19599999487400055,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.05.insulator",
+      "label": "Lead socket insulator 5",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "bakelite",
+      "process": "moulded insulation",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.01119999960064888,
+        0.01119999960064888,
+        0.017000000923871994
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.03852739930152893,
+        0.0,
+        1.0,
+        0.0,
+        0.07342282682657242,
+        0.0,
+        0.0,
+        1.0,
+        0.18799999356269836,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.terminal.05.gland"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.06",
+      "label": "Distributor terminal 6",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "copper",
+      "process": "turned conductor",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.006000000052154064,
+        0.006000000052154064,
+        0.039500001817941666
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.03852739930152893,
+        0.0,
+        1.0,
+        0.0,
+        0.04537717252969742,
+        0.0,
+        0.0,
+        1.0,
+        0.17675000429153442,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.06.gland",
+      "label": "Shielded lead gland 6",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 336,
+      "shared_geometry_template": null,
+      "vertices": 168,
+      "dimensions_m": [
+        0.013937395997345448,
+        0.012124355882406235,
+        0.006000000052154064
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.03852739930152893,
+        0.0,
+        1.0,
+        0.0,
+        0.04537717252969742,
+        0.0,
+        0.0,
+        1.0,
+        0.19599999487400055,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.06.insulator",
+      "label": "Lead socket insulator 6",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "bakelite",
+      "process": "moulded insulation",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.01119999960064888,
+        0.01119999960064888,
+        0.017000000923871994
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.03852739930152893,
+        0.0,
+        1.0,
+        0.0,
+        0.04537717252969742,
+        0.0,
+        0.0,
+        1.0,
+        0.18799999356269836,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.terminal.06.gland"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.07",
+      "label": "Distributor terminal 7",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "copper",
+      "process": "turned conductor",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.006000000052154064,
+        0.006000000052154064,
+        0.039500001817941666
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.020500000566244125,
+        0.0,
+        1.0,
+        0.0,
+        0.023892957717180252,
+        0.0,
+        0.0,
+        1.0,
+        0.17675000429153442,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.07.gland",
+      "label": "Shielded lead gland 7",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 336,
+      "shared_geometry_template": null,
+      "vertices": 168,
+      "dimensions_m": [
+        0.013937395997345448,
+        0.012124355882406235,
+        0.006000000052154064
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.020500000566244125,
+        0.0,
+        1.0,
+        0.0,
+        0.023892957717180252,
+        0.0,
+        0.0,
+        1.0,
+        0.19599999487400055,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.07.insulator",
+      "label": "Lead socket insulator 7",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "bakelite",
+      "process": "moulded insulation",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.01119999960064888,
+        0.01119999960064888,
+        0.017000000923871994
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -0.020500000566244125,
+        0.0,
+        1.0,
+        0.0,
+        0.023892957717180252,
+        0.0,
+        0.0,
+        1.0,
+        0.18799999356269836,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.terminal.07.gland"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.08",
+      "label": "Distributor terminal 8",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "copper",
+      "process": "turned conductor",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.006000000052154064,
+        0.006000000052154064,
+        0.039500001817941666
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0071195755153894424,
+        0.0,
+        1.0,
+        0.0,
+        0.019022881984710693,
+        0.0,
+        0.0,
+        1.0,
+        0.17675000429153442,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.08.gland",
+      "label": "Shielded lead gland 8",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 336,
+      "shared_geometry_template": null,
+      "vertices": 168,
+      "dimensions_m": [
+        0.013937395997345448,
+        0.012124355882406235,
+        0.006000000052154064
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0071195755153894424,
+        0.0,
+        1.0,
+        0.0,
+        0.019022881984710693,
+        0.0,
+        0.0,
+        1.0,
+        0.19599999487400055,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.08.insulator",
+      "label": "Lead socket insulator 8",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "bakelite",
+      "process": "moulded insulation",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.01119999960064888,
+        0.01119999960064888,
+        0.017000000923871994
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0071195755153894424,
+        0.0,
+        1.0,
+        0.0,
+        0.019022881984710693,
+        0.0,
+        0.0,
+        1.0,
+        0.18799999356269836,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.terminal.08.gland"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.09",
+      "label": "Distributor terminal 9",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "copper",
+      "process": "turned conductor",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.006000000052154064,
+        0.006000000052154064,
+        0.039500001817941666
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.03140782192349434,
+        0.0,
+        1.0,
+        0.0,
+        0.03304570913314819,
+        0.0,
+        0.0,
+        1.0,
+        0.17675000429153442,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.distributor.cap"
+      ],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.09.gland",
+      "label": "Shielded lead gland 9",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "polished_steel",
+      "process": "machined",
+      "role": "service_part",
+      "triangles": 336,
+      "shared_geometry_template": null,
+      "vertices": 168,
+      "dimensions_m": [
+        0.013937395997345448,
+        0.012124355882406235,
+        0.006000000052154064
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.03140782192349434,
+        0.0,
+        1.0,
+        0.0,
+        0.03304570913314819,
+        0.0,
+        0.0,
+        1.0,
+        0.19599999487400055,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [],
+      "connectors": []
+    },
+    {
+      "id": "powerplant.ignition.magneto.left.terminal.09.insulator",
+      "label": "Lead socket insulator 9",
+      "assembly": "powerplant.ignition.magneto.left",
+      "material": "bakelite",
+      "process": "moulded insulation",
+      "role": "service_part",
+      "triangles": 1536,
+      "shared_geometry_template": null,
+      "vertices": 768,
+      "dimensions_m": [
+        0.01119999960064888,
+        0.01119999960064888,
+        0.017000000923871994
+      ],
+      "assembled_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.03140782192349434,
+        0.0,
+        1.0,
+        0.0,
+        0.03304570913314819,
+        0.0,
+        0.0,
+        1.0,
+        0.18799999356269836,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_local": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_in_assembly": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_vector_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "remove_after": [
+        "powerplant.ignition.magneto.left.terminal.09.gland"
+      ],
+      "connectors": []
+    }
+  ],
+  "unresolved_service_dependencies": [],
+  "design": "Original flange-mounted high-tension nine-terminal magneto; service-layout estimates informed by FAA cutaway, not a named manufacturer's replica",
+  "magneto": {
+    "assembly": "powerplant.ignition.magneto.left",
+    "parts": 112,
+    "distributor_to_rotor_ratio": -0.2222222222222222,
+    "distributor_speed_magnitude_to_crank": 0.5,
+    "terminals": [
+      {
+        "id": "powerplant.ignition.magneto.left.terminal.01",
+        "kind": "high_tension_lead",
+        "cylinder": 1,
+        "terminal_number": 1,
+        "position_in_assembly": [
+          0.041,
+          0.0594,
+          0.199
+        ],
+        "axis_in_assembly": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "powerplant.ignition.magneto.left.terminal.02",
+        "kind": "high_tension_lead",
+        "cylinder": 3,
+        "terminal_number": 2,
+        "position_in_assembly": [
+          0.0314078221678781,
+          0.08575429199714811,
+          0.199
+        ],
+        "axis_in_assembly": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "powerplant.ignition.magneto.left.terminal.03",
+        "kind": "high_tension_lead",
+        "cylinder": 5,
+        "terminal_number": 3,
+        "position_in_assembly": [
+          0.007119575284344148,
+          0.09977711787350053,
+          0.199
+        ],
+        "axis_in_assembly": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "powerplant.ignition.magneto.left.terminal.04",
+        "kind": "high_tension_lead",
+        "cylinder": 7,
+        "terminal_number": 4,
+        "position_in_assembly": [
+          -0.02049999999999999,
+          0.094907041555162,
+          0.199
+        ],
+        "axis_in_assembly": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "powerplant.ignition.magneto.left.terminal.05",
+        "kind": "high_tension_lead",
+        "cylinder": 9,
+        "terminal_number": 5,
+        "position_in_assembly": [
+          -0.038527397452222244,
+          0.07342282587635243,
+          0.199
+        ],
+        "axis_in_assembly": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "powerplant.ignition.magneto.left.terminal.06",
+        "kind": "high_tension_lead",
+        "cylinder": 2,
+        "terminal_number": 6,
+        "position_in_assembly": [
+          -0.038527397452222244,
+          0.045377174123647585,
+          0.199
+        ],
+        "axis_in_assembly": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "powerplant.ignition.magneto.left.terminal.07",
+        "kind": "high_tension_lead",
+        "cylinder": 4,
+        "terminal_number": 7,
+        "position_in_assembly": [
+          -0.020500000000000018,
+          0.02389295844483802,
+          0.199
+        ],
+        "axis_in_assembly": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "powerplant.ignition.magneto.left.terminal.08",
+        "kind": "high_tension_lead",
+        "cylinder": 6,
+        "terminal_number": 8,
+        "position_in_assembly": [
+          0.007119575284344129,
+          0.01902288212649947,
+          0.199
+        ],
+        "axis_in_assembly": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "powerplant.ignition.magneto.left.terminal.09",
+        "kind": "high_tension_lead",
+        "cylinder": 8,
+        "terminal_number": 9,
+        "position_in_assembly": [
+          0.03140782216787809,
+          0.03304570800285188,
+          0.199
+        ],
+        "axis_in_assembly": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "impulse_coupling": true,
+    "known_incomplete": [
+      "native fit/render review",
+      "impulse release/motion validation",
+      "internal lead terminations",
+      "external ignition harness",
+      "accessory mounting and drive integration",
+      "wear/labels/UVs/LODs"
+    ]
+  }
+}

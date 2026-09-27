@@ -1,0 +1,60 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/24/26 05:17:45] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[09/24/26 05:18:20] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"result\": \"NEAR_LEAF_FAMILY_VARIANT_SAVED_REOPENED\",\n    \"name\": \"SM_Island02_Crown_R05\",\n    \"pid\": 19724,\n    \"source_sha256\": \"767acaeaf3bf0cdbb30171caca4fead576cf31521a7338d8bbb0e55a2d6f7de6\",\n    \"blend_sha256\": \"d8c8d3e12a86305bd9d10bb628caaa0ce53962f086eb1cf94a6cd4e9612f1dd7\",\n    \"before_triangles\": 258427,\n    \"after_triangles\": 233676,\n    \"retained_components\": 35885,\n    \"modified_components\": 16862,\n    \"maximum_sampled_surface_error_m\": 0.003999902866780758,\n    \"bounds_exact\": true,\n    \"wood_exact\": true,\n    \"lods\": [\n      {\n        \"name\": \"SM_Island02_NearLeaf03_Crown_R05\",\n        \"replaces\": \"SM_Island02_Twig01_Crown_R05\",\n        \"lod\": 0,\n        \"triangles\": 233676,\n        \"materials\": [\n          \"island_tree_02.001\",\n          \"IndividualLeaves\",\n          \"ClusterBranches\",\n          \"LeafClusters\"\n        ],\n        \"bounds_unreal_cm\": [\n          [\n            -286.95762157440186,\n            -281.3883304595947,\n            -3.856830671429634\n          ],\n          [\n            318.09728145599365,\n            285.25824546813965,\n            542.6351547241211\n          ]\n        ]\n      }\n    ],\n    \"production_accepted\": false,\n    \"seconds\": 32.40505509998184\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "result": "NEAR_LEAF_FAMILY_VARIANT_SAVED_REOPENED",
+      "name": "SM_Island02_Crown_R05",
+      "pid": 19724,
+      "source_sha256": "767acaeaf3bf0cdbb30171caca4fead576cf31521a7338d8bbb0e55a2d6f7de6",
+      "blend_sha256": "d8c8d3e12a86305bd9d10bb628caaa0ce53962f086eb1cf94a6cd4e9612f1dd7",
+      "before_triangles": 258427,
+      "after_triangles": 233676,
+      "retained_components": 35885,
+      "modified_components": 16862,
+      "maximum_sampled_surface_error_m": 0.003999902866780758,
+      "bounds_exact": true,
+      "wood_exact": true,
+      "lods": [
+        {
+          "name": "SM_Island02_NearLeaf03_Crown_R05",
+          "replaces": "SM_Island02_Twig01_Crown_R05",
+          "lod": 0,
+          "triangles": 233676,
+          "materials": [
+            "island_tree_02.001",
+            "IndividualLeaves",
+            "ClusterBranches",
+            "LeafClusters"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -286.95762157440186,
+              -281.3883304595947,
+              -3.856830671429634
+            ],
+            [
+              318.09728145599365,
+              285.25824546813965,
+              542.6351547241211
+            ]
+          ]
+        }
+      ],
+      "production_accepted": false,
+      "seconds": 32.40505509998184
+    }
+  },
+  "isError": false
+}

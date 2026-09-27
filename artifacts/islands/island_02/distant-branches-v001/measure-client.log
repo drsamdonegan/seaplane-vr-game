@@ -1,0 +1,27 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/24/26 06:35:33] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"result\": \"SAVED_DISTANT_BRANCH_POSITIONAL_BOUND_VERIFIED\",\n    \"source_sha256\": \"d106234537ce74c03e0a7222f735b1e0ed1031f4954e016f38529c3cd5aac53f\",\n    \"blend_sha256\": \"e7066b93bf88d2dae98ba7c77d93df1d7942a449eaf4b35621baa53cc4c4c88c\",\n    \"components\": 1080,\n    \"maximum_surface_error_m\": 0.0028678132221102715,\n    \"leaves_and_trunk_exact\": true,\n    \"proof\": \"Independent Blender BVH vertex-to-triangle distance bounds full original surface by convexity. Candidate is an original face, reverse coincident face adds no surface distance. Geometry only; interpolated UV/normals and shadow appearance can differ. Runtime wind and moving native views still require verification.\"\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "result": "SAVED_DISTANT_BRANCH_POSITIONAL_BOUND_VERIFIED",
+      "source_sha256": "d106234537ce74c03e0a7222f735b1e0ed1031f4954e016f38529c3cd5aac53f",
+      "blend_sha256": "e7066b93bf88d2dae98ba7c77d93df1d7942a449eaf4b35621baa53cc4c4c88c",
+      "components": 1080,
+      "maximum_surface_error_m": 0.0028678132221102715,
+      "leaves_and_trunk_exact": true,
+      "proof": "Independent Blender BVH vertex-to-triangle distance bounds full original surface by convexity. Candidate is an original face, reverse coincident face adds no surface distance. Geometry only; interpolated UV/normals and shadow appearance can differ. Runtime wind and moving native views still require verification."
+    }
+  },
+  "isError": false
+}

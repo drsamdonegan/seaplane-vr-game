@@ -1,0 +1,142 @@
+{
+  "result": "SAVED_AND_PACKAGED_NATURAL_TWO_ISLAND_WATER_REVIEWED",
+  "reviewed": true,
+  "accepted_trial": "waves",
+  "native_views": [
+    {
+      "file": "persisted-home_arcs.png",
+      "sha256": "3f196980915c8488eb0f846df6a02bb125c3a50eed465c159dab481155328b22"
+    },
+    {
+      "file": "persisted-home_aerial.png",
+      "sha256": "754d491eb05e6d100883da0886f027c200bee8592b2ed3b91000b5728a008cd0"
+    },
+    {
+      "file": "persisted-home_water.png",
+      "sha256": "2d1b7d4e18e7e3f42e591c4cfbbe4503a282a78029b8e80b3a2d9ca2348bf987"
+    },
+    {
+      "file": "persisted-small_aerial.png",
+      "sha256": "58dfa6567889da9ee4bc1ecac743d118d71a711bd9ba2528a1a4dc977ec951c3"
+    },
+    {
+      "file": "persisted-small_beach.png",
+      "sha256": "eb3c812682bfe361b0329de0b0bf032a9b6ac863b5de8a90dd956857a6bb7aeb"
+    }
+  ],
+  "findings": [
+    "Exterior water now has six more irregular crossing wave families at both islands; the earlier compact-only long-distance fade is removed.",
+    "Home and compact sheltered lagoon water, clear beach shallows, rock appearance, cliff light and camp/jetty composition remain intact.",
+    "Home entrance has pre-existing pale triangular seabed joins; still present and explicitly not solved by this wave-only increment.",
+    "Nofoam, opaque, direct-depth, actual-path and continuous-column optical trials are rejected. Continuous-column made a large rectangular dark band and must not ship.",
+    "Saved native graph changes ONLY Custom17 code. All other nodes, edges, settings and material instance parameters remain exact."
+  ],
+  "packaged_review_pending": false,
+  "whole_goal_accepted": false,
+  "flight_tests": false,
+  "timed_sequence_review": {
+    "reviewed": true,
+    "captured_frames": 30,
+    "sampled_frames": [
+      {
+        "view": "home_water",
+        "file": "delivered-home_water-motion-00.png",
+        "frame": 215,
+        "sha256": "940277662553bacdce7e507c893e3bea326d4931a23fb3a98c9fdf46e00ff43f"
+      },
+      {
+        "view": "home_water",
+        "file": "delivered-home_water-motion-04.png",
+        "frame": 255,
+        "sha256": "27070a488359a2b7251d0b4793267bbfc26581f4287cb9b883d3c06a04de68d7"
+      },
+      {
+        "view": "home_water",
+        "file": "delivered-home_water-motion-09.png",
+        "frame": 305,
+        "sha256": "6f991870f39648f390158cabc68449ca15860ba111cf9b86b1c8b5c8448b9c68"
+      },
+      {
+        "view": "home_arcs",
+        "file": "delivered-home_arcs-motion-00.png",
+        "frame": 445,
+        "sha256": "1cab999d34835ebd52b24c3d6fea8a62925203c6d0e32ea3b206bdb6121a223b"
+      },
+      {
+        "view": "home_arcs",
+        "file": "delivered-home_arcs-motion-04.png",
+        "frame": 485,
+        "sha256": "b3e83fcac4dadba10a5f21ffdb70e0f7c11bd5331d09249298a57a7fcc257b5d"
+      },
+      {
+        "view": "home_arcs",
+        "file": "delivered-home_arcs-motion-09.png",
+        "frame": 535,
+        "sha256": "56cefbcfcb7ca59ba8d56acee22e8284be7a9022d34edd5d6c8fc3ecb9bc5caa"
+      },
+      {
+        "view": "small_beach",
+        "file": "delivered-small_beach-motion-00.png",
+        "frame": 1365,
+        "sha256": "a90947e3704a7a9dcd7cc84532938e82e2a3fbf92422d4b72a0b7be6a370e15b"
+      },
+      {
+        "view": "small_beach",
+        "file": "delivered-small_beach-motion-04.png",
+        "frame": 1405,
+        "sha256": "505bfb48fd0584c1e79fa881b8f45e6f53818617bd3f6e9d2aa79314395a241b"
+      },
+      {
+        "view": "small_beach",
+        "file": "delivered-small_beach-motion-09.png",
+        "frame": 1455,
+        "sha256": "5df44aac2d14ce675881a92f4d8ae4660ae98ff3f90425adc279a7b2512363ef"
+      }
+    ],
+    "scope": "Nine actual fixed-camera mono samples from three 3-second sequences, frames0/4/9 at ten-frame intervals and fixed30FPS. Sparse temporal review, not continuous/stereo/performance acceptance.",
+    "findings": [
+      "Home lagoon ripple highlights change across samples while cliff and jetty remain stable.",
+      "Home offshore ripple packets move and change highlights; pale triangular seams stay fixed, further separating the substrate defect from wave motion.",
+      "Compact beach water and shallow caustic detail change subtly across samples; clear pebbles and quiet sheltered appearance persist."
+    ]
+  },
+  "packaged_views_reviewed": [
+    {
+      "name": "home_water",
+      "file": "delivered-home_water.png",
+      "sha256": "85fd8868a9d280ccaff6c456867543ba8c597352050324ff55556026a64923e1"
+    },
+    {
+      "name": "home_arcs",
+      "file": "delivered-home_arcs.png",
+      "sha256": "00489e8845dbdbb7b589b7738c133aaafb15681e2de8918508d55416dc440b45"
+    },
+    {
+      "name": "home_aerial",
+      "file": "delivered-home_aerial.png",
+      "sha256": "9c0643d0a478b1cbeb0c916062d2fde306f9f890eb5c52ddf7fea6a66b97f8d4"
+    },
+    {
+      "name": "small_aerial",
+      "file": "delivered-small_aerial.png",
+      "sha256": "99fd76f2308ad78d0f20a2b79a26eed7cd10b6d2f2e98c2ae1de44f1c89d54cf"
+    },
+    {
+      "name": "small_west",
+      "file": "delivered-small_west.png",
+      "sha256": "a1dea759e2f5af8bd63902e9bdde66b3c5edf4dfedc4c21d60151ed732c2a4e2"
+    },
+    {
+      "name": "small_beach",
+      "file": "delivered-small_beach.png",
+      "sha256": "62449a6dbee68b434a5ec496bc28c01d83eaa5611b33ca4b7b3ab8ea1d4b8113"
+    }
+  ],
+  "packaged_findings": [
+    "Both packaged aerial views show the shared exterior wave treatment and broken glints. The larger island no longer has the comparatively flat open-water normal layer seen before.",
+    "Home water-level and compact beach/west views retain clear turquoise water, readable submerged pebbles, limestone reflections and the current subdued cliff caustics.",
+    "Compact cosy lagoon, natural arch, barrel jetty and tent remain intact. Current home canopy and limestone composition persist.",
+    "Pale triangular home entrance seams remain conspicuous in the close view and visible aerially. This known old defect is not resolved or approved; NEXT-ART requires a joined seabed and corrected depth field.",
+    "No broad rectangular dark optical patch from the rejected continuous trial is present."
+  ]
+}

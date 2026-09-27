@@ -1,3 +1,9 @@
+<!-- NI-D15: user direction, 24 September 2026 -->
+Current execution priority is environment art for BOTH islands. The user explicitly
+does not need further flight tests. Follow the top of GAME-STATE and the latest
+NEW-ISLAND-AAA-GOAL; do not resume historical route/pilot test loops. Improve the larger
+island's water, cliffs and planting using the smaller island as the quality benchmark.
+
 # GAME-RUNBOOK — step by step, for the agent that implements the plan
 
 <!-- NEW-ISLAND-RUNBOOK-ENTRY -->

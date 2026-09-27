@@ -1,0 +1,32 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/24/26 05:10:36] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"result\": \"FAILED_UNSAVED_AUTHORING_INSPECTED\",\n    \"pid\": 19724,\n    \"objects\": [\n      \"SM_Island02_NearLeaf03_Crown_A01\",\n      \"SM_Island02_Twig01_Crown_A01\",\n      \"SM_Island02_Twig01_Crown_A01_LOD1\",\n      \"SM_Island02_Twig01_Crown_A01_LOD2\",\n      \"SM_Island02_Twig01_Crown_A01_LOD3\"\n    ],\n    \"dirty\": false,\n    \"candidate_arrays_sha256\": \"108ad4b2163698f414444f40c7d5c6702a01ad24954cf546369a41a20c96fa1f\",\n    \"source_unchanged\": true\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "result": "FAILED_UNSAVED_AUTHORING_INSPECTED",
+      "pid": 19724,
+      "objects": [
+        "SM_Island02_NearLeaf03_Crown_A01",
+        "SM_Island02_Twig01_Crown_A01",
+        "SM_Island02_Twig01_Crown_A01_LOD1",
+        "SM_Island02_Twig01_Crown_A01_LOD2",
+        "SM_Island02_Twig01_Crown_A01_LOD3"
+      ],
+      "dirty": false,
+      "candidate_arrays_sha256": "108ad4b2163698f414444f40c7d5c6702a01ad24954cf546369a41a20c96fa1f",
+      "source_unchanged": true
+    }
+  },
+  "isError": false
+}

@@ -1,0 +1,97 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"views\": [\n      {\n        \"view\": \"accessory_oil_installed\",\n        \"path\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\oil-pump-installation-02\\\\accessory_oil_installed.png\"\n      },\n      {\n        \"view\": \"accessory_oil_detached\",\n        \"path\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\oil-pump-installation-02\\\\accessory_oil_detached.png\"\n      }\n    ],\n    \"state\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\oil-pump-installation-02\\\\Warbird-accessory-oil-pump.blend\",\n      \"dirty\": false,\n      \"parts\": 168,\n      \"assemblies\": 3,\n      \"triangles_raw\": 150704,\n      \"names\": [\n        \"powerplant.accessory.cover\",\n        \"powerplant.accessory.cover_bolt.01\",\n        \"powerplant.accessory.cover_bolt.02\",\n        \"powerplant.accessory.cover_bolt.03\",\n        \"powerplant.accessory.cover_bolt.04\",\n        \"powerplant.accessory.cover_bolt.05\",\n        \"powerplant.accessory.cover_bolt.06\",\n        \"powerplant.accessory.cover_bolt.07\",\n        \"powerplant.accessory.cover_bolt.08\",\n        \"powerplant.accessory.cover_bolt.09\",\n        \"powerplant.accessory.cover_bolt.10\",\n        \"powerplant.accessory.cover_bolt.11\"\n      ]\n    },\n    \"audit\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\oil-pump-installation-02\\\\Warbird-accessory-oil-pump.blend\",\n      \"part_count\": 168,\n      \"issues\": [],\n      \"missing_dependencies\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance\"\n    },\n    \"accessory_clearance\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\"\n    },\n    \"pump_clearance\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\",\n      \"mating_contacts\": [\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.pressure.port.inlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.pressure\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.pressure.port.outlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.pressure\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.scavenge.port.inlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.scavenge\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.scavenge.port.outlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.scavenge\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        }\n      ]\n    },\n    \"mount_clearance\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\",\n      \"mount_face_gap_m\": 0.0,\n      \"shaft_end_gap_m\": 0.007400006055831909,\n      \"mount_contact_pass\": true\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "views": [
+        {
+          "view": "accessory_oil_installed",
+          "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\oil-pump-installation-02\\accessory_oil_installed.png"
+        },
+        {
+          "view": "accessory_oil_detached",
+          "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\oil-pump-installation-02\\accessory_oil_detached.png"
+        }
+      ],
+      "state": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\oil-pump-installation-02\\Warbird-accessory-oil-pump.blend",
+        "dirty": false,
+        "parts": 168,
+        "assemblies": 3,
+        "triangles_raw": 150704,
+        "names": [
+          "powerplant.accessory.cover",
+          "powerplant.accessory.cover_bolt.01",
+          "powerplant.accessory.cover_bolt.02",
+          "powerplant.accessory.cover_bolt.03",
+          "powerplant.accessory.cover_bolt.04",
+          "powerplant.accessory.cover_bolt.05",
+          "powerplant.accessory.cover_bolt.06",
+          "powerplant.accessory.cover_bolt.07",
+          "powerplant.accessory.cover_bolt.08",
+          "powerplant.accessory.cover_bolt.09",
+          "powerplant.accessory.cover_bolt.10",
+          "powerplant.accessory.cover_bolt.11"
+        ]
+      },
+      "audit": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\oil-pump-installation-02\\Warbird-accessory-oil-pump.blend",
+        "part_count": 168,
+        "issues": [],
+        "missing_dependencies": [],
+        "status": "PASS",
+        "scope": "Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance"
+      },
+      "accessory_clearance": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+      },
+      "pump_clearance": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.",
+        "mating_contacts": [
+          {
+            "washer": "powerplant.lubrication.oil_pump.pressure.port.inlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.pressure",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.pressure.port.outlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.pressure",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.scavenge.port.inlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.scavenge",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.scavenge.port.outlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.scavenge",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          }
+        ]
+      },
+      "mount_clearance": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.",
+        "mount_face_gap_m": 0.0,
+        "shaft_end_gap_m": 0.007400006055831909,
+        "mount_contact_pass": true
+      }
+    }
+  },
+  "isError": false
+}

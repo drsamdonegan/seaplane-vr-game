@@ -1,0 +1,403 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"build\": {\n      \"schema\": 1,\n      \"units\": \"metres\",\n      \"stage\": \"construction_review\",\n      \"part_count\": 111,\n      \"triangles\": 276544,\n      \"unresolved_service_dependencies\": [],\n      \"accessory\": {\n        \"assembly\": \"powerplant.accessory\",\n        \"design\": \"Original radial accessory gearbox construction candidate; design dimensions, not a reproduction or engineering certification\",\n        \"analytic_review\": {\n          \"schema\": 1,\n          \"status\": \"PASS\",\n          \"scope\": \"Analytic envelopes, mating seat dimensions and signed gear ratios only; native mesh/visual/integration acceptance pending\",\n          \"ports\": [\n            {\n              \"id\": \"magneto_left\",\n              \"label\": \"Left magneto drive\",\n              \"teeth\": 32,\n              \"angle_degrees\": -45.0,\n              \"speed_ratio\": -2.25,\n              \"boss_radius\": 0.051,\n              \"bore_radius\": 0.043,\n              \"flange_radius\": 0.078,\n              \"bolt_circle\": 0.071,\n              \"bolt_count\": 2,\n              \"x\": 0.11030865786510143,\n              \"y\": -0.11030865786510143,\n              \"distance\": 0.156,\n              \"pitch_radius\": 0.048,\n              \"tip_radius\": 0.051000000000000004,\n              \"phase\": 1.3940817400304708\n            },\n            {\n              \"id\": \"magneto_right\",\n              \"label\": \"Right magneto drive\",\n              \"teeth\": 32,\n              \"angle_degrees\": -135.0,\n              \"speed_ratio\": -2.25,\n              \"boss_radius\": 0.051,\n              \"bore_radius\": 0.043,\n              \"flange_radius\": 0.078,\n              \"bolt_circle\": 0.071,\n              \"bolt_count\": 2,\n              \"x\": -0.1103086578651014,\n              \"y\": -0.11030865786510143,\n              \"distance\": 0.156,\n              \"pitch_radius\": 0.048,\n              \"tip_radius\": 0.051000000000000004,\n              \"phase\": -3.7110063220529432\n            },\n            {\n              \"id\": \"generator\",\n              \"label\": \"Generator drive\",\n              \"teeth\": 48,\n              \"angle_degrees\": 45.0,\n              \"speed_ratio\": -1.5,\n              \"boss_radius\": 0.047,\n              \"bore_radius\": 0.028,\n              \"flange_radius\": 0.065,\n              \"bolt_circle\": 0.053,\n              \"bolt_count\": 4,\n              \"x\": 0.12727922061357855,\n              \"y\": 0.12727922061357855,\n              \"distance\": 0.18,\n              \"pitch_radius\": 0.07200000000000001,\n              \"tip_radius\": 0.07500000000000001,\n              \"phase\": 5.64177680707167\n            },\n            {\n              \"id\": \"oil_pump\",\n              \"label\": \"Oil pump drive\",\n              \"teeth\": 48,\n              \"angle_degrees\": 135.0,\n              \"speed_ratio\": -1.5,\n              \"boss_radius\": 0.047,\n              \"bore_radius\": 0.028,\n              \"flange_radius\": 0.065,\n              \"bolt_circle\": 0.053,\n              \"bolt_count\": 4,\n              \"x\": -0.12727922061357855,\n              \"y\": 0.12727922061357855,\n              \"distance\": 0.18,\n              \"pitch_radius\": 0.07200000000000001,\n              \"tip_radius\": 0.07500000000000001,\n              \"phase\": 9.568767624058912\n            }\n          ],\n          \"checks\": [\n            {\n              \"name\": \"magneto_left.ratio\",\n              \"actual\": -2.25,\n              \"expected\": -2.25,\n              \"pass\": true\n            },\n            {\n              \"name\": \"magneto_left.gear_to_chamber\",\n              \"value_m\": 0.06100000000000001,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"magneto_left.flange_to_cover_edge\",\n              \"value_m\": 0.04600000000000003,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"magneto_left.boss_wall\",\n              \"value_m\": 0.008,\n              \"minimum_m\": 0.004,\n              \"pass\": true\n            },\n            {\n              \"name\": \"magneto_left.bolt_hole_to_outer_edge\",\n              \"value_m\": 0.003760000000000006,\n              \"minimum_m\": 0.002,\n              \"pass\": true\n            },\n            {\n              \"name\": \"magneto_left.bolt_hole_to_bore\",\n              \"value_m\": 0.02475999999999999,\n              \"minimum_m\": 0.002,\n              \"pass\": true\n            },\n            {\n              \"name\": \"magneto_left/magneto_right.unmeshed_gears\",\n              \"value_m\": 0.11861731573020283,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"magneto_left/magneto_right.mounting_flanges\",\n              \"value_m\": 0.06461731573020281,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"magneto_left/oil_pump.unmeshed_gears\",\n              \"value_m\": 0.20999999999999996,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"magneto_left/oil_pump.mounting_flanges\",\n              \"value_m\": 0.19299999999999995,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"magneto_right.ratio\",\n              \"actual\": -2.25,\n              \"expected\": -2.25,\n              \"pass\": true\n            },\n            {\n              \"name\": \"magneto_right.gear_to_chamber\",\n              \"value_m\": 0.06100000000000001,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"magneto_right.flange_to_cover_edge\",\n              \"value_m\": 0.04600000000000003,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"magneto_right.boss_wall\",\n              \"value_m\": 0.008,\n              \"minimum_m\": 0.004,\n              \"pass\": true\n            },\n            {\n              \"name\": \"magneto_right.bolt_hole_to_outer_edge\",\n              \"value_m\": 0.003760000000000006,\n              \"minimum_m\": 0.002,\n              \"pass\": true\n            },\n            {\n              \"name\": \"magneto_right.bolt_hole_to_bore\",\n              \"value_m\": 0.02475999999999999,\n              \"minimum_m\": 0.002,\n              \"pass\": true\n            },\n            {\n              \"name\": \"magneto_right/oil_pump.unmeshed_gears\",\n              \"value_m\": 0.11219319889535045,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"magneto_right/oil_pump.mounting_flanges\",\n              \"value_m\": 0.0951931988953505,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"generator.ratio\",\n              \"actual\": -1.5,\n              \"expected\": -1.5,\n              \"pass\": true\n            },\n            {\n              \"name\": \"generator.gear_to_chamber\",\n              \"value_m\": 0.013000000000000012,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"generator.flange_to_cover_edge\",\n              \"value_m\": 0.03500000000000003,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"generator.boss_wall\",\n              \"value_m\": 0.019,\n              \"minimum_m\": 0.004,\n              \"pass\": true\n            },\n            {\n              \"name\": \"generator.bolt_hole_to_outer_edge\",\n              \"value_m\": 0.008760000000000004,\n              \"minimum_m\": 0.002,\n              \"pass\": true\n            },\n            {\n              \"name\": \"generator.bolt_hole_to_bore\",\n              \"value_m\": 0.021759999999999998,\n              \"minimum_m\": 0.002,\n              \"pass\": true\n            },\n            {\n              \"name\": \"generator/magneto_left.unmeshed_gears\",\n              \"value_m\": 0.11219319889535047,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"generator/magneto_left.mounting_flanges\",\n              \"value_m\": 0.09519319889535048,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"generator/magneto_right.unmeshed_gears\",\n              \"value_m\": 0.20999999999999996,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"generator/magneto_right.mounting_flanges\",\n              \"value_m\": 0.19299999999999995,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"generator/oil_pump.unmeshed_gears\",\n              \"value_m\": 0.10455844122715707,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"generator/oil_pump.mounting_flanges\",\n              \"value_m\": 0.12455844122715709,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"oil_pump.ratio\",\n              \"actual\": -1.5,\n              \"expected\": -1.5,\n              \"pass\": true\n            },\n            {\n              \"name\": \"oil_pump.gear_to_chamber\",\n              \"value_m\": 0.013000000000000012,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"oil_pump.flange_to_cover_edge\",\n              \"value_m\": 0.03500000000000003,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"oil_pump.boss_wall\",\n              \"value_m\": 0.019,\n              \"minimum_m\": 0.004,\n              \"pass\": true\n            },\n            {\n              \"name\": \"oil_pump.bolt_hole_to_outer_edge\",\n              \"value_m\": 0.008760000000000004,\n              \"minimum_m\": 0.002,\n              \"pass\": true\n            },\n            {\n              \"name\": \"oil_pump.bolt_hole_to_bore\",\n              \"value_m\": 0.021759999999999998,\n              \"minimum_m\": 0.002,\n              \"pass\": true\n            },\n            {\n              \"name\": \"gears.front_axial_room\",\n              \"value_m\": 0.017999999999999988,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"gears.rear_axial_room\",\n              \"value_m\": 0.014000000000000004,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"cover_bearing.containment_front\",\n              \"value_m\": 0.0015000000000000013,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"cover_bearing.containment_rear\",\n              \"value_m\": 0.0009999999999999922,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"cover_screw.edge_margin\",\n              \"value_m\": 0.003760000000000006,\n              \"minimum_m\": 0.002,\n              \"pass\": true\n            },\n            {\n              \"name\": \"cover_screw.inner_margin\",\n              \"value_m\": 0.0017600000000000042,\n              \"minimum_m\": 0.001,\n              \"pass\": true\n            },\n            {\n              \"name\": \"shaft.bearing_running_clearance\",\n              \"value_m\": 0.0000999999999999994,\n              \"minimum_m\": 0,\n              \"pass\": true\n            },\n            {\n              \"name\": \"gear.key_web\",\n              \"value_m\": 0.02925,\n              \"minimum_m\": 0,\n              \"pass\": true\n            }\n          ],\n          \"failures\": [],\n          \"known_incomplete\": [\n            \"Four drive pads have explicit removable transit covers; the accessories are not represented by these covers.\",\n            \"Input sleeve, induction housing, starter drive and crankshaft mating interface require integrated construction.\",\n            \"Gear pitch and envelope checks do not prove tooth-surface clearance, strength or operation.\",\n            \"Oil galleries, seals, finishing, labels, wear and runtime LODs remain unfinished.\"\n          ]\n        },\n        \"proposed_engine_origin\": [\n          -0.3,\n          0.0,\n          0.0\n        ],\n        \"known_incomplete\": [\n          \"Four drive pads have explicit removable transit covers; the accessories are not represented by these covers.\",\n          \"Input sleeve, induction housing, starter drive and crankshaft mating interface require integrated construction.\",\n          \"Gear pitch and envelope checks do not prove tooth-surface clearance, strength or operation.\",\n          \"Oil galleries, seals, finishing, labels, wear and runtime LODs remain unfinished.\"\n        ]\n      },\n      \"source\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\accessory-review-01\\\\Warbird-accessory.blend\"\n    },\n    \"audit\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\accessory-review-01\\\\Warbird-accessory.blend\",\n      \"part_count\": 111,\n      \"issues\": [],\n      \"missing_dependencies\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance\"\n    },\n    \"clearance\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\"\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "build": {
+        "schema": 1,
+        "units": "metres",
+        "stage": "construction_review",
+        "part_count": 111,
+        "triangles": 276544,
+        "unresolved_service_dependencies": [],
+        "accessory": {
+          "assembly": "powerplant.accessory",
+          "design": "Original radial accessory gearbox construction candidate; design dimensions, not a reproduction or engineering certification",
+          "analytic_review": {
+            "schema": 1,
+            "status": "PASS",
+            "scope": "Analytic envelopes, mating seat dimensions and signed gear ratios only; native mesh/visual/integration acceptance pending",
+            "ports": [
+              {
+                "id": "magneto_left",
+                "label": "Left magneto drive",
+                "teeth": 32,
+                "angle_degrees": -45.0,
+                "speed_ratio": -2.25,
+                "boss_radius": 0.051,
+                "bore_radius": 0.043,
+                "flange_radius": 0.078,
+                "bolt_circle": 0.071,
+                "bolt_count": 2,
+                "x": 0.11030865786510143,
+                "y": -0.11030865786510143,
+                "distance": 0.156,
+                "pitch_radius": 0.048,
+                "tip_radius": 0.051000000000000004,
+                "phase": 1.3940817400304708
+              },
+              {
+                "id": "magneto_right",
+                "label": "Right magneto drive",
+                "teeth": 32,
+                "angle_degrees": -135.0,
+                "speed_ratio": -2.25,
+                "boss_radius": 0.051,
+                "bore_radius": 0.043,
+                "flange_radius": 0.078,
+                "bolt_circle": 0.071,
+                "bolt_count": 2,
+                "x": -0.1103086578651014,
+                "y": -0.11030865786510143,
+                "distance": 0.156,
+                "pitch_radius": 0.048,
+                "tip_radius": 0.051000000000000004,
+                "phase": -3.7110063220529432
+              },
+              {
+                "id": "generator",
+                "label": "Generator drive",
+                "teeth": 48,
+                "angle_degrees": 45.0,
+                "speed_ratio": -1.5,
+                "boss_radius": 0.047,
+                "bore_radius": 0.028,
+                "flange_radius": 0.065,
+                "bolt_circle": 0.053,
+                "bolt_count": 4,
+                "x": 0.12727922061357855,
+                "y": 0.12727922061357855,
+                "distance": 0.18,
+                "pitch_radius": 0.07200000000000001,
+                "tip_radius": 0.07500000000000001,
+                "phase": 5.64177680707167
+              },
+              {
+                "id": "oil_pump",
+                "label": "Oil pump drive",
+                "teeth": 48,
+                "angle_degrees": 135.0,
+                "speed_ratio": -1.5,
+                "boss_radius": 0.047,
+                "bore_radius": 0.028,
+                "flange_radius": 0.065,
+                "bolt_circle": 0.053,
+                "bolt_count": 4,
+                "x": -0.12727922061357855,
+                "y": 0.12727922061357855,
+                "distance": 0.18,
+                "pitch_radius": 0.07200000000000001,
+                "tip_radius": 0.07500000000000001,
+                "phase": 9.568767624058912
+              }
+            ],
+            "checks": [
+              {
+                "name": "magneto_left.ratio",
+                "actual": -2.25,
+                "expected": -2.25,
+                "pass": true
+              },
+              {
+                "name": "magneto_left.gear_to_chamber",
+                "value_m": 0.06100000000000001,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "magneto_left.flange_to_cover_edge",
+                "value_m": 0.04600000000000003,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "magneto_left.boss_wall",
+                "value_m": 0.008,
+                "minimum_m": 0.004,
+                "pass": true
+              },
+              {
+                "name": "magneto_left.bolt_hole_to_outer_edge",
+                "value_m": 0.003760000000000006,
+                "minimum_m": 0.002,
+                "pass": true
+              },
+              {
+                "name": "magneto_left.bolt_hole_to_bore",
+                "value_m": 0.02475999999999999,
+                "minimum_m": 0.002,
+                "pass": true
+              },
+              {
+                "name": "magneto_left/magneto_right.unmeshed_gears",
+                "value_m": 0.11861731573020283,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "magneto_left/magneto_right.mounting_flanges",
+                "value_m": 0.06461731573020281,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "magneto_left/oil_pump.unmeshed_gears",
+                "value_m": 0.20999999999999996,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "magneto_left/oil_pump.mounting_flanges",
+                "value_m": 0.19299999999999995,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "magneto_right.ratio",
+                "actual": -2.25,
+                "expected": -2.25,
+                "pass": true
+              },
+              {
+                "name": "magneto_right.gear_to_chamber",
+                "value_m": 0.06100000000000001,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "magneto_right.flange_to_cover_edge",
+                "value_m": 0.04600000000000003,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "magneto_right.boss_wall",
+                "value_m": 0.008,
+                "minimum_m": 0.004,
+                "pass": true
+              },
+              {
+                "name": "magneto_right.bolt_hole_to_outer_edge",
+                "value_m": 0.003760000000000006,
+                "minimum_m": 0.002,
+                "pass": true
+              },
+              {
+                "name": "magneto_right.bolt_hole_to_bore",
+                "value_m": 0.02475999999999999,
+                "minimum_m": 0.002,
+                "pass": true
+              },
+              {
+                "name": "magneto_right/oil_pump.unmeshed_gears",
+                "value_m": 0.11219319889535045,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "magneto_right/oil_pump.mounting_flanges",
+                "value_m": 0.0951931988953505,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "generator.ratio",
+                "actual": -1.5,
+                "expected": -1.5,
+                "pass": true
+              },
+              {
+                "name": "generator.gear_to_chamber",
+                "value_m": 0.013000000000000012,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "generator.flange_to_cover_edge",
+                "value_m": 0.03500000000000003,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "generator.boss_wall",
+                "value_m": 0.019,
+                "minimum_m": 0.004,
+                "pass": true
+              },
+              {
+                "name": "generator.bolt_hole_to_outer_edge",
+                "value_m": 0.008760000000000004,
+                "minimum_m": 0.002,
+                "pass": true
+              },
+              {
+                "name": "generator.bolt_hole_to_bore",
+                "value_m": 0.021759999999999998,
+                "minimum_m": 0.002,
+                "pass": true
+              },
+              {
+                "name": "generator/magneto_left.unmeshed_gears",
+                "value_m": 0.11219319889535047,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "generator/magneto_left.mounting_flanges",
+                "value_m": 0.09519319889535048,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "generator/magneto_right.unmeshed_gears",
+                "value_m": 0.20999999999999996,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "generator/magneto_right.mounting_flanges",
+                "value_m": 0.19299999999999995,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "generator/oil_pump.unmeshed_gears",
+                "value_m": 0.10455844122715707,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "generator/oil_pump.mounting_flanges",
+                "value_m": 0.12455844122715709,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "oil_pump.ratio",
+                "actual": -1.5,
+                "expected": -1.5,
+                "pass": true
+              },
+              {
+                "name": "oil_pump.gear_to_chamber",
+                "value_m": 0.013000000000000012,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "oil_pump.flange_to_cover_edge",
+                "value_m": 0.03500000000000003,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "oil_pump.boss_wall",
+                "value_m": 0.019,
+                "minimum_m": 0.004,
+                "pass": true
+              },
+              {
+                "name": "oil_pump.bolt_hole_to_outer_edge",
+                "value_m": 0.008760000000000004,
+                "minimum_m": 0.002,
+                "pass": true
+              },
+              {
+                "name": "oil_pump.bolt_hole_to_bore",
+                "value_m": 0.021759999999999998,
+                "minimum_m": 0.002,
+                "pass": true
+              },
+              {
+                "name": "gears.front_axial_room",
+                "value_m": 0.017999999999999988,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "gears.rear_axial_room",
+                "value_m": 0.014000000000000004,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "cover_bearing.containment_front",
+                "value_m": 0.0015000000000000013,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "cover_bearing.containment_rear",
+                "value_m": 0.0009999999999999922,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "cover_screw.edge_margin",
+                "value_m": 0.003760000000000006,
+                "minimum_m": 0.002,
+                "pass": true
+              },
+              {
+                "name": "cover_screw.inner_margin",
+                "value_m": 0.0017600000000000042,
+                "minimum_m": 0.001,
+                "pass": true
+              },
+              {
+                "name": "shaft.bearing_running_clearance",
+                "value_m": 9.99999999999994e-05,
+                "minimum_m": 0,
+                "pass": true
+              },
+              {
+                "name": "gear.key_web",
+                "value_m": 0.02925,
+                "minimum_m": 0,
+                "pass": true
+              }
+            ],
+            "failures": [],
+            "known_incomplete": [
+              "Four drive pads have explicit removable transit covers; the accessories are not represented by these covers.",
+              "Input sleeve, induction housing, starter drive and crankshaft mating interface require integrated construction.",
+              "Gear pitch and envelope checks do not prove tooth-surface clearance, strength or operation.",
+              "Oil galleries, seals, finishing, labels, wear and runtime LODs remain unfinished."
+            ]
+          },
+          "proposed_engine_origin": [
+            -0.3,
+            0.0,
+            0.0
+          ],
+          "known_incomplete": [
+            "Four drive pads have explicit removable transit covers; the accessories are not represented by these covers.",
+            "Input sleeve, induction housing, starter drive and crankshaft mating interface require integrated construction.",
+            "Gear pitch and envelope checks do not prove tooth-surface clearance, strength or operation.",
+            "Oil galleries, seals, finishing, labels, wear and runtime LODs remain unfinished."
+          ]
+        },
+        "source": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\accessory-review-01\\Warbird-accessory.blend"
+      },
+      "audit": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\accessory-review-01\\Warbird-accessory.blend",
+        "part_count": 111,
+        "issues": [],
+        "missing_dependencies": [],
+        "status": "PASS",
+        "scope": "Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance"
+      },
+      "clearance": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+      }
+    }
+  },
+  "isError": false
+}

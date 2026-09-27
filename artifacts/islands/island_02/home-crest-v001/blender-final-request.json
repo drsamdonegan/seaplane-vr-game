@@ -1,0 +1,1 @@
+{"tool": "execute_blender_code", "arguments": {"code": "import bpy,os,hashlib\nfrom pathlib import Path\nassert os.getpid()==9680 and not bpy.data.is_dirty\nresult=dict(pid=os.getpid(),clean=not bpy.data.is_dirty,source=bpy.data.filepath,sha256=hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest())"}}

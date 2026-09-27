@@ -1,0 +1,217 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"build\": {\n      \"schema\": 1,\n      \"units\": \"metres\",\n      \"stage\": \"construction_review\",\n      \"part_count\": 1124,\n      \"triangles\": 2509070,\n      \"unresolved_service_dependencies\": [],\n      \"design\": \"Original 1940s nine-cylinder air-cooled radial; dimensions are design estimates, not a manufacturer's drawing\",\n      \"build_mode\": \"engine\",\n      \"cylinders\": [\n        {\n          \"assembly\": \"powerplant.cylinder.01\",\n          \"radial\": [\n            0.0,\n            0.0,\n            1.0\n          ],\n          \"pin_radius_m\": 0.43372937392517785,\n          \"parts\": 101\n        },\n        {\n          \"assembly\": \"powerplant.cylinder.02\",\n          \"radial\": [\n            0.0,\n            0.6427876353263855,\n            0.7660444378852844\n          ],\n          \"pin_radius_m\": 0.4307571967836075,\n          \"parts\": 101,\n          \"shared_geometry_template\": \"powerplant.cylinder.01\"\n        },\n        {\n          \"assembly\": \"powerplant.cylinder.03\",\n          \"radial\": [\n            0.0,\n            0.9848077297210693,\n            0.1736481785774231\n          ],\n          \"pin_radius_m\": 0.39073076783207433,\n          \"parts\": 101,\n          \"shared_geometry_template\": \"powerplant.cylinder.01\"\n        },\n        {\n          \"assembly\": \"powerplant.cylinder.04\",\n          \"radial\": [\n            0.0,\n            0.8660253882408142,\n            -0.5\n          ],\n          \"pin_radius_m\": 0.33947728118283144,\n          \"parts\": 101,\n          \"shared_geometry_template\": \"powerplant.cylinder.01\"\n        },\n        {\n          \"assembly\": \"powerplant.cylinder.05\",\n          \"radial\": [\n            0.0,\n            0.3420201539993286,\n            -0.9396926164627075\n          ],\n          \"pin_radius_m\": 0.3030347518310421,\n          \"parts\": 101,\n          \"shared_geometry_template\": \"powerplant.cylinder.01\"\n        },\n        {\n          \"assembly\": \"powerplant.cylinder.06\",\n          \"radial\": [\n            0.0,\n            -0.3420201539993286,\n            -0.9396926164627075\n          ],\n          \"pin_radius_m\": 0.29189119219026743,\n          \"parts\": 101,\n          \"shared_geometry_template\": \"powerplant.cylinder.01\"\n        },\n        {\n          \"assembly\": \"powerplant.cylinder.07\",\n          \"radial\": [\n            0.0,\n            -0.8660253882408142,\n            -0.5\n          ],\n          \"pin_radius_m\": 0.3072129454508186,\n          \"parts\": 101,\n          \"shared_geometry_template\": \"powerplant.cylinder.01\"\n        },\n        {\n          \"assembly\": \"powerplant.cylinder.08\",\n          \"radial\": [\n            0.0,\n            -0.9848077297210693,\n            0.1736481785774231\n          ],\n          \"pin_radius_m\": 0.3466795018020992,\n          \"parts\": 101,\n          \"shared_geometry_template\": \"powerplant.cylinder.01\"\n        },\n        {\n          \"assembly\": \"powerplant.cylinder.09\",\n          \"radial\": [\n            0.0,\n            -0.6427876353263855,\n            0.7660444378852844\n          ],\n          \"pin_radius_m\": 0.3978195634501013,\n          \"parts\": 101,\n          \"shared_geometry_template\": \"powerplant.cylinder.01\"\n        }\n      ],\n      \"timing\": {\n        \"ratio\": -0.125,\n        \"crank_teeth\": 32,\n        \"idler_teeth\": [\n          64,\n          32\n        ],\n        \"cam_teeth\": 128,\n        \"tappets\": 18\n      },\n      \"known_incomplete\": [\n        \"full mechanism visual/clearance validation\",\n        \"accessories\",\n        \"intake/exhaust/ignition routing\",\n        \"mount\",\n        \"finishing and integration\"\n      ],\n      \"source\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\engine-review-03\\\\Warbird-engine.blend\"\n    },\n    \"audit\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\engine-review-03\\\\Warbird-engine.blend\",\n      \"part_count\": 1124,\n      \"issues\": [],\n      \"missing_dependencies\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance\"\n    },\n    \"placement\": {\n      \"joint_centres\": [\n        {\n          \"cylinder\": 1,\n          \"pin_to_solved_joint_m\": 0.0,\n          \"pin_to_rod_bushing_m\": 0.0,\n          \"pin_axis_dot_crank_axis\": 1.0\n        },\n        {\n          \"cylinder\": 2,\n          \"pin_to_solved_joint_m\": 6.664001874625056e-8,\n          \"pin_to_rod_bushing_m\": 6.664001874625056e-8,\n          \"pin_axis_dot_crank_axis\": 1.0\n        },\n        {\n          \"cylinder\": 3,\n          \"pin_to_solved_joint_m\": 6.006850114687196e-8,\n          \"pin_to_rod_bushing_m\": 6.006850114687196e-8,\n          \"pin_axis_dot_crank_axis\": 1.0\n        },\n        {\n          \"cylinder\": 4,\n          \"pin_to_solved_joint_m\": 2.9802322387695312e-8,\n          \"pin_to_rod_bushing_m\": 2.9802322387695312e-8,\n          \"pin_axis_dot_crank_axis\": 1.0\n        },\n        {\n          \"cylinder\": 5,\n          \"pin_to_solved_joint_m\": 3.0719530773294423e-8,\n          \"pin_to_rod_bushing_m\": 3.0719530773294423e-8,\n          \"pin_axis_dot_crank_axis\": 1.0\n        },\n        {\n          \"cylinder\": 6,\n          \"pin_to_solved_joint_m\": 3.0719530773294423e-8,\n          \"pin_to_rod_bushing_m\": 3.0719530773294423e-8,\n          \"pin_axis_dot_crank_axis\": 1.0\n        },\n        {\n          \"cylinder\": 7,\n          \"pin_to_solved_joint_m\": 0.0,\n          \"pin_to_rod_bushing_m\": 0.0,\n          \"pin_axis_dot_crank_axis\": 1.0\n        },\n        {\n          \"cylinder\": 8,\n          \"pin_to_solved_joint_m\": 1.1175870895385742e-8,\n          \"pin_to_rod_bushing_m\": 1.1175870895385742e-8,\n          \"pin_axis_dot_crank_axis\": 1.0\n        },\n        {\n          \"cylinder\": 9,\n          \"pin_to_solved_joint_m\": 4.2146848510894035e-8,\n          \"pin_to_rod_bushing_m\": 4.2146848510894035e-8,\n          \"pin_axis_dot_crank_axis\": 1.0\n        }\n      ],\n      \"instance_count\": 808,\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Actual assembled piston-pin/bushing centres and cylinder object identities only; no full-motion or collision acceptance.\"\n    },\n    \"clearance\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the saved crank angle only; no containment, service access or full-motion acceptance.\"\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "build": {
+        "schema": 1,
+        "units": "metres",
+        "stage": "construction_review",
+        "part_count": 1124,
+        "triangles": 2509070,
+        "unresolved_service_dependencies": [],
+        "design": "Original 1940s nine-cylinder air-cooled radial; dimensions are design estimates, not a manufacturer's drawing",
+        "build_mode": "engine",
+        "cylinders": [
+          {
+            "assembly": "powerplant.cylinder.01",
+            "radial": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "pin_radius_m": 0.43372937392517785,
+            "parts": 101
+          },
+          {
+            "assembly": "powerplant.cylinder.02",
+            "radial": [
+              0.0,
+              0.6427876353263855,
+              0.7660444378852844
+            ],
+            "pin_radius_m": 0.4307571967836075,
+            "parts": 101,
+            "shared_geometry_template": "powerplant.cylinder.01"
+          },
+          {
+            "assembly": "powerplant.cylinder.03",
+            "radial": [
+              0.0,
+              0.9848077297210693,
+              0.1736481785774231
+            ],
+            "pin_radius_m": 0.39073076783207433,
+            "parts": 101,
+            "shared_geometry_template": "powerplant.cylinder.01"
+          },
+          {
+            "assembly": "powerplant.cylinder.04",
+            "radial": [
+              0.0,
+              0.8660253882408142,
+              -0.5
+            ],
+            "pin_radius_m": 0.33947728118283144,
+            "parts": 101,
+            "shared_geometry_template": "powerplant.cylinder.01"
+          },
+          {
+            "assembly": "powerplant.cylinder.05",
+            "radial": [
+              0.0,
+              0.3420201539993286,
+              -0.9396926164627075
+            ],
+            "pin_radius_m": 0.3030347518310421,
+            "parts": 101,
+            "shared_geometry_template": "powerplant.cylinder.01"
+          },
+          {
+            "assembly": "powerplant.cylinder.06",
+            "radial": [
+              0.0,
+              -0.3420201539993286,
+              -0.9396926164627075
+            ],
+            "pin_radius_m": 0.29189119219026743,
+            "parts": 101,
+            "shared_geometry_template": "powerplant.cylinder.01"
+          },
+          {
+            "assembly": "powerplant.cylinder.07",
+            "radial": [
+              0.0,
+              -0.8660253882408142,
+              -0.5
+            ],
+            "pin_radius_m": 0.3072129454508186,
+            "parts": 101,
+            "shared_geometry_template": "powerplant.cylinder.01"
+          },
+          {
+            "assembly": "powerplant.cylinder.08",
+            "radial": [
+              0.0,
+              -0.9848077297210693,
+              0.1736481785774231
+            ],
+            "pin_radius_m": 0.3466795018020992,
+            "parts": 101,
+            "shared_geometry_template": "powerplant.cylinder.01"
+          },
+          {
+            "assembly": "powerplant.cylinder.09",
+            "radial": [
+              0.0,
+              -0.6427876353263855,
+              0.7660444378852844
+            ],
+            "pin_radius_m": 0.3978195634501013,
+            "parts": 101,
+            "shared_geometry_template": "powerplant.cylinder.01"
+          }
+        ],
+        "timing": {
+          "ratio": -0.125,
+          "crank_teeth": 32,
+          "idler_teeth": [
+            64,
+            32
+          ],
+          "cam_teeth": 128,
+          "tappets": 18
+        },
+        "known_incomplete": [
+          "full mechanism visual/clearance validation",
+          "accessories",
+          "intake/exhaust/ignition routing",
+          "mount",
+          "finishing and integration"
+        ],
+        "source": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-review-03\\Warbird-engine.blend"
+      },
+      "audit": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-review-03\\Warbird-engine.blend",
+        "part_count": 1124,
+        "issues": [],
+        "missing_dependencies": [],
+        "status": "PASS",
+        "scope": "Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance"
+      },
+      "placement": {
+        "joint_centres": [
+          {
+            "cylinder": 1,
+            "pin_to_solved_joint_m": 0.0,
+            "pin_to_rod_bushing_m": 0.0,
+            "pin_axis_dot_crank_axis": 1.0
+          },
+          {
+            "cylinder": 2,
+            "pin_to_solved_joint_m": 6.664001874625056e-08,
+            "pin_to_rod_bushing_m": 6.664001874625056e-08,
+            "pin_axis_dot_crank_axis": 1.0
+          },
+          {
+            "cylinder": 3,
+            "pin_to_solved_joint_m": 6.006850114687196e-08,
+            "pin_to_rod_bushing_m": 6.006850114687196e-08,
+            "pin_axis_dot_crank_axis": 1.0
+          },
+          {
+            "cylinder": 4,
+            "pin_to_solved_joint_m": 2.9802322387695312e-08,
+            "pin_to_rod_bushing_m": 2.9802322387695312e-08,
+            "pin_axis_dot_crank_axis": 1.0
+          },
+          {
+            "cylinder": 5,
+            "pin_to_solved_joint_m": 3.0719530773294423e-08,
+            "pin_to_rod_bushing_m": 3.0719530773294423e-08,
+            "pin_axis_dot_crank_axis": 1.0
+          },
+          {
+            "cylinder": 6,
+            "pin_to_solved_joint_m": 3.0719530773294423e-08,
+            "pin_to_rod_bushing_m": 3.0719530773294423e-08,
+            "pin_axis_dot_crank_axis": 1.0
+          },
+          {
+            "cylinder": 7,
+            "pin_to_solved_joint_m": 0.0,
+            "pin_to_rod_bushing_m": 0.0,
+            "pin_axis_dot_crank_axis": 1.0
+          },
+          {
+            "cylinder": 8,
+            "pin_to_solved_joint_m": 1.1175870895385742e-08,
+            "pin_to_rod_bushing_m": 1.1175870895385742e-08,
+            "pin_axis_dot_crank_axis": 1.0
+          },
+          {
+            "cylinder": 9,
+            "pin_to_solved_joint_m": 4.2146848510894035e-08,
+            "pin_to_rod_bushing_m": 4.2146848510894035e-08,
+            "pin_axis_dot_crank_axis": 1.0
+          }
+        ],
+        "instance_count": 808,
+        "failures": [],
+        "status": "PASS",
+        "scope": "Actual assembled piston-pin/bushing centres and cylinder object identities only; no full-motion or collision acceptance."
+      },
+      "clearance": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the saved crank angle only; no containment, service access or full-motion acceptance."
+      }
+    }
+  },
+  "isError": false
+}

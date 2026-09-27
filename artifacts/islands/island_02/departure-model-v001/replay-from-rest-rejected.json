@@ -1,0 +1,43 @@
+{
+  "result": "PREDICTOR_REPLAY_REJECTED",
+  "thresholds": {
+    "max_horizontal_m": 1,
+    "max_yaw_deg": 5,
+    "max_rpm": 20
+  },
+  "runs": [
+    {
+      "trial": 1,
+      "duration_s": 69.90842510387915,
+      "samples": 662,
+      "wall_s": 1.0834095999598503,
+      "engine_on_s": 0.12414732575416565,
+      "engine_off_s": 28.013388544323448,
+      "horizontal_max_error_m": 9.207200485513386,
+      "horizontal_final_error_m": 9.207200485513386,
+      "yaw_max_error_deg": 58.6128759895191,
+      "yaw_final_error_deg": 58.6128759895191,
+      "height_max_error_m": 0.003449166017201577,
+      "rpm_max_error": 32.420573078653945,
+      "source_sha256": "0f6185e1bacd548e1eb0959dd82e4d38af29a6ea94a1f0fc88cecdfe0ee98a80",
+      "bounded_replay_pass": false
+    },
+    {
+      "trial": 2,
+      "duration_s": 45.987183794369,
+      "samples": 434,
+      "wall_s": 0.6736481999978423,
+      "engine_on_s": 0.12660022452519115,
+      "engine_off_s": 40.29447863994869,
+      "horizontal_max_error_m": 39.56722831760483,
+      "horizontal_final_error_m": 39.56722831760483,
+      "yaw_max_error_deg": 58.995884790015566,
+      "yaw_final_error_deg": 58.995884790015566,
+      "height_max_error_m": 0.003393398503082734,
+      "rpm_max_error": 33.211679241288365,
+      "source_sha256": "e5719247e62cc852b8618f57e665ceca322d0c0a057004c441fae934785db5a2",
+      "bounded_replay_pass": false
+    }
+  ],
+  "limits": "Unfitted independent rigid-body integration using current production force/powerplant code and exact saved DataAsset readback. No Chaos collision/contact, sleeping or command-queue emulation. Trial2 stops validation before its first sampled propeller-box contact. Model pass is not native trajectory clearance or gameplay acceptance."
+}

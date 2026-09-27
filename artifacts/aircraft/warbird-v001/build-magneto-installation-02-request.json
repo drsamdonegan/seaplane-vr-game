@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import sys,importlib\nsys.path.insert(0,'C:/Users/User/Desktop/seaplane-vr-game/scripts/aircraft')\nfrom warbird import magneto_installation,magneto_fit,review,author\nimportlib.reload(magneto_installation);importlib.reload(magneto_fit);importlib.reload(author)\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/magneto-installation-02'\nresult={'build':magneto_installation.build(out)} \nresult['audit']=review.audit(out+'/solid-audit.json')\nresult['left']=review.magneto_clearance(out+'/left-internal-surface-clearance.json','left')\nresult['right']=review.magneto_clearance(out+'/right-internal-surface-clearance.json','right')\nresult['mounts']=magneto_fit.static_mounts(out+'/mount-surface-clearance.json')\nresult['service']=magneto_fit.service_samples(out+'/service-samples.json')\nresult['pump_mount']=review.oil_pump_mount_clearance(out+'/pump-mount-surface-clearance.json')\nresult['generator_mount']=review.generator_mount_clearance(out+'/generator-mount-surface-clearance.json')\nresult['state']=author.inspect()"
+  },
+  "tool": "execute_blender_code"
+}

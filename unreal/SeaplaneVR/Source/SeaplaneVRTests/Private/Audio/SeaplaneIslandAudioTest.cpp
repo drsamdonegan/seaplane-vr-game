@@ -93,6 +93,16 @@ bool FSeaplaneIslandAudioTest::RunTest(const FString&)
         T.EngineMode=3;T.EngineRpm=600;Audio->UpdateEngine(.1f);
         TestTrue(TEXT("Run bed engages with solved running state"),Audio->bRunPlaying);
         const auto Idle=Audio->EngineDrone->GetParameters();
+        // Sub-100 ms ticks must publish targets even without a player controller.
+        T.EngineRpm=900;Audio->Tick(1.f/90);
+        TestEqual(TEXT("Engine receives every frame, independent of ambience/listener"),Audio->EngineDrone->GetParameters().Rpm,900.0);
+        TestTrue(TEXT("Startup follows the aircraft transform"),Audio->GetSource(4)->GetAttachParent()==Plane->GetRootComponent());
+        TestTrue(TEXT("Continuous emitter follows the aircraft transform"),Audio->EngineDrone->GetAttachParent()==Plane->GetRootComponent());
+        const FVector BeforeMove=Audio->EngineDrone->GetComponentLocation();
+        Plane->SetActorLocation(Plane->GetActorLocation()+FVector(500,0,0),false,nullptr,ETeleportType::TeleportPhysics);
+        TestTrue(TEXT("Emitter follows movement immediately, with no audio polling tick"),
+            Audio->EngineDrone->GetComponentLocation().Equals(BeforeMove+FVector(500,0,0),.01));
+        TestEqual(TEXT("Configured wear reaches the audio thread targets"),Audio->EngineDrone->GetParameters().Wear,double(Audio->EngineWear));
         T.EngineRpm=1900;T.EngineTorqueNm=2100;T.PropellerLoadNm=2000;
         for (int32 I=0;I<10;++I) Audio->UpdateEngine(.1f);
         const auto Cruise=Audio->EngineDrone->GetParameters();
@@ -108,6 +118,9 @@ bool FSeaplaneIslandAudioTest::RunTest(const FString&)
         TestFalse(TEXT("Stopped rotor silences run bed"),Audio->bRunPlaying);
         T.EngineMode=1;Audio->UpdateEngine(.1f);
         TestEqual(TEXT("A later ignition triggers a new startup"),Audio->GetStartupCount(),2);
+        T.EngineMode=2;T.EngineRpm=200;Audio->UpdateEngine(.1f);
+        TestEqual(TEXT("Cranking keeps the procedural rotor turning through ignition"),Audio->EngineDrone->GetParameters().Rpm,200.0);
+        TestEqual(TEXT("Cranking does not invent combustion"),Audio->EngineDrone->GetParameters().Combustion,0.0);
         T.bCompletedPhysicsValid=false;Audio->UpdateEngine(.1f);
         TestFalse(TEXT("Invalid telemetry cannot keep run sound alive"),Audio->bRunPlaying);
         const auto Silent=Audio->EngineDrone->GetParameters();

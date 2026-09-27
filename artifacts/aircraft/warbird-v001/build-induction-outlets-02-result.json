@@ -1,0 +1,1875 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"build\": {\n      \"schema\": 1,\n      \"units\": \"metres\",\n      \"stage\": \"construction_review\",\n      \"part_count\": 1949,\n      \"triangles\": 4162990,\n      \"unresolved_service_dependencies\": [],\n      \"source_files\": [\n        {\n          \"path\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\magneto-installation-03\\\\Warbird-engine-magnetos.blend\",\n          \"sha256\": \"5ecf6009a7175c4e14939621814bb13df66e82b70c7c316b0e4f163f647676e4\"\n        }\n      ],\n      \"outlets\": [\n        {\n          \"cylinder\": 1,\n          \"assembly\": \"powerplant.induction.cylinder.01\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            -0.04699999839067459,\n            0.5400000214576721\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            -0.04699999839067459,\n            0.26899999380111694\n          ],\n          \"parts\": 17\n        },\n        {\n          \"cylinder\": 2,\n          \"assembly\": \"powerplant.induction.cylinder.02\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            0.3111012876033783,\n            0.4438750147819519\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            0.13690580427646637,\n            0.23627695441246033\n          ],\n          \"parts\": 17\n        },\n        {\n          \"cylinder\": 3,\n          \"assembly\": \"powerplant.induction.cylinder.03\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            0.5236347317695618,\n            0.14005599915981293\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            0.25675180554389954,\n            0.09299732744693756\n          ],\n          \"parts\": 17\n        },\n        {\n          \"cylinder\": 4,\n          \"assembly\": \"powerplant.induction.cylinder.04\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            0.4911537170410156,\n            -0.22929684817790985\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            0.2564608156681061,\n            -0.09379681944847107\n          ],\n          \"parts\": 17\n        },\n        {\n          \"cylinder\": 5,\n          \"assembly\": \"powerplant.induction.cylinder.05\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            0.22885647416114807,\n            -0.49135905504226685\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            0.13616898655891418,\n            -0.2367023527622223\n          ],\n          \"parts\": 17\n        },\n        {\n          \"cylinder\": 6,\n          \"assembly\": \"powerplant.induction.cylinder.06\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            -0.14052525162696838,\n            -0.5235090255737305\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            -0.04783782735466957,\n            -0.2688522934913635\n          ],\n          \"parts\": 17\n        },\n        {\n          \"cylinder\": 7,\n          \"assembly\": \"powerplant.induction.cylinder.07\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            -0.4441537857055664,\n            -0.3107031285762787\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            -0.20946085453033447,\n            -0.1752031445503235\n          ],\n          \"parts\": 17\n        },\n        {\n          \"cylinder\": 8,\n          \"assembly\": \"powerplant.induction.cylinder.08\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            -0.5399577021598816,\n            0.047484081238508224\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            -0.2730747163295746,\n            0.0004254095256328583\n          ],\n          \"parts\": 17\n        },\n        {\n          \"cylinder\": 9,\n          \"assembly\": \"powerplant.induction.cylinder.09\",\n          \"bore_diameter_m\": 0.036,\n          \"tube_end_gap_m\": 0.01,\n          \"head_face\": [\n            -0.0989999994635582,\n            -0.38310953974723816,\n            0.3834528625011444\n          ],\n          \"manifold_centre\": [\n            -0.2329999953508377,\n            -0.20891401171684265,\n            0.1758548468351364\n          ],\n          \"parts\": 17\n        }\n      ],\n      \"known_incomplete\": [\n        \"Distribution impeller, drive, casing changes and carburetor feed remain unfinished.\",\n        \"Flexible sleeve deformation and complete tool/hand service paths are not accepted.\",\n        \"Ignition, starter, complete fuel/oil/electrical/cooling connections, engine mounts and full aircraft remain unfinished.\",\n        \"Source construction only; no new Unreal gameplay, runtime LODs, UVs or final finish.\"\n      ],\n      \"source\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\induction-outlets-02\\\\Warbird-engine-intake-pipes.blend\"\n    },\n    \"audit\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\induction-outlets-02\\\\Warbird-engine-intake-pipes.blend\",\n      \"part_count\": 1949,\n      \"issues\": [],\n      \"missing_dependencies\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance\"\n    },\n    \"static\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"New intake parts against evaluated engine surfaces at rest, with AABB separation before triangle crossings. Named gasket/packing contacts are measured separately. Nominal threaded receivers and washer seats excluded. No containment, flow simulation, flexible deformation or operating acceptance.\",\n      \"contacts\": [\n        {\n          \"a\": \"powerplant.cylinder.01.head\",\n          \"b\": \"powerplant.induction.cylinder.01.head_gasket\",\n          \"gap_m\": -7.450580596923828e-9,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.01.head_gasket\",\n          \"b\": \"powerplant.induction.cylinder.01.elbow\",\n          \"gap_m\": -7.450580596923828e-9,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.rear_joint.housing\",\n          \"b\": \"powerplant.induction.cylinder.01.packing\",\n          \"gap_m\": 0.0,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.01.packing\",\n          \"b\": \"powerplant.induction.cylinder.01.follower\",\n          \"gap_m\": 0.0,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.01.follower\",\n          \"b\": \"powerplant.induction.cylinder.01.gland_nut\",\n          \"gap_m\": 0.0,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.cylinder.02.head\",\n          \"b\": \"powerplant.induction.cylinder.02.head_gasket\",\n          \"gap_m\": -7.450580596923828e-9,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.02.head_gasket\",\n          \"b\": \"powerplant.induction.cylinder.02.elbow\",\n          \"gap_m\": -7.450580596923828e-9,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.rear_joint.housing\",\n          \"b\": \"powerplant.induction.cylinder.02.packing\",\n          \"gap_m\": -5.960464477539063e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.02.packing\",\n          \"b\": \"powerplant.induction.cylinder.02.follower\",\n          \"gap_m\": -5.960464477539063e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.02.follower\",\n          \"b\": \"powerplant.induction.cylinder.02.gland_nut\",\n          \"gap_m\": 0.0,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.cylinder.03.head\",\n          \"b\": \"powerplant.induction.cylinder.03.head_gasket\",\n          \"gap_m\": -7.450580596923828e-9,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.03.head_gasket\",\n          \"b\": \"powerplant.induction.cylinder.03.elbow\",\n          \"gap_m\": -7.450580596923828e-9,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.rear_joint.housing\",\n          \"b\": \"powerplant.induction.cylinder.03.packing\",\n          \"gap_m\": -5.960464477539063e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.03.packing\",\n          \"b\": \"powerplant.induction.cylinder.03.follower\",\n          \"gap_m\": -8.940696716308594e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.03.follower\",\n          \"b\": \"powerplant.induction.cylinder.03.gland_nut\",\n          \"gap_m\": 0.0,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.cylinder.04.head\",\n          \"b\": \"powerplant.induction.cylinder.04.head_gasket\",\n          \"gap_m\": -7.450580596923828e-9,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.04.head_gasket\",\n          \"b\": \"powerplant.induction.cylinder.04.elbow\",\n          \"gap_m\": -7.450580596923828e-9,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.rear_joint.housing\",\n          \"b\": \"powerplant.induction.cylinder.04.packing\",\n          \"gap_m\": -8.940696716308594e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.04.packing\",\n          \"b\": \"powerplant.induction.cylinder.04.follower\",\n          \"gap_m\": 0.0,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.04.follower\",\n          \"b\": \"powerplant.induction.cylinder.04.gland_nut\",\n          \"gap_m\": -8.940696716308594e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.cylinder.05.head\",\n          \"b\": \"powerplant.induction.cylinder.05.head_gasket\",\n          \"gap_m\": -7.450580596923828e-9,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.05.head_gasket\",\n          \"b\": \"powerplant.induction.cylinder.05.elbow\",\n          \"gap_m\": -7.450580596923828e-9,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.rear_joint.housing\",\n          \"b\": \"powerplant.induction.cylinder.05.packing\",\n          \"gap_m\": -2.9802322387695312e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.05.packing\",\n          \"b\": \"powerplant.induction.cylinder.05.follower\",\n          \"gap_m\": -2.9802322387695312e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.05.follower\",\n          \"b\": \"powerplant.induction.cylinder.05.gland_nut\",\n          \"gap_m\": -5.960464477539063e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.cylinder.06.head\",\n          \"b\": \"powerplant.induction.cylinder.06.head_gasket\",\n          \"gap_m\": -7.450580596923828e-9,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.06.head_gasket\",\n          \"b\": \"powerplant.induction.cylinder.06.elbow\",\n          \"gap_m\": -7.450580596923828e-9,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.rear_joint.housing\",\n          \"b\": \"powerplant.induction.cylinder.06.packing\",\n          \"gap_m\": -1.1920928955078125e-7,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.06.packing\",\n          \"b\": \"powerplant.induction.cylinder.06.follower\",\n          \"gap_m\": 0.0,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.06.follower\",\n          \"b\": \"powerplant.induction.cylinder.06.gland_nut\",\n          \"gap_m\": -2.9802322387695312e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.cylinder.07.head\",\n          \"b\": \"powerplant.induction.cylinder.07.head_gasket\",\n          \"gap_m\": -1.4901161193847656e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.07.head_gasket\",\n          \"b\": \"powerplant.induction.cylinder.07.elbow\",\n          \"gap_m\": -1.4901161193847656e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.rear_joint.housing\",\n          \"b\": \"powerplant.induction.cylinder.07.packing\",\n          \"gap_m\": 0.0,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.07.packing\",\n          \"b\": \"powerplant.induction.cylinder.07.follower\",\n          \"gap_m\": -5.960464477539063e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.07.follower\",\n          \"b\": \"powerplant.induction.cylinder.07.gland_nut\",\n          \"gap_m\": 0.0,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.cylinder.08.head\",\n          \"b\": \"powerplant.induction.cylinder.08.head_gasket\",\n          \"gap_m\": -1.4901161193847656e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.08.head_gasket\",\n          \"b\": \"powerplant.induction.cylinder.08.elbow\",\n          \"gap_m\": -1.4901161193847656e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.rear_joint.housing\",\n          \"b\": \"powerplant.induction.cylinder.08.packing\",\n          \"gap_m\": -5.960464477539063e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.08.packing\",\n          \"b\": \"powerplant.induction.cylinder.08.follower\",\n          \"gap_m\": -5.960464477539063e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.08.follower\",\n          \"b\": \"powerplant.induction.cylinder.08.gland_nut\",\n          \"gap_m\": 0.0,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.cylinder.09.head\",\n          \"b\": \"powerplant.induction.cylinder.09.head_gasket\",\n          \"gap_m\": -7.450580596923828e-9,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.09.head_gasket\",\n          \"b\": \"powerplant.induction.cylinder.09.elbow\",\n          \"gap_m\": -7.450580596923828e-9,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.rear_joint.housing\",\n          \"b\": \"powerplant.induction.cylinder.09.packing\",\n          \"gap_m\": -5.960464477539063e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.09.packing\",\n          \"b\": \"powerplant.induction.cylinder.09.follower\",\n          \"gap_m\": -2.9802322387695312e-8,\n          \"pass\": true\n        },\n        {\n          \"a\": \"powerplant.induction.cylinder.09.follower\",\n          \"b\": \"powerplant.induction.cylinder.09.gland_nut\",\n          \"gap_m\": -8.940696716308594e-8,\n          \"pass\": true\n        }\n      ],\n      \"aabb_pairs\": 286416,\n      \"aabb_separated\": 285939,\n      \"excluded_nominal_contact_pairs\": [\n        [\n          \"powerplant.cylinder.01.head\",\n          \"powerplant.induction.cylinder.01.head_bolt.1\"\n        ],\n        [\n          \"powerplant.cylinder.01.head\",\n          \"powerplant.induction.cylinder.01.head_bolt.2\"\n        ],\n        [\n          \"powerplant.cylinder.01.head\",\n          \"powerplant.induction.cylinder.01.head_gasket\"\n        ],\n        [\n          \"powerplant.cylinder.02.head\",\n          \"powerplant.induction.cylinder.02.head_bolt.1\"\n        ],\n        [\n          \"powerplant.cylinder.02.head\",\n          \"powerplant.induction.cylinder.02.head_bolt.2\"\n        ],\n        [\n          \"powerplant.cylinder.02.head\",\n          \"powerplant.induction.cylinder.02.head_gasket\"\n        ],\n        [\n          \"powerplant.cylinder.03.head\",\n          \"powerplant.induction.cylinder.03.head_bolt.1\"\n        ],\n        [\n          \"powerplant.cylinder.03.head\",\n          \"powerplant.induction.cylinder.03.head_bolt.2\"\n        ],\n        [\n          \"powerplant.cylinder.03.head\",\n          \"powerplant.induction.cylinder.03.head_gasket\"\n        ],\n        [\n          \"powerplant.cylinder.04.head\",\n          \"powerplant.induction.cylinder.04.head_bolt.1\"\n        ],\n        [\n          \"powerplant.cylinder.04.head\",\n          \"powerplant.induction.cylinder.04.head_bolt.2\"\n        ],\n        [\n          \"powerplant.cylinder.04.head\",\n          \"powerplant.induction.cylinder.04.head_gasket\"\n        ],\n        [\n          \"powerplant.cylinder.05.head\",\n          \"powerplant.induction.cylinder.05.head_bolt.1\"\n        ],\n        [\n          \"powerplant.cylinder.05.head\",\n          \"powerplant.induction.cylinder.05.head_bolt.2\"\n        ],\n        [\n          \"powerplant.cylinder.05.head\",\n          \"powerplant.induction.cylinder.05.head_gasket\"\n        ],\n        [\n          \"powerplant.cylinder.06.head\",\n          \"powerplant.induction.cylinder.06.head_bolt.1\"\n        ],\n        [\n          \"powerplant.cylinder.06.head\",\n          \"powerplant.induction.cylinder.06.head_bolt.2\"\n        ],\n        [\n          \"powerplant.cylinder.06.head\",\n          \"powerplant.induction.cylinder.06.head_gasket\"\n        ],\n        [\n          \"powerplant.cylinder.07.head\",\n          \"powerplant.induction.cylinder.07.head_bolt.1\"\n        ],\n        [\n          \"powerplant.cylinder.07.head\",\n          \"powerplant.induction.cylinder.07.head_bolt.2\"\n        ],\n        [\n          \"powerplant.cylinder.07.head\",\n          \"powerplant.induction.cylinder.07.head_gasket\"\n        ],\n        [\n          \"powerplant.cylinder.08.head\",\n          \"powerplant.induction.cylinder.08.head_bolt.1\"\n        ],\n        [\n          \"powerplant.cylinder.08.head\",\n          \"powerplant.induction.cylinder.08.head_bolt.2\"\n        ],\n        [\n          \"powerplant.cylinder.08.head\",\n          \"powerplant.induction.cylinder.08.head_gasket\"\n        ],\n        [\n          \"powerplant.cylinder.09.head\",\n          \"powerplant.induction.cylinder.09.head_bolt.1\"\n        ],\n        [\n          \"powerplant.cylinder.09.head\",\n          \"powerplant.induction.cylinder.09.head_bolt.2\"\n        ],\n        [\n          \"powerplant.cylinder.09.head\",\n          \"powerplant.induction.cylinder.09.head_gasket\"\n        ],\n        [\n          \"powerplant.induction.cylinder.01.clamp.lower\",\n          \"powerplant.induction.cylinder.01.clamp_screw.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.01.clamp.lower\",\n          \"powerplant.induction.cylinder.01.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.01.clamp.upper\",\n          \"powerplant.induction.cylinder.01.clamp_screw.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.01.clamp.upper\",\n          \"powerplant.induction.cylinder.01.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.01.clamp_screw.lower\",\n          \"powerplant.induction.cylinder.01.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.01.clamp_screw.upper\",\n          \"powerplant.induction.cylinder.01.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.01.elbow\",\n          \"powerplant.induction.cylinder.01.head_gasket\"\n        ],\n        [\n          \"powerplant.induction.cylinder.01.elbow\",\n          \"powerplant.induction.cylinder.01.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.01.elbow\",\n          \"powerplant.induction.cylinder.01.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.01.follower\",\n          \"powerplant.induction.cylinder.01.gland_nut\"\n        ],\n        [\n          \"powerplant.induction.cylinder.01.follower\",\n          \"powerplant.induction.cylinder.01.packing\"\n        ],\n        [\n          \"powerplant.induction.cylinder.01.head_bolt.1\",\n          \"powerplant.induction.cylinder.01.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.01.head_bolt.2\",\n          \"powerplant.induction.cylinder.01.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.01.packing\",\n          \"powerplant.rear_joint.housing\"\n        ],\n        [\n          \"powerplant.induction.cylinder.02.clamp.lower\",\n          \"powerplant.induction.cylinder.02.clamp_screw.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.02.clamp.lower\",\n          \"powerplant.induction.cylinder.02.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.02.clamp.upper\",\n          \"powerplant.induction.cylinder.02.clamp_screw.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.02.clamp.upper\",\n          \"powerplant.induction.cylinder.02.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.02.clamp_screw.lower\",\n          \"powerplant.induction.cylinder.02.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.02.clamp_screw.upper\",\n          \"powerplant.induction.cylinder.02.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.02.elbow\",\n          \"powerplant.induction.cylinder.02.head_gasket\"\n        ],\n        [\n          \"powerplant.induction.cylinder.02.elbow\",\n          \"powerplant.induction.cylinder.02.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.02.elbow\",\n          \"powerplant.induction.cylinder.02.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.02.follower\",\n          \"powerplant.induction.cylinder.02.gland_nut\"\n        ],\n        [\n          \"powerplant.induction.cylinder.02.follower\",\n          \"powerplant.induction.cylinder.02.packing\"\n        ],\n        [\n          \"powerplant.induction.cylinder.02.head_bolt.1\",\n          \"powerplant.induction.cylinder.02.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.02.head_bolt.2\",\n          \"powerplant.induction.cylinder.02.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.02.packing\",\n          \"powerplant.rear_joint.housing\"\n        ],\n        [\n          \"powerplant.induction.cylinder.03.clamp.lower\",\n          \"powerplant.induction.cylinder.03.clamp_screw.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.03.clamp.lower\",\n          \"powerplant.induction.cylinder.03.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.03.clamp.upper\",\n          \"powerplant.induction.cylinder.03.clamp_screw.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.03.clamp.upper\",\n          \"powerplant.induction.cylinder.03.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.03.clamp_screw.lower\",\n          \"powerplant.induction.cylinder.03.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.03.clamp_screw.upper\",\n          \"powerplant.induction.cylinder.03.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.03.elbow\",\n          \"powerplant.induction.cylinder.03.head_gasket\"\n        ],\n        [\n          \"powerplant.induction.cylinder.03.elbow\",\n          \"powerplant.induction.cylinder.03.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.03.elbow\",\n          \"powerplant.induction.cylinder.03.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.03.follower\",\n          \"powerplant.induction.cylinder.03.gland_nut\"\n        ],\n        [\n          \"powerplant.induction.cylinder.03.follower\",\n          \"powerplant.induction.cylinder.03.packing\"\n        ],\n        [\n          \"powerplant.induction.cylinder.03.head_bolt.1\",\n          \"powerplant.induction.cylinder.03.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.03.head_bolt.2\",\n          \"powerplant.induction.cylinder.03.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.03.packing\",\n          \"powerplant.rear_joint.housing\"\n        ],\n        [\n          \"powerplant.induction.cylinder.04.clamp.lower\",\n          \"powerplant.induction.cylinder.04.clamp_screw.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.04.clamp.lower\",\n          \"powerplant.induction.cylinder.04.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.04.clamp.upper\",\n          \"powerplant.induction.cylinder.04.clamp_screw.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.04.clamp.upper\",\n          \"powerplant.induction.cylinder.04.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.04.clamp_screw.lower\",\n          \"powerplant.induction.cylinder.04.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.04.clamp_screw.upper\",\n          \"powerplant.induction.cylinder.04.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.04.elbow\",\n          \"powerplant.induction.cylinder.04.head_gasket\"\n        ],\n        [\n          \"powerplant.induction.cylinder.04.elbow\",\n          \"powerplant.induction.cylinder.04.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.04.elbow\",\n          \"powerplant.induction.cylinder.04.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.04.follower\",\n          \"powerplant.induction.cylinder.04.gland_nut\"\n        ],\n        [\n          \"powerplant.induction.cylinder.04.follower\",\n          \"powerplant.induction.cylinder.04.packing\"\n        ],\n        [\n          \"powerplant.induction.cylinder.04.head_bolt.1\",\n          \"powerplant.induction.cylinder.04.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.04.head_bolt.2\",\n          \"powerplant.induction.cylinder.04.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.04.packing\",\n          \"powerplant.rear_joint.housing\"\n        ],\n        [\n          \"powerplant.induction.cylinder.05.clamp.lower\",\n          \"powerplant.induction.cylinder.05.clamp_screw.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.05.clamp.lower\",\n          \"powerplant.induction.cylinder.05.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.05.clamp.upper\",\n          \"powerplant.induction.cylinder.05.clamp_screw.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.05.clamp.upper\",\n          \"powerplant.induction.cylinder.05.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.05.clamp_screw.lower\",\n          \"powerplant.induction.cylinder.05.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.05.clamp_screw.upper\",\n          \"powerplant.induction.cylinder.05.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.05.elbow\",\n          \"powerplant.induction.cylinder.05.head_gasket\"\n        ],\n        [\n          \"powerplant.induction.cylinder.05.elbow\",\n          \"powerplant.induction.cylinder.05.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.05.elbow\",\n          \"powerplant.induction.cylinder.05.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.05.follower\",\n          \"powerplant.induction.cylinder.05.gland_nut\"\n        ],\n        [\n          \"powerplant.induction.cylinder.05.follower\",\n          \"powerplant.induction.cylinder.05.packing\"\n        ],\n        [\n          \"powerplant.induction.cylinder.05.head_bolt.1\",\n          \"powerplant.induction.cylinder.05.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.05.head_bolt.2\",\n          \"powerplant.induction.cylinder.05.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.05.packing\",\n          \"powerplant.rear_joint.housing\"\n        ],\n        [\n          \"powerplant.induction.cylinder.06.clamp.lower\",\n          \"powerplant.induction.cylinder.06.clamp_screw.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.06.clamp.lower\",\n          \"powerplant.induction.cylinder.06.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.06.clamp.upper\",\n          \"powerplant.induction.cylinder.06.clamp_screw.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.06.clamp.upper\",\n          \"powerplant.induction.cylinder.06.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.06.clamp_screw.lower\",\n          \"powerplant.induction.cylinder.06.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.06.clamp_screw.upper\",\n          \"powerplant.induction.cylinder.06.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.06.elbow\",\n          \"powerplant.induction.cylinder.06.head_gasket\"\n        ],\n        [\n          \"powerplant.induction.cylinder.06.elbow\",\n          \"powerplant.induction.cylinder.06.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.06.elbow\",\n          \"powerplant.induction.cylinder.06.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.06.follower\",\n          \"powerplant.induction.cylinder.06.gland_nut\"\n        ],\n        [\n          \"powerplant.induction.cylinder.06.follower\",\n          \"powerplant.induction.cylinder.06.packing\"\n        ],\n        [\n          \"powerplant.induction.cylinder.06.head_bolt.1\",\n          \"powerplant.induction.cylinder.06.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.06.head_bolt.2\",\n          \"powerplant.induction.cylinder.06.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.06.packing\",\n          \"powerplant.rear_joint.housing\"\n        ],\n        [\n          \"powerplant.induction.cylinder.07.clamp.lower\",\n          \"powerplant.induction.cylinder.07.clamp_screw.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.07.clamp.lower\",\n          \"powerplant.induction.cylinder.07.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.07.clamp.upper\",\n          \"powerplant.induction.cylinder.07.clamp_screw.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.07.clamp.upper\",\n          \"powerplant.induction.cylinder.07.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.07.clamp_screw.lower\",\n          \"powerplant.induction.cylinder.07.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.07.clamp_screw.upper\",\n          \"powerplant.induction.cylinder.07.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.07.elbow\",\n          \"powerplant.induction.cylinder.07.head_gasket\"\n        ],\n        [\n          \"powerplant.induction.cylinder.07.elbow\",\n          \"powerplant.induction.cylinder.07.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.07.elbow\",\n          \"powerplant.induction.cylinder.07.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.07.follower\",\n          \"powerplant.induction.cylinder.07.gland_nut\"\n        ],\n        [\n          \"powerplant.induction.cylinder.07.follower\",\n          \"powerplant.induction.cylinder.07.packing\"\n        ],\n        [\n          \"powerplant.induction.cylinder.07.head_bolt.1\",\n          \"powerplant.induction.cylinder.07.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.07.head_bolt.2\",\n          \"powerplant.induction.cylinder.07.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.07.packing\",\n          \"powerplant.rear_joint.housing\"\n        ],\n        [\n          \"powerplant.induction.cylinder.08.clamp.lower\",\n          \"powerplant.induction.cylinder.08.clamp_screw.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.08.clamp.lower\",\n          \"powerplant.induction.cylinder.08.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.08.clamp.upper\",\n          \"powerplant.induction.cylinder.08.clamp_screw.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.08.clamp.upper\",\n          \"powerplant.induction.cylinder.08.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.08.clamp_screw.lower\",\n          \"powerplant.induction.cylinder.08.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.08.clamp_screw.upper\",\n          \"powerplant.induction.cylinder.08.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.08.elbow\",\n          \"powerplant.induction.cylinder.08.head_gasket\"\n        ],\n        [\n          \"powerplant.induction.cylinder.08.elbow\",\n          \"powerplant.induction.cylinder.08.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.08.elbow\",\n          \"powerplant.induction.cylinder.08.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.08.follower\",\n          \"powerplant.induction.cylinder.08.gland_nut\"\n        ],\n        [\n          \"powerplant.induction.cylinder.08.follower\",\n          \"powerplant.induction.cylinder.08.packing\"\n        ],\n        [\n          \"powerplant.induction.cylinder.08.head_bolt.1\",\n          \"powerplant.induction.cylinder.08.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.08.head_bolt.2\",\n          \"powerplant.induction.cylinder.08.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.08.packing\",\n          \"powerplant.rear_joint.housing\"\n        ],\n        [\n          \"powerplant.induction.cylinder.09.clamp.lower\",\n          \"powerplant.induction.cylinder.09.clamp_screw.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.09.clamp.lower\",\n          \"powerplant.induction.cylinder.09.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.09.clamp.upper\",\n          \"powerplant.induction.cylinder.09.clamp_screw.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.09.clamp.upper\",\n          \"powerplant.induction.cylinder.09.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.09.clamp_screw.lower\",\n          \"powerplant.induction.cylinder.09.clamp_washer.lower\"\n        ],\n        [\n          \"powerplant.induction.cylinder.09.clamp_screw.upper\",\n          \"powerplant.induction.cylinder.09.clamp_washer.upper\"\n        ],\n        [\n          \"powerplant.induction.cylinder.09.elbow\",\n          \"powerplant.induction.cylinder.09.head_gasket\"\n        ],\n        [\n          \"powerplant.induction.cylinder.09.elbow\",\n          \"powerplant.induction.cylinder.09.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.09.elbow\",\n          \"powerplant.induction.cylinder.09.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.09.follower\",\n          \"powerplant.induction.cylinder.09.gland_nut\"\n        ],\n        [\n          \"powerplant.induction.cylinder.09.follower\",\n          \"powerplant.induction.cylinder.09.packing\"\n        ],\n        [\n          \"powerplant.induction.cylinder.09.head_bolt.1\",\n          \"powerplant.induction.cylinder.09.head_washer.1\"\n        ],\n        [\n          \"powerplant.induction.cylinder.09.head_bolt.2\",\n          \"powerplant.induction.cylinder.09.head_washer.2\"\n        ],\n        [\n          \"powerplant.induction.cylinder.09.packing\",\n          \"powerplant.rear_joint.housing\"\n        ]\n      ]\n    },\n    \"service\": {\n      \"status\": \"PASS\",\n      \"samples\": [\n        {\n          \"cylinder\": 1,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 2,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 1,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 2,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 1,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 1,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.03,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 1,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.06,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 1,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.12,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 1,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 1,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 1,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 1,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.025,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 1,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.04,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 1,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.08,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 2,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 6,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 2,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 6,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 2,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 2,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.03,\n          \"candidate_pairs\": 3,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 2,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.06,\n          \"candidate_pairs\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 2,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.12,\n          \"candidate_pairs\": 3,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 2,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 2,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 2,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 2,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.025,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 2,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.04,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 2,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.08,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 3,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 3,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 3,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 3,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.03,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 3,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.06,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 3,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.12,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 3,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 3,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 3,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 3,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.025,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 3,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.04,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 3,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.08,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 4,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 4,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 4,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 2,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 4,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.03,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 4,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.06,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 4,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.12,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 4,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 4,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 4,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 4,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.025,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 4,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.04,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 4,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.08,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 5,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 6,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 5,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 6,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 5,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 3,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 5,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.03,\n          \"candidate_pairs\": 2,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 5,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.06,\n          \"candidate_pairs\": 2,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 5,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.12,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 5,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 5,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 5,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 5,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.025,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 5,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.04,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 5,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.08,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 6,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 5,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 6,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 5,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 6,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 2,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 6,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.03,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 6,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.06,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 6,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.12,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 6,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 6,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 6,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 6,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.025,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 6,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.04,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 6,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.08,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 7,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 7,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 7,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 7,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 7,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 7,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.03,\n          \"candidate_pairs\": 3,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 7,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.06,\n          \"candidate_pairs\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 7,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.12,\n          \"candidate_pairs\": 3,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 7,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 7,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 7,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 7,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.025,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 7,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.04,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 7,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.08,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 8,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 3,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 8,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 3,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 8,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 8,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.03,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 8,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.06,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 8,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.12,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 8,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 8,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 8,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 8,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.025,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 8,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.04,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 8,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.08,\n          \"candidate_pairs\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 9,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 6,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 9,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 6,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 9,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 6,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 9,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.03,\n          \"candidate_pairs\": 5,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 9,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.06,\n          \"candidate_pairs\": 6,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 9,\n          \"operation\": \"elbow\",\n          \"offset_m\": 0.12,\n          \"candidate_pairs\": 5,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 9,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.001,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 9,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.005,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 9,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.015,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 9,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.025,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 9,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.04,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"cylinder\": 9,\n          \"operation\": \"riser\",\n          \"offset_m\": 0.08,\n          \"candidate_pairs\": 1,\n          \"triangle_crossings\": 0\n        }\n      ],\n      \"failures\": [],\n      \"scope\": \"Six aft elbow withdrawal and six radial riser withdrawal positions per cylinder, after their retaining hardware and flexible sleeve are removed. No continuous sweep, flexible sleeve deformation, hardware removal, tool/hand access or fluid-system acceptance.\"\n    },\n    \"state\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\induction-outlets-02\\\\Warbird-engine-intake-pipes.blend\",\n      \"dirty\": false,\n      \"parts\": 1949,\n      \"assemblies\": 32,\n      \"triangles_raw\": 1781414,\n      \"names\": [\n        \"powerplant.accessory.cover\",\n        \"powerplant.accessory.cover_bolt.01\",\n        \"powerplant.accessory.cover_bolt.02\",\n        \"powerplant.accessory.cover_bolt.03\",\n        \"powerplant.accessory.cover_bolt.04\",\n        \"powerplant.accessory.cover_bolt.05\",\n        \"powerplant.accessory.cover_bolt.06\",\n        \"powerplant.accessory.cover_bolt.07\",\n        \"powerplant.accessory.cover_bolt.08\",\n        \"powerplant.accessory.cover_bolt.09\",\n        \"powerplant.accessory.cover_bolt.10\",\n        \"powerplant.accessory.cover_bolt.11\"\n      ]\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "build": {
+        "schema": 1,
+        "units": "metres",
+        "stage": "construction_review",
+        "part_count": 1949,
+        "triangles": 4162990,
+        "unresolved_service_dependencies": [],
+        "source_files": [
+          {
+            "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\magneto-installation-03\\Warbird-engine-magnetos.blend",
+            "sha256": "5ecf6009a7175c4e14939621814bb13df66e82b70c7c316b0e4f163f647676e4"
+          }
+        ],
+        "outlets": [
+          {
+            "cylinder": 1,
+            "assembly": "powerplant.induction.cylinder.01",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              -0.04699999839067459,
+              0.5400000214576721
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              -0.04699999839067459,
+              0.26899999380111694
+            ],
+            "parts": 17
+          },
+          {
+            "cylinder": 2,
+            "assembly": "powerplant.induction.cylinder.02",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              0.3111012876033783,
+              0.4438750147819519
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              0.13690580427646637,
+              0.23627695441246033
+            ],
+            "parts": 17
+          },
+          {
+            "cylinder": 3,
+            "assembly": "powerplant.induction.cylinder.03",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              0.5236347317695618,
+              0.14005599915981293
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              0.25675180554389954,
+              0.09299732744693756
+            ],
+            "parts": 17
+          },
+          {
+            "cylinder": 4,
+            "assembly": "powerplant.induction.cylinder.04",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              0.4911537170410156,
+              -0.22929684817790985
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              0.2564608156681061,
+              -0.09379681944847107
+            ],
+            "parts": 17
+          },
+          {
+            "cylinder": 5,
+            "assembly": "powerplant.induction.cylinder.05",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              0.22885647416114807,
+              -0.49135905504226685
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              0.13616898655891418,
+              -0.2367023527622223
+            ],
+            "parts": 17
+          },
+          {
+            "cylinder": 6,
+            "assembly": "powerplant.induction.cylinder.06",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              -0.14052525162696838,
+              -0.5235090255737305
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              -0.04783782735466957,
+              -0.2688522934913635
+            ],
+            "parts": 17
+          },
+          {
+            "cylinder": 7,
+            "assembly": "powerplant.induction.cylinder.07",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              -0.4441537857055664,
+              -0.3107031285762787
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              -0.20946085453033447,
+              -0.1752031445503235
+            ],
+            "parts": 17
+          },
+          {
+            "cylinder": 8,
+            "assembly": "powerplant.induction.cylinder.08",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              -0.5399577021598816,
+              0.047484081238508224
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              -0.2730747163295746,
+              0.0004254095256328583
+            ],
+            "parts": 17
+          },
+          {
+            "cylinder": 9,
+            "assembly": "powerplant.induction.cylinder.09",
+            "bore_diameter_m": 0.036,
+            "tube_end_gap_m": 0.01,
+            "head_face": [
+              -0.0989999994635582,
+              -0.38310953974723816,
+              0.3834528625011444
+            ],
+            "manifold_centre": [
+              -0.2329999953508377,
+              -0.20891401171684265,
+              0.1758548468351364
+            ],
+            "parts": 17
+          }
+        ],
+        "known_incomplete": [
+          "Distribution impeller, drive, casing changes and carburetor feed remain unfinished.",
+          "Flexible sleeve deformation and complete tool/hand service paths are not accepted.",
+          "Ignition, starter, complete fuel/oil/electrical/cooling connections, engine mounts and full aircraft remain unfinished.",
+          "Source construction only; no new Unreal gameplay, runtime LODs, UVs or final finish."
+        ],
+        "source": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-02\\Warbird-engine-intake-pipes.blend"
+      },
+      "audit": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-02\\Warbird-engine-intake-pipes.blend",
+        "part_count": 1949,
+        "issues": [],
+        "missing_dependencies": [],
+        "status": "PASS",
+        "scope": "Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance"
+      },
+      "static": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "New intake parts against evaluated engine surfaces at rest, with AABB separation before triangle crossings. Named gasket/packing contacts are measured separately. Nominal threaded receivers and washer seats excluded. No containment, flow simulation, flexible deformation or operating acceptance.",
+        "contacts": [
+          {
+            "a": "powerplant.cylinder.01.head",
+            "b": "powerplant.induction.cylinder.01.head_gasket",
+            "gap_m": -7.450580596923828e-09,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.01.head_gasket",
+            "b": "powerplant.induction.cylinder.01.elbow",
+            "gap_m": -7.450580596923828e-09,
+            "pass": true
+          },
+          {
+            "a": "powerplant.rear_joint.housing",
+            "b": "powerplant.induction.cylinder.01.packing",
+            "gap_m": 0.0,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.01.packing",
+            "b": "powerplant.induction.cylinder.01.follower",
+            "gap_m": 0.0,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.01.follower",
+            "b": "powerplant.induction.cylinder.01.gland_nut",
+            "gap_m": 0.0,
+            "pass": true
+          },
+          {
+            "a": "powerplant.cylinder.02.head",
+            "b": "powerplant.induction.cylinder.02.head_gasket",
+            "gap_m": -7.450580596923828e-09,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.02.head_gasket",
+            "b": "powerplant.induction.cylinder.02.elbow",
+            "gap_m": -7.450580596923828e-09,
+            "pass": true
+          },
+          {
+            "a": "powerplant.rear_joint.housing",
+            "b": "powerplant.induction.cylinder.02.packing",
+            "gap_m": -5.960464477539063e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.02.packing",
+            "b": "powerplant.induction.cylinder.02.follower",
+            "gap_m": -5.960464477539063e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.02.follower",
+            "b": "powerplant.induction.cylinder.02.gland_nut",
+            "gap_m": 0.0,
+            "pass": true
+          },
+          {
+            "a": "powerplant.cylinder.03.head",
+            "b": "powerplant.induction.cylinder.03.head_gasket",
+            "gap_m": -7.450580596923828e-09,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.03.head_gasket",
+            "b": "powerplant.induction.cylinder.03.elbow",
+            "gap_m": -7.450580596923828e-09,
+            "pass": true
+          },
+          {
+            "a": "powerplant.rear_joint.housing",
+            "b": "powerplant.induction.cylinder.03.packing",
+            "gap_m": -5.960464477539063e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.03.packing",
+            "b": "powerplant.induction.cylinder.03.follower",
+            "gap_m": -8.940696716308594e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.03.follower",
+            "b": "powerplant.induction.cylinder.03.gland_nut",
+            "gap_m": 0.0,
+            "pass": true
+          },
+          {
+            "a": "powerplant.cylinder.04.head",
+            "b": "powerplant.induction.cylinder.04.head_gasket",
+            "gap_m": -7.450580596923828e-09,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.04.head_gasket",
+            "b": "powerplant.induction.cylinder.04.elbow",
+            "gap_m": -7.450580596923828e-09,
+            "pass": true
+          },
+          {
+            "a": "powerplant.rear_joint.housing",
+            "b": "powerplant.induction.cylinder.04.packing",
+            "gap_m": -8.940696716308594e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.04.packing",
+            "b": "powerplant.induction.cylinder.04.follower",
+            "gap_m": 0.0,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.04.follower",
+            "b": "powerplant.induction.cylinder.04.gland_nut",
+            "gap_m": -8.940696716308594e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.cylinder.05.head",
+            "b": "powerplant.induction.cylinder.05.head_gasket",
+            "gap_m": -7.450580596923828e-09,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.05.head_gasket",
+            "b": "powerplant.induction.cylinder.05.elbow",
+            "gap_m": -7.450580596923828e-09,
+            "pass": true
+          },
+          {
+            "a": "powerplant.rear_joint.housing",
+            "b": "powerplant.induction.cylinder.05.packing",
+            "gap_m": -2.9802322387695312e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.05.packing",
+            "b": "powerplant.induction.cylinder.05.follower",
+            "gap_m": -2.9802322387695312e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.05.follower",
+            "b": "powerplant.induction.cylinder.05.gland_nut",
+            "gap_m": -5.960464477539063e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.cylinder.06.head",
+            "b": "powerplant.induction.cylinder.06.head_gasket",
+            "gap_m": -7.450580596923828e-09,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.06.head_gasket",
+            "b": "powerplant.induction.cylinder.06.elbow",
+            "gap_m": -7.450580596923828e-09,
+            "pass": true
+          },
+          {
+            "a": "powerplant.rear_joint.housing",
+            "b": "powerplant.induction.cylinder.06.packing",
+            "gap_m": -1.1920928955078125e-07,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.06.packing",
+            "b": "powerplant.induction.cylinder.06.follower",
+            "gap_m": 0.0,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.06.follower",
+            "b": "powerplant.induction.cylinder.06.gland_nut",
+            "gap_m": -2.9802322387695312e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.cylinder.07.head",
+            "b": "powerplant.induction.cylinder.07.head_gasket",
+            "gap_m": -1.4901161193847656e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.07.head_gasket",
+            "b": "powerplant.induction.cylinder.07.elbow",
+            "gap_m": -1.4901161193847656e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.rear_joint.housing",
+            "b": "powerplant.induction.cylinder.07.packing",
+            "gap_m": 0.0,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.07.packing",
+            "b": "powerplant.induction.cylinder.07.follower",
+            "gap_m": -5.960464477539063e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.07.follower",
+            "b": "powerplant.induction.cylinder.07.gland_nut",
+            "gap_m": 0.0,
+            "pass": true
+          },
+          {
+            "a": "powerplant.cylinder.08.head",
+            "b": "powerplant.induction.cylinder.08.head_gasket",
+            "gap_m": -1.4901161193847656e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.08.head_gasket",
+            "b": "powerplant.induction.cylinder.08.elbow",
+            "gap_m": -1.4901161193847656e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.rear_joint.housing",
+            "b": "powerplant.induction.cylinder.08.packing",
+            "gap_m": -5.960464477539063e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.08.packing",
+            "b": "powerplant.induction.cylinder.08.follower",
+            "gap_m": -5.960464477539063e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.08.follower",
+            "b": "powerplant.induction.cylinder.08.gland_nut",
+            "gap_m": 0.0,
+            "pass": true
+          },
+          {
+            "a": "powerplant.cylinder.09.head",
+            "b": "powerplant.induction.cylinder.09.head_gasket",
+            "gap_m": -7.450580596923828e-09,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.09.head_gasket",
+            "b": "powerplant.induction.cylinder.09.elbow",
+            "gap_m": -7.450580596923828e-09,
+            "pass": true
+          },
+          {
+            "a": "powerplant.rear_joint.housing",
+            "b": "powerplant.induction.cylinder.09.packing",
+            "gap_m": -5.960464477539063e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.09.packing",
+            "b": "powerplant.induction.cylinder.09.follower",
+            "gap_m": -2.9802322387695312e-08,
+            "pass": true
+          },
+          {
+            "a": "powerplant.induction.cylinder.09.follower",
+            "b": "powerplant.induction.cylinder.09.gland_nut",
+            "gap_m": -8.940696716308594e-08,
+            "pass": true
+          }
+        ],
+        "aabb_pairs": 286416,
+        "aabb_separated": 285939,
+        "excluded_nominal_contact_pairs": [
+          [
+            "powerplant.cylinder.01.head",
+            "powerplant.induction.cylinder.01.head_bolt.1"
+          ],
+          [
+            "powerplant.cylinder.01.head",
+            "powerplant.induction.cylinder.01.head_bolt.2"
+          ],
+          [
+            "powerplant.cylinder.01.head",
+            "powerplant.induction.cylinder.01.head_gasket"
+          ],
+          [
+            "powerplant.cylinder.02.head",
+            "powerplant.induction.cylinder.02.head_bolt.1"
+          ],
+          [
+            "powerplant.cylinder.02.head",
+            "powerplant.induction.cylinder.02.head_bolt.2"
+          ],
+          [
+            "powerplant.cylinder.02.head",
+            "powerplant.induction.cylinder.02.head_gasket"
+          ],
+          [
+            "powerplant.cylinder.03.head",
+            "powerplant.induction.cylinder.03.head_bolt.1"
+          ],
+          [
+            "powerplant.cylinder.03.head",
+            "powerplant.induction.cylinder.03.head_bolt.2"
+          ],
+          [
+            "powerplant.cylinder.03.head",
+            "powerplant.induction.cylinder.03.head_gasket"
+          ],
+          [
+            "powerplant.cylinder.04.head",
+            "powerplant.induction.cylinder.04.head_bolt.1"
+          ],
+          [
+            "powerplant.cylinder.04.head",
+            "powerplant.induction.cylinder.04.head_bolt.2"
+          ],
+          [
+            "powerplant.cylinder.04.head",
+            "powerplant.induction.cylinder.04.head_gasket"
+          ],
+          [
+            "powerplant.cylinder.05.head",
+            "powerplant.induction.cylinder.05.head_bolt.1"
+          ],
+          [
+            "powerplant.cylinder.05.head",
+            "powerplant.induction.cylinder.05.head_bolt.2"
+          ],
+          [
+            "powerplant.cylinder.05.head",
+            "powerplant.induction.cylinder.05.head_gasket"
+          ],
+          [
+            "powerplant.cylinder.06.head",
+            "powerplant.induction.cylinder.06.head_bolt.1"
+          ],
+          [
+            "powerplant.cylinder.06.head",
+            "powerplant.induction.cylinder.06.head_bolt.2"
+          ],
+          [
+            "powerplant.cylinder.06.head",
+            "powerplant.induction.cylinder.06.head_gasket"
+          ],
+          [
+            "powerplant.cylinder.07.head",
+            "powerplant.induction.cylinder.07.head_bolt.1"
+          ],
+          [
+            "powerplant.cylinder.07.head",
+            "powerplant.induction.cylinder.07.head_bolt.2"
+          ],
+          [
+            "powerplant.cylinder.07.head",
+            "powerplant.induction.cylinder.07.head_gasket"
+          ],
+          [
+            "powerplant.cylinder.08.head",
+            "powerplant.induction.cylinder.08.head_bolt.1"
+          ],
+          [
+            "powerplant.cylinder.08.head",
+            "powerplant.induction.cylinder.08.head_bolt.2"
+          ],
+          [
+            "powerplant.cylinder.08.head",
+            "powerplant.induction.cylinder.08.head_gasket"
+          ],
+          [
+            "powerplant.cylinder.09.head",
+            "powerplant.induction.cylinder.09.head_bolt.1"
+          ],
+          [
+            "powerplant.cylinder.09.head",
+            "powerplant.induction.cylinder.09.head_bolt.2"
+          ],
+          [
+            "powerplant.cylinder.09.head",
+            "powerplant.induction.cylinder.09.head_gasket"
+          ],
+          [
+            "powerplant.induction.cylinder.01.clamp.lower",
+            "powerplant.induction.cylinder.01.clamp_screw.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.01.clamp.lower",
+            "powerplant.induction.cylinder.01.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.01.clamp.upper",
+            "powerplant.induction.cylinder.01.clamp_screw.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.01.clamp.upper",
+            "powerplant.induction.cylinder.01.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.01.clamp_screw.lower",
+            "powerplant.induction.cylinder.01.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.01.clamp_screw.upper",
+            "powerplant.induction.cylinder.01.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.01.elbow",
+            "powerplant.induction.cylinder.01.head_gasket"
+          ],
+          [
+            "powerplant.induction.cylinder.01.elbow",
+            "powerplant.induction.cylinder.01.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.01.elbow",
+            "powerplant.induction.cylinder.01.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.01.follower",
+            "powerplant.induction.cylinder.01.gland_nut"
+          ],
+          [
+            "powerplant.induction.cylinder.01.follower",
+            "powerplant.induction.cylinder.01.packing"
+          ],
+          [
+            "powerplant.induction.cylinder.01.head_bolt.1",
+            "powerplant.induction.cylinder.01.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.01.head_bolt.2",
+            "powerplant.induction.cylinder.01.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.01.packing",
+            "powerplant.rear_joint.housing"
+          ],
+          [
+            "powerplant.induction.cylinder.02.clamp.lower",
+            "powerplant.induction.cylinder.02.clamp_screw.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.02.clamp.lower",
+            "powerplant.induction.cylinder.02.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.02.clamp.upper",
+            "powerplant.induction.cylinder.02.clamp_screw.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.02.clamp.upper",
+            "powerplant.induction.cylinder.02.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.02.clamp_screw.lower",
+            "powerplant.induction.cylinder.02.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.02.clamp_screw.upper",
+            "powerplant.induction.cylinder.02.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.02.elbow",
+            "powerplant.induction.cylinder.02.head_gasket"
+          ],
+          [
+            "powerplant.induction.cylinder.02.elbow",
+            "powerplant.induction.cylinder.02.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.02.elbow",
+            "powerplant.induction.cylinder.02.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.02.follower",
+            "powerplant.induction.cylinder.02.gland_nut"
+          ],
+          [
+            "powerplant.induction.cylinder.02.follower",
+            "powerplant.induction.cylinder.02.packing"
+          ],
+          [
+            "powerplant.induction.cylinder.02.head_bolt.1",
+            "powerplant.induction.cylinder.02.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.02.head_bolt.2",
+            "powerplant.induction.cylinder.02.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.02.packing",
+            "powerplant.rear_joint.housing"
+          ],
+          [
+            "powerplant.induction.cylinder.03.clamp.lower",
+            "powerplant.induction.cylinder.03.clamp_screw.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.03.clamp.lower",
+            "powerplant.induction.cylinder.03.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.03.clamp.upper",
+            "powerplant.induction.cylinder.03.clamp_screw.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.03.clamp.upper",
+            "powerplant.induction.cylinder.03.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.03.clamp_screw.lower",
+            "powerplant.induction.cylinder.03.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.03.clamp_screw.upper",
+            "powerplant.induction.cylinder.03.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.03.elbow",
+            "powerplant.induction.cylinder.03.head_gasket"
+          ],
+          [
+            "powerplant.induction.cylinder.03.elbow",
+            "powerplant.induction.cylinder.03.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.03.elbow",
+            "powerplant.induction.cylinder.03.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.03.follower",
+            "powerplant.induction.cylinder.03.gland_nut"
+          ],
+          [
+            "powerplant.induction.cylinder.03.follower",
+            "powerplant.induction.cylinder.03.packing"
+          ],
+          [
+            "powerplant.induction.cylinder.03.head_bolt.1",
+            "powerplant.induction.cylinder.03.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.03.head_bolt.2",
+            "powerplant.induction.cylinder.03.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.03.packing",
+            "powerplant.rear_joint.housing"
+          ],
+          [
+            "powerplant.induction.cylinder.04.clamp.lower",
+            "powerplant.induction.cylinder.04.clamp_screw.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.04.clamp.lower",
+            "powerplant.induction.cylinder.04.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.04.clamp.upper",
+            "powerplant.induction.cylinder.04.clamp_screw.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.04.clamp.upper",
+            "powerplant.induction.cylinder.04.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.04.clamp_screw.lower",
+            "powerplant.induction.cylinder.04.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.04.clamp_screw.upper",
+            "powerplant.induction.cylinder.04.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.04.elbow",
+            "powerplant.induction.cylinder.04.head_gasket"
+          ],
+          [
+            "powerplant.induction.cylinder.04.elbow",
+            "powerplant.induction.cylinder.04.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.04.elbow",
+            "powerplant.induction.cylinder.04.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.04.follower",
+            "powerplant.induction.cylinder.04.gland_nut"
+          ],
+          [
+            "powerplant.induction.cylinder.04.follower",
+            "powerplant.induction.cylinder.04.packing"
+          ],
+          [
+            "powerplant.induction.cylinder.04.head_bolt.1",
+            "powerplant.induction.cylinder.04.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.04.head_bolt.2",
+            "powerplant.induction.cylinder.04.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.04.packing",
+            "powerplant.rear_joint.housing"
+          ],
+          [
+            "powerplant.induction.cylinder.05.clamp.lower",
+            "powerplant.induction.cylinder.05.clamp_screw.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.05.clamp.lower",
+            "powerplant.induction.cylinder.05.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.05.clamp.upper",
+            "powerplant.induction.cylinder.05.clamp_screw.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.05.clamp.upper",
+            "powerplant.induction.cylinder.05.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.05.clamp_screw.lower",
+            "powerplant.induction.cylinder.05.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.05.clamp_screw.upper",
+            "powerplant.induction.cylinder.05.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.05.elbow",
+            "powerplant.induction.cylinder.05.head_gasket"
+          ],
+          [
+            "powerplant.induction.cylinder.05.elbow",
+            "powerplant.induction.cylinder.05.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.05.elbow",
+            "powerplant.induction.cylinder.05.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.05.follower",
+            "powerplant.induction.cylinder.05.gland_nut"
+          ],
+          [
+            "powerplant.induction.cylinder.05.follower",
+            "powerplant.induction.cylinder.05.packing"
+          ],
+          [
+            "powerplant.induction.cylinder.05.head_bolt.1",
+            "powerplant.induction.cylinder.05.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.05.head_bolt.2",
+            "powerplant.induction.cylinder.05.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.05.packing",
+            "powerplant.rear_joint.housing"
+          ],
+          [
+            "powerplant.induction.cylinder.06.clamp.lower",
+            "powerplant.induction.cylinder.06.clamp_screw.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.06.clamp.lower",
+            "powerplant.induction.cylinder.06.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.06.clamp.upper",
+            "powerplant.induction.cylinder.06.clamp_screw.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.06.clamp.upper",
+            "powerplant.induction.cylinder.06.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.06.clamp_screw.lower",
+            "powerplant.induction.cylinder.06.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.06.clamp_screw.upper",
+            "powerplant.induction.cylinder.06.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.06.elbow",
+            "powerplant.induction.cylinder.06.head_gasket"
+          ],
+          [
+            "powerplant.induction.cylinder.06.elbow",
+            "powerplant.induction.cylinder.06.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.06.elbow",
+            "powerplant.induction.cylinder.06.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.06.follower",
+            "powerplant.induction.cylinder.06.gland_nut"
+          ],
+          [
+            "powerplant.induction.cylinder.06.follower",
+            "powerplant.induction.cylinder.06.packing"
+          ],
+          [
+            "powerplant.induction.cylinder.06.head_bolt.1",
+            "powerplant.induction.cylinder.06.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.06.head_bolt.2",
+            "powerplant.induction.cylinder.06.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.06.packing",
+            "powerplant.rear_joint.housing"
+          ],
+          [
+            "powerplant.induction.cylinder.07.clamp.lower",
+            "powerplant.induction.cylinder.07.clamp_screw.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.07.clamp.lower",
+            "powerplant.induction.cylinder.07.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.07.clamp.upper",
+            "powerplant.induction.cylinder.07.clamp_screw.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.07.clamp.upper",
+            "powerplant.induction.cylinder.07.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.07.clamp_screw.lower",
+            "powerplant.induction.cylinder.07.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.07.clamp_screw.upper",
+            "powerplant.induction.cylinder.07.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.07.elbow",
+            "powerplant.induction.cylinder.07.head_gasket"
+          ],
+          [
+            "powerplant.induction.cylinder.07.elbow",
+            "powerplant.induction.cylinder.07.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.07.elbow",
+            "powerplant.induction.cylinder.07.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.07.follower",
+            "powerplant.induction.cylinder.07.gland_nut"
+          ],
+          [
+            "powerplant.induction.cylinder.07.follower",
+            "powerplant.induction.cylinder.07.packing"
+          ],
+          [
+            "powerplant.induction.cylinder.07.head_bolt.1",
+            "powerplant.induction.cylinder.07.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.07.head_bolt.2",
+            "powerplant.induction.cylinder.07.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.07.packing",
+            "powerplant.rear_joint.housing"
+          ],
+          [
+            "powerplant.induction.cylinder.08.clamp.lower",
+            "powerplant.induction.cylinder.08.clamp_screw.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.08.clamp.lower",
+            "powerplant.induction.cylinder.08.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.08.clamp.upper",
+            "powerplant.induction.cylinder.08.clamp_screw.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.08.clamp.upper",
+            "powerplant.induction.cylinder.08.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.08.clamp_screw.lower",
+            "powerplant.induction.cylinder.08.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.08.clamp_screw.upper",
+            "powerplant.induction.cylinder.08.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.08.elbow",
+            "powerplant.induction.cylinder.08.head_gasket"
+          ],
+          [
+            "powerplant.induction.cylinder.08.elbow",
+            "powerplant.induction.cylinder.08.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.08.elbow",
+            "powerplant.induction.cylinder.08.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.08.follower",
+            "powerplant.induction.cylinder.08.gland_nut"
+          ],
+          [
+            "powerplant.induction.cylinder.08.follower",
+            "powerplant.induction.cylinder.08.packing"
+          ],
+          [
+            "powerplant.induction.cylinder.08.head_bolt.1",
+            "powerplant.induction.cylinder.08.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.08.head_bolt.2",
+            "powerplant.induction.cylinder.08.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.08.packing",
+            "powerplant.rear_joint.housing"
+          ],
+          [
+            "powerplant.induction.cylinder.09.clamp.lower",
+            "powerplant.induction.cylinder.09.clamp_screw.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.09.clamp.lower",
+            "powerplant.induction.cylinder.09.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.09.clamp.upper",
+            "powerplant.induction.cylinder.09.clamp_screw.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.09.clamp.upper",
+            "powerplant.induction.cylinder.09.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.09.clamp_screw.lower",
+            "powerplant.induction.cylinder.09.clamp_washer.lower"
+          ],
+          [
+            "powerplant.induction.cylinder.09.clamp_screw.upper",
+            "powerplant.induction.cylinder.09.clamp_washer.upper"
+          ],
+          [
+            "powerplant.induction.cylinder.09.elbow",
+            "powerplant.induction.cylinder.09.head_gasket"
+          ],
+          [
+            "powerplant.induction.cylinder.09.elbow",
+            "powerplant.induction.cylinder.09.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.09.elbow",
+            "powerplant.induction.cylinder.09.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.09.follower",
+            "powerplant.induction.cylinder.09.gland_nut"
+          ],
+          [
+            "powerplant.induction.cylinder.09.follower",
+            "powerplant.induction.cylinder.09.packing"
+          ],
+          [
+            "powerplant.induction.cylinder.09.head_bolt.1",
+            "powerplant.induction.cylinder.09.head_washer.1"
+          ],
+          [
+            "powerplant.induction.cylinder.09.head_bolt.2",
+            "powerplant.induction.cylinder.09.head_washer.2"
+          ],
+          [
+            "powerplant.induction.cylinder.09.packing",
+            "powerplant.rear_joint.housing"
+          ]
+        ]
+      },
+      "service": {
+        "status": "PASS",
+        "samples": [
+          {
+            "cylinder": 1,
+            "operation": "elbow",
+            "offset_m": 0.001,
+            "candidate_pairs": 2,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 1,
+            "operation": "elbow",
+            "offset_m": 0.005,
+            "candidate_pairs": 2,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 1,
+            "operation": "elbow",
+            "offset_m": 0.015,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 1,
+            "operation": "elbow",
+            "offset_m": 0.03,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 1,
+            "operation": "elbow",
+            "offset_m": 0.06,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 1,
+            "operation": "elbow",
+            "offset_m": 0.12,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 1,
+            "operation": "riser",
+            "offset_m": 0.001,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 1,
+            "operation": "riser",
+            "offset_m": 0.005,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 1,
+            "operation": "riser",
+            "offset_m": 0.015,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 1,
+            "operation": "riser",
+            "offset_m": 0.025,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 1,
+            "operation": "riser",
+            "offset_m": 0.04,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 1,
+            "operation": "riser",
+            "offset_m": 0.08,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 2,
+            "operation": "elbow",
+            "offset_m": 0.001,
+            "candidate_pairs": 6,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 2,
+            "operation": "elbow",
+            "offset_m": 0.005,
+            "candidate_pairs": 6,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 2,
+            "operation": "elbow",
+            "offset_m": 0.015,
+            "candidate_pairs": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 2,
+            "operation": "elbow",
+            "offset_m": 0.03,
+            "candidate_pairs": 3,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 2,
+            "operation": "elbow",
+            "offset_m": 0.06,
+            "candidate_pairs": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 2,
+            "operation": "elbow",
+            "offset_m": 0.12,
+            "candidate_pairs": 3,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 2,
+            "operation": "riser",
+            "offset_m": 0.001,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 2,
+            "operation": "riser",
+            "offset_m": 0.005,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 2,
+            "operation": "riser",
+            "offset_m": 0.015,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 2,
+            "operation": "riser",
+            "offset_m": 0.025,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 2,
+            "operation": "riser",
+            "offset_m": 0.04,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 2,
+            "operation": "riser",
+            "offset_m": 0.08,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 3,
+            "operation": "elbow",
+            "offset_m": 0.001,
+            "candidate_pairs": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 3,
+            "operation": "elbow",
+            "offset_m": 0.005,
+            "candidate_pairs": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 3,
+            "operation": "elbow",
+            "offset_m": 0.015,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 3,
+            "operation": "elbow",
+            "offset_m": 0.03,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 3,
+            "operation": "elbow",
+            "offset_m": 0.06,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 3,
+            "operation": "elbow",
+            "offset_m": 0.12,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 3,
+            "operation": "riser",
+            "offset_m": 0.001,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 3,
+            "operation": "riser",
+            "offset_m": 0.005,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 3,
+            "operation": "riser",
+            "offset_m": 0.015,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 3,
+            "operation": "riser",
+            "offset_m": 0.025,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 3,
+            "operation": "riser",
+            "offset_m": 0.04,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 3,
+            "operation": "riser",
+            "offset_m": 0.08,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 4,
+            "operation": "elbow",
+            "offset_m": 0.001,
+            "candidate_pairs": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 4,
+            "operation": "elbow",
+            "offset_m": 0.005,
+            "candidate_pairs": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 4,
+            "operation": "elbow",
+            "offset_m": 0.015,
+            "candidate_pairs": 2,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 4,
+            "operation": "elbow",
+            "offset_m": 0.03,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 4,
+            "operation": "elbow",
+            "offset_m": 0.06,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 4,
+            "operation": "elbow",
+            "offset_m": 0.12,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 4,
+            "operation": "riser",
+            "offset_m": 0.001,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 4,
+            "operation": "riser",
+            "offset_m": 0.005,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 4,
+            "operation": "riser",
+            "offset_m": 0.015,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 4,
+            "operation": "riser",
+            "offset_m": 0.025,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 4,
+            "operation": "riser",
+            "offset_m": 0.04,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 4,
+            "operation": "riser",
+            "offset_m": 0.08,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 5,
+            "operation": "elbow",
+            "offset_m": 0.001,
+            "candidate_pairs": 6,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 5,
+            "operation": "elbow",
+            "offset_m": 0.005,
+            "candidate_pairs": 6,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 5,
+            "operation": "elbow",
+            "offset_m": 0.015,
+            "candidate_pairs": 3,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 5,
+            "operation": "elbow",
+            "offset_m": 0.03,
+            "candidate_pairs": 2,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 5,
+            "operation": "elbow",
+            "offset_m": 0.06,
+            "candidate_pairs": 2,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 5,
+            "operation": "elbow",
+            "offset_m": 0.12,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 5,
+            "operation": "riser",
+            "offset_m": 0.001,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 5,
+            "operation": "riser",
+            "offset_m": 0.005,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 5,
+            "operation": "riser",
+            "offset_m": 0.015,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 5,
+            "operation": "riser",
+            "offset_m": 0.025,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 5,
+            "operation": "riser",
+            "offset_m": 0.04,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 5,
+            "operation": "riser",
+            "offset_m": 0.08,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 6,
+            "operation": "elbow",
+            "offset_m": 0.001,
+            "candidate_pairs": 5,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 6,
+            "operation": "elbow",
+            "offset_m": 0.005,
+            "candidate_pairs": 5,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 6,
+            "operation": "elbow",
+            "offset_m": 0.015,
+            "candidate_pairs": 2,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 6,
+            "operation": "elbow",
+            "offset_m": 0.03,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 6,
+            "operation": "elbow",
+            "offset_m": 0.06,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 6,
+            "operation": "elbow",
+            "offset_m": 0.12,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 6,
+            "operation": "riser",
+            "offset_m": 0.001,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 6,
+            "operation": "riser",
+            "offset_m": 0.005,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 6,
+            "operation": "riser",
+            "offset_m": 0.015,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 6,
+            "operation": "riser",
+            "offset_m": 0.025,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 6,
+            "operation": "riser",
+            "offset_m": 0.04,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 6,
+            "operation": "riser",
+            "offset_m": 0.08,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 7,
+            "operation": "elbow",
+            "offset_m": 0.001,
+            "candidate_pairs": 7,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 7,
+            "operation": "elbow",
+            "offset_m": 0.005,
+            "candidate_pairs": 7,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 7,
+            "operation": "elbow",
+            "offset_m": 0.015,
+            "candidate_pairs": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 7,
+            "operation": "elbow",
+            "offset_m": 0.03,
+            "candidate_pairs": 3,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 7,
+            "operation": "elbow",
+            "offset_m": 0.06,
+            "candidate_pairs": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 7,
+            "operation": "elbow",
+            "offset_m": 0.12,
+            "candidate_pairs": 3,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 7,
+            "operation": "riser",
+            "offset_m": 0.001,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 7,
+            "operation": "riser",
+            "offset_m": 0.005,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 7,
+            "operation": "riser",
+            "offset_m": 0.015,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 7,
+            "operation": "riser",
+            "offset_m": 0.025,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 7,
+            "operation": "riser",
+            "offset_m": 0.04,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 7,
+            "operation": "riser",
+            "offset_m": 0.08,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 8,
+            "operation": "elbow",
+            "offset_m": 0.001,
+            "candidate_pairs": 3,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 8,
+            "operation": "elbow",
+            "offset_m": 0.005,
+            "candidate_pairs": 3,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 8,
+            "operation": "elbow",
+            "offset_m": 0.015,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 8,
+            "operation": "elbow",
+            "offset_m": 0.03,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 8,
+            "operation": "elbow",
+            "offset_m": 0.06,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 8,
+            "operation": "elbow",
+            "offset_m": 0.12,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 8,
+            "operation": "riser",
+            "offset_m": 0.001,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 8,
+            "operation": "riser",
+            "offset_m": 0.005,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 8,
+            "operation": "riser",
+            "offset_m": 0.015,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 8,
+            "operation": "riser",
+            "offset_m": 0.025,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 8,
+            "operation": "riser",
+            "offset_m": 0.04,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 8,
+            "operation": "riser",
+            "offset_m": 0.08,
+            "candidate_pairs": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 9,
+            "operation": "elbow",
+            "offset_m": 0.001,
+            "candidate_pairs": 6,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 9,
+            "operation": "elbow",
+            "offset_m": 0.005,
+            "candidate_pairs": 6,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 9,
+            "operation": "elbow",
+            "offset_m": 0.015,
+            "candidate_pairs": 6,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 9,
+            "operation": "elbow",
+            "offset_m": 0.03,
+            "candidate_pairs": 5,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 9,
+            "operation": "elbow",
+            "offset_m": 0.06,
+            "candidate_pairs": 6,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 9,
+            "operation": "elbow",
+            "offset_m": 0.12,
+            "candidate_pairs": 5,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 9,
+            "operation": "riser",
+            "offset_m": 0.001,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 9,
+            "operation": "riser",
+            "offset_m": 0.005,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 9,
+            "operation": "riser",
+            "offset_m": 0.015,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 9,
+            "operation": "riser",
+            "offset_m": 0.025,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 9,
+            "operation": "riser",
+            "offset_m": 0.04,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "cylinder": 9,
+            "operation": "riser",
+            "offset_m": 0.08,
+            "candidate_pairs": 1,
+            "triangle_crossings": 0
+          }
+        ],
+        "failures": [],
+        "scope": "Six aft elbow withdrawal and six radial riser withdrawal positions per cylinder, after their retaining hardware and flexible sleeve are removed. No continuous sweep, flexible sleeve deformation, hardware removal, tool/hand access or fluid-system acceptance."
+      },
+      "state": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-02\\Warbird-engine-intake-pipes.blend",
+        "dirty": false,
+        "parts": 1949,
+        "assemblies": 32,
+        "triangles_raw": 1781414,
+        "names": [
+          "powerplant.accessory.cover",
+          "powerplant.accessory.cover_bolt.01",
+          "powerplant.accessory.cover_bolt.02",
+          "powerplant.accessory.cover_bolt.03",
+          "powerplant.accessory.cover_bolt.04",
+          "powerplant.accessory.cover_bolt.05",
+          "powerplant.accessory.cover_bolt.06",
+          "powerplant.accessory.cover_bolt.07",
+          "powerplant.accessory.cover_bolt.08",
+          "powerplant.accessory.cover_bolt.09",
+          "powerplant.accessory.cover_bolt.10",
+          "powerplant.accessory.cover_bolt.11"
+        ]
+      }
+    }
+  },
+  "isError": false
+}

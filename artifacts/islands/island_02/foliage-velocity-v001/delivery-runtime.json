@@ -1,0 +1,93 @@
+{
+  "result": "DELIVERED_DEFAULT_SETTING_STARTUP_AND_VIEWS_VERIFIED",
+  "exit_code": 0,
+  "queries": {
+    "r.Velocity.EnableVertexDeformation": "0",
+    "r.VelocityOutputPass": "0",
+    "r.Velocity.ForceOutput": "0",
+    "r.Velocity.DirectlyRenderOpenXRMotionVectors": "false",
+    "r.ForwardShading": "1",
+    "r.AntiAliasingMethod": "3",
+    "r.MSAACount": "4",
+    "r.MotionBlurQuality": "0",
+    "r.DefaultFeature.MotionBlur": "0",
+    "r.Refraction.Blur": "1",
+    "r.Refraction.Blur.TemporalAA": "1",
+    "r.Substrate": "0",
+    "r.ReflectionMethod": "0",
+    "r.DynamicGlobalIlluminationMethod": "0",
+    "r.SSR.Quality": "3",
+    "r.SSR.Temporal": "0",
+    "r.DistanceFieldAO": "1",
+    "r.AmbientOcclusionLevels": "-1",
+    "r.DefaultFeature.AmbientOcclusion": "0",
+    "r.RayTracing": "0",
+    "r.ScreenPercentage": "0",
+    "r.VSync": "0",
+    "t.MaxFPS": "0"
+  },
+  "setting_sequence": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "setting_source": "SystemSettingsIni",
+  "views": [
+    {
+      "name": "home_lagoon",
+      "frames": 600,
+      "metrics_median_ms": {
+        "GPUTime": 22.82445,
+        "FrameTime": 22.87875,
+        "GPU/Prepass": 3.3341,
+        "GPU/RenderVelocities": 0.0051,
+        "GPU/ShadowDepths": 8.03685,
+        "GPU/Basepass": 9.853449999999999
+      },
+      "maximum_camera_position_error_cm": 0.0,
+      "maximum_camera_direction_error": 4.6416319712805354e-05,
+      "csv_sha256": "a7f15e9b8c43dc1d60579207059c1a3681a4a99b196f80fcb9338fa29cd49951",
+      "image_sha256": "cee15c4ab5359d7d131e35a31698bb177c6d50a886e1d82c77a28336b67b2cba"
+    },
+    {
+      "name": "home_approach",
+      "frames": 600,
+      "metrics_median_ms": {
+        "GPUTime": 29.9203,
+        "FrameTime": 29.866799999999998,
+        "GPU/Prepass": 5.4498,
+        "GPU/RenderVelocities": 0.0051,
+        "GPU/ShadowDepths": 11.21175,
+        "GPU/Basepass": 11.9747
+      },
+      "maximum_camera_position_error_cm": 7.649513145224773e-05,
+      "maximum_camera_direction_error": 1.8939335302226024e-05,
+      "csv_sha256": "fc2fbc645f623d6b21145ec39e6979edaf3d54068439afac53e4b91b4a8259a6",
+      "image_sha256": "c9844640329d241c5749513ab36b1ebfdba9e37bb6eae9d5260abd2485b69e6b"
+    },
+    {
+      "name": "island02_arch",
+      "frames": 600,
+      "metrics_median_ms": {
+        "GPUTime": 10.9189,
+        "FrameTime": 10.87775,
+        "GPU/Prepass": 1.4858,
+        "GPU/RenderVelocities": 0.0051,
+        "GPU/ShadowDepths": 1.8749500000000001,
+        "GPU/Basepass": 5.4589
+      },
+      "maximum_camera_position_error_cm": 0.0,
+      "maximum_camera_direction_error": 3.9339618458700265e-05,
+      "csv_sha256": "4528c11387661c3a5089ab2acfc033e6b5fa8124db2f94cd50abe866d6cb9975",
+      "image_sha256": "d616ac5609b86af027b290c1ea1657b9c71bc89fb186332c2b4aa114d629815b"
+    }
+  ],
+  "initial_player_and_aircraft": true,
+  "initial_gangway": "GANGWAY_STATE state=0 progress_deg=0.000000 reason=Ramp lowered; select it from the cockpit to raise it",
+  "rival": "RIVAL_READY parts=24 airborne=true patrol_center=V(X=117000.00, Y=156000.00, Z=24000.00)",
+  "package_sha256": "fea6a3d252b4d35d9a77f7b99a8c23af39de1dba8f7adb04269a127747e0cedc",
+  "scope": "Fresh final package; configuration must supply deformation velocity0 at startup, with no runtime override. Three verified mono1600x900 views, 600CSVframes each afterwarmup; focused startup/render regression, not input-driven flight/headset acceptance.",
+  "whole_goal_accepted": false
+}

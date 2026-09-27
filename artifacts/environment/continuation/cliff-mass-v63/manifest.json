@@ -1,0 +1,53 @@
+{
+  "result": "SOURCE_CANDIDATE",
+  "sources": {
+    "artifacts/environment/continuation/cliff-mass-v54/CliffMass.blend": "ab48fb643b08b31fcc9870aeaab4e41c18f12c41f92f758ebb8053847d7254f3",
+    "artifacts/environment/flat-lighting-v1/plateau/FlatLighting.blend": "f71ccd2860c4e1b6dc338105b1d28ac34e99c8e0e725a605a4cf6cd105db4252",
+    "artifacts/environment/outer-cliff-lighting-v1/nav/OuterCliffLighting.blend": "69aafae7e436cc17c00bc7471976fba7d98e1fa28934b5e1ee9fcc2f6d9ab5e5",
+    "artifacts/environment/cliff-mass-v27/CliffMass.blend": "4cb6a0c9df9822f38ca9f3470dda2d79b0af474cb3f4bbc52b7ab588dfd2c77b"
+  },
+  "meshes": [
+    {
+      "previous": "SM_CliffMass_EntranceUpper_Support_Previous63",
+      "candidate": "SM_CliffMass_EntranceUpper_Support_Left63",
+      "triangles": 319232,
+      "vertices": 160528,
+      "uv_channels": 2,
+      "changed_vertices": 47588,
+      "max_displacement_m": 12.21531523711343,
+      "minimum_y_derivative": 0.17999999999744887
+    },
+    {
+      "previous": "SM_LM_Flat_Plateau_L_Previous63",
+      "candidate": "SM_LM_Flat_Plateau_L_Left63",
+      "triangles": 192371,
+      "vertices": 97057,
+      "uv_channels": 4,
+      "changed_vertices": 85840,
+      "max_displacement_m": 12.215316671094854,
+      "minimum_y_derivative": 0.17999999999744887
+    },
+    {
+      "previous": "SM_LM_OuterCliff_F_L_Above_Previous63",
+      "candidate": "SM_LM_OuterCliff_F_L_Above_Left63",
+      "triangles": 146194,
+      "vertices": 73657,
+      "uv_channels": 4,
+      "changed_vertices": 73450,
+      "max_displacement_m": 12.215316459065434,
+      "minimum_y_derivative": 0.17999999999744887
+    },
+    {
+      "previous": "SM_CliffMass_Cave_L_Previous63",
+      "candidate": "SM_CliffMass_Cave_L_Left63",
+      "triangles": 555591,
+      "vertices": 278459,
+      "uv_channels": 2,
+      "changed_vertices": 23856,
+      "max_displacement_m": 10.576665625972453,
+      "minimum_y_derivative": 0.17999999999744887
+    }
+  ],
+  "scan_missing_filled": 1690,
+  "scope": "Shared monotone compression of oversized left shelves across entrance, plateau, outer front and cave. XZ positions, all surfaces below water and distant sides remain fixed. Joins, tree contacts, visual and native collision review required."
+}

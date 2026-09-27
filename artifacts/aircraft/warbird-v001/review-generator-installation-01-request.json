@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import importlib,bpy\nfrom warbird import author,review\nimportlib.reload(author)\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/generator-installation-01'\nbpy.context.scene.cycles.device='CPU'\nresult={'views':[author.render(out,view) for view in ('accessory_generator_installed','accessory_generator_bolts','accessory_generator_detached')]}\nresult['post_render_audit']=review.audit(out+'/post-render-solid-audit.json')\nbpy.ops.wm.save_as_mainfile(filepath=out+'/Warbird-accessory-generator-oil-pump.blend')\nbpy.ops.wm.open_mainfile(filepath=out+'/Warbird-accessory-generator-oil-pump.blend')\nresult['state']=author.inspect()\nresult['audit']=review.audit(out+'/reopen-solid-audit.json')\nresult['accessory']=review.accessory_clearance(out+'/reopen-accessory-surface-clearance.json')\nresult['generator']=review.generator_clearance(out+'/reopen-generator-surface-clearance.json')\nresult['pump']=review.oil_pump_clearance(out+'/reopen-pump-surface-clearance.json')\nresult['pump_mount']=review.oil_pump_mount_clearance(out+'/reopen-pump-mount-surface-clearance.json')\nresult['generator_mount']=review.generator_mount_clearance(out+'/reopen-generator-mount-surface-clearance.json')\nresult['service']=review.generator_service_samples(out+'/reopen-generator-service-samples.json')"
+  }
+}

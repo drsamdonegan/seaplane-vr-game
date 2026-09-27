@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy\nfrom warbird import author\nresult={'state':author.inspect(),'layer_override':str(bpy.context.view_layer.material_override),'materials':[{'name':m.name,'nodes':[(n.name,n.type) for n in m.node_tree.nodes],'links':[(l.from_node.name,l.to_node.name) for l in m.node_tree.links],'base':list(m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value)} for m in bpy.data.materials if m.name in ('WB_black_enamel','WB_cast_alloy')],'covers':[{'name':o.name,'slots':[s.material.name if s.material else None for s in o.material_slots],'indices':sorted(set(p.material_index for p in o.data.polygons))} for o in bpy.data.objects if o.get('part_id','').endswith('.transit_cover')]}"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "result": "SUBMERGED_PASSAGE_SLOPE_CONSTRAINED_PROPOSAL",
+  "proposal_sha256": "793a403d0ffb81cfb2d864e94784a24bc774102167d8e5fe5d0f4f6d770b2bda",
+  "vertices": 1610842,
+  "triangles": 3221640,
+  "affected_faces": 303088,
+  "central_abs_x_11m_exact": true,
+  "dry_geometry_exact": true,
+  "y_and_z_exact": true,
+  "no_orientation_reversals": true,
+  "minimum_float32_normal_ratio": 0.11866777848767966,
+  "maximum_recess_m": 7.999999997674371,
+  "constraint_adjusted_vertices": 157,
+  "maximum_constraint_adjustment_m": 4.627331839154377,
+  "iterations": [
+    {
+      "method": "HiGHS linear program",
+      "iterations": 145,
+      "minimum_ratio": 0.11999999999898137,
+      "requested_total_m": 538212.1380879784,
+      "retained_total_m": 538059.0789998687,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    }
+  ],
+  "whole_goal_accepted": false,
+  "scope": "Numerical proposal only; no source or native authoring yet. X-only outward recess across full submerged passage supports. Stronger0.1face orientation ratio target, exact dry surface/central22m corridor."
+}

@@ -1,0 +1,226 @@
+{
+  "result": "H190_RADIAL_SHADER_HYPOTHESIS_SUPERSEDED",
+  "graph_source": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\distant-branches-v001\\current-wind-materials.json",
+  "graph_source_sha256": "7d3477e1e58096cc8806684234f55ea31a34ea26ace7c846a8e8b01a19947f4b",
+  "material": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02",
+  "verified_connections": {
+    "MaterialExpressionCustom_2": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionCustom_2",
+      "class": "MaterialExpressionCustom",
+      "properties": {
+        "description": "Custom",
+        "code": "float3 Size=max(Hi-Lo,float3(1,1,1));\nfloat3 Center=float3((Lo.xy+Hi.xy)*.5,Lo.z+Size.z*.66);\nfloat3 Radius=Size*float3(.50,.50,.34);\nfloat3 Q=(P-Center)/max(Radius*Radius,float3(1,1,1));\nQ+=float3(0,0,1e-6);\nreturn normalize(mul(DFToFloat3x3(GetWorldToInstanceDF(Parameters)),Q));"
+      },
+      "input_pin_names": [
+        "P",
+        "Lo",
+        "Hi"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionPreSkinnedPosition_1",
+        "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionBounds_1",
+        "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionBounds_1"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionPreSkinnedPosition_1",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionBounds_1",
+          "output": null,
+          "status": "DUPLICATE_SOURCE_OUTPUT_AMBIGUOUS"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionBounds_1",
+          "output": null,
+          "status": "DUPLICATE_SOURCE_OUTPUT_AMBIGUOUS"
+        }
+      ]
+    },
+    "MaterialExpressionCustom_3": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionCustom_3",
+      "class": "MaterialExpressionCustom",
+      "properties": {
+        "description": "Custom",
+        "code": "return normalize(lerp(normalize(N)*S,normalize(R),0.60));"
+      },
+      "input_pin_names": [
+        "N",
+        "R",
+        "S"
+      ],
+      "output_names": [
+        ""
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionTransform_0",
+        "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionVertexInterpolator_1",
+        "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionTwoSidedSign_0"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionTransform_0",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionVertexInterpolator_1",
+          "output": "PS",
+          "status": "NATIVE_HELPER_RETURN"
+        },
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionTwoSidedSign_0",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    },
+    "MaterialExpressionVertexInterpolator_0": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionVertexInterpolator_0",
+      "class": "MaterialExpressionVertexInterpolator",
+      "properties": {},
+      "input_pin_names": [
+        "VS"
+      ],
+      "output_names": [
+        "PS"
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionCustom_1"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionCustom_1",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    },
+    "MaterialExpressionVertexInterpolator_1": {
+      "node": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionVertexInterpolator_1",
+      "class": "MaterialExpressionVertexInterpolator",
+      "properties": {},
+      "input_pin_names": [
+        "VS"
+      ],
+      "output_names": [
+        "PS"
+      ],
+      "input_nodes_in_native_order": [
+        "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionCustom_2"
+      ],
+      "input_source_outputs": [
+        {
+          "node": "/Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02.M_Leaves03_Occlusion01_Response01_Crown01_Normals01_Breeze02_Coverage02:MaterialExpressionCustom_2",
+          "output": "",
+          "status": "NATIVE_HELPER_RETURN"
+        }
+      ]
+    }
+  },
+  "conclusion": "The effective far-leaf radial normal and crown attenuation are already vertex evaluated. Do not build the previously queued vertex-interpolator optimization.",
+  "velocity_hypothesis": "Runtime r.Velocity.EnableVertexDeformation=0 removes velocity eligibility solely due to WPO on otherwise unmoving primitives. It does not disable wind, move geometry or change material appearance. Actual gain is unknown until total GPU and combined Prepass+RenderVelocities are compared; depth work may migrate.",
+  "consumer_caveat": "Forward/MSAA, motion blur and GI/reflection settings require actual runtime queries. Distortion only consumes scene velocity in rough refraction temporal accumulation when Substrate AND r.Refraction.Blur are enabled. This diagnostic is not proof of headset or arbitrary future temporal-renderer compatibility.",
+  "sources": [
+    {
+      "path": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Engine\\Private\\PrimitiveSceneProxy.cpp",
+      "sha256": "492df97c11583ab760a5f3f27a0588568575e914d92183c6f84b060bd667123f",
+      "excerpts": [
+        {
+          "first": 63,
+          "last": 76,
+          "text": "static TAutoConsoleVariable<int32> CVarVelocityEnableVertexDeformation(\n\tTEXT(\"r.Velocity.EnableVertexDeformation\"),\n\t2,\n\tTEXT(\"Enables materials with World Position Offset and/or World Displacement to output velocities during velocity pass even when the actor has not moved. \\n\")\n\tTEXT(\"0=Off, 1=On, 2=Auto(Default). \\n\")\n\tTEXT(\"Auto setting is off if r.VelocityOutputPass=2, or else on. \\n\")\n\tTEXT(\"When r.VelocityOutputPass=2 this can incur a performance cost due to additional draw calls.\"),\n\tFConsoleVariableDelegate::CreateLambda([](IConsoleVariable* InVariable)\n\t{\n\t\tFGlobalComponentRecreateRenderStateContext Context;\n\t}),\n\tECVF_RenderThreadSafe\n\t);\n"
+        },
+        {
+          "first": 232,
+          "last": 238,
+          "text": "static bool VertexDeformationOutputsVelocity()\n{\n\tstatic const auto CVarVelocityOutputPass = IConsoleManager::Get().FindConsoleVariable(TEXT(\"r.VelocityOutputPass\"));\n\tconst bool bVertexDeformationOutputsVelocityDefault = CVarVelocityOutputPass && CVarVelocityOutputPass->GetInt() != 2;\n\tconst int32 VertexDeformationOutputsVelocity = CVarVelocityEnableVertexDeformation.GetValueOnAnyThread();\n\treturn VertexDeformationOutputsVelocity == 1 || (VertexDeformationOutputsVelocity == 2 && bVertexDeformationOutputsVelocityDefault);\n}"
+        },
+        {
+          "first": 621,
+          "last": 625,
+          "text": "\tbAlwaysHasVelocity = CVarVelocityForceOutput.GetValueOnAnyThread();\n\tif (!bAlwaysHasVelocity && InProxyDesc.SupportsWorldPositionOffsetVelocity() && VertexDeformationOutputsVelocity() && bAnyMaterialHasWorldPositionOffset)\n\t{\n\t\tbHasWorldPositionOffsetVelocity = true;\n\t}"
+        },
+        {
+          "first": 930,
+          "last": 938,
+          "text": "\tTRACE_CPUPROFILER_EVENT_SCOPE_STR(\"FPrimitiveSceneProxy::UpdateInstances_RenderThread\");\n\t// Update the cached bounds.\n\tBounds = InBounds;\n\tLocalBounds = InLocalBounds;\n\n\tbAlwaysHasVelocity = CVarVelocityForceOutput.GetValueOnAnyThread() || GetInstanceDataHeader().Flags.bHasPerInstanceDynamicData || GetInstanceDataHeader().Flags.bHasPerInstanceSkinningData;\n}\n\nbool FPrimitiveSceneProxy::WouldSetTransformBeRedundant_AnyThread(const FMatrix& InLocalToWorld, const FBoxSphereBounds& InBounds, const FBoxSphereBounds& InLocalBounds, const FVector& InActorPosition) const"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Renderer\\Private\\VelocityRendering.cpp",
+      "sha256": "6532925aac806eae8959fa6b2a9da6733bde980a7fad2b580f3eb93d69b8b39a",
+      "excerpts": [
+        {
+          "first": 20,
+          "last": 40,
+          "text": "#include \"Interfaces/ITargetPlatform.h\"\n#include \"Interfaces/ITargetPlatformManagerModule.h\"\n#endif\n#include \"VisualizeTexture.h\"\n#include \"MeshPassProcessor.inl\"\n#include \"DebugProbeRendering.h\"\n#include \"LogRenderer.h\"\n#include \"RenderCore.h\"\n\n// Changing this causes a full shader recompile\nstatic TAutoConsoleVariable<int32> CVarVelocityOutputPass(\n\tTEXT(\"r.VelocityOutputPass\"),\n\t0,\n\tTEXT(\"When to write velocity buffer.\\n\") \\\n\tTEXT(\" 0: Renders during the depth pass. This splits the depth pass into 2 phases: with and without velocity.\\n\") \\\n\tTEXT(\" 1: Renders during the regular base pass. This adds an extra GBuffer target during base pass rendering.\") \\\n\tTEXT(\" 2: Renders after the regular base pass.\\n\"), \\\n\tECVF_ReadOnly | ECVF_RenderThreadSafe);\n\nstatic TAutoConsoleVariable<int32> CVarBasePassOutputsVelocity(\n\tTEXT(\"r.BasePassOutputsVelocity\"),"
+        },
+        {
+          "first": 80,
+          "last": 92,
+          "text": "\t0,\n\tTEXT(\"Whether motion vector offset is supported in PS pass. Allow user to modify the motion vector per pixel.\\n\"),\n\tECVF_ReadOnly);\n\nstatic TAutoConsoleVariable<bool> CVarVelocityDirectlyRenderOpenXRMotionVectors(\n\tTEXT(\"r.Velocity.DirectlyRenderOpenXRMotionVectors\"),\n\t0,\n\tTEXT(\"If true and using the Vulkan mobile forward renderer, the engine will render velocity in the OpenXR motion vector format, at the size recommended by FOpenXRHMD::GetRecommendedMotionVectorTextureSize.\\n\")\n\tTEXT(\"Because the existing scene depth cannot be used to calculate flattened velocity for stationary objects due to the likely size mismatch, this requires including ALL meshes in the velocity pass, even stationary ones which would usually be excluded.\\n\")\n\tTEXT(\"This setting disables normal velocity rendering and all other features dependent on it, such as Temporal Anti-Aliasing and Motion Blur.\"),\n\tECVF_ReadOnly);\n\nDECLARE_GPU_DRAWCALL_STAT_NAMED(RenderVelocities, TEXT(\"Render Velocities\"));"
+        },
+        {
+          "first": 349,
+          "last": 390,
+          "text": "bool FDeferredShadingSceneRenderer::ShouldRenderVelocities() const\n{\n\tif (!FVelocityRendering::IsVelocityPassSupported(ShaderPlatform) || ViewFamily.UseDebugViewPS())\n\t{\n\t\treturn false;\n\t}\n\tif (FVelocityRendering::DepthPassCanOutputVelocity(Scene->GetFeatureLevel()))\n\t{\n\t\t// Always render velocity when it is part of the depth pass to avoid dropping things from the depth pass.\n\t\t// This means that we will pay the cost of velocity in the pass even if we don't really need it according to the view logic below.\n\t\t// But requiring velocity is by far the most common case.\n\t\t// And the alternative approach is for the depth pass to also incorporate the logic below to avoid dropping velocity primitives.\n\t\treturn true;\n\t}\n\n\tbool bNeedsVelocity = false;\n\tfor (int32 ViewIndex = 0; ViewIndex < Views.Num(); ViewIndex++)\n\t{\n\t\tconst FViewInfo& View = Views[ViewIndex];\n\t\tconst FPerViewPipelineState& ViewPipelineState = GetViewPipelineState(View);\n\n\t\tbool bTemporalAA = IsTemporalAccumulationBasedMethod(View.AntiAliasingMethod) && !View.bCameraCut;\n\t\tbool bMotionBlur = IsMotionBlurEnabled(View);\n\t\tbool bVisualizeMotionblur = View.Family->EngineShowFlags.VisualizeMotionBlur || View.Family->EngineShowFlags.VisualizeTemporalUpscaler;\n\t\tbool bDistanceFieldAO = ShouldPrepareForDistanceFieldAO(Scene, ViewFamily, AnyViewHasGIMethodSupportingDFAO());\n\n\t\tbool bSceneSSREnabled = ViewPipelineState.ReflectionsMethod == EReflectionsMethod::SSR && ScreenSpaceRayTracing::ShouldRenderScreenSpaceReflections(View);\n\t\tbool bWaterSSREnabled = ViewPipelineState.ReflectionsMethodWater == EReflectionsMethod::SSR && ScreenSpaceRayTracing::ShouldRenderScreenSpaceReflectionsWater(View);\n\t\tbool bSSRTemporal = (bSceneSSREnabled || bWaterSSREnabled) && ScreenSpaceRayTracing::IsSSRTemporalPassRequired(View);\n\n\t\tbool bRayTracing = IsRayTracingEnabled() && View.IsRayTracingAllowedForView();\n\t\tbool bDenoise = bRayTracing;\n\n\t\tbool bSSGI = ViewPipelineState.DiffuseIndirectMethod == EDiffuseIndirectMethod::SSGI;\n\t\tbool bLumen = ViewPipelineState.DiffuseIndirectMethod == EDiffuseIndirectMethod::Lumen || ViewPipelineState.ReflectionsMethod == EReflectionsMethod::Lumen;\n\t\t\n\t\tbool bDistortion = ShouldRenderDistortion();\n\n\t\tbNeedsVelocity |= bVisualizeMotionblur || bMotionBlur || bTemporalAA || bDistanceFieldAO || bSSRTemporal || bDenoise || bSSGI || bLumen || bDistortion;\n\t}\n\n\treturn bNeedsVelocity;"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Renderer\\Private\\DistortionRendering.cpp",
+      "sha256": "980d877fafe0f4fcb9a3f016c64b528b18e153da4c6b05d6d119deb5dfddcd07",
+      "excerpts": [
+        {
+          "first": 77,
+          "last": 99,
+          "text": "static TAutoConsoleVariable<int32> CVarRefractionBlur(\n\tTEXT(\"r.Refraction.Blur\"),\n\t0, // Substrate 60fps by default\n\tTEXT(\"Enables rough refractions, i.e. blurring of the background. Only enabled when Substrate is enabled.\"),\n\tECVF_Scalability | ECVF_RenderThreadSafe);\n\nstatic TAutoConsoleVariable<int32> CVarRefractionOffsetQuality(\n\tTEXT(\"r.Refraction.OffsetQuality\"),\n\t0,\n\tTEXT(\"When enabled, the offset buffer is made float for higher quality. This is important to maintain the softness of the blurred scene buffer.\"),\n\tECVF_Scalability | ECVF_RenderThreadSafe);\n\nstatic TAutoConsoleVariable<float> CVarRefractionBlurMaxStandardDeviationInScreenPercent(\n\tTEXT(\"r.Refraction.Blur.MaxStandardDeviationInScreenRatio\"),\n\t5.0f,\n\tTEXT(\"This will clamp the maximum refraction blur radius on screen.\"),\n\tECVF_Scalability | ECVF_RenderThreadSafe);\n\nstatic TAutoConsoleVariable<int32> CVarRefractionBlurTemporalAA(\n\tTEXT(\"r.Refraction.Blur.TemporalAA\"),\n\t1,\n\tTEXT(\"Enables temporal AA of the scene color buffer in order to avoid flickering in rough refractions.\"),\n\tECVF_Scalability | ECVF_RenderThreadSafe);"
+        },
+        {
+          "first": 187,
+          "last": 190,
+          "text": "bool GetSubstrateEnabledUseRoughRefraction()\n{\n\treturn Substrate::IsSubstrateEnabled() && !CVarDisableDistortion.GetValueOnAnyThread() && CVarRefractionBlur.GetValueOnAnyThread() > 0; // Any thread since it can be called when creating the PassProcessor\n}"
+        },
+        {
+          "first": 580,
+          "last": 634,
+          "text": "\t// NOTE: we cannot use mips on the scene color render target it self because multiple views are continuous in there and they would leak color one onto another.\n\tTArray<FRDGTextureRef> ViewsSceneColorMipchain;\n\tTArray<FRDGTextureRef> ViewsSceneDepthMeterMipchain;\n\tViewsSceneColorMipchain.SetNum(Views.Num());\n\tViewsSceneDepthMeterMipchain.SetNum(Views.Num());\n\tconst bool bUseRoughRefraction = GetSubstrateEnabledUseRoughRefraction();\n\tif(bUseRoughRefraction)\n\t{\n\t\tFVector2D OffsetAndWeight[MAX_FILTER_SAMPLE_COUNT];\n\t\tuint32 SampleCount = FGaussianFiltering::Compute1DGaussianFilterKernel(OffsetAndWeight, FilterSampleCountRadius, MAX_FILTER_SAMPLE_COUNT_RADIUS, FilterSigmaPixel);\n\n\t\tfor (int32 ViewIndex = 0, Num = Views.Num(); ViewIndex < Num; ++ViewIndex)\n\t\t{\n\t\t\tRDG_EVENT_SCOPE(GraphBuilder, \"Rough Refraction View%d\", ViewIndex);\n\n\t\t\tconst FViewInfo& View = Views[ViewIndex];\n\t\t\tconst FIntPoint SceneColorMip0Resolution = View.ViewRect.Size();\n\n\t\t\t// We do not use max and do not add 1 to the result, this to not go down to the lowest mip level as this is not required.\n\t\t\tconst int32 MipCount = FMath::Max((int32)1, (int32)FMath::CeilLogTwo(FMath::Min(SceneColorMip0Resolution.X, SceneColorMip0Resolution.Y)));\n\n\t\t\tFRDGTextureDesc SceneColorMipchainDesc = FRDGTextureDesc::Create2D(SceneColorMip0Resolution, PF_FloatR11G11B10, FClearValueBinding::None,\n\t\t\t\tTexCreate_TargetArraySlicesIndependently | TexCreate_ShaderResource | TexCreate_UAV | TexCreate_RenderTargetable, MipCount);\n\t\t\tFRDGTextureRef SceneColorMipchainTexture = GraphBuilder.CreateTexture(SceneColorMipchainDesc, TEXT(\"SceneColorMipchain\"));\n\t\t\tViewsSceneColorMipchain[ViewIndex] = SceneColorMipchainTexture;\n\n\t\t\tFRDGTextureDesc SceneDepthMeterMipchainDesc = SceneColorMipchainDesc;\n\t\t\tSceneDepthMeterMipchainDesc.Format = PF_R16F; // Store depth form camera in meters, depth up to 64Km.\n\t\t\tFRDGTextureRef SceneDepthMeterMipchainTexture = GraphBuilder.CreateTexture(SceneDepthMeterMipchainDesc, TEXT(\"SceneDepthMeterMipchain\"));\n\t\t\tViewsSceneDepthMeterMipchain[ViewIndex] = SceneDepthMeterMipchainTexture;\n\n\t\t\tif (!TempSceneColorMipchainTexture || TempSceneColorMipchainTexture->Desc.Extent != SceneColorMipchainTexture->Desc.Extent)\n\t\t\t{\n\t\t\t\t// Only allocate a new temporary if it needs to have another resolution.\n\t\t\t\tTempSceneColorMipchainTexture = GraphBuilder.CreateTexture(SceneColorMipchainDesc, TEXT(\"TempSceneColorMipchain\"));\n\t\t\t\tTempSceneDepthMeterMipchainTexture = GraphBuilder.CreateTexture(SceneDepthMeterMipchainDesc, TEXT(\"TempSceneDepthMeterMipchain\"));\n\t\t\t}\n\n\t\t\t// Apply temporal AA on the current scene buffer to avoid large flickering in rough refraction\n\n\t\t\tFRDGTextureRef TAASceneColorTexture = SceneColorTexture;\n\t\t\tif(View.ViewState && CVarRefractionBlurTemporalAA.GetValueOnRenderThread() > 0)\n\t\t\t{\n\t\t\t\tFTAAPassParameters TAASettings(View);\n\t\t\t\tTAASettings.SceneDepthTexture = SceneDepthTexture;\n\n\t\t\t\t// We need a valid velocity buffer texture. Use black (no velocity) if it's not produced.\n\t\t\t\tTAASettings.SceneVelocityTexture = GetIfProduced(SceneVelocityTexture, GraphBuilder.RegisterExternalTexture(GSystemTextures.BlackDummy));\n\t\t\t\tTAASettings.Pass = ETAAPassConfig::Main;\t\t// Reusing main config for now. We could add a ReoughRefraction config forcing 111110 format.\n\t\t\t\tTAASettings.SceneColorInput = TAASceneColorTexture;\n\t\t\t\tTAASettings.bOutputRenderTargetable = true;\n\n\t\t\t\tFTAAOutputs TAAOutputs = AddTemporalAAPass(\n\t\t\t\t\tGraphBuilder,\n\t\t\t\t\tView,"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Renderer\\Private\\DistanceFieldAmbientOcclusion.cpp",
+      "sha256": "4dd7e8fcb3799a5dc865c32c44b2ad46d1ac63427a15d17a89cd875a495d7736",
+      "excerpts": [
+        {
+          "first": 705,
+          "last": 747,
+          "text": "{\n\treturn Scene->SkyLight\n\t\t&& (Scene->SkyLight->ProcessedTexture || Scene->SkyLight->bRealTimeCaptureEnabled)\n\t\t&& !Scene->SkyLight->bWantsStaticShadowing\n\t\t&& !Scene->SkyLight->bHasStaticLighting\n\t\t&& ViewFamily.EngineShowFlags.SkyLighting\n\t\t&& !IsForwardShadingEnabled(Scene->GetShaderPlatform())\n\t\t&& !ViewFamily.EngineShowFlags.VisualizeLightCulling\n\t\t&& !ShouldRenderRayTracingSkyLight(Scene->SkyLight, Scene->GetShaderPlatform()); // Disable diffuse sky contribution if evaluated by RT Sky;\n}\n\nbool ShouldDoReflectionEnvironment(const FScene* Scene, const FSceneViewFamily& ViewFamily)\n{\n\tconst ERHIFeatureLevel::Type SceneFeatureLevel = Scene->GetFeatureLevel();\n\n\treturn IsReflectionEnvironmentAvailable(SceneFeatureLevel)\n\t\t&& Scene->ReflectionSceneData.RegisteredReflectionCaptures.Num()\n\t\t&& ViewFamily.EngineShowFlags.ReflectionEnvironment;\n}\n\nbool ShouldPrepareForDistanceFieldAO(const FScene* Scene, const FSceneViewFamily& ViewFamily, bool bAnyViewHasGIMethodSupportingDFAO)\n{\n\tif (SupportsDistanceFieldAO(Scene->GetFeatureLevel(), Scene->GetShaderPlatform()))\n\t{\n\t\tif (bAnyViewHasGIMethodSupportingDFAO && ViewFamily.EngineShowFlags.DistanceFieldAO)\n\t\t{\n\t\t\tif (GDistanceFieldAOApplyToStaticIndirect)\n\t\t\t{\n\t\t\t\treturn true;\n\t\t\t}\n\n\t\t\tif (ShouldRenderDeferredDynamicSkyLight(Scene, ViewFamily) && Scene->SkyLight->bCastShadows)\n\t\t\t{\n\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\n\t\tif (ViewFamily.EngineShowFlags.VisualizeDistanceFieldAO)\n\t\t{\n\t\t\treturn true;\n\t\t}\n\t}\n"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Renderer\\Private\\ScreenSpaceRayTracing.cpp",
+      "sha256": "2ab4bb92d3a58a686a9bb7681e98cde399c4c917701a6855ebdf4f93cacff3d6",
+      "excerpts": [
+        {
+          "first": 110,
+          "last": 140,
+          "text": "\tTEXT(\"r.SSGI.TerminateCertainRay\"), 1,\n\tTEXT(\"[DEPRECATED] Optimisations that if the screen space ray is certain and didn't find any geometry, don't fallback on otehr tracing technic.\"),\n\tECVF_Scalability | ECVF_RenderThreadSafe);\n\nstatic TAutoConsoleVariable<float> CVarSSGISkyDistance(\n\tFCVarDeprecationArgs{ TEXT(\"5.8\") },\n\tTEXT(\"r.SSGI.SkyDistance\"), 10000000,\n\tTEXT(\"[DEPRECATED] Distance of the sky in KM.\"),\n\tECVF_Scalability | ECVF_RenderThreadSafe);\n\n\nDECLARE_GPU_DRAWCALL_STAT_NAMED(ScreenSpaceReflections, TEXT(\"ScreenSpace Reflections\"));\nDECLARE_GPU_STAT_NAMED(ScreenSpaceDiffuseIndirect, TEXT(\"Screen Space Diffuse Indirect\"));\n\n\nstatic bool IsScreenSpaceDiffuseIndirectSupported(EShaderPlatform ShaderPlatform)\n{\n\tif (IsForwardShadingEnabled(ShaderPlatform))\n\t{\n\t\treturn false;\n\t}\n\treturn IsFeatureLevelSupported(ShaderPlatform, ERHIFeatureLevel::SM5);\n}\n\nstatic bool SupportScreenSpaceDiffuseIndirect(const FViewInfo& View)\n{\n\tif (View.FinalPostProcessSettings.DynamicGlobalIlluminationMethod != EDynamicGlobalIlluminationMethod::ScreenSpace)\n\t{\n\t\treturn false;\n\t}\n"
+        },
+        {
+          "first": 180,
+          "last": 210,
+          "text": "\t}\n\n\tint SSRQuality = CVarSSRQuality.GetValueOnRenderThread();\n\n\tif(SSRQuality <= 0)\n\t{\n\t\treturn false;\n\t}\n\n\tif(View.FinalPostProcessSettings.ScreenSpaceReflectionIntensity < 1.0f)\n\t{\n\t\treturn false;\n\t}\n\n\tconst EShaderPlatform ShaderPlatform = View.GetShaderPlatform();\n\tif (IsForwardShadingEnabled(ShaderPlatform) && !IsMobilePlatform(ShaderPlatform))\n\t{\n\t\treturn false;\n\t}\n\n\treturn true;\n}\n\nbool IsScreenSpaceDiffuseIndirectSupported(const FViewInfo& View)\n{\n\tif (!SupportScreenSpaceDiffuseIndirect(View))\n\t{\n\t\treturn false;\n\t}\n\n\treturn View.PrevViewInfo.ScreenSpaceRayTracingInput.IsValid();"
+        }
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@
 // Independent bounded audio targets. No physics or UObject is read on the mixer.
 struct FSeaplaneEngineAudioTargets
 {
-    std::atomic<double> Rpm{0},Combustion{0},Load{0},Water{0},Air{0};
+    std::atomic<double> Rpm{0},Combustion{0},Load{0},Water{0},Air{0},Wear{.65};
 };
 UCLASS()
 class SEAPLANEVR_API USeaplaneEngineSynthComponent : public USynthComponent

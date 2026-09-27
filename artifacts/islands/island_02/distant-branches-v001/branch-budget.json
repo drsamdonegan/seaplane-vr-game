@@ -1,0 +1,23 @@
+{
+  "result": "DISTANT_BRANCH_POSITIONAL_BUDGET",
+  "simple_cones": 1116,
+  "surface_error_m_percentiles": {
+    "0": 0.0001342919137501733,
+    "25": 0.00024185847769417698,
+    "50": 0.0012232015609088753,
+    "75": 0.0015645606802675354,
+    "90": 0.0020936604894191053,
+    "100": 0.0119722029327549
+  },
+  "eligible_by_limit_mm": {
+    "2": 985,
+    "3": 1080,
+    "4": 1080,
+    "5": 1082,
+    "6": 1087,
+    "8": 1099
+  },
+  "home_instance_max_scale": 3.0981881273920027,
+  "home_max_anisotropy": 1.1967570385350992,
+  "proof": "Candidate surface is one original triangle, so candidate-to-original positional error is zero. Distance to a convex triangle is convex; its maximum on each original triangle is bounded by its three vertices. Maximum vertex distance therefore bounds the complete original surface. Opposite winding does not alter the surface set. This does not bound UV, normals, wind displacement or pixels in arbitrary views."
+}

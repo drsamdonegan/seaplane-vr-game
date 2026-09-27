@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import runpy,os,traceback,pathlib\nassert os.getpid()==23872\ntry:\n result=runpy.run_path('C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/home-lagoon-geology-v002/author.py')['run']('Rear03')\nexcept Exception:\n pathlib.Path('C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/home-lagoon-geology-v002/Rear03-failure.txt').write_text(traceback.format_exc())\n raise"
+  },
+  "tool": "execute_blender_code"
+}

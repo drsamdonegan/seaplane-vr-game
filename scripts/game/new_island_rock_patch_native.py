@@ -2,7 +2,27 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('LIGHT_DELIVERY1_'):
+    if mode.startswith('DISTANT_BRANCH1_'):
+        sub='distant-branches-v001';mode=mode.removeprefix('DISTANT_BRANCH1_')
+    elif mode.startswith('HOME_FOLIAGE_LOD1_'):
+        sub='home-foliage-lod-v001';mode=mode.removeprefix('HOME_FOLIAGE_LOD1_')
+    elif mode.startswith('NEAR_LEAF_FAMILY1_'):
+        sub='near-leaf-family-v001';mode=mode.removeprefix('NEAR_LEAF_FAMILY1_')
+    elif mode.startswith('NEAR_LEAF1_'):
+        sub='near-leaf-geometry-v001';mode=mode.removeprefix('NEAR_LEAF1_')
+    elif mode.startswith('HOME_APPROACH1_'):
+        sub='home-approach-cost-v001';mode=mode.removeprefix('HOME_APPROACH1_')
+    elif mode.startswith('HOME_ROOT1_'):
+        sub='home-root-identity-v001';mode=mode.removeprefix('HOME_ROOT1_')
+    elif mode.startswith('HOME_WIND1_'):
+        sub='home-wind-distance-v001';mode=mode.removeprefix('HOME_WIND1_')
+    elif mode.startswith('HOME_COST1_'):
+        sub='home-render-cost-v001';mode=mode.removeprefix('HOME_COST1_')
+    elif mode.startswith('SKY_STREAK1_'):
+        sub='sky-streak-v001';mode=mode.removeprefix('SKY_STREAK1_')
+    elif mode.startswith('LIGHT_EVEN1_'):
+        sub='cliff-light-even-v001';mode=mode.removeprefix('LIGHT_EVEN1_')
+    elif mode.startswith('LIGHT_DELIVERY1_'):
         sub='cliff-light-delivery-v001';mode=mode.removeprefix('LIGHT_DELIVERY1_')
     elif mode.startswith('LIGHT_COVERAGE1_'):
         sub='cliff-light-coverage-v001';mode=mode.removeprefix('LIGHT_COVERAGE1_')

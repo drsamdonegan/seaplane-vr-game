@@ -1,0 +1,46 @@
+{
+  "schema": "warbird-generator-source-checkpoint-v1",
+  "created_utc": "2026-09-25T08:41:52.8557699Z",
+  "status": "SOURCE_CANDIDATE",
+  "previous_goal_turn": "PROGRESS",
+  "this_goal_turn": "PROGRESS",
+  "files": [
+    {
+      "path": "scripts/aircraft/warbird/generator.py",
+      "sha256": "0ad82ff57121a613ce560fb22b32460865a246c8ba8c01684e849348591854ea"
+    },
+    {
+      "path": "scripts/aircraft/warbird/generator.json",
+      "sha256": "78c99a719eae04daacbd97c5353a33db5f44420376e8a5b892513aea3b89002a"
+    },
+    {
+      "path": "scripts/aircraft/warbird/generator_layout.py",
+      "sha256": "a17a8aaffed59856e69d6d0e1ffa80448ecfdb120d1660461922d53ac825cbe5"
+    },
+    {
+      "path": "scripts/aircraft/warbird/author.py",
+      "sha256": "edd3f558c0a352d61a11b19ea0dc9857473a8d7f5d3e5ffd903ba9e987f451f8"
+    },
+    {
+      "path": "scripts/aircraft/warbird/review.py",
+      "sha256": "a9d2f8cb3b88f1fa72e4616ca75b9982af2a22724dd269dc4ff46f42b88e312c"
+    }
+  ],
+  "syntax": "PASS",
+  "layout_checks": 22,
+  "layout_result": "PASS",
+  "route_result": "PASS",
+  "relative_route_pairs": 23,
+  "minimum_conservative_route_gap_m": 0.00026318837334184266,
+  "native_generated": false,
+  "native_visual_acceptance": false,
+  "native_owner_thread": "01a099e6-8286-7080-9e11-e1a188f77df7",
+  "native_process_observed": [
+    {
+      "ProcessId": 23812,
+      "Name": "UnrealEditor.exe",
+      "CommandLine": "\"C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe\" \"C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/SeaplaneVR.uproject\" /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -NoHMD -nosplash -nosound -unattended -d3d11 -sm5 -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\home-canopy-composition-v002/editor.log"
+    }
+  ],
+  "next": "After explicit handoff: inspect dedicated Blender scene; generate/review accessory01 then generator01. Refine actual defects and remaining coil fill, electrical wiring and cooling."
+}

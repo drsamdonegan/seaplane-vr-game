@@ -1,0 +1,7 @@
+from pathlib import Path
+import hashlib,json
+H=Path(__file__).absolute().parent
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+names=['forest_edge_south','forest_edge_north','forest_edge_near','forest_edge_walk','root_beach','buttress_coast']
+r=dict(reviewed=True,native_accepted_for_delivery=True,whole_goal_accepted=False,packaged_review_pending=True,views=[dict(file='root-clean-'+n+'.png',sha256=sha(H/('root-clean-'+n+'.png'))) for n in names],improvement='Six actual native views reviewed: large oval scanned soil fragments and the central slit-like fragment no longer project through the cliff. The trees, planted forest edge and shoreline remain grounded. Root/beach contact retains the bark base; the coastal canopy silhouette is unchanged.',limitations='Small root fragments and the independent thin terrain rim remain visible in the southern close view. This material correction does not claim a new terrain mesh or complete AAA acceptance. Further geological shape and forest-floor variation remain queued.',diagnosis='One-sided/two-sided clay retained marks. Source terrain has no boundary holes at the marks. Hiding mature trees removed marks; disabling only tree shadows retained them. Therefore the large marks are scanned tree-base soil geometry, not missing cliff triangles.',discarded_geometry_study='Constrained under-rim relaxation left the thin cap and is not included. All terrain geometry is unchanged.',flight_tests=False)
+(H/'visual-review.json').write_text(json.dumps(r,indent=2))

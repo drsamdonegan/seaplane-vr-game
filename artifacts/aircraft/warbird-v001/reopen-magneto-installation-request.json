@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import bpy,importlib\nfrom warbird import author,review,magneto_fit\nimportlib.reload(magneto_fit)\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/magneto-installation-03'\nbpy.context.view_layer.update()\nbpy.ops.wm.save_as_mainfile(filepath=out+'/Warbird-engine-magnetos.blend')\nbpy.ops.wm.open_mainfile(filepath=out+'/Warbird-engine-magnetos.blend')\nresult={'audit':review.audit(out+'/reopen-solid-audit.json')}\nresult['left']=review.magneto_clearance(out+'/reopen-left-internal-surface-clearance.json','left')\nresult['right']=review.magneto_clearance(out+'/reopen-right-internal-surface-clearance.json','right')\nresult['mounts']=magneto_fit.static_mounts(out+'/reopen-mount-surface-clearance.json')\nresult['service']=magneto_fit.service_samples(out+'/reopen-service-samples.json')\nresult['pump_mount']=review.oil_pump_mount_clearance(out+'/reopen-pump-mount-surface-clearance.json')\nresult['generator_mount']=review.generator_mount_clearance(out+'/reopen-generator-mount-surface-clearance.json')\nresult['accessory']=review.accessory_clearance(out+'/reopen-accessory-surface-clearance.json')\nresult['joint']=review.rear_joint_clearance(out+'/reopen-joint-surface-clearance.json')\nresult['state']=author.inspect()"
+  },
+  "tool": "execute_blender_code"
+}

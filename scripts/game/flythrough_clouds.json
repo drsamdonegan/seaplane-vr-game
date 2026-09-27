@@ -1,0 +1,39 @@
+{
+  "actor_label": "ENV_FlythroughClouds",
+  "material": "/Game/SeaplaneVR/Environment/Clouds/MI_FlythroughClouds",
+  "fogged_materials": [
+    "/Game/SeaplaneVR/Environment/Materials/M_Water_Island",
+    "/Game/SeaplaneVR/Environment/Materials/M_Foam_Island",
+    "/Game/SeaplaneVR/Islands/Island02/ShoreNatural_V1/M_ShoreNatural01_Water",
+    "/Game/SeaplaneVR/Aircraft/Reference_V1/M_Reference_Glass"
+  ],
+  "shared_wrap_material": "/Game/SeaplaneVR/Islands/Island02/ShoreNatural_V1/M_ShoreNatural01_Water",
+  "shared_wrap_nodes": [
+    "MaterialExpressionTextureSampleParameter2D_0",
+    "MaterialExpressionTextureSampleParameter2D_1",
+    "MaterialExpressionTextureSampleParameter2D_2"
+  ],
+  "component": {
+    "layer_bottom_altitude": 0.45,
+    "layer_height": 0.6,
+    "tracing_start_max_distance": 30.0,
+    "tracing_start_distance_from_camera": 0.0,
+    "tracing_max_distance": 12.0,
+    "view_sample_count_scale": 1.0,
+    "reflection_view_sample_count_scale_value": 0.25,
+    "shadow_view_sample_count_scale": 0.25,
+    "shadow_reflection_view_sample_count_scale_value": 0.25,
+    "shadow_tracing_distance": 2.0,
+    "stop_tracing_transmittance_threshold": 0.02
+  },
+  "scalar_parameters": {
+    "Layout_CloudGlobalScale": 24.0,
+    "Cloud_GlobalCoverage": 0.03,
+    "Cloud_GlobalDensity": 0.08,
+    "StormClouds": 0.0
+  },
+  "vector_parameters": {
+    "Layout_WindControls": [0.3, 0.12, 0.0, 0.08],
+    "Layout_CloudType": [1.0, 0.0, 0.0, 0.25]
+  }
+}

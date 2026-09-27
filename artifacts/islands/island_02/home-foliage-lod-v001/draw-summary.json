@@ -1,0 +1,1501 @@
+{
+  "result": "NATIVE_FOLIAGE_DRAW_FRAMES_PARSED",
+  "scope": "Epic HISM mesh-gather batch counts per captured render frame, including repeated sections and shadow frusta. Not unique visible plants, rasterized triangles, additive GPU time, or a complete continuous approach.",
+  "frames": [
+    {
+      "view": "approach_000",
+      "selection": "baseline",
+      "camera": {
+        "position_cm": [
+          -2000.0,
+          60000.0,
+          14000.0
+        ],
+        "rotation_deg": [
+          -8.895811080932617,
+          -83.22145080566406,
+          0.0
+        ]
+      },
+      "source": "aaa189-baseline-approach-000.log",
+      "log_game_frame_counters_mod1000": [
+        226
+      ],
+      "rows": 140,
+      "groups": {
+        "other:lod2:shadow0": {
+          "batch_rows": 4,
+          "section_instance_sum": 256,
+          "submitted_triangles": 496768
+        },
+        "home_mature:lod1:shadow0": {
+          "batch_rows": 54,
+          "section_instance_sum": 11415,
+          "submitted_triangles": 30881380
+        },
+        "home_small:lod3:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 2670,
+          "submitted_triangles": 1412430
+        },
+        "other:lod3:shadow0": {
+          "batch_rows": 3,
+          "section_instance_sum": 192,
+          "submitted_triangles": 1876992
+        },
+        "home_mature:lod1:shadow1": {
+          "batch_rows": 54,
+          "section_instance_sum": 11415,
+          "submitted_triangles": 30881380
+        },
+        "other:lod2:shadow1": {
+          "batch_rows": 4,
+          "section_instance_sum": 256,
+          "submitted_triangles": 496768
+        },
+        "home_small:lod3:shadow1": {
+          "batch_rows": 9,
+          "section_instance_sum": 2670,
+          "submitted_triangles": 1412430
+        },
+        "other:lod3:shadow1": {
+          "batch_rows": 3,
+          "section_instance_sum": 192,
+          "submitted_triangles": 1876992
+        }
+      },
+      "mature_meshes": [
+        "SM_Island02_CrownLOD01",
+        "SM_Island02_Crown_A01",
+        "SM_Island02_Crown_A02",
+        "SM_Island02_Crown_A03",
+        "SM_Island02_Crown_A04",
+        "SM_Island02_Crown_A05",
+        "SM_Island02_Crown_B00",
+        "SM_Island02_Crown_B01",
+        "SM_Island02_Crown_B02",
+        "SM_Island02_Crown_B03",
+        "SM_Island02_Crown_B04",
+        "SM_Island02_Crown_B05",
+        "SM_Island02_Crown_R00",
+        "SM_Island02_Crown_R01",
+        "SM_Island02_Crown_R02",
+        "SM_Island02_Crown_R03",
+        "SM_Island02_Crown_R04",
+        "SM_Island02_Crown_R05"
+      ],
+      "mature_section_geometry": [
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 1637,
+          "submitted_triangles": 6228785
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 3050,
+          "submitted_triangles": 11605250
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 3429,
+          "submitted_triangles": 13047345
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 1637,
+          "submitted_triangles": 6228785
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 3050,
+          "submitted_triangles": 11605250
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 3429,
+          "submitted_triangles": 13047345
+        }
+      ]
+    },
+    {
+      "view": "approach_180",
+      "selection": "baseline",
+      "camera": {
+        "position_cm": [
+          -2000.0,
+          28456.189151599443,
+          7090.403337969402
+        ],
+        "rotation_deg": [
+          -6.4536027908325195,
+          -78.655517578125,
+          0.0
+        ]
+      },
+      "source": "aaa189-baseline-approach-180.log",
+      "log_game_frame_counters_mod1000": [
+        671
+      ],
+      "rows": 230,
+      "groups": {
+        "other:lod2:shadow0": {
+          "batch_rows": 4,
+          "section_instance_sum": 256,
+          "submitted_triangles": 496768
+        },
+        "home_mature:lod1:shadow0": {
+          "batch_rows": 54,
+          "section_instance_sum": 11358,
+          "submitted_triangles": 30727176
+        },
+        "home_small:lod2:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 420,
+          "submitted_triangles": 491820
+        },
+        "home_small:lod3:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 2247,
+          "submitted_triangles": 1188663
+        },
+        "other:lod3:shadow0": {
+          "batch_rows": 3,
+          "section_instance_sum": 192,
+          "submitted_triangles": 1876992
+        },
+        "home_mature:lod1:shadow1": {
+          "batch_rows": 108,
+          "section_instance_sum": 14988,
+          "submitted_triangles": 40547536
+        },
+        "home_small:lod2:shadow1": {
+          "batch_rows": 18,
+          "section_instance_sum": 732,
+          "submitted_triangles": 857172
+        },
+        "home_small:lod3:shadow1": {
+          "batch_rows": 18,
+          "section_instance_sum": 2718,
+          "submitted_triangles": 1437822
+        },
+        "other:lod2:shadow1": {
+          "batch_rows": 4,
+          "section_instance_sum": 256,
+          "submitted_triangles": 496768
+        },
+        "other:lod3:shadow1": {
+          "batch_rows": 3,
+          "section_instance_sum": 192,
+          "submitted_triangles": 1876992
+        }
+      },
+      "mature_meshes": [
+        "SM_Island02_CrownLOD01",
+        "SM_Island02_Crown_A01",
+        "SM_Island02_Crown_A02",
+        "SM_Island02_Crown_A03",
+        "SM_Island02_Crown_A04",
+        "SM_Island02_Crown_A05",
+        "SM_Island02_Crown_B00",
+        "SM_Island02_Crown_B01",
+        "SM_Island02_Crown_B02",
+        "SM_Island02_Crown_B03",
+        "SM_Island02_Crown_B04",
+        "SM_Island02_Crown_B05",
+        "SM_Island02_Crown_R00",
+        "SM_Island02_Crown_R01",
+        "SM_Island02_Crown_R02",
+        "SM_Island02_Crown_R03",
+        "SM_Island02_Crown_R04",
+        "SM_Island02_Crown_R05"
+      ],
+      "mature_section_geometry": [
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 1637,
+          "submitted_triangles": 6197682
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 3050,
+          "submitted_triangles": 11547300
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 3429,
+          "submitted_triangles": 12982194
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 1637,
+          "submitted_triangles": 8178452
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 3050,
+          "submitted_triangles": 15237800
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 3429,
+          "submitted_triangles": 17131284
+        }
+      ]
+    },
+    {
+      "view": "approach_360",
+      "selection": "baseline",
+      "camera": {
+        "position_cm": [
+          -2000.0,
+          7958.275382475658,
+          2791.6550764951317
+        ],
+        "rotation_deg": [
+          -2.105314016342163,
+          -70.05919647216797,
+          0.0
+        ]
+      },
+      "source": "aaa189-baseline-approach-360.log",
+      "log_game_frame_counters_mod1000": [
+        939,
+        940,
+        945
+      ],
+      "rows": 478,
+      "groups": {
+        "other:lod3:shadow0": {
+          "batch_rows": 5,
+          "section_instance_sum": 267,
+          "submitted_triangles": 1949308
+        },
+        "other:lod0:shadow0": {
+          "batch_rows": 5,
+          "section_instance_sum": 202,
+          "submitted_triangles": 261256
+        },
+        "other:lod1:shadow0": {
+          "batch_rows": 4,
+          "section_instance_sum": 256,
+          "submitted_triangles": 1550976
+        },
+        "home_mature:lod0:shadow0": {
+          "batch_rows": 45,
+          "section_instance_sum": 150,
+          "submitted_triangles": 12921350
+        },
+        "home_small:lod1:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 45,
+          "submitted_triangles": 343110
+        },
+        "home_mature:lod1:shadow0": {
+          "batch_rows": 54,
+          "section_instance_sum": 8709,
+          "submitted_triangles": 23560748
+        },
+        "home_small:lod2:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 801,
+          "submitted_triangles": 937971
+        },
+        "home_small:lod3:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 1248,
+          "submitted_triangles": 660192
+        },
+        "home_mature:lod0:shadow1": {
+          "batch_rows": 99,
+          "section_instance_sum": 486,
+          "submitted_triangles": 41865174
+        },
+        "home_mature:lod1:shadow1": {
+          "batch_rows": 162,
+          "section_instance_sum": 14937,
+          "submitted_triangles": 40409564
+        },
+        "home_small:lod1:shadow1": {
+          "batch_rows": 18,
+          "section_instance_sum": 108,
+          "submitted_triangles": 823464
+        },
+        "home_small:lod2:shadow1": {
+          "batch_rows": 27,
+          "section_instance_sum": 1527,
+          "submitted_triangles": 1788117
+        },
+        "other:lod1:shadow1": {
+          "batch_rows": 8,
+          "section_instance_sum": 512,
+          "submitted_triangles": 3101952
+        },
+        "home_small:lod3:shadow1": {
+          "batch_rows": 18,
+          "section_instance_sum": 1809,
+          "submitted_triangles": 956961
+        },
+        "other:lod3:shadow1": {
+          "batch_rows": 6,
+          "section_instance_sum": 384,
+          "submitted_triangles": 3753984
+        }
+      },
+      "mature_meshes": [
+        "SM_Island02_CrownLOD01",
+        "SM_Island02_Crown_A01",
+        "SM_Island02_Crown_A02",
+        "SM_Island02_Crown_A03",
+        "SM_Island02_Crown_A04",
+        "SM_Island02_Crown_A05",
+        "SM_Island02_Crown_B00",
+        "SM_Island02_Crown_B01",
+        "SM_Island02_Crown_B02",
+        "SM_Island02_Crown_B03",
+        "SM_Island02_Crown_B04",
+        "SM_Island02_Crown_B05",
+        "SM_Island02_Crown_R00",
+        "SM_Island02_Crown_R01",
+        "SM_Island02_Crown_R02",
+        "SM_Island02_Crown_R03",
+        "SM_Island02_Crown_R04",
+        "SM_Island02_Crown_R05"
+      ],
+      "mature_section_geometry": [
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 7433,
+          "submitted_triangles": 371650
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 10917,
+          "submitted_triangles": 545850
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 240077,
+          "submitted_triangles": 12003850
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 7433,
+          "submitted_triangles": 1204146
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 10917,
+          "submitted_triangles": 1768554
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 240077,
+          "submitted_triangles": 38892474
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 1637,
+          "submitted_triangles": 4752211
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 3050,
+          "submitted_triangles": 8854150
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 3429,
+          "submitted_triangles": 9954387
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 1637,
+          "submitted_triangles": 8150623
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 3050,
+          "submitted_triangles": 15185950
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 3429,
+          "submitted_triangles": 17072991
+        }
+      ]
+    },
+    {
+      "view": "approach_540",
+      "selection": "baseline",
+      "camera": {
+        "position_cm": [
+          -1493.7413073713487,
+          -4531.293463143256,
+          658.2475660639777
+        ],
+        "rotation_deg": [
+          4.204739093780518,
+          -55.9581298828125,
+          0.0
+        ]
+      },
+      "source": "aaa189-baseline-approach-540.log",
+      "log_game_frame_counters_mod1000": [
+        314,
+        315
+      ],
+      "rows": 444,
+      "groups": {
+        "other:lod3:shadow0": {
+          "batch_rows": 5,
+          "section_instance_sum": 465,
+          "submitted_triangles": 2136900
+        },
+        "other:lod0:shadow0": {
+          "batch_rows": 5,
+          "section_instance_sum": 670,
+          "submitted_triangles": 923132
+        },
+        "other:lod1:shadow0": {
+          "batch_rows": 4,
+          "section_instance_sum": 256,
+          "submitted_triangles": 1550976
+        },
+        "home_mature:lod0:shadow0": {
+          "batch_rows": 36,
+          "section_instance_sum": 75,
+          "submitted_triangles": 6460675
+        },
+        "home_mature:lod1:shadow0": {
+          "batch_rows": 54,
+          "section_instance_sum": 6612,
+          "submitted_triangles": 17887664
+        },
+        "home_small:lod2:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 966,
+          "submitted_triangles": 1131186
+        },
+        "home_small:lod1:shadow0": {
+          "batch_rows": 3,
+          "section_instance_sum": 9,
+          "submitted_triangles": 68622
+        },
+        "home_small:lod3:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 627,
+          "submitted_triangles": 331683
+        },
+        "home_mature:lod0:shadow1": {
+          "batch_rows": 96,
+          "section_instance_sum": 336,
+          "submitted_triangles": 28943824
+        },
+        "home_mature:lod1:shadow1": {
+          "batch_rows": 162,
+          "section_instance_sum": 11724,
+          "submitted_triangles": 31717328
+        },
+        "home_small:lod2:shadow1": {
+          "batch_rows": 27,
+          "section_instance_sum": 1560,
+          "submitted_triangles": 1826760
+        },
+        "home_small:lod1:shadow1": {
+          "batch_rows": 9,
+          "section_instance_sum": 21,
+          "submitted_triangles": 160118
+        },
+        "other:lod1:shadow1": {
+          "batch_rows": 4,
+          "section_instance_sum": 256,
+          "submitted_triangles": 1550976
+        },
+        "other:lod3:shadow1": {
+          "batch_rows": 3,
+          "section_instance_sum": 192,
+          "submitted_triangles": 1876992
+        },
+        "home_small:lod3:shadow1": {
+          "batch_rows": 18,
+          "section_instance_sum": 1071,
+          "submitted_triangles": 566559
+        }
+      },
+      "mature_meshes": [
+        "SM_Island02_CrownLOD01",
+        "SM_Island02_Crown_A01",
+        "SM_Island02_Crown_A02",
+        "SM_Island02_Crown_A03",
+        "SM_Island02_Crown_A04",
+        "SM_Island02_Crown_A05",
+        "SM_Island02_Crown_B00",
+        "SM_Island02_Crown_B01",
+        "SM_Island02_Crown_B02",
+        "SM_Island02_Crown_B03",
+        "SM_Island02_Crown_B04",
+        "SM_Island02_Crown_B05",
+        "SM_Island02_Crown_R00",
+        "SM_Island02_Crown_R01",
+        "SM_Island02_Crown_R02",
+        "SM_Island02_Crown_R03",
+        "SM_Island02_Crown_R04",
+        "SM_Island02_Crown_R05"
+      ],
+      "mature_section_geometry": [
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 7433,
+          "submitted_triangles": 185825
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 10917,
+          "submitted_triangles": 272925
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 240077,
+          "submitted_triangles": 6001925
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 7433,
+          "submitted_triangles": 832496
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 10917,
+          "submitted_triangles": 1222704
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 240077,
+          "submitted_triangles": 26888624
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 1637,
+          "submitted_triangles": 3607948
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 3050,
+          "submitted_triangles": 6722200
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 3429,
+          "submitted_triangles": 7557516
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 1637,
+          "submitted_triangles": 6397396
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 3050,
+          "submitted_triangles": 11919400
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 3429,
+          "submitted_triangles": 13400532
+        }
+      ]
+    },
+    {
+      "view": "approach_719",
+      "selection": "baseline",
+      "camera": {
+        "position_cm": [
+          0.0,
+          -12000.0,
+          240.0
+        ],
+        "rotation_deg": [
+          9.833563804626465,
+          -36.869895935058594,
+          0.0
+        ]
+      },
+      "source": "aaa189-baseline-approach-719.log",
+      "log_game_frame_counters_mod1000": [
+        630,
+        631
+      ],
+      "rows": 473,
+      "groups": {
+        "other:lod0:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 755,
+          "submitted_triangles": 3013384
+        },
+        "other:lod2:shadow0": {
+          "batch_rows": 2,
+          "section_instance_sum": 79,
+          "submitted_triangles": 297180
+        },
+        "other:lod3:shadow0": {
+          "batch_rows": 4,
+          "section_instance_sum": 298,
+          "submitted_triangles": 1974936
+        },
+        "home_mature:lod0:shadow0": {
+          "batch_rows": 45,
+          "section_instance_sum": 111,
+          "submitted_triangles": 9561799
+        },
+        "home_mature:lod1:shadow0": {
+          "batch_rows": 54,
+          "section_instance_sum": 5196,
+          "submitted_triangles": 14056912
+        },
+        "home_small:lod1:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 39,
+          "submitted_triangles": 297362
+        },
+        "home_small:lod2:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 921,
+          "submitted_triangles": 1078491
+        },
+        "home_small:lod3:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 192,
+          "submitted_triangles": 101568
+        },
+        "home_mature:lod0:shadow1": {
+          "batch_rows": 93,
+          "section_instance_sum": 330,
+          "submitted_triangles": 28426970
+        },
+        "home_mature:lod1:shadow1": {
+          "batch_rows": 162,
+          "section_instance_sum": 8604,
+          "submitted_triangles": 23276688
+        },
+        "other:lod0:shadow1": {
+          "batch_rows": 8,
+          "section_instance_sum": 512,
+          "submitted_triangles": 4631552
+        },
+        "other:lod3:shadow1": {
+          "batch_rows": 6,
+          "section_instance_sum": 384,
+          "submitted_triangles": 3753984
+        },
+        "home_small:lod1:shadow1": {
+          "batch_rows": 18,
+          "section_instance_sum": 135,
+          "submitted_triangles": 1029330
+        },
+        "home_small:lod2:shadow1": {
+          "batch_rows": 27,
+          "section_instance_sum": 1446,
+          "submitted_triangles": 1693266
+        },
+        "home_small:lod3:shadow1": {
+          "batch_rows": 18,
+          "section_instance_sum": 372,
+          "submitted_triangles": 196788
+        }
+      },
+      "mature_meshes": [
+        "SM_Island02_CrownLOD01",
+        "SM_Island02_Crown_A01",
+        "SM_Island02_Crown_A02",
+        "SM_Island02_Crown_A03",
+        "SM_Island02_Crown_A04",
+        "SM_Island02_Crown_A05",
+        "SM_Island02_Crown_B00",
+        "SM_Island02_Crown_B01",
+        "SM_Island02_Crown_B02",
+        "SM_Island02_Crown_B03",
+        "SM_Island02_Crown_B04",
+        "SM_Island02_Crown_B05",
+        "SM_Island02_Crown_R00",
+        "SM_Island02_Crown_R01",
+        "SM_Island02_Crown_R02",
+        "SM_Island02_Crown_R03",
+        "SM_Island02_Crown_R04",
+        "SM_Island02_Crown_R05"
+      ],
+      "mature_section_geometry": [
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 7433,
+          "submitted_triangles": 275021
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 10917,
+          "submitted_triangles": 403929
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 240077,
+          "submitted_triangles": 8882849
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 7433,
+          "submitted_triangles": 817630
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 10917,
+          "submitted_triangles": 1200870
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 240077,
+          "submitted_triangles": 26408470
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 1637,
+          "submitted_triangles": 2835284
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 3050,
+          "submitted_triangles": 5282600
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 3429,
+          "submitted_triangles": 5939028
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 1637,
+          "submitted_triangles": 4694916
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 3050,
+          "submitted_triangles": 8747400
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 3429,
+          "submitted_triangles": 9834372
+        }
+      ]
+    },
+    {
+      "view": "close_b04",
+      "selection": "baseline",
+      "camera": {
+        "position_cm": [
+          -14875.301195356024,
+          9466.371376694002,
+          3873.6811429172308
+        ],
+        "rotation_deg": [
+          -6.4830736928972374,
+          -90.0,
+          -7.87175870365894e-08
+        ]
+      },
+      "source": "aaa189-baseline-close-b04.log",
+      "log_game_frame_counters_mod1000": [
+        391,
+        406
+      ],
+      "rows": 497,
+      "groups": {
+        "home_mature:lod0:shadow0": {
+          "batch_rows": 54,
+          "section_instance_sum": 609,
+          "submitted_triangles": 52460681
+        },
+        "home_mature:lod1:shadow0": {
+          "batch_rows": 54,
+          "section_instance_sum": 8019,
+          "submitted_triangles": 21694068
+        },
+        "home_small:lod0:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 21,
+          "submitted_triangles": 223349
+        },
+        "home_small:lod1:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 132,
+          "submitted_triangles": 1006456
+        },
+        "home_small:lod2:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 507,
+          "submitted_triangles": 593697
+        },
+        "home_small:lod3:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 1233,
+          "submitted_triangles": 652257
+        },
+        "home_mature:lod0:shadow1": {
+          "batch_rows": 105,
+          "section_instance_sum": 1026,
+          "submitted_triangles": 88382034
+        },
+        "home_mature:lod1:shadow1": {
+          "batch_rows": 162,
+          "section_instance_sum": 12402,
+          "submitted_triangles": 33551544
+        },
+        "home_small:lod0:shadow1": {
+          "batch_rows": 9,
+          "section_instance_sum": 21,
+          "submitted_triangles": 223349
+        },
+        "home_small:lod1:shadow1": {
+          "batch_rows": 18,
+          "section_instance_sum": 237,
+          "submitted_triangles": 1807046
+        },
+        "home_small:lod2:shadow1": {
+          "batch_rows": 27,
+          "section_instance_sum": 804,
+          "submitted_triangles": 941484
+        },
+        "other:lod1:shadow1": {
+          "batch_rows": 8,
+          "section_instance_sum": 512,
+          "submitted_triangles": 3101952
+        },
+        "other:lod3:shadow1": {
+          "batch_rows": 6,
+          "section_instance_sum": 384,
+          "submitted_triangles": 3753984
+        },
+        "home_small:lod3:shadow1": {
+          "batch_rows": 18,
+          "section_instance_sum": 1788,
+          "submitted_triangles": 945852
+        }
+      },
+      "mature_meshes": [
+        "SM_Island02_CrownLOD01",
+        "SM_Island02_Crown_A01",
+        "SM_Island02_Crown_A02",
+        "SM_Island02_Crown_A03",
+        "SM_Island02_Crown_A04",
+        "SM_Island02_Crown_A05",
+        "SM_Island02_Crown_B00",
+        "SM_Island02_Crown_B01",
+        "SM_Island02_Crown_B02",
+        "SM_Island02_Crown_B03",
+        "SM_Island02_Crown_B04",
+        "SM_Island02_Crown_B05",
+        "SM_Island02_Crown_R00",
+        "SM_Island02_Crown_R01",
+        "SM_Island02_Crown_R02",
+        "SM_Island02_Crown_R03",
+        "SM_Island02_Crown_R04",
+        "SM_Island02_Crown_R05"
+      ],
+      "mature_section_geometry": [
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 7433,
+          "submitted_triangles": 1508899
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 10917,
+          "submitted_triangles": 2216151
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 240077,
+          "submitted_triangles": 48735631
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 7433,
+          "submitted_triangles": 2542086
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 10917,
+          "submitted_triangles": 3733614
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 240077,
+          "submitted_triangles": 82106334
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 1637,
+          "submitted_triangles": 4375701
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 3050,
+          "submitted_triangles": 8152650
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 3429,
+          "submitted_triangles": 9165717
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 1637,
+          "submitted_triangles": 6767358
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 3050,
+          "submitted_triangles": 12608700
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 3429,
+          "submitted_triangles": 14175486
+        }
+      ]
+    },
+    {
+      "view": "approach_719",
+      "selection": "pilot",
+      "camera": {
+        "position_cm": [
+          0.0,
+          -12000.0,
+          240.0
+        ],
+        "rotation_deg": [
+          9.833563804626465,
+          -36.869895935058594,
+          0.0
+        ]
+      },
+      "source": "aaa189-pilot-approach-719.log",
+      "log_game_frame_counters_mod1000": [
+        889,
+        890
+      ],
+      "rows": 473,
+      "groups": {
+        "other:lod2:shadow0": {
+          "batch_rows": 2,
+          "section_instance_sum": 79,
+          "submitted_triangles": 297180
+        },
+        "other:lod3:shadow0": {
+          "batch_rows": 4,
+          "section_instance_sum": 298,
+          "submitted_triangles": 1974936
+        },
+        "other:lod0:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 755,
+          "submitted_triangles": 3013384
+        },
+        "home_mature:lod0:shadow0": {
+          "batch_rows": 45,
+          "section_instance_sum": 111,
+          "submitted_triangles": 9244272
+        },
+        "home_mature:lod1:shadow0": {
+          "batch_rows": 54,
+          "section_instance_sum": 5196,
+          "submitted_triangles": 14056912
+        },
+        "home_small:lod1:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 39,
+          "submitted_triangles": 297362
+        },
+        "home_small:lod2:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 921,
+          "submitted_triangles": 1078491
+        },
+        "home_small:lod3:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 192,
+          "submitted_triangles": 101568
+        },
+        "home_small:lod1:shadow1": {
+          "batch_rows": 18,
+          "section_instance_sum": 135,
+          "submitted_triangles": 1029330
+        },
+        "home_small:lod2:shadow1": {
+          "batch_rows": 27,
+          "section_instance_sum": 1446,
+          "submitted_triangles": 1693266
+        },
+        "home_mature:lod0:shadow1": {
+          "batch_rows": 93,
+          "section_instance_sum": 330,
+          "submitted_triangles": 27546399
+        },
+        "home_mature:lod1:shadow1": {
+          "batch_rows": 162,
+          "section_instance_sum": 8604,
+          "submitted_triangles": 23276688
+        },
+        "other:lod0:shadow1": {
+          "batch_rows": 8,
+          "section_instance_sum": 512,
+          "submitted_triangles": 4631552
+        },
+        "other:lod3:shadow1": {
+          "batch_rows": 6,
+          "section_instance_sum": 384,
+          "submitted_triangles": 3753984
+        },
+        "home_small:lod3:shadow1": {
+          "batch_rows": 18,
+          "section_instance_sum": 372,
+          "submitted_triangles": 196788
+        }
+      },
+      "mature_meshes": [
+        "SM_Island02_CrownLOD01",
+        "SM_Island02_Crown_A01",
+        "SM_Island02_Crown_A02",
+        "SM_Island02_Crown_A03",
+        "SM_Island02_Crown_A04",
+        "SM_Island02_Crown_A05",
+        "SM_Island02_Crown_B00",
+        "SM_Island02_Crown_B01",
+        "SM_Island02_Crown_B02",
+        "SM_Island02_Crown_B03",
+        "SM_Island02_Crown_B04",
+        "SM_Island02_Crown_B05",
+        "SM_Island02_Crown_R00",
+        "SM_Island02_Crown_R01",
+        "SM_Island02_Crown_R02",
+        "SM_Island02_Crown_R03",
+        "SM_Island02_Crown_R04",
+        "SM_Island02_Crown_R05"
+      ],
+      "mature_section_geometry": [
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 7433,
+          "submitted_triangles": 275021
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 10917,
+          "submitted_triangles": 403929
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 215326,
+          "submitted_triangles": 215326
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 217364,
+          "submitted_triangles": 1738912
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 221565,
+          "submitted_triangles": 1329390
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 240077,
+          "submitted_triangles": 5281694
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 7433,
+          "submitted_triangles": 817630
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 10917,
+          "submitted_triangles": 1200870
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 215326,
+          "submitted_triangles": 861304
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 217364,
+          "submitted_triangles": 4999372
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 221565,
+          "submitted_triangles": 3101910
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 240077,
+          "submitted_triangles": 16565313
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 1637,
+          "submitted_triangles": 2835284
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 3050,
+          "submitted_triangles": 5282600
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 3429,
+          "submitted_triangles": 5939028
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 1637,
+          "submitted_triangles": 4694916
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 3050,
+          "submitted_triangles": 8747400
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 3429,
+          "submitted_triangles": 9834372
+        }
+      ]
+    },
+    {
+      "view": "close_b04",
+      "selection": "pilot",
+      "camera": {
+        "position_cm": [
+          -14875.301195356024,
+          9466.371376694002,
+          3873.6811429172308
+        ],
+        "rotation_deg": [
+          -6.4830736928972374,
+          -90.0,
+          -7.87175870365894e-08
+        ]
+      },
+      "source": "aaa189-pilot-close-b04.log",
+      "log_game_frame_counters_mod1000": [
+        610,
+        611
+      ],
+      "rows": 504,
+      "groups": {
+        "other:lod1:shadow0": {
+          "batch_rows": 4,
+          "section_instance_sum": 256,
+          "submitted_triangles": 1550976
+        },
+        "home_mature:lod0:shadow0": {
+          "batch_rows": 54,
+          "section_instance_sum": 609,
+          "submitted_triangles": 50811775
+        },
+        "home_mature:lod1:shadow0": {
+          "batch_rows": 54,
+          "section_instance_sum": 8019,
+          "submitted_triangles": 21694068
+        },
+        "home_small:lod0:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 21,
+          "submitted_triangles": 223349
+        },
+        "home_small:lod1:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 132,
+          "submitted_triangles": 1006456
+        },
+        "other:lod3:shadow0": {
+          "batch_rows": 3,
+          "section_instance_sum": 192,
+          "submitted_triangles": 1876992
+        },
+        "home_small:lod2:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 507,
+          "submitted_triangles": 593697
+        },
+        "home_small:lod3:shadow0": {
+          "batch_rows": 9,
+          "section_instance_sum": 1233,
+          "submitted_triangles": 652257
+        },
+        "home_small:lod0:shadow1": {
+          "batch_rows": 9,
+          "section_instance_sum": 21,
+          "submitted_triangles": 223349
+        },
+        "home_small:lod1:shadow1": {
+          "batch_rows": 18,
+          "section_instance_sum": 237,
+          "submitted_triangles": 1807046
+        },
+        "home_small:lod2:shadow1": {
+          "batch_rows": 27,
+          "section_instance_sum": 804,
+          "submitted_triangles": 941484
+        },
+        "home_mature:lod0:shadow1": {
+          "batch_rows": 105,
+          "section_instance_sum": 1026,
+          "submitted_triangles": 85736553
+        },
+        "home_mature:lod1:shadow1": {
+          "batch_rows": 162,
+          "section_instance_sum": 12402,
+          "submitted_triangles": 33551544
+        },
+        "home_small:lod3:shadow1": {
+          "batch_rows": 18,
+          "section_instance_sum": 1788,
+          "submitted_triangles": 945852
+        },
+        "other:lod1:shadow1": {
+          "batch_rows": 8,
+          "section_instance_sum": 512,
+          "submitted_triangles": 3101952
+        },
+        "other:lod3:shadow1": {
+          "batch_rows": 6,
+          "section_instance_sum": 384,
+          "submitted_triangles": 3753984
+        }
+      },
+      "mature_meshes": [
+        "SM_Island02_CrownLOD01",
+        "SM_Island02_Crown_A01",
+        "SM_Island02_Crown_A02",
+        "SM_Island02_Crown_A03",
+        "SM_Island02_Crown_A04",
+        "SM_Island02_Crown_A05",
+        "SM_Island02_Crown_B00",
+        "SM_Island02_Crown_B01",
+        "SM_Island02_Crown_B02",
+        "SM_Island02_Crown_B03",
+        "SM_Island02_Crown_B04",
+        "SM_Island02_Crown_B05",
+        "SM_Island02_Crown_R00",
+        "SM_Island02_Crown_R01",
+        "SM_Island02_Crown_R02",
+        "SM_Island02_Crown_R03",
+        "SM_Island02_Crown_R04",
+        "SM_Island02_Crown_R05"
+      ],
+      "mature_section_geometry": [
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 7433,
+          "submitted_triangles": 1508899
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 10917,
+          "submitted_triangles": 2216151
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 195532,
+          "submitted_triangles": 2150852
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 215326,
+          "submitted_triangles": 1291956
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 217364,
+          "submitted_triangles": 6303556
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 221565,
+          "submitted_triangles": 4209735
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": false,
+          "triangles_per_instance": 240077,
+          "submitted_triangles": 33130626
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 7433,
+          "submitted_triangles": 2542086
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 10917,
+          "submitted_triangles": 3733614
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 195532,
+          "submitted_triangles": 2541916
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 215326,
+          "submitted_triangles": 2153260
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 217364,
+          "submitted_triangles": 11737656
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 221565,
+          "submitted_triangles": 7090080
+        },
+        {
+          "lod": 0,
+          "shadow_frustum": true,
+          "triangles_per_instance": 240077,
+          "submitted_triangles": 55937941
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 1637,
+          "submitted_triangles": 4375701
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 3050,
+          "submitted_triangles": 8152650
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": false,
+          "triangles_per_instance": 3429,
+          "submitted_triangles": 9165717
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 1637,
+          "submitted_triangles": 6767358
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 3050,
+          "submitted_triangles": 12608700
+        },
+        {
+          "lod": 1,
+          "shadow_frustum": true,
+          "triangles_per_instance": 3429,
+          "submitted_triangles": 14175486
+        }
+      ]
+    }
+  ]
+}

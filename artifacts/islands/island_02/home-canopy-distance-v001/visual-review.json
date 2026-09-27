@@ -1,0 +1,91 @@
+{
+  "result": "SAVED_AND_PACKAGED_HOME_CANOPY_REVIEWED",
+  "reviewed": true,
+  "views": [
+    {
+      "file": "before-home_transition.png",
+      "sha256": "b00649e5fd91025a1fd33dca46824c3e58e25d657793350ffcd3527492b16c94"
+    },
+    {
+      "file": "compiled-home_transition.png",
+      "sha256": "c0cf13f1c6179ebcb3bf5815faecf946b5add7997b40b36e9a1e0c5d3f988d3a"
+    },
+    {
+      "file": "before-home_far_side.png",
+      "sha256": "3ca5ebd816e27763338879905d10b59d7b2a21e87c64efa747fd743de54083f0"
+    },
+    {
+      "file": "compiled-home_far_side.png",
+      "sha256": "ea2f3347dba67973e942a525024d4fdb0108de6339e7dc2e66f00f0a6c64eec8"
+    },
+    {
+      "file": "compiled-home_distant.png",
+      "sha256": "24122ced9f5fd16031bba19f73514596c17869e3a8dfd71f16ce35b80008da21"
+    },
+    {
+      "file": "compiled-home_midrange.png",
+      "sha256": "632a9916598b0e21afc4dc0c816ec96377564616205eae64d7fc356796e8b72e"
+    },
+    {
+      "file": "compiled-home_water.png",
+      "sha256": "fb079c8ad31d7477a73ec47d1a4fc58a165f6d95ad6a64a43588a6a809cce604"
+    },
+    {
+      "file": "persisted-home_transition.png",
+      "sha256": "252e4b7939bc9c0bb1cc561baf44dfea19fd32552ace6723e640dc92b33c25c9"
+    },
+    {
+      "file": "persisted-home_glade.png",
+      "sha256": "2d37afc1a4ffa3a602af0acdcee91ba0480b44c44191d8f7a2102bf54d53758f"
+    }
+  ],
+  "findings": [
+    "Offshore comparison pairs replace a bare brown top with a dense, varied green skyline.",
+    "The reopened transition view retains the far woodland; the reopened glade retains individual leaves, branches, varied tree heights and exposed ground.",
+    "The compiled lagoon-water view keeps pale limestone relief, turquoise shallows and near trees. Broad smooth cliff seams and planting/shore transitions remain visible art work.",
+    "The shader-stage compilation failure was corrected before acceptance; all eighteen new materials compile without errors."
+  ],
+  "packaged_review_pending": false,
+  "whole_goal_accepted": false,
+  "flight_tests": false,
+  "packaged_views_reviewed": [
+    {
+      "name": "home_distant",
+      "file": "delivered-home_distant.png",
+      "sha256": "ca59c0cb910a0fd56d2399421d5a4bc6190101f4dd55d9667accd011c4ffe2ef"
+    },
+    {
+      "name": "home_transition",
+      "file": "delivered-home_transition.png",
+      "sha256": "ffb3e4a4a047fc7891a711e2fa11b59866c850096a4ea899f2d29e85efccd90c"
+    },
+    {
+      "name": "home_midrange",
+      "file": "delivered-home_midrange.png",
+      "sha256": "e402c617c73f953ac41051349a0487d06c645d3e524dc773734e415e4a884f9f"
+    },
+    {
+      "name": "home_glade",
+      "file": "delivered-home_glade.png",
+      "sha256": "0b44ddc371e464cfadcf1b092acc71b1ad804a746e7c2d56d3473fe30b2fa050"
+    },
+    {
+      "name": "small_aerial",
+      "file": "delivered-small_aerial.png",
+      "sha256": "c477bbed5ed6e2a799e2f411e9d7da5ba1a9de683b473f20408f05fbbd2f431e"
+    },
+    {
+      "name": "small_beach",
+      "file": "delivered-small_beach.png",
+      "sha256": "a54cb829ea87721d8a3053125ab3b17519df91df5c4bd82fccd4897741429539"
+    }
+  ],
+  "packaged_findings": [
+    "The packaged home_distant and home_transition views retain a green irregular canopy above the pale outer cliffs, correcting the previously bare offshore skyline.",
+    "The home_midrange view keeps a dense wooded silhouette with pale rock openings and a turquoise coast; no obvious rectangular crown cards are visible at these captured distances.",
+    "The close home_glade view retains individual green leaves, exposed branches, varied tree heights and shaded ground. Near and middle render buffers were also checked against the originals.",
+    "The small_aerial view retains the compact limestone enclosure, wooded rim, arch and turquoise lagoon. The larger island in its background now visibly has a green wooded top.",
+    "The small_beach view retains pale sand, pebbles, clear shallows, tent and barrel jetty with layered limestone. This pass does not change those assets.",
+    "These six still views verify this distant-canopy delivery, not full AAA completion, moving LOD behaviour or frame-rate qualification. Home shoreline planting, smooth cliff joins and upper landform refinement remain queued. No flight tests were run."
+  ]
+}

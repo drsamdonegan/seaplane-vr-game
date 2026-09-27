@@ -61,6 +61,16 @@ void USeaplaneIslandAudioSubsystem::OnWorldBeginPlay(UWorld& InWorld)
     EngineDrone->RegisterComponentWithWorld(&InWorld);
     EngineDrone->SetVolumeMultiplier(EngineVolume);
     Sources.Add(EngineDrone->GetAudioComponent());
+    if (auto* Plane=Aircraft.Get())
+    {
+        const FVector Station=Plane->Data?Plane->Data->PropellerStationM*100:FVector::ZeroVector;
+        // Follow the rendered aircraft continuously, including cockpit/listener
+        // motion and recovery teleports; never leave an emitter at a 10 Hz pose.
+        Sources[EngineStart]->AttachToComponent(Plane->GetRootComponent(),FAttachmentTransformRules::KeepRelativeTransform);
+        Sources[EngineStart]->SetRelativeLocation(Station);
+        EngineDrone->AttachToComponent(Plane->GetRootComponent(),FAttachmentTransformRules::KeepRelativeTransform);
+        EngineDrone->SetRelativeLocation(Station);
+    }
     EngineDrone->Start();
     BirdRandom.Initialize(BirdSeed); BirdCountdown=BirdRandom.FRandRange(BirdMinSeconds,BirdMaxSeconds);
     BreezeRandom.Initialize(BreezeSeed);
@@ -109,6 +119,9 @@ UAudioComponent* USeaplaneIslandAudioSubsystem::GetSource(int32 Index) const
 void USeaplaneIslandAudioSubsystem::Tick(float DeltaTime)
 {
     if (!bActive) return;
+    // Engine response is independent of the slower shoreline/tree/bird scan and
+    // remains current even while the listener is being created or replaced.
+    UpdateEngine(DeltaTime);
     Accumulated+=DeltaTime;
     if (Accumulated<.1f) return;
     const float Dt=Accumulated; Accumulated=0;
@@ -150,7 +163,6 @@ void USeaplaneIslandAudioSubsystem::Tick(float DeltaTime)
             Sources[Bird]->Play(); ++BirdCount;
         }
     }
-    UpdateEngine(Dt);
 }
 
 float USeaplaneIslandAudioSubsystem::AdvanceBreeze(float DeltaSeconds)
@@ -188,9 +200,6 @@ void USeaplaneIslandAudioSubsystem::UpdateEngine(float DeltaSeconds)
     const auto& T=Plane->FlightModel->GetTelemetry();
     const bool Valid=T.bCompletedPhysicsValid && FMath::IsFinite(T.EngineRpm) && !T.CompletedBodyWorld.ContainsNaN();
     const bool Starting=Valid && SeaplaneAudio::IsStarting(T.EngineMode);
-    const FVector Station=Plane->Data?Plane->Data->PropellerStationM*100:FVector::ZeroVector;
-    const FVector Position=Valid?T.CompletedBodyWorld.TransformPosition(Station):Plane->GetActorLocation();
-    Sources[EngineStart]->SetWorldLocation(Position); EngineDrone->SetWorldLocation(Position);
     if (Starting && !bWasStarting)
     {
         Sources[EngineStart]->SetVolumeMultiplier(EngineVolume); Sources[EngineStart]->Play(); ++StartupCount;
@@ -202,7 +211,9 @@ void USeaplaneIslandAudioSubsystem::UpdateEngine(float DeltaSeconds)
     const double RatedTorque=Design.BrakePowerW/(FMath::Max(1.0,Design.RatedRpm)*2*PI/60);
     auto Parameters=SeaplaneEngineAudio::FromTelemetry(Valid,Running,T.EngineRpm,T.EngineTorqueNm,
         T.PropellerLoadNm,RatedTorque,T.WaterFormAndSkinDragN,T.WetProbes,T.AirspeedMps);
-    if(Starting)Parameters.Rpm=0; // recorded startup hands over to the continuous rotor
+    Parameters.Wear=EngineWear;
+    // The quiet procedural rotor follows cranking RPM underneath the starter,
+    // retaining phase and speed when combustion catches and the recording fades.
     EngineDrone->SetParameters(Parameters);
     bRunPlaying=Valid&&!Starting&&T.EngineRpm>50;
     bWasStarting=Starting;

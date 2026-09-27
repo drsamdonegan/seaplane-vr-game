@@ -1,0 +1,705 @@
+{
+  "result": "MOVING_MODEL_VALIDATED_DEPARTURE_CANDIDATES_APPROACH_REJECTED",
+  "scope": "Offline independent integration and read-only current-editor geometry sweeps. No PIE, actor movement or runtime source/asset/configuration changes this stage. No actual arrival/departure/return/packaged-route/headset/performance acceptance.",
+  "replay": {
+    "result": "MOVING_FEEDBACK_REPLAY_PASS",
+    "thresholds": {
+      "max_horizontal_m": 1,
+      "max_yaw_deg": 5,
+      "max_rpm": 20
+    },
+    "runs": [
+      {
+        "trial": 1,
+        "control_hz": 30,
+        "start_s": 8.009012524039463,
+        "end_s": 69.90842510387915,
+        "predicted_cut_s": 27.94234585737336,
+        "native_cut_s": 27.93535264581658,
+        "horizontal_max_error_m": 0.03308512572589948,
+        "yaw_max_error_deg": 0.10720058914907327,
+        "rpm_max_error": 1.3650876108448529,
+        "wall_s": 0.9193155000684783,
+        "replay_pass": true
+      },
+      {
+        "trial": 1,
+        "control_hz": 60,
+        "start_s": 8.009012524039463,
+        "end_s": 69.90842510387915,
+        "predicted_cut_s": 27.942345857372516,
+        "native_cut_s": 27.93535264581658,
+        "horizontal_max_error_m": 0.04795003372823961,
+        "yaw_max_error_deg": 0.1923606846357302,
+        "rpm_max_error": 1.3648323209528144,
+        "wall_s": 0.9529822000768036,
+        "replay_pass": true
+      },
+      {
+        "trial": 1,
+        "control_hz": 120,
+        "start_s": 8.009012524039463,
+        "end_s": 69.90842510387915,
+        "predicted_cut_s": 27.93401252403833,
+        "native_cut_s": 27.93535264581658,
+        "horizontal_max_error_m": 0.005526748156087437,
+        "yaw_max_error_deg": 0.01889842374748696,
+        "rpm_max_error": 0.26095933297517604,
+        "wall_s": 1.2953971999231726,
+        "replay_pass": true
+      },
+      {
+        "trial": 2,
+        "control_hz": 30,
+        "start_s": 8.004363026470628,
+        "end_s": 45.987183794369,
+        "predicted_cut_s": 40.23769635980425,
+        "native_cut_s": 40.22488513960275,
+        "horizontal_max_error_m": 0.028856958768909632,
+        "yaw_max_error_deg": 0.053011257517709964,
+        "rpm_max_error": 2.5166425099686194,
+        "wall_s": 0.5293717999011278,
+        "replay_pass": true
+      },
+      {
+        "trial": 2,
+        "control_hz": 60,
+        "start_s": 8.004363026470628,
+        "end_s": 45.987183794369,
+        "predicted_cut_s": 40.2210296931363,
+        "native_cut_s": 40.22488513960275,
+        "horizontal_max_error_m": 0.020964315958173087,
+        "yaw_max_error_deg": 0.06546952244775639,
+        "rpm_max_error": 0.7538513474677302,
+        "wall_s": 0.5551084999460727,
+        "replay_pass": true
+      },
+      {
+        "trial": 2,
+        "control_hz": 120,
+        "start_s": 8.004363026470628,
+        "end_s": 45.987183794369,
+        "predicted_cut_s": 40.22102969313546,
+        "native_cut_s": 40.22488513960275,
+        "horizontal_max_error_m": 0.011026424685965014,
+        "yaw_max_error_deg": 0.029638315754056066,
+        "rpm_max_error": 0.7538040907231789,
+        "wall_s": 0.7595538999885321,
+        "replay_pass": true
+      }
+    ],
+    "limits": "Independent integrator and exact recorded pilot feedback equations. Starts at observed8s moving state, not a from-rest prediction. No Chaos collision/contact/sleep emulation. Trial2 ends before first sampled propeller-box contact.30/60/120Hz control-rate sensitivity is not an exhaustive uncertainty bound or native route acceptance."
+  },
+  "departure_candidates": [
+    {
+      "run": "aaa195-sweep-4",
+      "start_local_m": [
+        -4.8,
+        218
+      ],
+      "heading_offset_deg": 30,
+      "gap_lower_cm": 112.2657131006865,
+      "gap_upper_cm": 217.85029252741674,
+      "queries": 65554,
+      "blocked_queries": 11388
+    },
+    {
+      "run": "aaa195-sweep-4",
+      "start_local_m": [
+        -4.8,
+        218
+      ],
+      "heading_offset_deg": 40,
+      "gap_lower_cm": 93.7472836512795,
+      "gap_upper_cm": 209.5630510268796,
+      "queries": 65554,
+      "blocked_queries": 4797
+    },
+    {
+      "run": "aaa195-sweep-4",
+      "start_local_m": [
+        -4.8,
+        218
+      ],
+      "heading_offset_deg": 50,
+      "gap_lower_cm": 79.79914486748675,
+      "gap_upper_cm": 191.26553697190573,
+      "queries": 65554,
+      "blocked_queries": 1954
+    },
+    {
+      "run": "aaa195-sweep-4",
+      "start_local_m": [
+        -4.8,
+        218
+      ],
+      "heading_offset_deg": 60,
+      "gap_lower_cm": 73.87861600985991,
+      "gap_upper_cm": 170.5380295490726,
+      "queries": 65554,
+      "blocked_queries": 378
+    },
+    {
+      "run": "aaa195-sweep-5",
+      "start_local_m": [
+        -4.8,
+        218
+      ],
+      "heading_offset_deg": 70,
+      "gap_lower_cm": 76.16558935185691,
+      "gap_upper_cm": 140.83905543277055,
+      "queries": 65554,
+      "blocked_queries": 18
+    },
+    {
+      "run": "aaa195-sweep-5",
+      "start_local_m": [
+        -4.8,
+        218
+      ],
+      "heading_offset_deg": 80,
+      "gap_lower_cm": 86.59057636569901,
+      "gap_upper_cm": 121.41750229009655,
+      "queries": 65554,
+      "blocked_queries": 83
+    },
+    {
+      "run": "aaa195-sweep-5",
+      "start_local_m": [
+        -4.8,
+        218
+      ],
+      "heading_offset_deg": 90,
+      "gap_lower_cm": 104.8056496185302,
+      "gap_upper_cm": 113.82621494795927,
+      "queries": 65554,
+      "blocked_queries": 83
+    },
+    {
+      "run": "aaa195-sweep-6",
+      "start_local_m": [
+        -4.8,
+        216
+      ],
+      "heading_offset_deg": 70,
+      "gap_lower_cm": 76.16559532362461,
+      "gap_upper_cm": 306.61546666635337,
+      "queries": 65554,
+      "blocked_queries": 0
+    },
+    {
+      "run": "aaa195-sweep-6",
+      "start_local_m": [
+        -4.8,
+        216.5
+      ],
+      "heading_offset_deg": 80,
+      "gap_lower_cm": 86.5905808445248,
+      "gap_upper_cm": 237.55165822863495,
+      "queries": 65554,
+      "blocked_queries": 0
+    },
+    {
+      "run": "aaa195-sweep-6",
+      "start_local_m": [
+        -4.8,
+        216.8
+      ],
+      "heading_offset_deg": 90,
+      "gap_lower_cm": 104.80565320159076,
+      "gap_upper_cm": 191.33151217082357,
+      "queries": 65554,
+      "blocked_queries": 0
+    },
+    {
+      "run": "aaa195-sweep-7",
+      "candidate_id": 0,
+      "start_local_m": [
+        -4.5,
+        216.95
+      ],
+      "heading_offset_deg": 90,
+      "gap_lower_cm": 74.80565275370816,
+      "gap_upper_cm": 160.66410933877242,
+      "queries": 65554,
+      "blocked_queries": 6
+    },
+    {
+      "run": "aaa195-sweep-7",
+      "candidate_id": 1,
+      "start_local_m": [
+        -4.65,
+        216.79999999999998
+      ],
+      "heading_offset_deg": 88,
+      "gap_lower_cm": 85.57967670582104,
+      "gap_upper_cm": 185.0072678866618,
+      "queries": 65554,
+      "blocked_queries": 0
+    },
+    {
+      "run": "aaa195-sweep-7",
+      "candidate_id": 2,
+      "start_local_m": [
+        -4.65,
+        217.1
+      ],
+      "heading_offset_deg": 88,
+      "gap_lower_cm": 85.5796758100559,
+      "gap_upper_cm": 161.5712687523133,
+      "queries": 65554,
+      "blocked_queries": 5
+    },
+    {
+      "run": "aaa195-sweep-7",
+      "candidate_id": 3,
+      "start_local_m": [
+        -4.35,
+        216.79999999999998
+      ],
+      "heading_offset_deg": 88,
+      "gap_lower_cm": 55.57967670582104,
+      "gap_upper_cm": 168.96886329815266,
+      "queries": 65554,
+      "blocked_queries": 2
+    },
+    {
+      "run": "aaa195-sweep-7",
+      "candidate_id": 4,
+      "start_local_m": [
+        -4.35,
+        217.1
+      ],
+      "heading_offset_deg": 88,
+      "gap_lower_cm": 55.5796758100559,
+      "gap_upper_cm": 143.33568340942375,
+      "queries": 65554,
+      "blocked_queries": 8
+    },
+    {
+      "run": "aaa195-sweep-7",
+      "candidate_id": 5,
+      "start_local_m": [
+        -4.65,
+        216.79999999999998
+      ],
+      "heading_offset_deg": 92,
+      "gap_lower_cm": 85.57968371490239,
+      "gap_upper_cm": 178.67985475718336,
+      "queries": 65554,
+      "blocked_queries": 3
+    },
+    {
+      "run": "aaa195-sweep-7",
+      "candidate_id": 6,
+      "start_local_m": [
+        -4.65,
+        217.1
+      ],
+      "heading_offset_deg": 92,
+      "gap_lower_cm": 85.57968281913722,
+      "gap_upper_cm": 154.49367465046933,
+      "queries": 65554,
+      "blocked_queries": 17
+    },
+    {
+      "run": "aaa195-sweep-7",
+      "candidate_id": 7,
+      "start_local_m": [
+        -4.35,
+        216.79999999999998
+      ],
+      "heading_offset_deg": 92,
+      "gap_lower_cm": 55.57968371490236,
+      "gap_upper_cm": 161.00830025249442,
+      "queries": 65554,
+      "blocked_queries": 6
+    },
+    {
+      "run": "aaa195-sweep-7",
+      "candidate_id": 8,
+      "start_local_m": [
+        -4.35,
+        217.1
+      ],
+      "heading_offset_deg": 92,
+      "gap_lower_cm": 55.57968281913719,
+      "gap_upper_cm": 136.83395714220774,
+      "queries": 65554,
+      "blocked_queries": 19
+    }
+  ],
+  "clear_close_gap_departure_candidates": [
+    {
+      "run": "aaa195-sweep-6",
+      "start_local_m": [
+        -4.8,
+        216.8
+      ],
+      "heading_offset_deg": 90,
+      "gap_lower_cm": 104.80565320159076,
+      "gap_upper_cm": 191.33151217082357,
+      "queries": 65554,
+      "blocked_queries": 0
+    },
+    {
+      "run": "aaa195-sweep-7",
+      "candidate_id": 1,
+      "start_local_m": [
+        -4.65,
+        216.79999999999998
+      ],
+      "heading_offset_deg": 88,
+      "gap_lower_cm": 85.57967670582104,
+      "gap_upper_cm": 185.0072678866618,
+      "queries": 65554,
+      "blocked_queries": 0
+    }
+  ],
+  "arrival": {
+    "candidate": {
+      "candidate_id": 0,
+      "start_local_m": [
+        19.27444146575245,
+        198.26019645603103
+      ],
+      "heading_offset_deg": 0,
+      "gap_lower_cm": 104.25916809426684,
+      "gap_upper_cm": 190.82252853601065,
+      "queries": 65554,
+      "blocked_queries": 2214
+    },
+    "first_hit_s": 26.214568079594837,
+    "last_hit_s": 62.11456807957996,
+    "blocked_parts": {
+      "FloatL": 360,
+      "hull_7": 81,
+      "hull_6": 110,
+      "hull_8": 45,
+      "hull_5": 135,
+      "StrutL1": 236,
+      "hull_3": 135,
+      "hull_4": 115,
+      "hull_2": 185,
+      "hull_32": 130,
+      "FloatStrutL": 130,
+      "hull_1": 225,
+      "hull_0": 232,
+      "Pylon": 95
+    },
+    "result": "REJECTED_BEFORE_GAMEPLAY"
+  },
+  "half_turn_policy": {
+    "cut_threshold_deg": 113.0029296875,
+    "control_hz": 60,
+    "cut": {
+      "time_s": 16.409012524039838,
+      "angle_deg": 113.03892598484941,
+      "state": [
+        13.812054119446882,
+        7.727396319771743,
+        1.2716634142756875,
+        0.00434454917327347,
+        0.0031865576808159865,
+        0.8340663594057637,
+        0.5516378149204816,
+        0.7535761651639966,
+        2.128420169925801,
+        -0.0010473020476244523,
+        -0.0006607813161065815,
+        0.0005235630588219545,
+        0.30133812871414944,
+        599.3080850627202,
+        3.0,
+        14.0,
+        714.75,
+        235.80478616045303,
+        8.399999999999524
+      ]
+    },
+    "final_angle_deg": 179.9840057156849,
+    "final_state": [
+      4.1416399461156805,
+      22.28888595400194,
+      1.2650140180843903,
+      0.003443758963945212,
+      -4.6881968163595265e-07,
+      0.9999940605036775,
+      0.00013957559248822636,
+      -0.009171596257556931,
+      6.380830166949428e-06,
+      5.054000777555242e-08,
+      2.042074067643671e-09,
+      7.684874643104527e-07,
+      2.90680128476356e-05,
+      5.975959139685899e-06,
+      0.0,
+      14.0,
+      -2.562236477388069e-05,
+      -0.014906249153685186,
+      81.99098747595455
+    ],
+    "body_bounds_relative_m": {
+      "min": [
+        0.0,
+        -0.01908713472266257
+      ],
+      "max": [
+        14.568243409683056,
+        22.28888449720295
+      ]
+    },
+    "trajectory_columns": [
+      "seconds",
+      "x",
+      "y",
+      "z",
+      "qx",
+      "qy",
+      "qz",
+      "qw",
+      "vx",
+      "vy",
+      "vz",
+      "wx",
+      "wy",
+      "wz",
+      "rpm",
+      "engine_mode",
+      "wet_probes",
+      "thrust",
+      "torque_z",
+      "model_time"
+    ]
+  },
+  "half_turn_control_rate_sensitivity": [
+    {
+      "cut_threshold_deg": 113.0029296875,
+      "control_hz": 30,
+      "cut": {
+        "time_s": 16.409012524039454,
+        "angle_deg": 113.0389259848371,
+        "state": [
+          13.812054119446447,
+          7.727396319770425,
+          1.2716634142756869,
+          0.00434454917327358,
+          0.0031865576808154184,
+          0.8340663594057046,
+          0.5516378149205708,
+          0.7535761651643353,
+          2.1284201699257483,
+          -0.0010473020476174956,
+          -0.0006607813161064147,
+          0.0005235630588217982,
+          0.3013381287141357,
+          599.3080850627202,
+          3.0,
+          14.0,
+          714.75,
+          235.80478616046076,
+          8.399999999998927
+        ]
+      },
+      "final_angle_deg": 179.9840057156564,
+      "final_state": [
+        4.141639946114558,
+        22.288885954005732,
+        1.2650140180843947,
+        0.003443758963945133,
+        -4.6881968257361966e-07,
+        0.9999940605036773,
+        0.00013957559273680768,
+        -0.009171596257561749,
+        6.380830171449046e-06,
+        5.054004696108962e-08,
+        2.0420756572184908e-09,
+        7.684874641202564e-07,
+        2.906801284764017e-05,
+        5.9759591396925224e-06,
+        0.0,
+        14.0,
+        -2.562236477388069e-05,
+        -0.014906249153673603,
+        81.99098747595434
+      ],
+      "body_bounds_relative_m": {
+        "min": [
+          0.0,
+          -0.01908713472266256
+        ],
+        "max": [
+          14.568243409683301,
+          22.288884497206745
+        ]
+      }
+    },
+    {
+      "cut_threshold_deg": 113.0029296875,
+      "control_hz": 120,
+      "cut": {
+        "time_s": 16.409012524038985,
+        "angle_deg": 113.03307627991737,
+        "state": [
+          13.811660448210473,
+          7.726321999919614,
+          1.2716640054526183,
+          0.004344434855122631,
+          0.0031856896296767194,
+          0.8340382005020736,
+          0.5516803942235359,
+          0.7535942274550593,
+          2.1283507047664085,
+          -0.0010473860118146655,
+          -0.0006608322357828011,
+          0.0005235167370149219,
+          0.30134038420766074,
+          599.3080754286125,
+          3.0,
+          14.0,
+          714.7520141601562,
+          235.79691011399882,
+          8.39999999999867
+        ]
+      },
+      "final_angle_deg": 179.99428745845228,
+      "final_state": [
+        4.143529743698558,
+        22.287937469281356,
+        1.2650140177959581,
+        0.003443759553733645,
+        -1.59808840712114e-07,
+        0.9999940689999063,
+        4.985099283442755e-05,
+        -0.009170803278701286,
+        4.737212165579585e-06,
+        5.057551458250907e-08,
+        1.969249574233363e-09,
+        7.683637156819155e-07,
+        2.9080014867936637e-05,
+        5.974587473077718e-06,
+        0.0,
+        14.0,
+        -2.561788642196916e-05,
+        -0.014912355810536128,
+        81.99098747595626
+      ],
+      "body_bounds_relative_m": {
+        "min": [
+          0.0,
+          -0.01909300565875308
+        ],
+        "max": [
+          14.568344460100976,
+          22.287936066649966
+        ]
+      }
+    }
+  ],
+  "quarter_turn_policy": {
+    "cut_threshold_deg": 49.3212890625,
+    "control_hz": 60,
+    "cut": {
+      "time_s": 12.392345857373014,
+      "angle_deg": 49.540595985258335,
+      "state": [
+        7.406758205057419,
+        1.311321219504844,
+        1.2731101220393788,
+        0.0034725064385928003,
+        -0.0011403400788348517,
+        0.41898468702405445,
+        0.9079859433729652,
+        1.8897429049561945,
+        0.9311474744678674,
+        0.0006642532698061334,
+        0.0008325285059649813,
+        0.0010232823624869735,
+        0.2426423650343254,
+        597.8097092439427,
+        3.0,
+        14.0,
+        709.8427124023438,
+        318.01460118586044,
+        4.383333333333085
+      ]
+    },
+    "final_angle_deg": 90.2089342765843,
+    "final_state": [
+      18.539803543968986,
+      24.07444146575245,
+      1.2650146465689194,
+      0.002438816205146523,
+      -0.002429935560219103,
+      0.7083906716458062,
+      0.7058121590861796,
+      -3.794885868681353e-05,
+      0.010635140085540165,
+      4.702015527795145e-08,
+      8.945239424656833e-07,
+      3.187438251656186e-09,
+      5.441752594440625e-06,
+      8.035656529543052e-06,
+      0.0,
+      14.0,
+      -3.4452532418072224e-05,
+      -0.0027919672068334495,
+      81.99098747595455
+    ],
+    "body_bounds_relative_m": {
+      "min": [
+        0.0,
+        -0.01908713472266257
+      ],
+      "max": [
+        18.54145990838615,
+        24.073530715409756
+      ]
+    },
+    "trajectory_columns": [
+      "seconds",
+      "x",
+      "y",
+      "z",
+      "qx",
+      "qy",
+      "qz",
+      "qw",
+      "vx",
+      "vy",
+      "vz",
+      "wx",
+      "wy",
+      "wz",
+      "rpm",
+      "engine_mode",
+      "wet_probes",
+      "thrust",
+      "torque_z",
+      "model_time"
+    ]
+  },
+  "startup": {
+    "actual_trials": [
+      1,
+      2
+    ],
+    "max_aligned_position_difference_m": 0.026470429575066186,
+    "scope": "Two observed rest-to-motion starts under full rudder and idle engine, rigidly aligned for comparison. This is not a guaranteed startup envelope."
+  },
+  "exclusions": "73 boxes comprise38 collision hulls and35 saved mesh components. Earlier74-box sweeps additionally included the empty noncolliding runtime GunTracers sphere. Native AAA192 record has zero instance extent; component-name sets otherwise match. Home gangway stays home. Not an exhaustive animated-visual envelope.",
+  "padding": "50cm base plus intersample rotational displacement bound. This does not bound all model, wave, initial-pose, input-rate or interpolation error. No robust berth neighbourhood proven: nearby alternatives were rejected.",
+  "rejected_models": [
+    "replay-from-rest-rejected.json",
+    "replay-stop-readback-rejected.json",
+    "replay-summary.json"
+  ],
+  "limits": "Do not use independent model from rest. Moving replays start at actual8s observations; candidate starts splice measured startup. Six small replay errors are not an uncertainty guarantee. Arrival endpoint lies in nominal close-gap range, but its crossing path hits the jetty and is invalid. Departure must be rechecked from whichever actual pose is reached.",
+  "protected_files_unchanged": 52,
+  "editor_exit": {
+    "pid": 8504,
+    "closed_utc": "2026-09-24T00:50:02.2834976Z",
+    "exit_code": 0
+  },
+  "world_actors_before_after": 625
+}

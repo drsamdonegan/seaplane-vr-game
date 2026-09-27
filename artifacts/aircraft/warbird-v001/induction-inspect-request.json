@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import bpy\nresult={'path':bpy.data.filepath,'dirty':bpy.data.is_dirty,'objects':[o.name for o in bpy.data.objects]}"
+  },
+  "tool": "execute_blender_code"
+}

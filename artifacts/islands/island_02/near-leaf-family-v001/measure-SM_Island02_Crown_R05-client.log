@@ -1,0 +1,46 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/24/26 05:18:21] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[09/24/26 05:19:32] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"result\": \"VARIANT_INDEPENDENT_SURFACE_SAMPLES_PASS\",\n    \"name\": \"SM_Island02_Crown_R05\",\n    \"changed_components\": 16862,\n    \"samples\": 1809703,\n    \"per_component_maxima_percentiles\": {\n      \"surface_error_m\": {\n        \"50\": 0.0030906894244253635,\n        \"90\": 0.0038301267893984916,\n        \"99\": 0.003983722743578255,\n        \"100\": 0.003999902866780758\n      },\n      \"normal_angle_deg\": {\n        \"50\": 9.71758295475133,\n        \"90\": 30.842337816499576,\n        \"99\": 61.285620446445755,\n        \"100\": 86.53853142624261\n      },\n      \"uv_error\": {\n        \"50\": 0.01078895804566689,\n        \"90\": 0.015118773813477402,\n        \"99\": 0.018687756983218663,\n        \"100\": 0.03435246627691807\n      }\n    },\n    \"seconds\": 68.0552764000604,\n    \"scope\": \"Original versus saved candidate, symmetric nearest-point samples per corresponding component; source-space units, not continuous bounds. Per-component maxima, not all-sample percentiles. Native visual acceptance pending.\"\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "result": "VARIANT_INDEPENDENT_SURFACE_SAMPLES_PASS",
+      "name": "SM_Island02_Crown_R05",
+      "changed_components": 16862,
+      "samples": 1809703,
+      "per_component_maxima_percentiles": {
+        "surface_error_m": {
+          "50": 0.0030906894244253635,
+          "90": 0.0038301267893984916,
+          "99": 0.003983722743578255,
+          "100": 0.003999902866780758
+        },
+        "normal_angle_deg": {
+          "50": 9.71758295475133,
+          "90": 30.842337816499576,
+          "99": 61.285620446445755,
+          "100": 86.53853142624261
+        },
+        "uv_error": {
+          "50": 0.01078895804566689,
+          "90": 0.015118773813477402,
+          "99": 0.018687756983218663,
+          "100": 0.03435246627691807
+        }
+      },
+      "seconds": 68.0552764000604,
+      "scope": "Original versus saved candidate, symmetric nearest-point samples per corresponding component; source-space units, not continuous bounds. Per-component maxima, not all-sample percentiles. Native visual acceptance pending."
+    }
+  },
+  "isError": false
+}

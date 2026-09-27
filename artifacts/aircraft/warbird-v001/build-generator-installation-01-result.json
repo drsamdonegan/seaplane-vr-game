@@ -1,0 +1,322 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"build\": {\n      \"schema\": 1,\n      \"units\": \"metres\",\n      \"stage\": \"construction_review\",\n      \"part_count\": 355,\n      \"triangles\": 584830,\n      \"unresolved_service_dependencies\": [],\n      \"generator\": {\n        \"assembly\": \"powerplant.electrical.generator\",\n        \"design\": \"Original four-pole brushed DC generator; period construction study, estimated dimensions, no rated electrical output claim\",\n        \"known_incomplete\": [\n          \"Armature uses twenty-four continuous two-turn lap coils. Electrical sizing, production winding fill, bindings and complete insulation installation remain unfinished.\",\n          \"No electrical output, commutation, thermal or mechanical strength simulation is claimed.\",\n          \"Integrated mounting evidence is candidate-specific. Field interconnects, brush bus/output wiring, forced cooling duct and aircraft regulator remain unfinished.\",\n          \"Consult the candidate's native audit and images for selected construction checks. Full containment, service-removal and dynamic clearance acceptance remains pending.\"\n        ],\n        \"part_count\": 196,\n        \"module_parts\": 188\n      },\n      \"oil_pump\": {\n        \"assembly\": \"powerplant.lubrication.oil_pump\",\n        \"design\": \"Original two-stage dry-sump gear oil pump; estimated construction dimensions, no rated flow or pressure claim\",\n        \"known_incomplete\": [\n          \"No rated oil flow, pressure, thermal performance, wear or strength simulation.\",\n          \"Oil tank, sump pickups, filter, cooler, hoses and engine galleries still require installation.\",\n          \"Thread flanks, final wear/UVs, complete removal sweeps and dynamic gear contact remain unfinished.\"\n        ],\n        \"part_count\": 66,\n        \"module_parts\": 58\n      },\n      \"replaced_transit_parts\": [\n        \"powerplant.accessory.oil_pump.blank_washer.1\",\n        \"powerplant.accessory.oil_pump.blank_bolt.1\",\n        \"powerplant.accessory.oil_pump.blank_washer.2\",\n        \"powerplant.accessory.oil_pump.blank_bolt.2\",\n        \"powerplant.accessory.oil_pump.blank_washer.3\",\n        \"powerplant.accessory.oil_pump.blank_bolt.3\",\n        \"powerplant.accessory.oil_pump.blank_washer.4\",\n        \"powerplant.accessory.oil_pump.blank_bolt.4\",\n        \"powerplant.accessory.oil_pump.transit_cover\",\n        \"powerplant.accessory.generator.blank_washer.1\",\n        \"powerplant.accessory.generator.blank_bolt.1\",\n        \"powerplant.accessory.generator.blank_washer.2\",\n        \"powerplant.accessory.generator.blank_bolt.2\",\n        \"powerplant.accessory.generator.blank_washer.3\",\n        \"powerplant.accessory.generator.blank_bolt.3\",\n        \"powerplant.accessory.generator.blank_washer.4\",\n        \"powerplant.accessory.generator.blank_bolt.4\",\n        \"powerplant.accessory.generator.transit_cover\"\n      ],\n      \"assembly_mounts\": [\n        {\n          \"assembly\": \"powerplant.lubrication.oil_pump\",\n          \"detach_after\": [\n            \"powerplant.lubrication.oil_pump.mount_bolt.1\",\n            \"powerplant.lubrication.oil_pump.mount_bolt.2\",\n            \"powerplant.lubrication.oil_pump.mount_bolt.3\",\n            \"powerplant.lubrication.oil_pump.mount_bolt.4\"\n          ],\n          \"direction_in_parent\": [\n            0,\n            0,\n            1\n          ],\n          \"external_connections\": \"Four open oil unions; hose disconnect rules await installation.\"\n        },\n        {\n          \"assembly\": \"powerplant.electrical.generator\",\n          \"detach_after\": [\n            \"powerplant.electrical.generator.mount_bolt.1\",\n            \"powerplant.electrical.generator.mount_bolt.2\",\n            \"powerplant.electrical.generator.mount_bolt.3\",\n            \"powerplant.electrical.generator.mount_bolt.4\"\n          ],\n          \"direction_in_parent\": [\n            0,\n            0,\n            1\n          ],\n          \"external_connections\": \"Output wiring and cooling duct are unfinished; no connected harness is represented.\"\n        }\n      ],\n      \"known_incomplete\": [\n        \"Magneto pads retain transit covers.\",\n        \"Generator electrical/cooling connections remain unfinished.\",\n        \"Main engine/induction/starter and oil-system plumbing remain unfinished.\",\n        \"Sampled source service checks do not prove continuous removal or tool/hand access.\"\n      ],\n      \"source\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\generator-installation-01\\\\Warbird-accessory-generator-oil-pump.blend\"\n    },\n    \"audit\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\generator-installation-01\\\\Warbird-accessory-generator-oil-pump.blend\",\n      \"part_count\": 355,\n      \"issues\": [],\n      \"missing_dependencies\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance\"\n    },\n    \"accessory\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\"\n    },\n    \"generator\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\"\n    },\n    \"pump\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\",\n      \"mating_contacts\": [\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.pressure.port.inlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.pressure\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.pressure.port.outlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.pressure\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.scavenge.port.inlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.scavenge\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.scavenge.port.outlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.scavenge\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        }\n      ]\n    },\n    \"pump_mount\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\",\n      \"mount_face_gap_m\": 0.0,\n      \"shaft_end_gap_m\": 0.007400006055831909,\n      \"mount_contact_pass\": true\n    },\n    \"generator_mount\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\",\n      \"mount_face_gap_m\": 0.0,\n      \"shaft_end_gap_m\": 0.007400006055831909,\n      \"mount_contact_pass\": true\n    },\n    \"service\": {\n      \"status\": \"PASS\",\n      \"samples\": [\n        {\n          \"operation\": \"mount_bolt_withdrawal\",\n          \"offset_m\": 0.001,\n          \"pairs\": 752,\n          \"overlap_candidates\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"mount_bolt_withdrawal\",\n          \"offset_m\": 0.005,\n          \"pairs\": 752,\n          \"overlap_candidates\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"mount_bolt_withdrawal\",\n          \"offset_m\": 0.015,\n          \"pairs\": 752,\n          \"overlap_candidates\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"mount_bolt_withdrawal\",\n          \"offset_m\": 0.025,\n          \"pairs\": 752,\n          \"overlap_candidates\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"mount_bolt_withdrawal\",\n          \"offset_m\": 0.05,\n          \"pairs\": 752,\n          \"overlap_candidates\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"mount_bolt_withdrawal\",\n          \"offset_m\": 0.1,\n          \"pairs\": 752,\n          \"overlap_candidates\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"mount_bolt_withdrawal\",\n          \"offset_m\": 0.2,\n          \"pairs\": 752,\n          \"overlap_candidates\": 1,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"mount_bolt_withdrawal\",\n          \"offset_m\": 0.3,\n          \"pairs\": 752,\n          \"overlap_candidates\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.0005,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.002,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.005,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.01,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 5,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.02,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 4,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.04,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 2,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.08,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.16,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 0,\n          \"triangle_crossings\": 0\n        },\n        {\n          \"operation\": \"generator_detachment\",\n          \"offset_m\": 0.3,\n          \"pairs\": 30528,\n          \"overlap_candidates\": 0,\n          \"triangle_crossings\": 0\n        }\n      ],\n      \"failures\": [],\n      \"socket_to_casing_nominal_gap_m\": 0.0030000000000000027,\n      \"mount_origin\": [\n        0.12727922201156616,\n        0.12727922201156616,\n        0.2054000049829483\n      ],\n      \"scope\": \"Discrete axial poses only. Thread engagement and initial washer contact are excluded from bolt withdrawal checks; no continuous sweep, containment, full tool/hand access or operating acceptance.\"\n    },\n    \"state\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\generator-installation-01\\\\Warbird-accessory-generator-oil-pump.blend\",\n      \"dirty\": false,\n      \"parts\": 355,\n      \"assemblies\": 4,\n      \"triangles_raw\": 228550,\n      \"names\": [\n        \"powerplant.accessory.cover\",\n        \"powerplant.accessory.cover_bolt.01\",\n        \"powerplant.accessory.cover_bolt.02\",\n        \"powerplant.accessory.cover_bolt.03\",\n        \"powerplant.accessory.cover_bolt.04\",\n        \"powerplant.accessory.cover_bolt.05\",\n        \"powerplant.accessory.cover_bolt.06\",\n        \"powerplant.accessory.cover_bolt.07\",\n        \"powerplant.accessory.cover_bolt.08\",\n        \"powerplant.accessory.cover_bolt.09\",\n        \"powerplant.accessory.cover_bolt.10\",\n        \"powerplant.accessory.cover_bolt.11\"\n      ]\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "build": {
+        "schema": 1,
+        "units": "metres",
+        "stage": "construction_review",
+        "part_count": 355,
+        "triangles": 584830,
+        "unresolved_service_dependencies": [],
+        "generator": {
+          "assembly": "powerplant.electrical.generator",
+          "design": "Original four-pole brushed DC generator; period construction study, estimated dimensions, no rated electrical output claim",
+          "known_incomplete": [
+            "Armature uses twenty-four continuous two-turn lap coils. Electrical sizing, production winding fill, bindings and complete insulation installation remain unfinished.",
+            "No electrical output, commutation, thermal or mechanical strength simulation is claimed.",
+            "Integrated mounting evidence is candidate-specific. Field interconnects, brush bus/output wiring, forced cooling duct and aircraft regulator remain unfinished.",
+            "Consult the candidate's native audit and images for selected construction checks. Full containment, service-removal and dynamic clearance acceptance remains pending."
+          ],
+          "part_count": 196,
+          "module_parts": 188
+        },
+        "oil_pump": {
+          "assembly": "powerplant.lubrication.oil_pump",
+          "design": "Original two-stage dry-sump gear oil pump; estimated construction dimensions, no rated flow or pressure claim",
+          "known_incomplete": [
+            "No rated oil flow, pressure, thermal performance, wear or strength simulation.",
+            "Oil tank, sump pickups, filter, cooler, hoses and engine galleries still require installation.",
+            "Thread flanks, final wear/UVs, complete removal sweeps and dynamic gear contact remain unfinished."
+          ],
+          "part_count": 66,
+          "module_parts": 58
+        },
+        "replaced_transit_parts": [
+          "powerplant.accessory.oil_pump.blank_washer.1",
+          "powerplant.accessory.oil_pump.blank_bolt.1",
+          "powerplant.accessory.oil_pump.blank_washer.2",
+          "powerplant.accessory.oil_pump.blank_bolt.2",
+          "powerplant.accessory.oil_pump.blank_washer.3",
+          "powerplant.accessory.oil_pump.blank_bolt.3",
+          "powerplant.accessory.oil_pump.blank_washer.4",
+          "powerplant.accessory.oil_pump.blank_bolt.4",
+          "powerplant.accessory.oil_pump.transit_cover",
+          "powerplant.accessory.generator.blank_washer.1",
+          "powerplant.accessory.generator.blank_bolt.1",
+          "powerplant.accessory.generator.blank_washer.2",
+          "powerplant.accessory.generator.blank_bolt.2",
+          "powerplant.accessory.generator.blank_washer.3",
+          "powerplant.accessory.generator.blank_bolt.3",
+          "powerplant.accessory.generator.blank_washer.4",
+          "powerplant.accessory.generator.blank_bolt.4",
+          "powerplant.accessory.generator.transit_cover"
+        ],
+        "assembly_mounts": [
+          {
+            "assembly": "powerplant.lubrication.oil_pump",
+            "detach_after": [
+              "powerplant.lubrication.oil_pump.mount_bolt.1",
+              "powerplant.lubrication.oil_pump.mount_bolt.2",
+              "powerplant.lubrication.oil_pump.mount_bolt.3",
+              "powerplant.lubrication.oil_pump.mount_bolt.4"
+            ],
+            "direction_in_parent": [
+              0,
+              0,
+              1
+            ],
+            "external_connections": "Four open oil unions; hose disconnect rules await installation."
+          },
+          {
+            "assembly": "powerplant.electrical.generator",
+            "detach_after": [
+              "powerplant.electrical.generator.mount_bolt.1",
+              "powerplant.electrical.generator.mount_bolt.2",
+              "powerplant.electrical.generator.mount_bolt.3",
+              "powerplant.electrical.generator.mount_bolt.4"
+            ],
+            "direction_in_parent": [
+              0,
+              0,
+              1
+            ],
+            "external_connections": "Output wiring and cooling duct are unfinished; no connected harness is represented."
+          }
+        ],
+        "known_incomplete": [
+          "Magneto pads retain transit covers.",
+          "Generator electrical/cooling connections remain unfinished.",
+          "Main engine/induction/starter and oil-system plumbing remain unfinished.",
+          "Sampled source service checks do not prove continuous removal or tool/hand access."
+        ],
+        "source": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\Warbird-accessory-generator-oil-pump.blend"
+      },
+      "audit": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\Warbird-accessory-generator-oil-pump.blend",
+        "part_count": 355,
+        "issues": [],
+        "missing_dependencies": [],
+        "status": "PASS",
+        "scope": "Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance"
+      },
+      "accessory": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+      },
+      "generator": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+      },
+      "pump": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.",
+        "mating_contacts": [
+          {
+            "washer": "powerplant.lubrication.oil_pump.pressure.port.inlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.pressure",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.pressure.port.outlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.pressure",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.scavenge.port.inlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.scavenge",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.scavenge.port.outlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.scavenge",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          }
+        ]
+      },
+      "pump_mount": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.",
+        "mount_face_gap_m": 0.0,
+        "shaft_end_gap_m": 0.007400006055831909,
+        "mount_contact_pass": true
+      },
+      "generator_mount": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.",
+        "mount_face_gap_m": 0.0,
+        "shaft_end_gap_m": 0.007400006055831909,
+        "mount_contact_pass": true
+      },
+      "service": {
+        "status": "PASS",
+        "samples": [
+          {
+            "operation": "mount_bolt_withdrawal",
+            "offset_m": 0.001,
+            "pairs": 752,
+            "overlap_candidates": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "mount_bolt_withdrawal",
+            "offset_m": 0.005,
+            "pairs": 752,
+            "overlap_candidates": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "mount_bolt_withdrawal",
+            "offset_m": 0.015,
+            "pairs": 752,
+            "overlap_candidates": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "mount_bolt_withdrawal",
+            "offset_m": 0.025,
+            "pairs": 752,
+            "overlap_candidates": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "mount_bolt_withdrawal",
+            "offset_m": 0.05,
+            "pairs": 752,
+            "overlap_candidates": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "mount_bolt_withdrawal",
+            "offset_m": 0.1,
+            "pairs": 752,
+            "overlap_candidates": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "mount_bolt_withdrawal",
+            "offset_m": 0.2,
+            "pairs": 752,
+            "overlap_candidates": 1,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "mount_bolt_withdrawal",
+            "offset_m": 0.3,
+            "pairs": 752,
+            "overlap_candidates": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.0005,
+            "pairs": 30528,
+            "overlap_candidates": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.002,
+            "pairs": 30528,
+            "overlap_candidates": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.005,
+            "pairs": 30528,
+            "overlap_candidates": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.01,
+            "pairs": 30528,
+            "overlap_candidates": 5,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.02,
+            "pairs": 30528,
+            "overlap_candidates": 4,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.04,
+            "pairs": 30528,
+            "overlap_candidates": 2,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.08,
+            "pairs": 30528,
+            "overlap_candidates": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.16,
+            "pairs": 30528,
+            "overlap_candidates": 0,
+            "triangle_crossings": 0
+          },
+          {
+            "operation": "generator_detachment",
+            "offset_m": 0.3,
+            "pairs": 30528,
+            "overlap_candidates": 0,
+            "triangle_crossings": 0
+          }
+        ],
+        "failures": [],
+        "socket_to_casing_nominal_gap_m": 0.0030000000000000027,
+        "mount_origin": [
+          0.12727922201156616,
+          0.12727922201156616,
+          0.2054000049829483
+        ],
+        "scope": "Discrete axial poses only. Thread engagement and initial washer contact are excluded from bolt withdrawal checks; no continuous sweep, containment, full tool/hand access or operating acceptance."
+      },
+      "state": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\Warbird-accessory-generator-oil-pump.blend",
+        "dirty": false,
+        "parts": 355,
+        "assemblies": 4,
+        "triangles_raw": 228550,
+        "names": [
+          "powerplant.accessory.cover",
+          "powerplant.accessory.cover_bolt.01",
+          "powerplant.accessory.cover_bolt.02",
+          "powerplant.accessory.cover_bolt.03",
+          "powerplant.accessory.cover_bolt.04",
+          "powerplant.accessory.cover_bolt.05",
+          "powerplant.accessory.cover_bolt.06",
+          "powerplant.accessory.cover_bolt.07",
+          "powerplant.accessory.cover_bolt.08",
+          "powerplant.accessory.cover_bolt.09",
+          "powerplant.accessory.cover_bolt.10",
+          "powerplant.accessory.cover_bolt.11"
+        ]
+      }
+    }
+  },
+  "isError": false
+}

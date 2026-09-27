@@ -1,0 +1,13 @@
+{
+  "change": "Commanded berth X -4.1 -> -3.2 metres. Target Y remains225; original input pilot and current game physics unchanged.",
+  "evidence": "AAA192 commanded X-4.1 settled bodyX-5.37 and conservative float/fender gap217..244cm.",
+  "acceptance": "Actual native float/fender gap bounds50..200cm maintained for10seconds with80component queries clear. No pass from aimpoint alone.",
+  "turn_preflight": "After arrival, evaluate conservative swept80-part geometry for6/10/14m left arcs before attempting an ordinary-input exit.",
+  "source_identities": {
+    "scripts/game/new_island_flight_review.py": "88affd3379a838e0317f1e9dbd4988b3cbdd2f34df3752fca004f6b6d4d9d6e1",
+    "scripts/game/new_island_taxi_review.json": "26d7e99008cc015c47d57afa98d404a1657d0954e91960f8bc9f1f8245dcbe47",
+    "scripts/game/new_island_jetty_native.py": "da23513e101c2f59fa713471aee7d428895c043c62d501c1239b7d4f6d219809",
+    "scripts/game/new_island_jetty.json": "3ec05f608aad6fcc4860311469e4e79ab24fde6b5103f54f9e5e5e491ae2d031",
+    "scripts/game/cosy_journey_play.py": "c4ca72179da75626db2da938b3994150218f22d2400ea63a3ba93ce6f65b81f7"
+  }
+}

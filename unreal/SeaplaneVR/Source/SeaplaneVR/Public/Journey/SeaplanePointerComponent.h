@@ -5,6 +5,7 @@
 
 class UStaticMeshComponent;
 class UMaterialInstanceDynamic;
+struct FHitResult;
 
 // A visible aim ray. Selection always repeats the world query on the click frame.
 UCLASS(ClassGroup=(Journey))

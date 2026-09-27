@@ -1,0 +1,86 @@
+{
+  "schema": "aircraft-accessory-generator-native-review-v1",
+  "created_utc": "2026-09-25T09:33:21.633145+00:00",
+  "result": "CONSTRUCTION_CHECKPOINT",
+  "whole_aircraft_complete": false,
+  "assemblies": [
+    {
+      "assembly": "accessory",
+      "source": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\accessory-review-02\\Warbird-accessory.blend",
+      "sha256": "56047b9d10dccb6f078b1835e2f6d70919978c8759d5501b1b546dab923e897a",
+      "parts": 111,
+      "evaluated_triangles": 276544,
+      "reopen_audit": "PASS",
+      "selected_surface_pairs": 40,
+      "surface_status": "PASS",
+      "images_visually_reviewed": [
+        {
+          "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\accessory-review-02\\accessory_assembled.png",
+          "sha256": "d2819d5c6c606a63798b0e1873e4f231a3a6e67837cd7c0666902334347050c6"
+        },
+        {
+          "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\accessory-review-02\\accessory_gears.png",
+          "sha256": "1c5a417f77bb726d95186af3a6c4d3b0b5b76a624d36cac5b9d90d143c25e84c"
+        },
+        {
+          "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\accessory-review-02\\accessory_exploded.png",
+          "sha256": "c1d2675ede02206a1df25e31efdb92a5e958dcbad2abb9898cf6e99560cbc71e"
+        }
+      ]
+    },
+    {
+      "assembly": "generator",
+      "source": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-review-02\\Warbird-generator.blend",
+      "sha256": "4ea0f5907677f0d81c982e6f2a38ad087f562716896de1c291929e8a6cfdf14d",
+      "parts": 188,
+      "evaluated_triangles": 154768,
+      "reopen_audit": "PASS",
+      "selected_surface_pairs": 439,
+      "surface_status": "PASS",
+      "images_visually_reviewed": [
+        {
+          "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-review-02\\generator_assembled.png",
+          "sha256": "916bbe112f93723872d323ef1c647de1e64c59d4aeac110ffcbf33205a51ab61"
+        },
+        {
+          "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-review-02\\generator_internals.png",
+          "sha256": "7ccfca94f05e55561f130113b72901888717c1749c756c17c94f0db444bc764d"
+        },
+        {
+          "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-review-02\\generator_armature.png",
+          "sha256": "18927ea93fd1b2aa1c7d379f92c3e2ad649a8d65320c7d07c36bb30f91f93413"
+        }
+      ]
+    }
+  ],
+  "source_hashes": {
+    "author.py": "1717ea5fc0b1addeb62c4237f8d882c4b1f73297c7d74d47fea695be782067b9",
+    "geometry.py": "3aa9d745b516d89f2d410b0e7a956ed668f274b4fc835842807701082975dbec",
+    "accessory.py": "6aac627c60bac057e8d4b3077f9ffbe9275396e22fe73241eaa6b49f4aea5dd6",
+    "accessory.json": "ac4cc349a6a49facbab8c7b5e2e8c8b54d0fb48750f1263022150aaa4b6b2422",
+    "accessory_layout.py": "b2d7690127cdf80170526398f5b1339d2cae090ab873b1bf914ebb6c35a9e3b1",
+    "generator.py": "ebdac839581acf2ae8bfd93bea42b50a08a1fcc6f011ec1b1b5b5afa993df9b9",
+    "generator.json": "d8a15f16e3d93e8aede102fa54dc3ad983f90b618294374284b73e1674a8f499",
+    "generator_layout.py": "e8013c37f54314195a59abe5ae76e8dc3b56eeafb2531ae220203cb235ff803b",
+    "review.py": "59428c1d7c63a7b9a8ce1b2fbd0901feb68e72a237b653df0001e5d95a434283"
+  },
+  "corrections": [
+    "Lowered small-module review lighting and fixed clipped exploded frame.",
+    "Shortened generator coupling rear edge by 0.5 mm to clear round shaft shoulder; added analytic regression check."
+  ],
+  "limits": [
+    "Selected assembled-pose surface tests only; no full containment, removal-path or motion proof.",
+    "Generator winding fill/bindings, complete electrical and cooling installation unfinished.",
+    "Accessory induction/crank connection, real accessory mounting and whole-engine integration unfinished.",
+    "Full aircraft exterior/interiors, final materials/UVs and Unreal integration unfinished."
+  ],
+  "preserved": {
+    "journey_map_sha256": "ef0b3dd952579566bd59efd38532f7b1238fc22dbedf2783c87b14290ee0fd1c",
+    "workshop_map_sha256": "5dbefe8e97e357e8ae561046beff163e375298bf3e55140df87b599baca32a9b",
+    "normal_main_and_playtest": [
+      "D:\\SeaplaneVR-Builds\\home-bank-ledges-1\\archive\\Windows",
+      "D:\\SeaplaneVR-Builds\\home-bank-ledges-1\\archive\\Windows"
+    ],
+    "repair_build": "D:/SeaplaneVR-Builds/repair-prototype-2/archive/Windows"
+  }
+}

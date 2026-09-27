@@ -1,12 +1,23 @@
-# New island and lagoon — AAA environment goal
+# Both islands and lagoons — AAA environment goal
 
 Requested 2026-09-13. Stable feature: `island_02`; goal: `NI-AAA`.
 This brief owns the new goal. The single NEW-ISLAND block at the top of
 [GAME-STATE](GAME-STATE.md) owns progress and the exact next action.
 
+## Latest instruction — NI-D15, 24 September
+
+The user no longer needs flight testing. Focus on beautiful, natural AAA-quality
+landscapes and environments on BOTH islands following the references. The larger
+island's water, cliffs and plants must reach the smaller island's quality; copy and
+adapt suitable components. This supersedes old route/berth/return-flight work orders
+and any flight demonstration requirements below. Preserve gameplay by scoping art
+changes; do not resume pilot tuning or flight tests. Review actual native scenery,
+fix visible art gaps and deliver saved, reproducible improvements. The smaller
+island's accepted cliffs and compact lagoon remain the style benchmark.
+
 ## Objective
 
-Transform the existing second island, lagoon, beach and floating barrel-and-wood jetty
+Transform both the original larger island and the compact second island, their lagoons, beaches and jetties
 into a cohesive AAA-quality playable Unreal environment that mirrors the seven original
 references and six later compact-island/arch references as closely as possible in landform, geological character, vegetation,
 water clarity and colour, lighting, atmosphere and close detail. Judge the result from
@@ -15,7 +26,7 @@ actual aerial, approach, cockpit, waterline and beach views, including movement.
 **The references are not to scale.** Match their visual relationships and sense of place;
 choose dimensions that support the existing seaplane, landing lane, navigable entrance,
 turning room and close taxi. Preserve the approximately one-minute flight, continuous
-world, accepted home island, normal aircraft controls and floating jetty behaviour.
+world, home gameplay layout, normal aircraft controls and floating jetty behaviour.
 
 **Latest direction, NI-D08 (2026-09-13):** make the new island smaller, with a cosy,
 enclosed lagoon and a naturally formed limestone arch as its sea entrance. The
@@ -132,12 +143,12 @@ Complete only when:
    remain in normal play views. Record defects by stable ID and fix the largest first.
 2. Home island and controls remain intact. Both islands share continuous playable sea;
    spacing, external landing, entrance, taxi depth, close-jetty space and outward escape
-   remain usable. Run focused regressions when art affects them and demonstrate the final
-   packaged arrival. Do not restart the former construction loop as a prerequisite for art.
+   remain usable. Inspect affected geometry and collision when art changes them. Per NI-D15,
+   do not run further flight tests or resume the former pilot/construction loop.
 3. Geometry/collision agree, jetty/shore-link motion stays coherent, and water appearance
    agrees with physical height and does not hide unsafe shallow obstacles.
    The full aircraft envelope fits along the complete arch passage with adequate depth
-   and clearance. Demonstrate passage and turning in the final smaller lagoon. A wide
+   and clearance. Retain the established passage and turning space through scoped art changes. A wide
    unroofed gap or decorative cave that is not the entrance does not satisfy NI-D08.
 4. Measure CPU/GPU/frame pacing, memory and streaming on the project renderer/settings,
    including simultaneous island visibility, cliff approach, vegetation, water and jetty.
@@ -161,7 +172,8 @@ evidence gaps honestly and continue useful work. Never invent visual approval or
   this art progression and the live queue now determine what to do next.
 - Use Blender MCP for source and serial Unreal MCP for native authoring, with `scripts/game`
   as the reproducible pipeline. Inspect before changes and keep one GPU owner. Never use
-  retired Unity builders. Preserve unrelated dirty work and the accepted home environment.
+  retired Unity builders. Preserve unrelated dirty work and the home gameplay layout; apply the latest NI-D14
+  home-environment refresh direction.
 - Keep source/config/assets in versioned `island_02` scope; reuse suitable existing assets
   through destination-specific instances. Record licenses/provenance of new external assets.
 - References are not to scale. Dimensions may change to improve their visual relationships
@@ -175,3 +187,13 @@ evidence gaps honestly and continue useful work. Never invent visual approval or
   failure history or declare success because a context/time boundary was reached.
 
 Resume command: **Continue the new island AAA goal from GAME-STATE.**
+
+## 24 September user feedback and expanded environment scope
+
+NI-D13: Keep the moving water-reflected cliff light, but reduce local intensity and
+make its distribution more widespread and even rather than patchy.
+NI-D14: The user loves the second island cliffs, water and environment and asks for
+a substantial original/home-island refresh using the same visual language. The old
+home appearance freeze is superseded. Preserve its usable layout, normal controls,
+boarding, flight route and navigation while improving limestone, water, beach and
+vegetation. Compare actual native views and motion before delivery.

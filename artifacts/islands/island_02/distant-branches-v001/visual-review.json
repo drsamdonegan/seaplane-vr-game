@@ -1,0 +1,152 @@
+{
+  "result": "DISTANT_BRANCH_BOUNDED_VISUAL_REVIEW",
+  "stills": [
+    {
+      "view": "distant",
+      "camera": {
+        "cameraLocation": {
+          "x": -14068.003692626151,
+          "y": 21365.10929481463,
+          "z": 3730.204200744629
+        },
+        "cameraRotation": {
+          "pitch": -0.7161599454704084,
+          "yaw": -90,
+          "roll": -8.713981867837663e-09
+        },
+        "cameraFOV": 90,
+        "grid": {
+          "spacingCm": 0,
+          "extentCm": 0,
+          "height": 0
+        },
+        "labeledActors": []
+      },
+      "reviewed": [
+        {
+          "file": "baseline-distant-1.png",
+          "sha256": "c02d9efe79cafcf37e21470e8a90fe7d3289b78eb1415761ae424a392f71f390"
+        },
+        {
+          "file": "pilot-distant-1.png",
+          "sha256": "770244b4b129f7244aee1eaed13fecab96914c9b6cadf4e8209a714dae2e55c2"
+        }
+      ],
+      "finding": "Comparable canopy fullness and outline; no conspicuous new gaps. Local foliage lighting/pose differences are visible; pixel identity is not claimed."
+    },
+    {
+      "view": "transition",
+      "camera": {
+        "cameraLocation": {
+          "x": -14068.003692626151,
+          "y": 16365.109294814629,
+          "z": 3730.204200744629
+        },
+        "cameraRotation": {
+          "pitch": -1.2275788321345442,
+          "yaw": -90,
+          "roll": -1.493599284767188e-08
+        },
+        "cameraFOV": 90,
+        "grid": {
+          "spacingCm": 0,
+          "extentCm": 0,
+          "height": 0
+        },
+        "labeledActors": []
+      },
+      "reviewed": [
+        {
+          "file": "baseline-transition-1.png",
+          "sha256": "fc3c625752cb4abf0d62e0289680f48122439e656e31015862e0ac5df5bed659"
+        },
+        {
+          "file": "pilot-transition-1.png",
+          "sha256": "37f808080322bf00810f2aa45bd6484a4e7064993ac7cbec4f7d26edbb8fa1fa"
+        }
+      ],
+      "finding": "Comparable canopy fullness and outline; no conspicuous new gaps. Local foliage lighting/pose differences are visible; pixel identity is not claimed."
+    },
+    {
+      "view": "approach_360",
+      "camera": {
+        "cameraLocation": {
+          "x": -2000,
+          "y": 7958.275382475658,
+          "z": 2791.6550764951317
+        },
+        "cameraRotation": {
+          "pitch": -2.105314016342163,
+          "yaw": -70.05919647216797,
+          "roll": 0
+        },
+        "cameraFOV": 90,
+        "grid": {
+          "spacingCm": 0,
+          "extentCm": 0,
+          "height": 0
+        },
+        "labeledActors": []
+      },
+      "reviewed": [
+        {
+          "file": "baseline-approach_360-1.png",
+          "sha256": "9546c04b93082de3f7019ff097276e91fb778bb0ef88ddd0b9a550075382500d"
+        },
+        {
+          "file": "pilot-approach_360-1.png",
+          "sha256": "cd4f89ec52c88b07eb3846dce1f134be37654b8a086495146bc8a8041f7a4def"
+        }
+      ],
+      "finding": "Comparable canopy fullness and outline; no conspicuous new gaps. Local foliage lighting/pose differences are visible; pixel identity is not claimed."
+    }
+  ],
+  "motion_pairs": [
+    {
+      "index": "004",
+      "reviewed": [
+        {
+          "file": "aaa190-motion-baseline/native-004.png",
+          "sha256": "d88e15b8c2d9f0ed95a7643876b1781193f57068aaa19de9d942186f4c7a0d42"
+        },
+        {
+          "file": "aaa190-motion-pilot/native-004.png",
+          "sha256": "bae2ece8447c8aa067e894bd4191e75e96a886ef31c8b57d6790872732f7c84b"
+        }
+      ],
+      "finding": "Comparable wooded outline and branch/crown coverage at these captured moving-camera points, from distant approach through close crown. No obvious lost tree limbs. Sparse samples cannot establish absence of flicker between captures."
+    },
+    {
+      "index": "007",
+      "reviewed": [
+        {
+          "file": "aaa190-motion-baseline/native-007.png",
+          "sha256": "bed15cb77ae5526f113a2f491c1d41535b8379c4a7327b42cacba1ac84282075"
+        },
+        {
+          "file": "aaa190-motion-pilot/native-007.png",
+          "sha256": "7c495e39566fbf64e4cf753475ecaa4244b24d66402905de371acddf9dd0acab"
+        }
+      ],
+      "finding": "Comparable wooded outline and branch/crown coverage at these captured moving-camera points, from distant approach through close crown. No obvious lost tree limbs. Sparse samples cannot establish absence of flicker between captures."
+    },
+    {
+      "index": "022",
+      "reviewed": [
+        {
+          "file": "aaa190-motion-baseline/native-022.png",
+          "sha256": "b0d5c88d828db5dd0d4c388c687a9d8f52f732994ea9de6e2c382b471f59bea6"
+        },
+        {
+          "file": "aaa190-motion-pilot/native-022.png",
+          "sha256": "0dd5450bccf5af765905d7ff850841025c7af997b9dedb9be203b3d6ce03c415"
+        }
+      ],
+      "finding": "Comparable wooded outline and branch/crown coverage at these captured moving-camera points, from distant approach through close crown. No obvious lost tree limbs. Sparse samples cannot establish absence of flicker between captures."
+    }
+  ],
+  "captured_but_not_individually_reviewed": "Still indices0/2, motion indices other than4/7/22",
+  "continuous_video_review": false,
+  "native_actual_motion_verified": true,
+  "whole_goal_accepted": false
+}

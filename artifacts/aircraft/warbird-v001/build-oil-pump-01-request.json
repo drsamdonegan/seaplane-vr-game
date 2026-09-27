@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import sys,importlib\nsys.path.insert(0,'C:/Users/User/Desktop/seaplane-vr-game/scripts/aircraft')\nfrom warbird import geometry,timing,oil_pump_layout,oil_pump,author,review\nfor m in (geometry,timing,oil_pump_layout,oil_pump,author,review):importlib.reload(m)\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/oil-pump-review-01'\nresult={'build':author.build_oil_pump(out),'audit':review.audit(out+'/solid-audit.json'),'clearance':review.oil_pump_clearance(out+'/surface-clearance.json')}"
+  },
+  "tool": "execute_blender_code"
+}

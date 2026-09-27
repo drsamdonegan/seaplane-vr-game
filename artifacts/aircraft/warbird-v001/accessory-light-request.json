@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import bpy\nsc=bpy.context.scene\nfor obj in bpy.data.objects:\n    if obj.type=='LIGHT':obj.data.energy*=.03\nsc.world.node_tree.nodes['Background'].inputs['Strength'].default_value=.12\nsc.render.filepath='D:/SeaplaneVR-Assets/aircraft/warbird-v001/accessory-review-01/light-diagnostic.png'\nbpy.ops.render.render(write_still=True)\nresult={'path':sc.render.filepath,'lights':[(o.name,o.data.energy) for o in bpy.data.objects if o.type=='LIGHT']}"
+  },
+  "tool": "execute_blender_code"
+}

@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy\nfrom warbird import author\nfor mat in bpy.data.materials:\n    if mat.node_tree:\n        for node in mat.node_tree.nodes:\n            if node.type=='BSDF_PRINCIPLED' and node.inputs.get('Weight'):node.inputs['Weight'].default_value=1\nsc=bpy.context.scene\nsc.render.resolution_percentage=45;sc.cycles.samples=16\nsc.camera.data.ortho_scale=1.2\nsc.render.filepath='D:/SeaplaneVR-Assets/aircraft/warbird-v001/accessory-review-01/weight-diagnostic.png'\nbpy.ops.render.render(write_still=True)\nresult={'path':sc.render.filepath}"
+  }
+}

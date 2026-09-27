@@ -1,0 +1,54 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/26/26 03:49:31] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[09/26/26 03:49:57] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"statuses\": {\n      \"audit\": \"PASS\",\n      \"head\": \"PASS\",\n      \"static\": \"PASS\",\n      \"service\": \"PASS\",\n      \"bores\": \"PASS\",\n      \"joint\": \"PASS\",\n      \"magnetos\": \"PASS\",\n      \"placement\": \"PASS\",\n      \"head_neighbours\": \"PASS\"\n    },\n    \"state\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\head-fit-04\\\\Warbird-engine-head-fit.blend\",\n      \"dirty\": false,\n      \"parts\": 1985,\n      \"assemblies\": 32,\n      \"triangles_raw\": 2257208,\n      \"names\": [\n        \"powerplant.accessory.cover\",\n        \"powerplant.accessory.cover_bolt.01\",\n        \"powerplant.accessory.cover_bolt.02\",\n        \"powerplant.accessory.cover_bolt.03\",\n        \"powerplant.accessory.cover_bolt.04\",\n        \"powerplant.accessory.cover_bolt.05\",\n        \"powerplant.accessory.cover_bolt.06\",\n        \"powerplant.accessory.cover_bolt.07\",\n        \"powerplant.accessory.cover_bolt.08\",\n        \"powerplant.accessory.cover_bolt.09\",\n        \"powerplant.accessory.cover_bolt.10\",\n        \"powerplant.accessory.cover_bolt.11\"\n      ]\n    },\n    \"temporary_review_objects\": [],\n    \"hidden_parts\": []\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "statuses": {
+        "audit": "PASS",
+        "head": "PASS",
+        "static": "PASS",
+        "service": "PASS",
+        "bores": "PASS",
+        "joint": "PASS",
+        "magnetos": "PASS",
+        "placement": "PASS",
+        "head_neighbours": "PASS"
+      },
+      "state": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\head-fit-04\\Warbird-engine-head-fit.blend",
+        "dirty": false,
+        "parts": 1985,
+        "assemblies": 32,
+        "triangles_raw": 2257208,
+        "names": [
+          "powerplant.accessory.cover",
+          "powerplant.accessory.cover_bolt.01",
+          "powerplant.accessory.cover_bolt.02",
+          "powerplant.accessory.cover_bolt.03",
+          "powerplant.accessory.cover_bolt.04",
+          "powerplant.accessory.cover_bolt.05",
+          "powerplant.accessory.cover_bolt.06",
+          "powerplant.accessory.cover_bolt.07",
+          "powerplant.accessory.cover_bolt.08",
+          "powerplant.accessory.cover_bolt.09",
+          "powerplant.accessory.cover_bolt.10",
+          "powerplant.accessory.cover_bolt.11"
+        ]
+      },
+      "temporary_review_objects": [],
+      "hidden_parts": []
+    }
+  },
+  "isError": false
+}

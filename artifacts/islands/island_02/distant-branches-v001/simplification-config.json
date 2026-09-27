@@ -1,0 +1,7 @@
+{
+  "surface_error_limit_m": 0.003,
+  "method": "For eligible three-face cones, retain the best original triangle and add an opposite-winding face with corners taken from the other original sides.",
+  "native_precondition": "Existing branch material must be one-sided. Preserve all near geometry, far trunk/leaves, original bounds, materials, wind, shadows, plant count and LOD thresholds.",
+  "design_budget": "3mm source-space positional bound. At original 0.3 screen-size transition, 1920-pixel maximum dimension and approximately 9.62m bound diameter, nominal error is below 0.18px before anisotropy/perspective; home maximum scale anisotropy is 1.197. This is a design estimate, not a guarantee for HISM cluster culling, moving wind, arbitrary cameras or headset resolution. Actual transition/motion review is required.",
+  "promotion": "Only after native source matching, actual moving close/transition/approach visual review and a relevant bracketed GPU timing gain. Separate unassigned asset until then."
+}

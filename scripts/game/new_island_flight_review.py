@@ -15,7 +15,7 @@ def delta(a,b):return (b-a+180)%360-180
 def xyz(v):return [v.x,v.y,v.z]
 
 def main(mode,run_id):
-    if mode not in ('READ','CAPTURE','DEPARTURE','OUTBOUND','TAXI_IN') or not re.fullmatch(r'[a-z0-9-]{1,70}',run_id):raise ValueError('Bounded review mode required')
+    if mode not in ('READ','CAPTURE','DEPARTURE','OUTBOUND','TAXI_IN','TAXI_BERTH') or not re.fullmatch(r'[a-z0-9-]{1,70}',run_id):raise ValueError('Bounded review mode required')
     level=U.get_editor_subsystem(U.LevelEditorSubsystem)
     if not level.is_in_play_in_editor():raise RuntimeError('Existing owned production PIE required')
     world=U.get_editor_subsystem(U.UnrealEditorSubsystem).get_game_world()
@@ -50,6 +50,7 @@ def main(mode,run_id):
     if getattr(U,'_lagoon_flight_review_active',False) or getattr(U,'_island02_pilot_active',False):raise RuntimeError('Another finite input operation is active')
     initial_local=destination_local(before['position_cm'])
     start_area=abs(initial_local[0])<80 and -1500<initial_local[1]<0 if mode=='TAXI_IN' else -8000<before['position_cm'][0]<5000 and -16000<before['position_cm'][1]<0
+    if mode=='TAXI_BERTH':start_area=abs(initial_local[0])<30 and 0<initial_local[1]<180
     if not start_area or before['telemetry']['airspeed_mps']>2 or before['telemetry']['engine_mode'] not in (0,4) or before['telemetry']['engine_rpm']>5 or 'STOWED' not in before['gangway'] or before['controls']['throttle']>.001:raise RuntimeError('Start stopped/engine-off in the inspected taxi basin, ramp stowed')
     systems=[s for s in U.ObjectIterator(U.EnhancedInputLocalPlayerSubsystem) if not s.get_name().startswith('Default__')]
     if len(systems)!=1:raise RuntimeError('One real input subsystem required')
@@ -58,9 +59,14 @@ def main(mode,run_id):
     selected={n:actions[getattr(U.JourneyAction,n)] for n in ('FLIGHT_PITCH_ROLL','FLIGHT_YAW','THROTTLE','QUICK_START')}
     data=plane.get_editor_property('data');mass=data.get_editor_property('mass_kg');area=data.get_editor_property('wing_area_m2');rho=data.get_editor_property('air_density');cl0=data.get_editor_property('cl0');cla=data.get_editor_property('cl_alpha_per_rad')
     s=dict(phase='ALIGN',phase_at=0,start=U.GameplayStatics.get_time_seconds(world),last_time=U.GameplayStatics.get_time_seconds(world),wall=time.perf_counter(),last_sample=-1,handle=None,active=True,engine=False,pulse_end=-1,pitch_integral=0,speed_integral=.2,airborne_since=None,contact_since=None,liftoff=None,touchdown=None,error=None)
-    if mode=='TAXI_IN':s['phase']='TAXI'
+    if mode in ('TAXI_IN','TAXI_BERTH'):s['phase']='TAXI'
+    berth=None
+    if mode=='TAXI_BERTH':
+        file=ROOT/'scripts/game/new_island_taxi_review.json';berth=json.loads(file.read_text())
+        (out/'taxi-review-config.json').write_bytes(file.read_bytes());r['taxi_config']=berth
     r.update(result='RUNNING',placement=placement,route='Align with home northbound lane, take off, climb to 35 m; '+('join destination entrance centreline, slow and land in external water lane.' if mode=='OUTBOUND' else 'fly open sea ahead for 15 s after climb, land and stop.'),event_detection='Liftoff: wet_probes=0, CG altitude>3 m sustained 1 s. Touchdown: wet_probes>0 and CG<3 m sustained 1 s. Raw completed solver timestamps retained.')
     if mode=='TAXI_IN':r['route']='From actual stopped destination rollout, taxi through the open entrance along its centreline and cut engine at local Y=115 m, coasting to rest short of the future jetty.'
+    if mode=='TAXI_BERTH':r['route']='From actual lagoon stop, steer alongside the jetty and cut engine using the measured coast-down prediction; retain ordinary rudder steering while coasting.'
     U._island02_pilot_active=True
     def inject(n,value):sub.inject_input_vector_for_action(selected[n],value if isinstance(value,U.Vector) else U.Vector(value,0,0),[],[])
     def engine(desired,elapsed):
@@ -80,7 +86,8 @@ def main(mode,run_id):
         U.unregister_slate_post_tick_callback(s['handle'])
         try:after=observe()
         except Exception:after=None;error=error or 'PIE ended before final observation'
-        r.update(result=mode+'_REVIEW_FAIL' if error else mode+('_PASS' if mode=='TAXI_IN' else '_LANDING_PASS'),error=error,after=after,airborne_seconds=None if s['liftoff'] is None or s['touchdown'] is None else s['touchdown']-s['liftoff']);write()
+        suffix='_PASS' if mode=='TAXI_IN' else '_STOP_PASS' if mode=='TAXI_BERTH' else '_LANDING_PASS'
+        r.update(result=mode+'_REVIEW_FAIL' if error else mode+suffix,error=error,after=after,airborne_seconds=None if s['liftoff'] is None or s['touchdown'] is None else s['touchdown']-s['liftoff']);write()
     def tick(unused):
         try:
             clock=U.GameplayStatics.get_time_seconds(world);dt=clock-s['last_time'];s['last_time']=clock
@@ -89,7 +96,7 @@ def main(mode,run_id):
             if pawn.get_journey_state()!=U.ExplorerState.SEATED or not t['controls_ready']:finish('Ordinary focus/readiness guard stopped the pilot');return
             if t['saw_non_finite'] or not t['completed_physics_valid']:finish('Invalid completed physics telemetry');return
             if s['phase']!='STOP' and (time.perf_counter()-s['wall']>420 or elapsed>330):s['error']='Bounded route deadline';phase('STOP',elapsed,now)
-            limit_x=500000 if mode in ('OUTBOUND','TAXI_IN') else 20000
+            limit_x=500000 if mode in ('OUTBOUND','TAXI_IN','TAXI_BERTH') else 20000
             if s['phase']!='STOP' and (abs(x)>limit_x or y>500000 or z<-50 or abs(t['roll_deg'])>60):s['error']='Route/attitude guard';phase('STOP',elapsed,now)
             wet=t['wet_probes']>0
             if not wet and t['altitude_m']>3:
@@ -106,11 +113,15 @@ def main(mode,run_id):
             p=s['phase'];age=elapsed-s['phase_at']
             if p=='TAXI':
                 local=destination_local(now['position_cm'])
-                heading=placement['yaw_deg']+90+math.degrees(math.atan2(local[0],45))
+                heading=placement['yaw_deg']+90+math.degrees(math.atan2(local[0]-(berth['target_body_island_local_m'][0] if berth else 0),berth['lookahead_m'] if berth else 45))
                 yaw=clamp(delta(t['heading_deg'],heading)/30-now['angular_velocity_deg_s'][2]*.07,-1,1)
                 target_throttle=.015 if v<1.5 else 0
-                if abs(local[0])>60 or local[1]>190 or abs(t['roll_deg'])>8 or abs(t['pitch_deg'])>10:
+                if abs(local[0])>60 or local[1]>(222 if berth else 190) or abs(t['roll_deg'])>8 or abs(t['pitch_deg'])>10:
                     s['error']='Destination taxi corridor/attitude guard';phase('STOP',elapsed,now)
+                elif berth:
+                    coast=berth['coast_model'];predicted=math.log1p(coast['quadratic_per_m']*v/coast['linear_per_s'])/coast['quadratic_per_m']+coast['idle_winddown_extra_m']*(t['engine_rpm']/coast['reference_rpm'])**2
+                    if local[1]+predicted>=berth['target_body_island_local_m'][1]:
+                        r['events'].append(dict(event='PREDICTED_BERTH_ENGINE_CUT',position_local_m=local,predicted_coast_m=predicted,speed_mps=v,rpm=t['engine_rpm']));phase('STOP',elapsed,now)
                 elif local[1]>115:phase('STOP',elapsed,now)
             elif p=='ALIGN':
                 # A moving look-ahead target avoids an abrupt turn at a close waypoint.
@@ -154,7 +165,10 @@ def main(mode,run_id):
             if s['phase']=='STOP':
                 age=elapsed-s['phase_at']
                 target_throttle=0;pitch=roll=yaw=0
-                if age>8 and v<.5 and t['engine_mode'] in (0,4) and t['engine_rpm']<5 and wet and abs(t['roll_deg'])<8 and abs(t['pitch_deg'])<12:finish(s['error'] or (None if s['touchdown'] is not None or mode=='TAXI_IN' else 'Stopped before completing flight'));return
+                if berth and v>.15:
+                    local=destination_local(now['position_cm']);heading=placement['yaw_deg']+90+math.degrees(math.atan2(local[0]-berth['target_body_island_local_m'][0],berth['lookahead_m']))
+                    yaw=clamp(delta(t['heading_deg'],heading)/30-now['angular_velocity_deg_s'][2]*.07,-1,1)
+                if age>8 and v<.5 and t['engine_mode'] in (0,4) and t['engine_rpm']<5 and wet and abs(t['roll_deg'])<8 and abs(t['pitch_deg'])<12:finish(s['error'] or (None if s['touchdown'] is not None or mode in ('TAXI_IN','TAXI_BERTH') else 'Stopped before completing flight'));return
                 if age>90:finish(s['error'] or 'Rollout did not settle within deadline');return
             engine(s['phase'] not in ('DECEL','APPROACH','STOP'),elapsed)
             inject('FLIGHT_PITCH_ROLL',U.Vector(roll,pitch,0));inject('FLIGHT_YAW',yaw);inject('THROTTLE',clamp((target_throttle-now['controls']['throttle'])*8,-1,1))

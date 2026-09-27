@@ -1,0 +1,104 @@
+{
+  "result": "PACKAGED_HOME_COST_DIAGNOSIS_PASS",
+  "camera": "home_water",
+  "frames_per_phase": 600,
+  "phases": [
+    {
+      "phase": "baseline_a",
+      "gpu_ms": 26.3199,
+      "basepass_ms": 9.918949999999999,
+      "shadow_depth_ms": 8.11365,
+      "shadow_projection_ms": 0.0983,
+      "translucency_ms": 0.3082,
+      "delta_from_bracket_gpu_ms": 0.04400000000000048
+    },
+    {
+      "phase": "foliage_lod1",
+      "gpu_ms": 39.6329,
+      "basepass_ms": 14.935,
+      "shadow_depth_ms": 11.53945,
+      "shadow_projection_ms": 0.0983,
+      "translucency_ms": 0.3093,
+      "delta_from_bracket_gpu_ms": -13.268999999999998
+    },
+    {
+      "phase": "instances_hidden",
+      "gpu_ms": 7.9048,
+      "basepass_ms": 4.01105,
+      "shadow_depth_ms": 1.8421,
+      "shadow_projection_ms": 0.0932,
+      "translucency_ms": 0.3133,
+      "delta_from_bracket_gpu_ms": 18.4591
+    },
+    {
+      "phase": "global_lod1",
+      "gpu_ms": 27.27215,
+      "basepass_ms": 10.11965,
+      "shadow_depth_ms": 8.77515,
+      "shadow_projection_ms": 0.0983,
+      "translucency_ms": 0.3122,
+      "delta_from_bracket_gpu_ms": -0.9082499999999989
+    },
+    {
+      "phase": "shadows_hidden",
+      "gpu_ms": 18.0731,
+      "basepass_ms": 9.98555,
+      "shadow_depth_ms": null,
+      "shadow_projection_ms": 0.0522,
+      "translucency_ms": 0.3083,
+      "delta_from_bracket_gpu_ms": 8.2908
+    },
+    {
+      "phase": "baseline_b",
+      "gpu_ms": 26.4079,
+      "basepass_ms": 10.068,
+      "shadow_depth_ms": 8.14795,
+      "shadow_projection_ms": 0.0983,
+      "translucency_ms": 0.3062,
+      "delta_from_bracket_gpu_ms": -0.04400000000000048
+    }
+  ],
+  "baseline_gpu_ms": 26.3639,
+  "baseline_drift_percent": 0.333789765550624,
+  "native_console_values": {
+    "foliage.ForceLOD": [
+      -1,
+      -1,
+      1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "r.ForceLOD": [
+      -1,
+      -1,
+      -1,
+      -1,
+      1,
+      -1,
+      -1
+    ],
+    "ShowFlag.InstancedStaticMeshes": [
+      2,
+      2,
+      2,
+      0,
+      2,
+      2,
+      2
+    ],
+    "ShowFlag.DynamicShadows": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      0,
+      2
+    ]
+  },
+  "settings_restored_in_final_phase": true,
+  "production_map_and_launchers_unchanged": true,
+  "scope": "Marginal costs from temporary broad rendering switches. Hiding instanced meshes affects canopy AND instanced seabed/detail; hiding shadows affects all dynamic shadows. Costs are not additive or attainable quality-preserving gains. One bracketed mono desktop run, not stereo performance acceptance."
+}

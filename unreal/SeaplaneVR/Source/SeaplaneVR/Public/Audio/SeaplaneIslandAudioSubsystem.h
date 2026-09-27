@@ -30,6 +30,8 @@ public:
     UPROPERTY(Config) float LeavesVolume = .45f;
     UPROPERTY(Config) float BirdVolume = .45f;
     UPROPERTY(Config) float EngineVolume = .65f;
+    // 0 = clean; 1 = worn cylinder/valvetrain character. Does not affect physics.
+    UPROPERTY(Config) float EngineWear = .65f;
     UPROPERTY(Config) float ShoreRangeCm = 5500;
     UPROPERTY(Config) float TreeRangeCm = 2800;
     UPROPERTY(Config) float BirdRangeCm = 6500;

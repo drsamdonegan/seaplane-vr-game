@@ -1,0 +1,247 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"build\": {\n      \"schema\": 1,\n      \"units\": \"metres\",\n      \"stage\": \"construction_review\",\n      \"part_count\": 1586,\n      \"triangles\": 3259320,\n      \"unresolved_service_dependencies\": [],\n      \"rear_joint\": {\n        \"assembly\": \"powerplant.rear_joint\",\n        \"part_count\": 107,\n        \"mount_origin\": [\n          -0.16050000488758087,\n          0.0,\n          0.0\n        ],\n        \"accessory_origin\": [\n          -0.30000001192092896,\n          0.0,\n          0.0\n        ],\n        \"crank_to_input_end_gap_m\": 0.028,\n        \"drive_tunnel_radial_gap_m\": 0.001,\n        \"scope\": \"Original rear mechanical support and coupling construction; annular induction space is unfinished, no rated operating claim.\"\n      },\n      \"source_files\": [\n        {\n          \"path\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\engine-review-03\\\\Warbird-engine.blend\",\n          \"sha256\": \"706b589af4f551eae7a38f89bb92bb61de0067d67237be981e0e43e6918c2c18\"\n        },\n        {\n          \"path\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\generator-installation-01\\\\Warbird-accessory-generator-oil-pump.blend\",\n          \"sha256\": \"07d09686c1ab7208e1dead6a278b8d0cd76fe0d998c0390a68ecebc24c0c56de\"\n        }\n      ],\n      \"known_incomplete\": [\n        \"Induction inlet/distribution/outlet plumbing is not installed in the reserved annular chamber.\",\n        \"Magnetos, ignition, starter, fuel/oil/electrical systems and engine mounting remain incomplete.\",\n        \"Static fit checks do not establish operation, full service access, rated performance or AAA completion.\",\n        \"Final materials, UVs, LODs and Unreal integration remain unfinished.\"\n      ],\n      \"source\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\engine-integration-02\\\\Warbird-engine-accessories.blend\"\n    },\n    \"audit\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\engine-integration-02\\\\Warbird-engine-accessories.blend\",\n      \"part_count\": 1586,\n      \"issues\": [],\n      \"missing_dependencies\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance\"\n    },\n    \"joint\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance. Threaded stud receivers and gasket face contacts are reviewed separately; no continuous service-path or fluid-system acceptance.\",\n      \"contacts\": [\n        {\n          \"name\": \"crankcase_to_gasket\",\n          \"gap_m\": 2.2118911147117615e-9,\n          \"pass\": true\n        },\n        {\n          \"name\": \"gasket_to_front\",\n          \"gap_m\": -3.23052518069745e-9,\n          \"pass\": true\n        },\n        {\n          \"name\": \"front_to_outer_gasket\",\n          \"gap_m\": -1.4901161193847656e-8,\n          \"pass\": true\n        },\n        {\n          \"name\": \"outer_gasket_to_cover\",\n          \"gap_m\": 1.4901161193847656e-8,\n          \"pass\": true\n        },\n        {\n          \"name\": \"cover_to_accessory_gasket\",\n          \"gap_m\": 0.0,\n          \"pass\": true\n        },\n        {\n          \"name\": \"gasket_to_accessory\",\n          \"gap_m\": 1.4901161193847656e-8,\n          \"pass\": true\n        }\n      ],\n      \"shaft_end_gap_m\": 0.028000015765428543\n    },\n    \"mechanism\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\"\n    },\n    \"placement\": {\n      \"joint_centres\": [\n        {\n          \"cylinder\": 1,\n          \"pin_to_solved_joint_m\": 0.0,\n          \"pin_to_rod_bushing_m\": 0.0,\n          \"pin_axis_dot_crank_axis\": 1.0\n        },\n        {\n          \"cylinder\": 2,\n          \"pin_to_solved_joint_m\": 6.664001874625056e-8,\n          \"pin_to_rod_bushing_m\": 6.664001874625056e-8,\n          \"pin_axis_dot_crank_axis\": 1.0\n        },\n        {\n          \"cylinder\": 3,\n          \"pin_to_solved_joint_m\": 6.006850114687196e-8,\n          \"pin_to_rod_bushing_m\": 6.006850114687196e-8,\n          \"pin_axis_dot_crank_axis\": 1.0\n        },\n        {\n          \"cylinder\": 4,\n          \"pin_to_solved_joint_m\": 2.9802322387695312e-8,\n          \"pin_to_rod_bushing_m\": 2.9802322387695312e-8,\n          \"pin_axis_dot_crank_axis\": 1.0\n        },\n        {\n          \"cylinder\": 5,\n          \"pin_to_solved_joint_m\": 3.0719530773294423e-8,\n          \"pin_to_rod_bushing_m\": 3.0719530773294423e-8,\n          \"pin_axis_dot_crank_axis\": 1.0\n        },\n        {\n          \"cylinder\": 6,\n          \"pin_to_solved_joint_m\": 3.0719530773294423e-8,\n          \"pin_to_rod_bushing_m\": 3.0719530773294423e-8,\n          \"pin_axis_dot_crank_axis\": 1.0\n        },\n        {\n          \"cylinder\": 7,\n          \"pin_to_solved_joint_m\": 0.0,\n          \"pin_to_rod_bushing_m\": 0.0,\n          \"pin_axis_dot_crank_axis\": 1.0\n        },\n        {\n          \"cylinder\": 8,\n          \"pin_to_solved_joint_m\": 1.1175870895385742e-8,\n          \"pin_to_rod_bushing_m\": 1.1175870895385742e-8,\n          \"pin_axis_dot_crank_axis\": 1.0\n        },\n        {\n          \"cylinder\": 9,\n          \"pin_to_solved_joint_m\": 4.2146848510894035e-8,\n          \"pin_to_rod_bushing_m\": 4.2146848510894035e-8,\n          \"pin_axis_dot_crank_axis\": 1.0\n        }\n      ],\n      \"instance_count\": 808,\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Actual assembled piston-pin/bushing centres and cylinder object identities only; no full-motion or collision acceptance.\"\n    },\n    \"accessory\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\"\n    },\n    \"generator\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\"\n    },\n    \"pump\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\",\n      \"mating_contacts\": [\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.pressure.port.inlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.pressure\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.pressure.port.outlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.pressure\",\n          \"separating_plane_gap_m\": 0.0,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.scavenge.port.inlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.scavenge\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.scavenge.port.outlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.scavenge\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        }\n      ]\n    },\n    \"pump_mount\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\",\n      \"mount_face_gap_m\": 1.1193282745125543e-8,\n      \"shaft_end_gap_m\": 0.007400002330541611,\n      \"mount_contact_pass\": true\n    },\n    \"generator_mount\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\",\n      \"mount_face_gap_m\": -3.724988006936769e-8,\n      \"shaft_end_gap_m\": 0.007400013506412506,\n      \"mount_contact_pass\": true\n    },\n    \"state\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\engine-integration-02\\\\Warbird-engine-accessories.blend\",\n      \"dirty\": false,\n      \"parts\": 1586,\n      \"assemblies\": 17,\n      \"triangles_raw\": 1431928,\n      \"names\": [\n        \"powerplant.accessory.cover\",\n        \"powerplant.accessory.cover_bolt.01\",\n        \"powerplant.accessory.cover_bolt.02\",\n        \"powerplant.accessory.cover_bolt.03\",\n        \"powerplant.accessory.cover_bolt.04\",\n        \"powerplant.accessory.cover_bolt.05\",\n        \"powerplant.accessory.cover_bolt.06\",\n        \"powerplant.accessory.cover_bolt.07\",\n        \"powerplant.accessory.cover_bolt.08\",\n        \"powerplant.accessory.cover_bolt.09\",\n        \"powerplant.accessory.cover_bolt.10\",\n        \"powerplant.accessory.cover_bolt.11\"\n      ]\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "build": {
+        "schema": 1,
+        "units": "metres",
+        "stage": "construction_review",
+        "part_count": 1586,
+        "triangles": 3259320,
+        "unresolved_service_dependencies": [],
+        "rear_joint": {
+          "assembly": "powerplant.rear_joint",
+          "part_count": 107,
+          "mount_origin": [
+            -0.16050000488758087,
+            0.0,
+            0.0
+          ],
+          "accessory_origin": [
+            -0.30000001192092896,
+            0.0,
+            0.0
+          ],
+          "crank_to_input_end_gap_m": 0.028,
+          "drive_tunnel_radial_gap_m": 0.001,
+          "scope": "Original rear mechanical support and coupling construction; annular induction space is unfinished, no rated operating claim."
+        },
+        "source_files": [
+          {
+            "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-review-03\\Warbird-engine.blend",
+            "sha256": "706b589af4f551eae7a38f89bb92bb61de0067d67237be981e0e43e6918c2c18"
+          },
+          {
+            "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\Warbird-accessory-generator-oil-pump.blend",
+            "sha256": "07d09686c1ab7208e1dead6a278b8d0cd76fe0d998c0390a68ecebc24c0c56de"
+          }
+        ],
+        "known_incomplete": [
+          "Induction inlet/distribution/outlet plumbing is not installed in the reserved annular chamber.",
+          "Magnetos, ignition, starter, fuel/oil/electrical systems and engine mounting remain incomplete.",
+          "Static fit checks do not establish operation, full service access, rated performance or AAA completion.",
+          "Final materials, UVs, LODs and Unreal integration remain unfinished."
+        ],
+        "source": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\Warbird-engine-accessories.blend"
+      },
+      "audit": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\Warbird-engine-accessories.blend",
+        "part_count": 1586,
+        "issues": [],
+        "missing_dependencies": [],
+        "status": "PASS",
+        "scope": "Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance"
+      },
+      "joint": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance. Threaded stud receivers and gasket face contacts are reviewed separately; no continuous service-path or fluid-system acceptance.",
+        "contacts": [
+          {
+            "name": "crankcase_to_gasket",
+            "gap_m": 2.2118911147117615e-09,
+            "pass": true
+          },
+          {
+            "name": "gasket_to_front",
+            "gap_m": -3.23052518069745e-09,
+            "pass": true
+          },
+          {
+            "name": "front_to_outer_gasket",
+            "gap_m": -1.4901161193847656e-08,
+            "pass": true
+          },
+          {
+            "name": "outer_gasket_to_cover",
+            "gap_m": 1.4901161193847656e-08,
+            "pass": true
+          },
+          {
+            "name": "cover_to_accessory_gasket",
+            "gap_m": 0.0,
+            "pass": true
+          },
+          {
+            "name": "gasket_to_accessory",
+            "gap_m": 1.4901161193847656e-08,
+            "pass": true
+          }
+        ],
+        "shaft_end_gap_m": 0.028000015765428543
+      },
+      "mechanism": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+      },
+      "placement": {
+        "joint_centres": [
+          {
+            "cylinder": 1,
+            "pin_to_solved_joint_m": 0.0,
+            "pin_to_rod_bushing_m": 0.0,
+            "pin_axis_dot_crank_axis": 1.0
+          },
+          {
+            "cylinder": 2,
+            "pin_to_solved_joint_m": 6.664001874625056e-08,
+            "pin_to_rod_bushing_m": 6.664001874625056e-08,
+            "pin_axis_dot_crank_axis": 1.0
+          },
+          {
+            "cylinder": 3,
+            "pin_to_solved_joint_m": 6.006850114687196e-08,
+            "pin_to_rod_bushing_m": 6.006850114687196e-08,
+            "pin_axis_dot_crank_axis": 1.0
+          },
+          {
+            "cylinder": 4,
+            "pin_to_solved_joint_m": 2.9802322387695312e-08,
+            "pin_to_rod_bushing_m": 2.9802322387695312e-08,
+            "pin_axis_dot_crank_axis": 1.0
+          },
+          {
+            "cylinder": 5,
+            "pin_to_solved_joint_m": 3.0719530773294423e-08,
+            "pin_to_rod_bushing_m": 3.0719530773294423e-08,
+            "pin_axis_dot_crank_axis": 1.0
+          },
+          {
+            "cylinder": 6,
+            "pin_to_solved_joint_m": 3.0719530773294423e-08,
+            "pin_to_rod_bushing_m": 3.0719530773294423e-08,
+            "pin_axis_dot_crank_axis": 1.0
+          },
+          {
+            "cylinder": 7,
+            "pin_to_solved_joint_m": 0.0,
+            "pin_to_rod_bushing_m": 0.0,
+            "pin_axis_dot_crank_axis": 1.0
+          },
+          {
+            "cylinder": 8,
+            "pin_to_solved_joint_m": 1.1175870895385742e-08,
+            "pin_to_rod_bushing_m": 1.1175870895385742e-08,
+            "pin_axis_dot_crank_axis": 1.0
+          },
+          {
+            "cylinder": 9,
+            "pin_to_solved_joint_m": 4.2146848510894035e-08,
+            "pin_to_rod_bushing_m": 4.2146848510894035e-08,
+            "pin_axis_dot_crank_axis": 1.0
+          }
+        ],
+        "instance_count": 808,
+        "failures": [],
+        "status": "PASS",
+        "scope": "Actual assembled piston-pin/bushing centres and cylinder object identities only; no full-motion or collision acceptance."
+      },
+      "accessory": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+      },
+      "generator": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+      },
+      "pump": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.",
+        "mating_contacts": [
+          {
+            "washer": "powerplant.lubrication.oil_pump.pressure.port.inlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.pressure",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.pressure.port.outlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.pressure",
+            "separating_plane_gap_m": 0.0,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.scavenge.port.inlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.scavenge",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.scavenge.port.outlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.scavenge",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          }
+        ]
+      },
+      "pump_mount": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.",
+        "mount_face_gap_m": 1.1193282745125543e-08,
+        "shaft_end_gap_m": 0.007400002330541611,
+        "mount_contact_pass": true
+      },
+      "generator_mount": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.",
+        "mount_face_gap_m": -3.724988006936769e-08,
+        "shaft_end_gap_m": 0.007400013506412506,
+        "mount_contact_pass": true
+      },
+      "state": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\Warbird-engine-accessories.blend",
+        "dirty": false,
+        "parts": 1586,
+        "assemblies": 17,
+        "triangles_raw": 1431928,
+        "names": [
+          "powerplant.accessory.cover",
+          "powerplant.accessory.cover_bolt.01",
+          "powerplant.accessory.cover_bolt.02",
+          "powerplant.accessory.cover_bolt.03",
+          "powerplant.accessory.cover_bolt.04",
+          "powerplant.accessory.cover_bolt.05",
+          "powerplant.accessory.cover_bolt.06",
+          "powerplant.accessory.cover_bolt.07",
+          "powerplant.accessory.cover_bolt.08",
+          "powerplant.accessory.cover_bolt.09",
+          "powerplant.accessory.cover_bolt.10",
+          "powerplant.accessory.cover_bolt.11"
+        ]
+      }
+    }
+  },
+  "isError": false
+}

@@ -1,0 +1,29 @@
+{
+  "result": "VERIFIED_WAIT_FOR_NATIVE_BUILD_OWNER",
+  "utc": "2026-09-25T07:28:31.265305+00:00",
+  "previous_goal_turn": "PROGRESS: H224 evidence-led canopy survey and revised composition committed 4dc910832; not applied",
+  "observed_runtime_pids": [
+    3912,
+    23780
+  ],
+  "runtime_23780_exit_observed": true,
+  "owner_thread": "01a0d68e-5c16-7840-b3b3-9a4a9859ffe1",
+  "owner_turn": "01a0d743-a046-7ce2-bc9c-8107ecf9ec32",
+  "processes": [
+    {
+      "Name": "dotnet.exe",
+      "ProcessId": 20092,
+      "CreationDate": "/Date(1790321234525)/",
+      "CommandLine": "dotnet  \"..\\..\\Engine\\Binaries\\DotNET\\UnrealBuildTool\\UnrealBuildTool.dll\" SeaplaneVREditor Win64 Development C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject -WaitMutex -NoHotReloadFromIDE -NoUBA"
+    }
+  ],
+  "map_sha256": "ef0b3dd952579566bd59efd38532f7b1238fc22dbedf2783c87b14290ee0fd1c",
+  "source_authored": false,
+  "native_applied": false,
+  "reference_review": [
+    "H223 persisted-home_aerial.png",
+    "original photo-7.jpg",
+    "H224 canopy-proposal02-plan.png"
+  ],
+  "next_action": "Explicit native/build handoff, fresh process/map survey, then H224 NEXT.md source/native preview. Do not infer release from a process gap."
+}

@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import importlib\nfrom warbird import induction_review,author\nimportlib.reload(induction_review);importlib.reload(author)\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/induction-outlets-02'\nresult={'bores':induction_review.bore_samples(out+'/bore-samples.json')}\nif result['bores']['status']=='PASS':result['render']=author.render(out,'engine_rear_integrated')"
+  }
+}

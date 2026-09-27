@@ -1,0 +1,121 @@
+{
+  "result": "CURRENT_FIVE_BED_DEPTH_ATLAS_AUTHORED",
+  "sources": [
+    {
+      "file": "NavRuntime_SM_NAV_Beach-geometry.json.gz",
+      "sha256": "8c1bb40561d540b466ef058f8d146558bd5c57aa59873700798509d03c88ceea",
+      "mesh": "/Game/SeaplaneVR/Environment/BeachProfile_V1/SM_NAV_Beach.SM_NAV_Beach"
+    },
+    {
+      "file": "NavRuntime_SM_NAV_DeepSeabed-geometry.json.gz",
+      "sha256": "b69f260c8d1a20507ce9d39a55d69e7e66d74422e3623615aafbd9e1e6004675",
+      "mesh": "/Game/SeaplaneVR/Environment/LagoonCompact_V2/SM_LM_Flat_DeepSeabed.SM_LM_Flat_DeepSeabed"
+    },
+    {
+      "file": "NavRuntime_SM_NAV_EntranceSeabed-geometry.json.gz",
+      "sha256": "23a6d112624ec2cd4a6b41b735cdb61eae65cb99147310c67ca0bb07ee27d1b6",
+      "mesh": "/Game/SeaplaneVR/Islands/HomeSeabed_V1/HomeEntranceSeabed_01.HomeEntranceSeabed_01"
+    },
+    {
+      "file": "NavRuntime_SM_NAV_LagoonFloor-geometry.json.gz",
+      "sha256": "600e6a7ec0ae9cafefcc99020e508d4b45889b35b2799aab37d343d3012d4126",
+      "mesh": "/Game/SeaplaneVR/Environment/FlatLighting_V1/SM_LM_Flat_LagoonFloor.SM_LM_Flat_LagoonFloor"
+    },
+    {
+      "file": "NavRuntime_SM_NAV_OuterShelf-geometry.json.gz",
+      "sha256": "ebe70b748a7ad721bc6b635891b8b3f134bb956609e3a1ca94a8ab7dbacfe63e",
+      "mesh": "/Game/SeaplaneVR/Environment/FlatLighting_V1/SM_LM_Flat_OuterShelf.SM_LM_Flat_OuterShelf"
+    }
+  ],
+  "image": "T_HomeBathymetry01.png",
+  "image_sha256": "9f42bf988ac85217aae7315367429934f3753435cb93202d1d137854789f9397",
+  "size": 1024,
+  "bounds_cm": [
+    [
+      -30000.0,
+      -39250.0
+    ],
+    [
+      30000.0,
+      17750.0
+    ]
+  ],
+  "encoding": "Linear R8; depth_cm = R*R*5000",
+  "filter_sigma_pixels": 1.0,
+  "coverage_fraction": 0.9995651245117188,
+  "probes": [
+    {
+      "xy_cm": [
+        0,
+        12000
+      ],
+      "depth_cm": 843.0147779293061,
+      "encoded_depth_cm": 847.750865051903,
+      "covered": true
+    },
+    {
+      "xy_cm": [
+        0,
+        14000
+      ],
+      "depth_cm": 1052.1227403641847,
+      "encoded_depth_cm": 1052.5951557093424,
+      "covered": true
+    },
+    {
+      "xy_cm": [
+        0,
+        15000
+      ],
+      "depth_cm": 1288.0942001615254,
+      "encoded_depth_cm": 1299.500192233756,
+      "covered": true
+    },
+    {
+      "xy_cm": [
+        0,
+        16000
+      ],
+      "depth_cm": 1311.8003492900302,
+      "encoded_depth_cm": 1319.569396386005,
+      "covered": true
+    },
+    {
+      "xy_cm": [
+        4000,
+        14000
+      ],
+      "depth_cm": 986.8380287014786,
+      "encoded_depth_cm": 981.8531334102267,
+      "covered": true
+    },
+    {
+      "xy_cm": [
+        -2000,
+        14000
+      ],
+      "depth_cm": 883.0721701295053,
+      "encoded_depth_cm": 880.3537101114955,
+      "covered": true
+    },
+    {
+      "xy_cm": [
+        0,
+        17500
+      ],
+      "depth_cm": 1347.539979774611,
+      "encoded_depth_cm": 1360.1691657054982,
+      "covered": true
+    },
+    {
+      "xy_cm": [
+        7000,
+        14000
+      ],
+      "depth_cm": 1013.1377598558153,
+      "encoded_depth_cm": 1016.9165705497886,
+      "covered": true
+    }
+  ],
+  "scope": "Current home world geometry including repaired entrance; unchanged UV bounds and decode; shader appearance not accepted until native review"
+}

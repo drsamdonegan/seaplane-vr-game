@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[A-Za-z0-9_-]{1,80}$')][string]$RunId,
     [Parameter(Mandatory=$true)][string]$EngineRoot,
     [string]$ArchiveDirectory,
-    [switch]$NoUba
+    [switch]$NoUba,
+    [switch]$IncludeRepairPrototype
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
@@ -38,6 +39,7 @@ try {
     $arguments=@('-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',$script,
         '-EngineRoot',$EngineRoot,'-Configuration','Development','-ArchiveDirectory',$archive,'-SkipTests','-LooseCookEvidence')
     if ($NoUba) { $arguments += '-NoUba' }
+    if ($IncludeRepairPrototype) { $arguments += '-IncludeRepairPrototype' }
     $quoted=@($arguments | ForEach-Object {
         Assert-JourneyEvidence ($_ -notmatch '["\r\n]' -and -not $_.EndsWith('\')) 'Unsafe command argument'
         '"' + $_ + '"'

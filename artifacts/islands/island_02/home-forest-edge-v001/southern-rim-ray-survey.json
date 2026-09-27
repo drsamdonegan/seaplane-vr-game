@@ -1,0 +1,128 @@
+{
+  "result": "OFFLINE_SOUTHERN_RIM_RAY_SURVEY",
+  "camera": {
+    "position_cm": [
+      23165.870376624487,
+      -1598.8428740708541,
+      3518.9617117993253
+    ],
+    "target_cm": [
+      22058.655698717022,
+      -2455.625026678078,
+      3368.9617117993253
+    ]
+  },
+  "fov": 90,
+  "render_size": [
+    2038,
+    788
+  ],
+  "samples": [
+    {
+      "name": "thin_soil_tip",
+      "pixel": [
+        150,
+        650
+      ],
+      "terrain_intersections": [
+        {
+          "mesh": "upper",
+          "triangle": 23050,
+          "material": 0,
+          "distance_m": 9.583188188532763,
+          "position_ue_m": [
+            222.44041411439753,
+            -15.39881884998588,
+            32.63756070634404
+          ],
+          "source_angular_sector_deg": -38.95680187929809
+        }
+      ]
+    },
+    {
+      "name": "projecting_soil",
+      "pixel": [
+        350,
+        610
+      ],
+      "terrain_intersections": [
+        {
+          "mesh": "upper",
+          "triangle": 23050,
+          "material": 0,
+          "distance_m": 9.185483794399879,
+          "position_ue_m": [
+            222.81040984835326,
+            -16.558958522492357,
+            32.79059584924995
+          ],
+          "source_angular_sector_deg": -38.72915805574996
+        }
+      ]
+    },
+    {
+      "name": "apparent_opening",
+      "pixel": [
+        450,
+        695
+      ],
+      "terrain_intersections": [
+        {
+          "mesh": "upper",
+          "triangle": 333033,
+          "material": 1,
+          "distance_m": 9.330260498229526,
+          "position_ue_m": [
+            222.9564108001507,
+            -17.15298475139454,
+            32.03245583052862
+          ],
+          "source_angular_sector_deg": -38.61777121856093
+        }
+      ]
+    },
+    {
+      "name": "stone_below",
+      "pixel": [
+        500,
+        735
+      ],
+      "terrain_intersections": [
+        {
+          "mesh": "upper",
+          "triangle": 330633,
+          "material": 1,
+          "distance_m": 9.361572130225362,
+          "position_ue_m": [
+            223.10608654928322,
+            -17.458376468080957,
+            31.67806117107518
+          ],
+          "source_angular_sector_deg": -38.55108741225594
+        }
+      ]
+    },
+    {
+      "name": "central_lip",
+      "pixel": [
+        1000,
+        565
+      ],
+      "terrain_intersections": [
+        {
+          "mesh": "upper",
+          "triangle": 337631,
+          "material": 1,
+          "distance_m": 8.229147779004515,
+          "position_ue_m": [
+            225.30002241155373,
+            -20.717582880925644,
+            32.971251567353434
+          ],
+          "source_angular_sector_deg": -37.76375038171755
+        }
+      ]
+    }
+  ],
+  "limitations": "Source terrain only, no foliage/root cards or material WPO. Compare native isolated actor views before attributing the visible artifact or editing geometry. No flight tests."
+}

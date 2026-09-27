@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy\nresult={'file':bpy.data.filepath,'dirty':bpy.data.is_dirty,'objects':[{'name':o.name,'type':o.type,'selected':o.select_get()} for o in bpy.data.objects],'render_engine':bpy.context.scene.render.engine}"
+  }
+}

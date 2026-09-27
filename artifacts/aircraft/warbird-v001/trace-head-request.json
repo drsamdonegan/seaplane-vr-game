@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import importlib,bmesh,json\nfrom warbird import geometry,cylinder,author\nfor module in (geometry,cylinder,author):importlib.reload(module)\noriginal_boolean=geometry.boolean\ntrace=[]\ndef traced_boolean(target,cutter,operation='DIFFERENCE'):\n    name=cutter.name;where=list(cutter.matrix_world.translation)\n    obj=original_boolean(target,cutter,operation)\n    if target.name=='_head':\n        bm=bmesh.new();bm.from_mesh(obj.data)\n        trace.append({'cutter':name,'operation':operation,'where':where,'bad':sum(not e.is_manifold for e in bm.edges),'faces':len(bm.faces)})\n        bm.free()\n    return obj\ngeometry.boolean=traced_boolean\nbuild=author.build('D:/SeaplaneVR-Assets/aircraft/warbird-v001/cylinder-debug-06',mode='cylinder')\ngeometry.boolean=original_boolean\nresult={'trace':trace}"
+  },
+  "tool": "execute_blender_code"
+}

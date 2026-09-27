@@ -1,0 +1,144 @@
+{
+  "result": "NATIVE_SCENERY_REVIEWED",
+  "reviewed": true,
+  "native_views_reviewed": [
+    {
+      "file": "joined-home_arcs.png",
+      "sha256": "67b3e24bc23e99eed7289fbe1b9bff5349cc8836f53cafe8c77a24d828c011ab"
+    },
+    {
+      "file": "joined-home_aerial.png",
+      "sha256": "1849b6669dea79e7bede8832f6d50e475b276db1d87600b457a95cab6f48012d"
+    },
+    {
+      "file": "candidate-home_arcs.png",
+      "sha256": "818c4ba971ad4467b7502f132602a3a4b0a8ca0b519418bd378413e3a388ba60"
+    },
+    {
+      "file": "candidate-home_entry.png",
+      "sha256": "af81287c477e6dd087e97dd237042ad0a98394189a2fa36fd3e9d62a69a42735"
+    },
+    {
+      "file": "candidate-home_water.png",
+      "sha256": "78884d9db52a2cfedc5ba6f3134ead33e1cf1ccc25b90523532a107b95a2f986"
+    },
+    {
+      "file": "candidate-small_beach.png",
+      "sha256": "a665342aee6e968ea8f7bf781f8ca6aa21afc71a7cf6aa1ae38b09d34813db5b"
+    },
+    {
+      "file": "persisted-home_arcs.png",
+      "sha256": "8afa7f2593726994ead807ea9c4112fdd9f9fe1bf8e877c75bd4738633b2f303"
+    },
+    {
+      "file": "persisted-home_water.png",
+      "sha256": "91f27811d988ab654976b8669778a2338b0b28410b5a5462bc144919828721eb"
+    },
+    {
+      "file": "persisted-home_aerial.png",
+      "sha256": "5fbfa1ba9a5063179d7f6ea2bc4d71e5ab8a9d9b4b25af18aa18481c304a1ce1"
+    },
+    {
+      "file": "persisted-small_beach.png",
+      "sha256": "b4c5e2358ca2e1db3b64b3f7131b75f97e042a3b92854e829b789ac717fb65c1"
+    }
+  ],
+  "diagnostic_views_reviewed": [
+    {
+      "file": "before-home_arcs.png",
+      "sha256": "231995b37873c23971da412a3115bb4aa3feea4d2bf7ee71358cafff72ee2d4b"
+    },
+    {
+      "file": "before-home_aerial.png",
+      "sha256": "c8ca14a18c6c3636c0b3c75fe82078f36b33fca0a66a6fa6c0c48c095c8a6d47"
+    },
+    {
+      "file": "lod0-home_arcs.png",
+      "sha256": "12111ffb5a8b274d2c92397ea0d497265accbc38a0d4126fa0bf50d80c77abad"
+    },
+    {
+      "file": "current-home_arcs.png",
+      "sha256": "245c8604aef44d3ba74509bd14f8c0ee7609926891020cf5e988cfa26d841643"
+    },
+    {
+      "file": "current-home_aerial.png",
+      "sha256": "9a5e52a6910129ba03fa74e5cbbd2b737034d3eae0c83e1027176c65f30ec919"
+    },
+    {
+      "file": "current-home_lagoon.png",
+      "sha256": "b787cf1bb51d5e63c1b77004afe26429453129b76327629ec909f8f03da545b6"
+    },
+    {
+      "file": "scene-only-home_arcs.png",
+      "sha256": "5fdfb6260a2d97684ad5b03f8e0c9107204f000117f2668788bb8246712130cc"
+    },
+    {
+      "file": "bed-only-home_arcs.png",
+      "sha256": "594a6be01414adfd18b361009fc358ae43df56f5f5ea7ad6f4914493012730e1"
+    },
+    {
+      "file": "bed-unlit-home_arcs.png",
+      "sha256": "14f4e1d7bd2ad648c35eccd3e64f1552bad680c209c708445c0049ecf741ebe5"
+    },
+    {
+      "file": "bed-albedo-home_arcs.png",
+      "sha256": "fd8fe2b254f4c8a747652bc271b733d4e4c9eea73f83c64b46c509af031b22b3"
+    },
+    {
+      "file": "bed-depth-home_arcs.png",
+      "sha256": "c6e4555e3f4c96078e4e28fb276541726d2f8a43f1c4d6810336fcbb52b95f20"
+    },
+    {
+      "file": "bed-no-cavity-home_arcs.png",
+      "sha256": "3b68289a87650aeefc8bbbd44a4f7f956d13b52778cc859475ea0bfcfc344295"
+    }
+  ],
+  "findings": [
+    "The broad sharp polygon on the right of home_arcs disappears after completing lateral seabed joins, including after LOD generation and save/reload.",
+    "Home aerial, beach and waterline retain their accepted rock, canopy and lagoon treatment. Compact beach/jetty remain visually consistent.",
+    "Corrected atlas alone, scene-only optical depth, LOD0 and cavity bypass did not remove the patch; no diagnostic water/material change is shipped.",
+    "Height-only unlit diagnostic still exposed the edge, and projected geometry rays found overlapping old entrance/shelf surfaces at different depths.",
+    "The temporary console unlit view command did not alter CaptureViewport output; it is not valid lighting-attribution evidence. The explicit unlit material capture is valid."
+  ],
+  "remaining": [
+    "Angular pale root skirts around home beach trees and some woodland bases.",
+    "Some inner-channel underwater shapes remain in home_entry; outside the revised offshore band.",
+    "Whole-environment AAA, stereo temporal and headset performance acceptance remain open."
+  ],
+  "packaged_review_pending": false,
+  "packaged_views_reviewed": [
+    {
+      "file": "delivered-home_water.png",
+      "sha256": "85fd8868a9d280ccaff6c456867543ba8c597352050324ff55556026a64923e1"
+    },
+    {
+      "file": "delivered-home_arcs.png",
+      "sha256": "4036e3c52702589f47d63887aa0d995b74533db73cd57d8b8a4f4991366281d3"
+    },
+    {
+      "file": "delivered-home_aerial.png",
+      "sha256": "efb5e2af128f3f59dc1ddb8b1dcba05f091369f1b5c9d21bc709177599e82e02"
+    },
+    {
+      "file": "delivered-small_aerial.png",
+      "sha256": "5c512e11843b141518cdf9757d8b531fa3092c6f5b3a11789aa9e77c44073ed0"
+    },
+    {
+      "file": "delivered-small_west.png",
+      "sha256": "c5473bdeb1d983b7889c5d5c078430a7b2b9954a11119082306ac7ef86baf423"
+    },
+    {
+      "file": "delivered-small_beach.png",
+      "sha256": "ed352a2f501ea90df45cc45471f8826f33008e9bf583fe86fbb8d1b41ce2d048"
+    }
+  ],
+  "flight_tests": false,
+  "whole_goal_accepted": false,
+  "packaged_findings": [
+    "The sharp offshore colour polygon remains absent in the actual package; the home entrance has a continuous turquoise-to-blue transition.",
+    "Home aerial woods, cliff relief and beach scenery retain the existing treatment.",
+    "Compact island aerial, waterline and beach retain their accepted environment.",
+    "Home tree-root skirts remain the next art priority."
+  ],
+  "user_visual_approval": false
+}

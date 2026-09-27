@@ -1,0 +1,160 @@
+{
+  "result": "FOLIAGE_DITHER_PATH_ISOLATED",
+  "runs": [
+    {
+      "folder": "runtime-controls",
+      "plan": {
+        "archive": "D:/SeaplaneVR-Builds/home-low-shore-1/archive/Windows",
+        "states": [
+          {
+            "name": "baseline",
+            "commands": [],
+            "frame": 240
+          },
+          {
+            "name": "no_occlusion",
+            "commands": [
+              "r.AllowOcclusionQueries 0"
+            ],
+            "frame": 390
+          },
+          {
+            "name": "close_lod",
+            "commands": [
+              "r.AllowOcclusionQueries 1",
+              "foliage.ForceLOD 0"
+            ],
+            "frame": 540
+          },
+          {
+            "name": "close_terrain",
+            "commands": [
+              "foliage.ForceLOD -1",
+              "r.ForceLOD 0"
+            ],
+            "frame": 690
+          },
+          {
+            "name": "rebuilt",
+            "commands": [
+              "r.ForceLOD -1",
+              "foliage.RebuildFoliageTrees"
+            ],
+            "frame": 840
+          }
+        ],
+        "position_cm": [
+          -4200,
+          -15100,
+          220
+        ],
+        "rotation": [
+          -4.58324461488784,
+          -113.62937773065681,
+          0
+        ],
+        "scope": "Temporary packaged foliage visibility diagnosis at a fixed close shore camera. No saved settings/assets, no aircraft controls or flight tests.",
+        "owner_guard": "Do not launch until ENGINE-AUDIO-REVIEW releases the native slot."
+      },
+      "result": {
+        "pid": 14824,
+        "scope": "Temporary packaged foliage visibility diagnosis at a fixed close shore camera. No saved settings/assets, no aircraft controls or flight tests.",
+        "exit_code": 0
+      },
+      "frames_sha256": {
+        "baseline.png": "9ec04d5f4f63ce4a2c3da3aa275b83d05de513798f2e89c62297f40a291d0cdd",
+        "close_lod.png": "c64ae207b0f6857457232dbb95bf4d906b11e0bf2489a02234407266d26f9b46",
+        "close_terrain.png": "d67608ef5dce3cf7a412dde4bb14aaf93848118dd2d5bdf2a7145beb5055ab18",
+        "no_occlusion.png": "2dfef9f1ea5f1c04a6f58308594b2ee793f575734a95c200f1e4608adafa002a",
+        "rebuilt.png": "55c64017763de57490a1cb0a13883973eccda4b90b5e205831581a50567a93e0"
+      }
+    },
+    {
+      "folder": "runtime-lods",
+      "plan": {
+        "archive": "D:/SeaplaneVR-Builds/engine-audio-worn-1/archive/Windows",
+        "states": [
+          {
+            "name": "baseline",
+            "commands": [],
+            "frame": 240
+          },
+          {
+            "name": "lod1",
+            "commands": [
+              "foliage.ForceLOD 1"
+            ],
+            "frame": 390
+          },
+          {
+            "name": "lod2",
+            "commands": [
+              "foliage.ForceLOD 2"
+            ],
+            "frame": 540
+          },
+          {
+            "name": "lod3",
+            "commands": [
+              "foliage.ForceLOD 3"
+            ],
+            "frame": 690
+          },
+          {
+            "name": "no_dither",
+            "commands": [
+              "foliage.ForceLOD -1",
+              "foliage.DitheredLOD 0"
+            ],
+            "frame": 840
+          }
+        ],
+        "position_cm": [
+          -4200,
+          -15100,
+          220
+        ],
+        "rotation": [
+          -4.58324461488784,
+          -113.62937773065681,
+          0
+        ],
+        "scope": "Temporary scenery LOD comparison. No saved settings/assets or aircraft controls."
+      },
+      "result": {
+        "scope": "Temporary scenery LOD comparison. No saved settings/assets or aircraft controls.",
+        "pid": 14800,
+        "exit_code": 0
+      },
+      "frames_sha256": {
+        "baseline.png": "9ec04d5f4f63ce4a2c3da3aa275b83d05de513798f2e89c62297f40a291d0cdd",
+        "lod1.png": "f06e896e59890561d556ce9bde6f33e4c83938f686843cf18ded9d1485160571",
+        "lod2.png": "6a91e99b0c4f64a3a87d38d0c983101b701891e4204d3186367b1af5af9b4d02",
+        "lod3.png": "e697f4ddfc69374e6946276872ce47b44eeb92c29d8012b724677b606b6b3ccc",
+        "no_dither.png": "d7a79bbb0fa92cbc9ca003e1a7e9b549ce365b0cccb4efbcde103a8037e73c71"
+      }
+    }
+  ],
+  "actual_images_reviewed": [
+    "runtime-controls/baseline.png",
+    "runtime-controls/close_lod.png",
+    "runtime-controls/close_terrain.png",
+    "runtime-controls/no_occlusion.png",
+    "runtime-controls/rebuilt.png",
+    "runtime-lods/baseline.png",
+    "runtime-lods/lod1.png",
+    "runtime-lods/lod2.png",
+    "runtime-lods/lod3.png",
+    "runtime-lods/no_dither.png"
+  ],
+  "findings": [
+    "Baseline lacks five shaded bank trees; two sunlit trees remain.",
+    "No occlusion, terrain LOD0 and rebuilding HISM trees do not restore the five trees.",
+    "Each forced foliage LOD0/1/2/3 restores all seven bank trees.",
+    "Automatic LOD with foliage.DitheredLOD=0 also restores all seven bank trees.",
+    "Latest engine-audio-worn-1 baseline is pixel-identical to H218 baseline."
+  ],
+  "source_hypothesis": "Engine HISM CPU traversal adds max WPO extent to its LOD sphere radius, while InstancedStaticMesh dither shader parameters do not. The retained root material declares28cm; branch/leaf wind declares10cm. Inspect fresh materials and trial explicit WPO bounds before accepting a fix.",
+  "no_asset_changes": true,
+  "no_flight_tests": true
+}

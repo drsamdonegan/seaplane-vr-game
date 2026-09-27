@@ -1,0 +1,310 @@
+{
+  "result": "DEFORMATION_VELOCITY_OPTIMIZATION_DELIVERED",
+  "production_change": "SystemSettings r.Velocity.EnableVertexDeformation=0; four comment/value lines",
+  "native_assets_changed": false,
+  "comparisons": [
+    {
+      "view": "approach_719",
+      "metrics": {
+        "FrameTime": {
+          "baseline": 26.441200000000002,
+          "candidate": 23.000700000000002,
+          "reduction": 3.4405,
+          "reduction_percent": 13.011890534468934,
+          "bracket_drift": 0.16600000000000037,
+          "bracket_drift_percent": 0.6278081176346019
+        },
+        "GPUTime": {
+          "baseline": 26.41975,
+          "candidate": 22.87565,
+          "reduction": 3.5441000000000003,
+          "reduction_percent": 13.414585679274028,
+          "bracket_drift": 0.16079999999999828,
+          "bracket_drift_percent": 0.608635585120973
+        },
+        "GameThreadTime": {
+          "baseline": 3.7872250000000003,
+          "candidate": 3.7045,
+          "reduction": 0.08272500000000038,
+          "reduction_percent": 2.1843170131164737,
+          "bracket_drift": 1.9021500000000007,
+          "bracket_drift_percent": 50.22542890902971
+        },
+        "RenderThreadTime": {
+          "baseline": 4.019725,
+          "candidate": 4.0675,
+          "reduction": -0.04777499999999968,
+          "reduction_percent": -1.1885141396488486,
+          "bracket_drift": 0.12135000000000007,
+          "bracket_drift_percent": 3.0188632306936434
+        },
+        "GPU/Prepass": {
+          "baseline": 3.363575,
+          "candidate": 3.3198,
+          "reduction": 0.04377500000000012,
+          "reduction_percent": 1.3014426614539625,
+          "bracket_drift": 0.022050000000000125,
+          "bracket_drift_percent": 0.6555524999442595
+        },
+        "GPU/RenderVelocities": {
+          "baseline": 3.270675,
+          "candidate": 0.0051,
+          "reduction": 3.265575,
+          "reduction_percent": 99.8440688848632,
+          "bracket_drift": 0.028649999999999842,
+          "bracket_drift_percent": 0.8759659703272211
+        },
+        "GPU/ShadowDepths": {
+          "baseline": 8.145675,
+          "candidate": 8.051649999999999,
+          "reduction": 0.09402500000000202,
+          "reduction_percent": 1.1542935361403692,
+          "bracket_drift": 0.024149999999998784,
+          "bracket_drift_percent": 0.29647635094695995
+        },
+        "GPU/Basepass": {
+          "baseline": 9.99805,
+          "candidate": 9.9574,
+          "reduction": 0.04064999999999941,
+          "reduction_percent": 0.4065792829601714,
+          "bracket_drift": 0.007699999999999818,
+          "bracket_drift_percent": 0.07701501792849424
+        },
+        "GPU/Translucency": {
+          "baseline": 0.30825,
+          "candidate": 0.3021,
+          "reduction": 0.006150000000000044,
+          "reduction_percent": 1.9951338199513524,
+          "bracket_drift": 0.0018999999999999573,
+          "bracket_drift_percent": 0.6163828061638141
+        },
+        "GPU/Distortion": {
+          "baseline": 0.13774999999999998,
+          "candidate": 0.1372,
+          "reduction": 0.0005499999999999949,
+          "reduction_percent": 0.3992740471869292,
+          "bracket_drift": 0.0011000000000000176,
+          "bracket_drift_percent": 0.7985480943738786
+        },
+        "GPU/Postprocessing": {
+          "baseline": 0.12345,
+          "candidate": 0.1229,
+          "reduction": 0.0005500000000000088,
+          "reduction_percent": 0.44552450384771874,
+          "bracket_drift": 0.000899999999999998,
+          "bracket_drift_percent": 0.7290400972053447
+        },
+        "RHI/DrawCalls": {
+          "baseline": 1012.5,
+          "candidate": 927.0,
+          "reduction": 85.5,
+          "reduction_percent": 8.444444444444445,
+          "bracket_drift": 25.0,
+          "bracket_drift_percent": 2.4691358024691357
+        },
+        "GPUMem/LocalUsedMB": {
+          "baseline": 2408.3281,
+          "candidate": 2408.3281,
+          "reduction": 0.0,
+          "reduction_percent": 0.0,
+          "bracket_drift": 0.0,
+          "bracket_drift_percent": 0.0
+        },
+        "GPU/DepthAndVelocity": {
+          "baseline": 6.658325,
+          "candidate": 3.329,
+          "reduction": 3.3293249999999994,
+          "reduction_percent": 50.002440553742865,
+          "bracket_drift": 0.02705000000000002,
+          "bracket_drift_percent": 0.40625833073633416
+        }
+      }
+    },
+    {
+      "view": "approach_360",
+      "metrics": {
+        "FrameTime": {
+          "baseline": 34.846625,
+          "candidate": 30.1137,
+          "reduction": 4.732925000000002,
+          "reduction_percent": 13.582161830593353,
+          "bracket_drift": 0.06145000000000067,
+          "bracket_drift_percent": 0.1763441940216611
+        },
+        "GPUTime": {
+          "baseline": 34.803725,
+          "candidate": 30.1542,
+          "reduction": 4.649525000000001,
+          "reduction_percent": 13.359274043223822,
+          "bracket_drift": 0.08295000000000385,
+          "bracket_drift_percent": 0.23833655736563789
+        },
+        "GameThreadTime": {
+          "baseline": 2.009325,
+          "candidate": 1.8822999999999999,
+          "reduction": 0.12702500000000017,
+          "reduction_percent": 6.321774725343096,
+          "bracket_drift": 0.7242500000000003,
+          "bracket_drift_percent": 36.04444278551256
+        },
+        "RenderThreadTime": {
+          "baseline": 4.098975,
+          "candidate": 4.032,
+          "reduction": 0.06697500000000023,
+          "reduction_percent": 1.6339450716337676,
+          "bracket_drift": 0.003049999999999997,
+          "bracket_drift_percent": 0.07440884611396745
+        },
+        "GPU/Prepass": {
+          "baseline": 5.504250000000001,
+          "candidate": 5.4989,
+          "reduction": 0.005350000000000854,
+          "reduction_percent": 0.09719762002090845,
+          "bracket_drift": 0.01070000000000082,
+          "bracket_drift_percent": 0.19439524004180075
+        },
+        "GPU/RenderVelocities": {
+          "baseline": 4.545,
+          "candidate": 0.0051,
+          "reduction": 4.5399,
+          "reduction_percent": 99.88778877887789,
+          "bracket_drift": 0.009199999999999875,
+          "bracket_drift_percent": 0.20242024202419967
+        },
+        "GPU/ShadowDepths": {
+          "baseline": 11.34745,
+          "candidate": 11.29525,
+          "reduction": 0.05220000000000091,
+          "reduction_percent": 0.4600152457160059,
+          "bracket_drift": 0.02149999999999963,
+          "bracket_drift_percent": 0.18946988089834835
+        },
+        "GPU/Basepass": {
+          "baseline": 12.106525,
+          "candidate": 12.071449999999999,
+          "reduction": 0.035075000000000855,
+          "reduction_percent": 0.28971979985999996,
+          "bracket_drift": 0.023050000000001347,
+          "bracket_drift_percent": 0.19039319705697008
+        },
+        "GPU/Translucency": {
+          "baseline": 0.16175,
+          "candidate": 0.1587,
+          "reduction": 0.003049999999999997,
+          "reduction_percent": 1.885625965996907,
+          "bracket_drift": 9.999999999998899e-05,
+          "bracket_drift_percent": 0.06182380216382626
+        },
+        "GPU/Distortion": {
+          "baseline": 0.0614,
+          "candidate": 0.0614,
+          "reduction": 0.0,
+          "reduction_percent": 0.0,
+          "bracket_drift": 0.0,
+          "bracket_drift_percent": 0.0
+        },
+        "GPU/Postprocessing": {
+          "baseline": 0.1218,
+          "candidate": 0.1219,
+          "reduction": -9.999999999998899e-05,
+          "reduction_percent": -0.08210180623972822,
+          "bracket_drift": 0.0,
+          "bracket_drift_percent": 0.0
+        },
+        "RHI/DrawCalls": {
+          "baseline": 1092.0,
+          "candidate": 1005.0,
+          "reduction": 87.0,
+          "reduction_percent": 7.967032967032967,
+          "bracket_drift": 0.0,
+          "bracket_drift_percent": 0.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "baseline": 1240.3086,
+          "candidate": 1240.3086,
+          "reduction": 0.0,
+          "reduction_percent": 0.0,
+          "bracket_drift": 0.0,
+          "bracket_drift_percent": 0.0
+        },
+        "GPU/DepthAndVelocity": {
+          "baseline": 10.528725,
+          "candidate": 5.5045,
+          "reduction": 5.0242249999999995,
+          "reduction_percent": 47.7192157644919,
+          "bracket_drift": 0.0204500000000003,
+          "bracket_drift_percent": 0.19423054548390523
+        }
+      }
+    }
+  ],
+  "delivered_views": [
+    {
+      "name": "home_lagoon",
+      "frames": 600,
+      "metrics_median_ms": {
+        "GPUTime": 22.82445,
+        "FrameTime": 22.87875,
+        "GPU/Prepass": 3.3341,
+        "GPU/RenderVelocities": 0.0051,
+        "GPU/ShadowDepths": 8.03685,
+        "GPU/Basepass": 9.853449999999999
+      },
+      "maximum_camera_position_error_cm": 0.0,
+      "maximum_camera_direction_error": 4.6416319712805354e-05,
+      "csv_sha256": "a7f15e9b8c43dc1d60579207059c1a3681a4a99b196f80fcb9338fa29cd49951",
+      "image_sha256": "cee15c4ab5359d7d131e35a31698bb177c6d50a886e1d82c77a28336b67b2cba"
+    },
+    {
+      "name": "home_approach",
+      "frames": 600,
+      "metrics_median_ms": {
+        "GPUTime": 29.9203,
+        "FrameTime": 29.866799999999998,
+        "GPU/Prepass": 5.4498,
+        "GPU/RenderVelocities": 0.0051,
+        "GPU/ShadowDepths": 11.21175,
+        "GPU/Basepass": 11.9747
+      },
+      "maximum_camera_position_error_cm": 7.649513145224773e-05,
+      "maximum_camera_direction_error": 1.8939335302226024e-05,
+      "csv_sha256": "fc2fbc645f623d6b21145ec39e6979edaf3d54068439afac53e4b91b4a8259a6",
+      "image_sha256": "c9844640329d241c5749513ab36b1ebfdba9e37bb6eae9d5260abd2485b69e6b"
+    },
+    {
+      "name": "island02_arch",
+      "frames": 600,
+      "metrics_median_ms": {
+        "GPUTime": 10.9189,
+        "FrameTime": 10.87775,
+        "GPU/Prepass": 1.4858,
+        "GPU/RenderVelocities": 0.0051,
+        "GPU/ShadowDepths": 1.8749500000000001,
+        "GPU/Basepass": 5.4589
+      },
+      "maximum_camera_position_error_cm": 0.0,
+      "maximum_camera_direction_error": 3.9339618458700265e-05,
+      "csv_sha256": "4528c11387661c3a5089ab2acfc033e6b5fa8124db2f94cd50abe866d6cb9975",
+      "image_sha256": "d616ac5609b86af027b290c1ea1657b9c71bc89fb186332c2b4aa114d629815b"
+    }
+  ],
+  "package_sha256": "fea6a3d252b4d35d9a77f7b99a8c23af39de1dba8f7adb04269a127747e0cedc",
+  "selected_archive": "D:\\SeaplaneVR-Builds\\new-island-velocity-1\\archive\\Windows",
+  "rollback": "D:\\SeaplaneVR-Builds\\new-island-sky-seam-1\\archive\\Windows",
+  "released_pids": [
+    13636,
+    10532,
+    8804,
+    16784,
+    16644,
+    22616
+  ],
+  "whole_goal_accepted": false,
+  "next_action": "Review the current delivered package using actual gameplay inputs for departure, flight, offshore landing, arch taxi, shortened jetty and return. Inspect existing journey harness and acceptance first; capture performance. Do not repeat rejected micro-optimization trials.",
+  "limitations": [
+    "Desktop timings are not headset performance; home remains above native90Hz target.",
+    "720 moving frames verified; eight individual motion samples inspected. No exhaustive continuous temporal review claimed.",
+    "Full route/headset/user review remain open.",
+    "PR/LFS publication remains separate."
+  ]
+}

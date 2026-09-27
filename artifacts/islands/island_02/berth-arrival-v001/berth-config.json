@@ -1,0 +1,17 @@
+{
+  "revision": 3,
+  "target_body_island_local_m": [
+    -3.2,
+    225
+  ],
+  "lookahead_m": 18,
+  "coast_model": {
+    "linear_per_s": 0.05982435215901748,
+    "quadratic_per_m": 0.03013732685359635,
+    "idle_winddown_extra_m": 6.5,
+    "reference_rpm": 574.33,
+    "evidence": "D:/SeaplaneVR-Authoring/new-island/flight/island02-taxi-in-2/result.json",
+    "method": "Least-squares fit of -dV/dDistance = linear + quadratic*V after RPM<5; wind-down allowance from full idle-engine coast. Prediction only, no physics changes."
+  },
+  "scope": "Stage-only commanded lateral aim -3.2m, adjusted from observed -1.27m residual offset on AAA192 target -4.1m; actual float/fender bounds must prove 50..200cm. No aircraft physics edits."
+}

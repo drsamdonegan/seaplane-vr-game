@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import importlib\nfrom warbird import oil_pump,oil_pump_layout,oil_pump_installation,author,review\nfor m in (oil_pump_layout,oil_pump,oil_pump_installation,author,review):importlib.reload(m)\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/oil-pump-installation-02'\nresult={'build':oil_pump_installation.build(out),'audit':review.audit(out+'/solid-audit.json'),'accessory_clearance':review.accessory_clearance(out+'/accessory-surface-clearance.json'),'pump_clearance':review.oil_pump_clearance(out+'/pump-surface-clearance.json'),'mount_clearance':review.oil_pump_mount_clearance(out+'/mount-surface-clearance.json')}"
+  }
+}

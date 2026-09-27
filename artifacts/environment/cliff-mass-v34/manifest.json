@@ -1,0 +1,26 @@
+{
+  "result": "SOURCE_CANDIDATE",
+  "original_object": "SM_CliffMass_Cave_R_Previous.002",
+  "candidate_object": "SM_CliffMass_Cave_R",
+  "triangles": 615115,
+  "vertices": 308405,
+  "uv_channels": 2,
+  "boundary_vertices": 1682,
+  "boundary_positions_preserved": true,
+  "xy_preserved": true,
+  "changed_vertices": 32915,
+  "maximum_lowering_m": 3.99958447478142,
+  "source": "artifacts\\environment\\cliff-mass-v29\\CliffMass.blend",
+  "source_sha256": "ee6476a75bc03cc11e30a9b70cf5e7c50c947aea807e23f12ebe534843296cea",
+  "diagnosis": "gates/cliff-continuous/right29-waterline-picks.json",
+  "scope": "Lower identified thin apron locally, same17m radius and4m maximum, with a10m lower transition from-12m to-2m and4m upper transition4..8m. Analytic vertical derivative>=0.4 and every triangle agrees with the transformed normal. All boundary vertices and X/Y fixed. Native contact/collision review required.",
+  "reversed_faces": 1,
+  "reversed_faces_metric": "Count of face normals rotated beyond90degrees from their prior direction; not by itself an inversion test.",
+  "orientation_disagreements": 0,
+  "sample_repairs": [
+    {
+      "vertex": 286127,
+      "delta_z_m": 0.004143556232216833
+    }
+  ]
+}

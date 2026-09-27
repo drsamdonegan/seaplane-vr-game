@@ -1,0 +1,426 @@
+{
+  "material": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/MI_RegionalSkySeam01.MI_RegionalSkySeam01",
+  "parent": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01",
+  "signature": "f503cf73741aecb22eb898c552f1603919c83fb767b849f5f320a4bca07542e4",
+  "graph": {
+    "material": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01",
+    "settings": {
+      "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "shading_model": "<MaterialShadingModel.MSM_UNLIT: 0>",
+      "two_sided": true,
+      "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+      "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+      "refraction_method": "<RefractionMode.RM_NONE: 3>",
+      "tangent_space_normal": true,
+      "disable_depth_test": false,
+      "output_translucent_velocity": false,
+      "use_material_attributes": false
+    },
+    "outputs": {
+      "MP_BASE_COLOR": {
+        "node": null,
+        "output": ""
+      },
+      "MP_NORMAL": {
+        "node": null,
+        "output": ""
+      },
+      "MP_OPACITY": {
+        "node": null,
+        "output": ""
+      },
+      "MP_ROUGHNESS": {
+        "node": null,
+        "output": ""
+      },
+      "MP_SPECULAR": {
+        "node": null,
+        "output": ""
+      },
+      "MP_WORLD_POSITION_OFFSET": {
+        "node": null,
+        "output": ""
+      },
+      "MP_EMISSIVE_COLOR": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCustom_1",
+        "output": ""
+      },
+      "MP_REFRACTION": {
+        "node": null,
+        "output": ""
+      }
+    },
+    "nodes": [
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCameraPositionWS_0",
+        "class": "MaterialExpressionCameraPositionWS",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCameraVectorWS_0",
+        "class": "MaterialExpressionCameraVectorWS",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCustom_0",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Camera direction panorama aligned to unchanged Sun",
+          "code": "float3 V=normalize(-D); float3 S=float3(dot(V,float3(-0.12795194073,0.990304141116,0.0540925960909)),dot(V,float3(-0.990605533226,-0.130264076716,0.0416166776669)),dot(V,float3(0.0482594903199,-0.0482594903199,0.997668303189))); return float2(atan2(S.y,S.x)/6.28318530718+0.5,acos(clamp(S.z,-1,1))/3.14159265359);"
+        },
+        "input_pin_names": [
+          "D"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCameraVectorWS_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCameraVectorWS_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCustom_1",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Local destination sky; exact original at home and horizon",
+          "code": "float w=(1-smoothstep(110000,210000,length(P.xy-float2(234000,312000))))*smoothstep(0.03,0.15,-D.z); return lerp(Old,New*Tint*Brightness,w);"
+        },
+        "input_pin_names": [
+          "Old",
+          "New",
+          "Tint",
+          "Brightness",
+          "P",
+          "D"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionMultiply_1",
+          "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionTextureSample_0",
+          "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionVectorParameter_0",
+          "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionScalarParameter_0",
+          "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCameraPositionWS_0",
+          "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCameraVectorWS_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionMultiply_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionTextureSample_0",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionVectorParameter_0",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionScalarParameter_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCameraPositionWS_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCameraVectorWS_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCustom_2",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Continuous panorama ddx across longitude wrap",
+          "code": "float2 d=ddx(UV); d.x-=round(d.x); return d;"
+        },
+        "input_pin_names": [
+          "UV"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCustom_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCustom_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCustom_3",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Continuous panorama ddy across longitude wrap",
+          "code": "float2 d=ddy(UV); d.x-=round(d.x); return d;"
+        },
+        "input_pin_names": [
+          "UV"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCustom_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCustom_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionMultiply_0",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionTextureSampleParameter2D_0",
+          "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionVectorParameter_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionTextureSampleParameter2D_0",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionVectorParameter_0",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionMultiply_1",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionMultiply_0",
+          "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionScalarParameter_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionMultiply_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionScalarParameter_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionScalarParameter_0",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SkyBrightness",
+          "default_value": 1.4500000476837158,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionTextureCoordinate_0",
+        "class": "MaterialExpressionTextureCoordinate",
+        "properties": {
+          "coordinate_index": 0,
+          "u_tiling": 1.0,
+          "v_tiling": 1.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionTextureSampleParameter2D_0",
+        "class": "MaterialExpressionTextureSampleParameter2D",
+        "properties": {
+          "parameter_name": "SkyTex",
+          "texture": "/Game/SeaplaneVR/Environment/Textures/T_Sky_Island.T_Sky_Island",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionTextureCoordinate_0",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionTextureCoordinate_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionTextureSample_0",
+        "class": "MaterialExpressionTextureSample",
+        "properties": {
+          "texture": "/Game/SeaplaneVR/Islands/Island02/SkyComposition_V1Trial/T_SunflowersSky01.T_SunflowersSky01",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Tex",
+          "DDX(UVs)",
+          "DDY(UVs)",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCustom_0",
+          null,
+          "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCustom_2",
+          "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCustom_3",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCustom_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCustom_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionCustom_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/SkySeam_V1/M_RegionalSkySeam01.M_RegionalSkySeam01:MaterialExpressionVectorParameter_0",
+        "class": "MaterialExpressionVectorParameter",
+        "properties": {
+          "parameter_name": "SkyTint",
+          "default_value": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      }
+    ],
+    "exact_all_graph_semantics_verified": false
+  },
+  "mip_mode_before": "<TextureMipValueMode.TMVM_NONE: 0>",
+  "mip_mode_after": "<TextureMipValueMode.TMVM_DERIVATIVE: 3>",
+  "compile_errors": []
+}

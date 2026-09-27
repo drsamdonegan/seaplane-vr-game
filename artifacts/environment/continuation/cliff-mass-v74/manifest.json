@@ -1,0 +1,36 @@
+{
+  "result": "SOURCE_CANDIDATE",
+  "original_object": "SM_NAV_InteriorCliff_02_A",
+  "candidate_object": "SM_CliffMass_Beach02A",
+  "source": "artifacts\\environment\\cliff-structure-v8\\CliffStructure.blend",
+  "source_sha256": "0f2035b96315336bb43a4d2191db958bb15af1acef4671b5899889d14d842932",
+  "scan_sha256": "b38b8a80abe97966fba86a78e1294e7c7c912fa560e9ff25ee84b21d9f37907e",
+  "scan_grid": [
+    281,
+    181
+  ],
+  "scan_missing": 1690,
+  "vertices": 291387,
+  "triangles": 559550,
+  "uv_channels": 3,
+  "boundary_vertices": 2811,
+  "all_heights_preserved": true,
+  "boundary_positions_preserved": true,
+  "changed_vertices": 203111,
+  "max_displacement_m": 2.101607051989648,
+  "material_sections": [
+    517698,
+    41852
+  ],
+  "settings": {
+    "max_edge_m": 0.3,
+    "flatten": 0.9,
+    "broad_gain": 0.8,
+    "relief_gain": 0.9,
+    "intent": "Reduce residual oversized soft ledges; resolve measured limestone fracture relief on a finer mesh without changing heights, boundary positions or submerged bed. Actual Unreal comparison and matching collision required before scene save."
+  },
+  "scope": "Beach-facing wall reduction of giant smooth relief with near-scale measured erosion; native visual/collision review pending.",
+  "visual_review": "REJECTED_SOURCE",
+  "reason": "Stronger relief deepens rounded grooves and lips in matching clay views; it does not produce the required fractured limestone. Do not import or use as a new baseline.",
+  "native_import": false
+}

@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy,json,math\nfrom mathutils.bvhtree import BVHTree\nfrom mathutils import Vector\nbasis=bpy.data.objects['powerplant.rear_joint'].matrix_world.inverted()\nmeshdata=[]\nfor pid in ('powerplant.rear_joint.coupling','powerplant.rotating.crank.rear'):\n o=bpy.data.objects[pid];e=o.evaluated_get(bpy.context.evaluated_depsgraph_get());m=e.to_mesh();m.calc_loop_triangles()\n v=[basis@o.matrix_world@p.co for p in m.vertices];t=[tuple(x.vertices) for x in m.loop_triangles]\n meshdata.append((v,t,BVHTree.FromPolygons(v,t,all_triangles=True,epsilon=0)));e.to_mesh_clear()\nhits=meshdata[0][2].overlap(meshdata[1][2]);indices=set(i for i,j in hits)\npoints=[meshdata[0][0][k] for i in indices for k in meshdata[0][1][i]]\nresult={'crossings':len(hits),'coupling_hit_z_range':[min(p.z for p in points),max(p.z for p in points)],'coupling_hit_radius_range':[min(math.hypot(p.x,p.y) for p in points),max(math.hypot(p.x,p.y) for p in points)],'nominal_32_sided_bore_apothem':.03495*math.cos(math.pi/32),'nominal_crank_radius':.0348}"
+  }
+}

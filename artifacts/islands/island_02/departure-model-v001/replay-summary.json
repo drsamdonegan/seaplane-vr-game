@@ -1,0 +1,45 @@
+{
+  "result": "MOVING_PREDICTOR_REPLAY_REJECTED",
+  "thresholds": {
+    "max_horizontal_m": 1,
+    "max_yaw_deg": 5,
+    "max_rpm": 20
+  },
+  "runs": [
+    {
+      "trial": 1,
+      "start_s": 8.009012524039463,
+      "end_s": 69.90842510387915,
+      "samples": 584,
+      "wall_s": 0.9597351000411436,
+      "engine_on_s": 0.12414732575416565,
+      "engine_off_s": 27.93535264581658,
+      "horizontal_max_error_m": 0.13536635483642284,
+      "horizontal_final_error_m": 0.13536635483642284,
+      "yaw_max_error_deg": 1.2118581278691636,
+      "yaw_final_error_deg": 1.2118581278691636,
+      "height_max_error_m": 1.734227205774097e-05,
+      "rpm_max_error": 1.0843683636853712,
+      "source_sha256": "0f6185e1bacd548e1eb0959dd82e4d38af29a6ea94a1f0fc88cecdfe0ee98a80",
+      "bounded_replay_pass": true
+    },
+    {
+      "trial": 2,
+      "start_s": 8.004363026470628,
+      "end_s": 45.987183794369,
+      "samples": 359,
+      "wall_s": 0.5665445000631735,
+      "engine_on_s": 0.12660022452519115,
+      "engine_off_s": 40.22488513960275,
+      "horizontal_max_error_m": 1.5726599205556941,
+      "horizontal_final_error_m": 1.5726599205556941,
+      "yaw_max_error_deg": 2.464193003060643,
+      "yaw_final_error_deg": 2.464193003060643,
+      "height_max_error_m": 0.00016225241812728441,
+      "rpm_max_error": 0.20580540410321646,
+      "source_sha256": "e5719247e62cc852b8618f57e665ceca322d0c0a057004c441fae934785db5a2",
+      "bounded_replay_pass": false
+    }
+  ],
+  "limits": "Unfitted independent rigid-body integration from observed moving state at8s using current production force/powerplant code and exact saved DataAsset readback. From-rest replay was rejected and is retained separately: it does not reproduce near-rest native motion delay. No Chaos collision/contact, sleeping or command-queue emulation. Trial2 stops validation before its first sampled propeller-box contact. Model pass is not startup prediction, native trajectory clearance or gameplay acceptance."
+}

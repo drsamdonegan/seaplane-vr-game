@@ -1,0 +1,185 @@
+{
+  "result": "PACKAGED_VELOCITY_DIAGNOSTIC_PREPARED",
+  "run": "runtime-aaa191-foliage-velocity-1",
+  "views": [
+    {
+      "name": "approach_719_before",
+      "pose": {
+        "index": 719,
+        "segment": 2,
+        "position_cm": [
+          0.0,
+          -12000.0,
+          240.0
+        ],
+        "rotation_deg": [
+          9.833563964207116,
+          -36.86989764584402,
+          0
+        ],
+        "camera_command": "ke DebugCameraController SetInitialLocationAndRotation (X=0.000000,Y=-12000.000000,Z=240.000000) (Pitch=9.833564,Yaw=-36.869898,Roll=0)"
+      },
+      "csv": "aaa191-approach_719_before.csv",
+      "csv_frames": 600,
+      "phase": "before",
+      "velocity_deformation": 2,
+      "warmup_frames": 239,
+      "shot_frame": 980
+    },
+    {
+      "name": "approach_719_candidate",
+      "pose": {
+        "index": 719,
+        "segment": 2,
+        "position_cm": [
+          0.0,
+          -12000.0,
+          240.0
+        ],
+        "rotation_deg": [
+          9.833563964207116,
+          -36.86989764584402,
+          0
+        ],
+        "camera_command": "ke DebugCameraController SetInitialLocationAndRotation (X=0.000000,Y=-12000.000000,Z=240.000000) (Pitch=9.833564,Yaw=-36.869898,Roll=0)"
+      },
+      "csv": "aaa191-approach_719_candidate.csv",
+      "csv_frames": 600,
+      "phase": "candidate",
+      "velocity_deformation": 0,
+      "warmup_frames": 239,
+      "shot_frame": 1880
+    },
+    {
+      "name": "approach_719_after",
+      "pose": {
+        "index": 719,
+        "segment": 2,
+        "position_cm": [
+          0.0,
+          -12000.0,
+          240.0
+        ],
+        "rotation_deg": [
+          9.833563964207116,
+          -36.86989764584402,
+          0
+        ],
+        "camera_command": "ke DebugCameraController SetInitialLocationAndRotation (X=0.000000,Y=-12000.000000,Z=240.000000) (Pitch=9.833564,Yaw=-36.869898,Roll=0)"
+      },
+      "csv": "aaa191-approach_719_after.csv",
+      "csv_frames": 600,
+      "phase": "after",
+      "velocity_deformation": 2,
+      "warmup_frames": 239,
+      "shot_frame": 2780
+    },
+    {
+      "name": "approach_360_before",
+      "pose": {
+        "index": 360,
+        "segment": 1,
+        "position_cm": [
+          -2000.0,
+          7958.275382475658,
+          2791.6550764951317
+        ],
+        "rotation_deg": [
+          -2.1053140949935503,
+          -70.05919311672643,
+          0
+        ],
+        "camera_command": "ke DebugCameraController SetInitialLocationAndRotation (X=-2000.000000,Y=7958.275382,Z=2791.655076) (Pitch=-2.105314,Yaw=-70.059193,Roll=0)"
+      },
+      "csv": "aaa191-approach_360_before.csv",
+      "csv_frames": 600,
+      "phase": "before",
+      "velocity_deformation": 2,
+      "warmup_frames": 239,
+      "shot_frame": 3680
+    },
+    {
+      "name": "approach_360_candidate",
+      "pose": {
+        "index": 360,
+        "segment": 1,
+        "position_cm": [
+          -2000.0,
+          7958.275382475658,
+          2791.6550764951317
+        ],
+        "rotation_deg": [
+          -2.1053140949935503,
+          -70.05919311672643,
+          0
+        ],
+        "camera_command": "ke DebugCameraController SetInitialLocationAndRotation (X=-2000.000000,Y=7958.275382,Z=2791.655076) (Pitch=-2.105314,Yaw=-70.059193,Roll=0)"
+      },
+      "csv": "aaa191-approach_360_candidate.csv",
+      "csv_frames": 600,
+      "phase": "candidate",
+      "velocity_deformation": 0,
+      "warmup_frames": 239,
+      "shot_frame": 4580
+    },
+    {
+      "name": "approach_360_after",
+      "pose": {
+        "index": 360,
+        "segment": 1,
+        "position_cm": [
+          -2000.0,
+          7958.275382475658,
+          2791.6550764951317
+        ],
+        "rotation_deg": [
+          -2.1053140949935503,
+          -70.05919311672643,
+          0
+        ],
+        "camera_command": "ke DebugCameraController SetInitialLocationAndRotation (X=-2000.000000,Y=7958.275382,Z=2791.655076) (Pitch=-2.105314,Yaw=-70.059193,Roll=0)"
+      },
+      "csv": "aaa191-approach_360_after.csv",
+      "csv_frames": 600,
+      "phase": "after",
+      "velocity_deformation": 2,
+      "warmup_frames": 239,
+      "shot_frame": 5480
+    }
+  ],
+  "queries": [
+    "r.Velocity.EnableVertexDeformation",
+    "r.VelocityOutputPass",
+    "r.Velocity.ForceOutput",
+    "r.Velocity.DirectlyRenderOpenXRMotionVectors",
+    "r.ForwardShading",
+    "r.AntiAliasingMethod",
+    "r.MSAACount",
+    "r.MotionBlurQuality",
+    "r.DefaultFeature.MotionBlur",
+    "r.Refraction.Blur",
+    "r.Refraction.Blur.TemporalAA",
+    "r.Substrate",
+    "r.ReflectionMethod",
+    "r.DynamicGlobalIlluminationMethod",
+    "r.SSR.Quality",
+    "r.SSR.Temporal",
+    "r.DistanceFieldAO",
+    "r.AmbientOcclusionLevels",
+    "r.DefaultFeature.AmbientOcclusion",
+    "r.RayTracing",
+    "r.ScreenPercentage",
+    "r.VSync",
+    "t.MaxFPS"
+  ],
+  "commands_sha256": "c9cf3abbba6a746903c15e7539fbbe4c244349170044ae4e9169d59ef076b6be",
+  "protected": {
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_IslandJourney_V1.umap": "7dd1ae6abcef653c3a1b4846b6880a99966d77bce6043e8f55ad1a863c0c42c7",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_IslandJourney_V1_BuiltData.uasset": "148e438ff455bf0e38e27abe7cba44cdf4364ba0e2d22675b210fd6b03b11589",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultEngine.ini": "6edc2cba849373e82f5c195aee5755ffccfd054e3a2672cf5846d29c74e4b69f",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\tools\\psvr2\\.local\\machine.json": "4115e9d7a1f7af68f1fe8761f87d77ad20ff17f6b173e8596951538e762a7cd9",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-playtest\\tools\\psvr2\\.local\\machine.json": "4115e9d7a1f7af68f1fe8761f87d77ad20ff17f6b173e8596951538e762a7cd9",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\build-new-island-sky-seam-1\\package.json": "bddfd5b2f814804f6e245667a03e4ff6952bd5079eb72ce47db074889b8e02b0"
+  },
+  "scope": "H182 unchanged package; mono offscreen1600x900, fixed1/30s simulation. 2/0/2 vertex-deformation velocity eligibility only. Geometry, wind WPO, shadows, density, bounds and LOD policy unchanged. Runtime-only setting restored before exit. Compare total GPU and depth+velocity together; no headset, moving-review, gameplay or production-performance acceptance."
+}

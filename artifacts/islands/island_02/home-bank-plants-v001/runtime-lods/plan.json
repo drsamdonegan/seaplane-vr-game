@@ -1,0 +1,50 @@
+{
+  "archive": "D:/SeaplaneVR-Builds/engine-audio-worn-1/archive/Windows",
+  "states": [
+    {
+      "name": "baseline",
+      "commands": [],
+      "frame": 240
+    },
+    {
+      "name": "lod1",
+      "commands": [
+        "foliage.ForceLOD 1"
+      ],
+      "frame": 390
+    },
+    {
+      "name": "lod2",
+      "commands": [
+        "foliage.ForceLOD 2"
+      ],
+      "frame": 540
+    },
+    {
+      "name": "lod3",
+      "commands": [
+        "foliage.ForceLOD 3"
+      ],
+      "frame": 690
+    },
+    {
+      "name": "no_dither",
+      "commands": [
+        "foliage.ForceLOD -1",
+        "foliage.DitheredLOD 0"
+      ],
+      "frame": 840
+    }
+  ],
+  "position_cm": [
+    -4200,
+    -15100,
+    220
+  ],
+  "rotation": [
+    -4.58324461488784,
+    -113.62937773065681,
+    0
+  ],
+  "scope": "Temporary scenery LOD comparison. No saved settings/assets or aircraft controls."
+}

@@ -1,0 +1,378 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/26/26 03:25:46] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[09/26/26 03:25:48] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"initial\": {\n      \"path\": \"\",\n      \"dirty\": false,\n      \"objects\": [\n        \"Camera\",\n        \"Cube\",\n        \"Light\"\n      ]\n    },\n    \"source\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\induction-outlets-03\\\\Warbird-engine-intake-pipes.blend\",\n      \"dirty\": false,\n      \"parts\": 1949,\n      \"assemblies\": 32,\n      \"triangles_raw\": 1781414,\n      \"names\": [\n        \"powerplant.accessory.cover\",\n        \"powerplant.accessory.cover_bolt.01\",\n        \"powerplant.accessory.cover_bolt.02\",\n        \"powerplant.accessory.cover_bolt.03\",\n        \"powerplant.accessory.cover_bolt.04\",\n        \"powerplant.accessory.cover_bolt.05\",\n        \"powerplant.accessory.cover_bolt.06\",\n        \"powerplant.accessory.cover_bolt.07\",\n        \"powerplant.accessory.cover_bolt.08\",\n        \"powerplant.accessory.cover_bolt.09\",\n        \"powerplant.accessory.cover_bolt.10\",\n        \"powerplant.accessory.cover_bolt.11\"\n      ]\n    },\n    \"interfaces\": [\n      {\n        \"part\": \"spark_plug.1\",\n        \"crossings\": 570,\n        \"local_hit_bounds\": [\n          [\n            -0.009749485179781914,\n            -0.009749463759362698,\n            -7.450580596923828e-9\n          ],\n          [\n            0.009749487042427063,\n            0.009749463759362698,\n            0.038000017404556274\n          ]\n        ],\n        \"matrix\": [\n          [\n            0.3303503692150116,\n            0.0,\n            -0.9438583254814148,\n            -0.0729999989271164\n          ],\n          [\n            0.0,\n            1.0,\n            0.0,\n            0.0\n          ],\n          [\n            0.9438583850860596,\n            0.0,\n            0.3303503394126892,\n            0.5210000276565552\n          ],\n          [\n            0.0,\n            0.0,\n            0.0,\n            1.0\n          ]\n        ]\n      },\n      {\n        \"part\": \"spark_plug.2\",\n        \"crossings\": 574,\n        \"local_hit_bounds\": [\n          [\n            -0.009749487042427063,\n            -0.009749463759362698,\n            -7.450580596923828e-9\n          ],\n          [\n            0.009749485179781914,\n            0.009749463759362698,\n            0.038000017404556274\n          ]\n        ],\n        \"matrix\": [\n          [\n            0.3303503692150116,\n            0.0,\n            0.9438583254814148,\n            0.0729999989271164\n          ],\n          [\n            0.0,\n            1.0,\n            0.0,\n            0.0\n          ],\n          [\n            -0.9438583850860596,\n            0.0,\n            0.3303503394126892,\n            0.5210000276565552\n          ],\n          [\n            0.0,\n            0.0,\n            0.0,\n            1.0\n          ]\n        ]\n      },\n      {\n        \"part\": \"intake.valve\",\n        \"crossings\": 543,\n        \"local_hit_bounds\": [\n          [\n            -0.027000000700354576,\n            -0.02686278149485588,\n            -3.073364496231079e-8\n          ],\n          [\n            0.026862790808081627,\n            0.02686278708279133,\n            0.012939058244228363\n          ]\n        ],\n        \"matrix\": [\n          [\n            1.0,\n            0.0,\n            0.0,\n            0.0\n          ],\n          [\n            0.0,\n            0.9510565400123596,\n            -0.30901697278022766,\n            -0.03400000184774399\n          ],\n          [\n            0.0,\n            0.30901697278022766,\n            0.9510565400123596,\n            0.5270000100135803\n          ],\n          [\n            0.0,\n            0.0,\n            0.0,\n            1.0\n          ]\n        ]\n      },\n      {\n        \"part\": \"exhaust.valve\",\n        \"crossings\": 516,\n        \"local_hit_bounds\": [\n          [\n            -0.02388443425297737,\n            -0.0238675307482481,\n            -4.7963112592697144e-8\n          ],\n          [\n            0.023867523297667503,\n            0.023867517709732056,\n            0.012929398566484451\n          ]\n        ],\n        \"matrix\": [\n          [\n            1.0,\n            0.0,\n            0.0,\n            0.0\n          ],\n          [\n            0.0,\n            0.9510565400123596,\n            0.30901697278022766,\n            0.03400000184774399\n          ],\n          [\n            0.0,\n            -0.30901697278022766,\n            0.9510565400123596,\n            0.5270000100135803\n          ],\n          [\n            0.0,\n            0.0,\n            0.0,\n            1.0\n          ]\n        ]\n      },\n      {\n        \"part\": \"intake.seat\",\n        \"crossings\": 513,\n        \"local_hit_bounds\": [\n          [\n            -0.029500000178813934,\n            -0.029499996453523636,\n            -0.002500054659321904\n          ],\n          [\n            0.029500000178813934,\n            0.029500005766749382,\n            0.0025000441819429398\n          ]\n        ],\n        \"matrix\": [\n          [\n            1.0,\n            0.0,\n            0.0,\n            0.0\n          ],\n          [\n            0.0,\n            0.9510565400123596,\n            -0.30901697278022766,\n            -0.03400000184774399\n          ],\n          [\n            0.0,\n            0.30901697278022766,\n            0.9510565400123596,\n            0.5270000100135803\n          ],\n          [\n            0.0,\n            0.0,\n            0.0,\n            1.0\n          ]\n        ]\n      },\n      {\n        \"part\": \"exhaust.seat\",\n        \"crossings\": 514,\n        \"local_hit_bounds\": [\n          [\n            -0.026499999687075615,\n            -0.026500005275011063,\n            -0.002500048838555813\n          ],\n          [\n            0.026499999687075615,\n            0.02650000900030136,\n            0.0025000395253300667\n          ]\n        ],\n        \"matrix\": [\n          [\n            1.0,\n            0.0,\n            0.0,\n            0.0\n          ],\n          [\n            0.0,\n            0.9510565400123596,\n            0.30901697278022766,\n            0.03400000184774399\n          ],\n          [\n            0.0,\n            -0.30901697278022766,\n            0.9510565400123596,\n            0.5270000100135803\n          ],\n          [\n            0.0,\n            0.0,\n            0.0,\n            1.0\n          ]\n        ]\n      },\n      {\n        \"part\": \"intake.guide\",\n        \"crossings\": 0,\n        \"local_hit_bounds\": null,\n        \"matrix\": [\n          [\n            1.0,\n            0.0,\n            0.0,\n            0.0\n          ],\n          [\n            0.0,\n            0.9510565400123596,\n            -0.30901697278022766,\n            -0.045124612748622894\n          ],\n          [\n            0.0,\n            0.30901697278022766,\n            0.9510565400123596,\n            0.5612380504608154\n          ],\n          [\n            0.0,\n            0.0,\n            0.0,\n            1.0\n          ]\n        ]\n      },\n      {\n        \"part\": \"exhaust.guide\",\n        \"crossings\": 0,\n        \"local_hit_bounds\": null,\n        \"matrix\": [\n          [\n            1.0,\n            0.0,\n            0.0,\n            0.0\n          ],\n          [\n            0.0,\n            0.9510565400123596,\n            0.30901697278022766,\n            0.045124612748622894\n          ],\n          [\n            0.0,\n            -0.30901697278022766,\n            0.9510565400123596,\n            0.5612380504608154\n          ],\n          [\n            0.0,\n            0.0,\n            0.0,\n            1.0\n          ]\n        ]\n      }\n    ],\n    \"head_modifiers\": [\n      {\n        \"name\": \"Machined edge radius\",\n        \"type\": \"BEVEL\",\n        \"width\": 0.00022000000171829015\n      },\n      {\n        \"name\": \"Weighted surface normals\",\n        \"type\": \"WEIGHTED_NORMAL\",\n        \"width\": null\n      }\n    ]\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "initial": {
+        "path": "",
+        "dirty": false,
+        "objects": [
+          "Camera",
+          "Cube",
+          "Light"
+        ]
+      },
+      "source": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-03\\Warbird-engine-intake-pipes.blend",
+        "dirty": false,
+        "parts": 1949,
+        "assemblies": 32,
+        "triangles_raw": 1781414,
+        "names": [
+          "powerplant.accessory.cover",
+          "powerplant.accessory.cover_bolt.01",
+          "powerplant.accessory.cover_bolt.02",
+          "powerplant.accessory.cover_bolt.03",
+          "powerplant.accessory.cover_bolt.04",
+          "powerplant.accessory.cover_bolt.05",
+          "powerplant.accessory.cover_bolt.06",
+          "powerplant.accessory.cover_bolt.07",
+          "powerplant.accessory.cover_bolt.08",
+          "powerplant.accessory.cover_bolt.09",
+          "powerplant.accessory.cover_bolt.10",
+          "powerplant.accessory.cover_bolt.11"
+        ]
+      },
+      "interfaces": [
+        {
+          "part": "spark_plug.1",
+          "crossings": 570,
+          "local_hit_bounds": [
+            [
+              -0.009749485179781914,
+              -0.009749463759362698,
+              -7.450580596923828e-09
+            ],
+            [
+              0.009749487042427063,
+              0.009749463759362698,
+              0.038000017404556274
+            ]
+          ],
+          "matrix": [
+            [
+              0.3303503692150116,
+              0.0,
+              -0.9438583254814148,
+              -0.0729999989271164
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.9438583850860596,
+              0.0,
+              0.3303503394126892,
+              0.5210000276565552
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "part": "spark_plug.2",
+          "crossings": 574,
+          "local_hit_bounds": [
+            [
+              -0.009749487042427063,
+              -0.009749463759362698,
+              -7.450580596923828e-09
+            ],
+            [
+              0.009749485179781914,
+              0.009749463759362698,
+              0.038000017404556274
+            ]
+          ],
+          "matrix": [
+            [
+              0.3303503692150116,
+              0.0,
+              0.9438583254814148,
+              0.0729999989271164
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.9438583850860596,
+              0.0,
+              0.3303503394126892,
+              0.5210000276565552
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "part": "intake.valve",
+          "crossings": 543,
+          "local_hit_bounds": [
+            [
+              -0.027000000700354576,
+              -0.02686278149485588,
+              -3.073364496231079e-08
+            ],
+            [
+              0.026862790808081627,
+              0.02686278708279133,
+              0.012939058244228363
+            ]
+          ],
+          "matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.9510565400123596,
+              -0.30901697278022766,
+              -0.03400000184774399
+            ],
+            [
+              0.0,
+              0.30901697278022766,
+              0.9510565400123596,
+              0.5270000100135803
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "part": "exhaust.valve",
+          "crossings": 516,
+          "local_hit_bounds": [
+            [
+              -0.02388443425297737,
+              -0.0238675307482481,
+              -4.7963112592697144e-08
+            ],
+            [
+              0.023867523297667503,
+              0.023867517709732056,
+              0.012929398566484451
+            ]
+          ],
+          "matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.9510565400123596,
+              0.30901697278022766,
+              0.03400000184774399
+            ],
+            [
+              0.0,
+              -0.30901697278022766,
+              0.9510565400123596,
+              0.5270000100135803
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "part": "intake.seat",
+          "crossings": 513,
+          "local_hit_bounds": [
+            [
+              -0.029500000178813934,
+              -0.029499996453523636,
+              -0.002500054659321904
+            ],
+            [
+              0.029500000178813934,
+              0.029500005766749382,
+              0.0025000441819429398
+            ]
+          ],
+          "matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.9510565400123596,
+              -0.30901697278022766,
+              -0.03400000184774399
+            ],
+            [
+              0.0,
+              0.30901697278022766,
+              0.9510565400123596,
+              0.5270000100135803
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "part": "exhaust.seat",
+          "crossings": 514,
+          "local_hit_bounds": [
+            [
+              -0.026499999687075615,
+              -0.026500005275011063,
+              -0.002500048838555813
+            ],
+            [
+              0.026499999687075615,
+              0.02650000900030136,
+              0.0025000395253300667
+            ]
+          ],
+          "matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.9510565400123596,
+              0.30901697278022766,
+              0.03400000184774399
+            ],
+            [
+              0.0,
+              -0.30901697278022766,
+              0.9510565400123596,
+              0.5270000100135803
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "part": "intake.guide",
+          "crossings": 0,
+          "local_hit_bounds": null,
+          "matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.9510565400123596,
+              -0.30901697278022766,
+              -0.045124612748622894
+            ],
+            [
+              0.0,
+              0.30901697278022766,
+              0.9510565400123596,
+              0.5612380504608154
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "part": "exhaust.guide",
+          "crossings": 0,
+          "local_hit_bounds": null,
+          "matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.9510565400123596,
+              0.30901697278022766,
+              0.045124612748622894
+            ],
+            [
+              0.0,
+              -0.30901697278022766,
+              0.9510565400123596,
+              0.5612380504608154
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ],
+      "head_modifiers": [
+        {
+          "name": "Machined edge radius",
+          "type": "BEVEL",
+          "width": 0.00022000000171829015
+        },
+        {
+          "name": "Weighted surface normals",
+          "type": "WEIGHTED_NORMAL",
+          "width": null
+        }
+      ]
+    }
+  },
+  "isError": false
+}

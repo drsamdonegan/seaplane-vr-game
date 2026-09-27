@@ -1,0 +1,46 @@
+Updated 2026-09-24. **NI-AAA priority: AAA190 complete; distant-leaf shader next.**
+
+**AAA190 continuation — bounded distant twig prototype, no demonstrated scene gain.**
+Previous turn PROGRESS:af0339691. H190=artifacts/islands/island_02/distant-branches-v001;
+read REVIEW.md/decision.json/draw-proof.json/timing-summary.json/current-wind-materials.json.
+All owners11468Blender/24680Unreal/14652freshUnreal CLOSED. Original far8116tri model
+contains1637trunk+3429twigs+3050leaves. Position weld corrects triangle-soup false
+connectivity:1125twigcomponents,1116three-facecones+9compound.1080thincones become two
+opposite-winding faces on an original face, allcomponents retained; far8116->7036(13.307%).
+Independent continuous positional surface bound2.868mm BEFOREinstance scaling; does NOT
+bound shading,UV,wind or arbitrary pixel error. Fullfarleaf/trunk and allnear geometry
+exact. Saved/reopened source e7066b93; native DistantBranches_V1Trial/SM_Island02_
+DistantBranches01 savedUNASSIGNED 7d3440d9; LODs[258427,7036,8116,8116]. Everyoriented
+importedtriangle matches source, maxnormalquantization.358deg. OtherLOD fullbuffers,
+farleaf/trunk buffers, bounds/thresholds/materials/collision/policy exact. Fresh14652
+fullmetadata/buffer verification passed. Initial absent-colour KeyError inspected and
+recovered withoutreimport; graphstatistics API failure read-only/retried, receiptskept.
+IMPORTANT effectivecomponent overrides differ frommeshdefaults: current-wind-materials
+contains actualBreeze/Coverage overrides (branchone-sided); asset-default-materials
+contains unuseddefaults. Breeze waves ALREADYuniform, no per-vertex trig.
+3stillpairs(index1 distant/transition/approach360) and2actual12second camera moves,
+24sparseframes each; viewedmotion004/007/022pairs, comparablefullness/no obvious missing
+limbs. All48actualcamera posesverified. Notcontinuousvideo/headset/playedapproval.
+One canonical281plant pilot ABA600frames/phase, sameinnerapproach: GPU46.117475->
+46.038550ms,0.171% difference vs0.609%baseline drift. NOmeasurable scene gain. Native
+foliage frame confirms reduced2349tri LOD1 branchbatches; gatherBEFOREGPUcull, notexact
+rasterizedtriangles/uniqueplants. RHIprimitivecounterstill excludesindirectfoliage.
+Do NOTexpand thisminor twig reduction to17variants orrevive failednearleaves/root/
+bounds/cutoff/forcedLOD/thinning/shadowremoval experiments. NEXT inspect farleaf radial
+normal Custom_2 effectiveLeaves03 graph; resolveBounds space/exactLoHi outputpins.
+Hypothesis: move ONLYaffine unnormalised radialvector/instance transform viaVertex-
+Interpolator, retainfragmentnormalization/TwoSidedSign blend. Prove expressionequivalence
+numerically underactual nonuniforminstancetransforms beforeonecopiedmaterialpilot,
+compile/save/reopen, movingnative review, bracketedrelevant GPUgain. Keepallgeometry,
+alpha coverage/density/wind/shadows/bounds/LODpolicy. Do not assume thehypothesis works.
+625actorworld restored/reloaded; map7dd1ae6a/builtdata/packagebddfd5b2/bothsky-seam-1
+launchers/21originalmeshes/18sources/4priorprototypes/19tracked/31external exact.
+Ownedlogs/receipts+rawbuffers archived/hashverified. H182 currentplayable includesH181
+softercaustics/home refresh. No newpackage orshippedperformancechange. FullAAA active;
+playedroute/headset/userreview open; H180unapplied; PR/LFSpublication separatelypending.
+Newnativehelper guard points toCLOSED14652 receipt; update deliberately fornextlaunch.
+Storage incident: C filled while writing GAME-STATE, leaving it empty. Reconstructed
+all previous content from HEAD plus this completed stage, atomically restored and
+verified. Current and four previous unassigned native prototypes relocated to D-backed
+junctions, all bytes/hash-identical; see native-storage/prior-prototype-storage.json.
+C has only about50MB headroom; use D-backed storage before further large writes.

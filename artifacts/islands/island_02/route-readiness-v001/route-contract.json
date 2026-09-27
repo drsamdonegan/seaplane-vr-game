@@ -1,0 +1,43 @@
+{
+  "result": "CURRENT_WORLD_AND_ROUTE_HANDOFF",
+  "scope": "Read-only inspection. No flight, taxi, berth, collision sweep or headset pass.",
+  "world_sha256": "a64aff0e47a10a9a7a81e49869091407e6f4780e1539033799f7c995d4f411c6",
+  "baseline_world_sha256": "d07a4e55cc68f7fd755e0b25879534d5f9f22a0e3f7320090f8739fec317b721",
+  "map_sha256": "7dd1ae6abcef653c3a1b4846b6880a99966d77bce6043e8f55ad1a863c0c42c7",
+  "normalized_world_equal": true,
+  "actor_count": 625,
+  "placement": {
+    "location_cm": [
+      234000,
+      312000,
+      0
+    ],
+    "yaw_deg": -36.86989764584402
+  },
+  "jetty_anchor_local_m": [
+    0.0,
+    225.0,
+    0.0
+  ],
+  "floating_deck_longitudinal_interval_local_m": [
+    218.49288024902344,
+    231.51111022949217
+  ],
+  "old_body_target_local_m": [
+    -4.1,
+    208
+  ],
+  "old_target_before_deck_longitudinal_distance_m": 10.492880249023443,
+  "important_limit": "Distance is longitudinal body-reference-to-deck-end distance, not full-aircraft clearance.",
+  "required_before_berth_pilot": [
+    "Measure current aircraft float, wing and cockpit envelopes against the actual shortened deck.",
+    "Choose an alongside target and verify full swept collision/depth margin before driving it.",
+    "Retain focus/readiness guards and normal input actions; require stopped engine-off arrival telemetry.",
+    "Record offshore landing, arch passage and actual berth separately; no debug-camera acceptance."
+  ],
+  "source_hashes": {
+    "artifacts\\islands\\island_02\\massing-v035\\runtime-config.json": "e22ab3322c2ae06472aa790e942edca220074326c312251e8f6cdf5ca0e6be4f",
+    "artifacts\\islands\\island_02\\jetty-shape-v002\\physical.json": "c4cfcb35f0bf16566004790c4af14bb165c329fbdae6d2ac12e549cde9c4b0a3",
+    "scripts\\game\\new_island_taxi_review.json": "26d7e99008cc015c47d57afa98d404a1657d0954e91960f8bc9f1f8245dcbe47"
+  }
+}

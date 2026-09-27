@@ -1,0 +1,155 @@
+{
+  "schema": "aircraft-engine-integration-native-review-v1",
+  "created_utc": "2026-09-25T13:39:28.016010+00:00",
+  "result": "CONSTRUCTION_CHECKPOINT",
+  "whole_aircraft_complete": false,
+  "source": {
+    "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\Warbird-engine-accessories.blend",
+    "sha256": "566c341c2e58648fad99af7cf9573d55734b2c0af723b991f675d60cccf688b2"
+  },
+  "parts": 1586,
+  "assemblies": 17,
+  "evaluated_triangles": 3259320,
+  "new_rear_joint_parts": 107,
+  "reopen_audit": {
+    "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\reopen-solid-audit.json",
+    "sha256": "38e60e332f5f952acf6b238f722aaf66715f336d63a804aba4464ccfc113ce8f"
+  },
+  "surface_reports": [
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\reopen-joint-surface-clearance.json",
+      "sha256": "f6fe17a59e4c72918e8bacd731480267aebd1b6927ed9f5cb323a2ac0cd260d0",
+      "selected_pairs": 2316,
+      "status": "PASS",
+      "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance. Thread-flank contact is excluded; gasket-plane checks are listed separately. No continuous service-path or fluid-system acceptance."
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\reopen-mechanism-surface-clearance.json",
+      "sha256": "b4dfd4141fe9570b4a984c208ab704a9b139f629e0587e90a63d290e9b4dcdae",
+      "selected_pairs": 45,
+      "status": "PASS",
+      "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\reopen-accessory-surface-clearance.json",
+      "sha256": "176a8c19a41b1254d100696986a0a353bdffebebe8f02b09e13477b1f2f4d6a3",
+      "selected_pairs": 40,
+      "status": "PASS",
+      "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\reopen-generator-surface-clearance.json",
+      "sha256": "1743db8525bf5d6e50b8647546dc41f590b3a42b62499176822688f1fb75f1d6",
+      "selected_pairs": 439,
+      "status": "PASS",
+      "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\reopen-pump-surface-clearance.json",
+      "sha256": "5743c921f4f23869224c5082862eb1036dcc4425dca06ca8e6ce05e823bdf2c5",
+      "selected_pairs": 50,
+      "status": "PASS",
+      "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\reopen-pump-mount-surface-clearance.json",
+      "sha256": "aeb71862360a20a684e6b0511966bff913d6d1f22d863f4c8d5071d93c13c61f",
+      "selected_pairs": 141,
+      "status": "PASS",
+      "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\reopen-generator-mount-surface-clearance.json",
+      "sha256": "b88918b2bffacb8a0e93184669c763b027a7a4ff61dae5e3f1e9130227ae50b0",
+      "selected_pairs": 13337,
+      "status": "PASS",
+      "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance."
+    }
+  ],
+  "mechanism_placement": {
+    "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\reopen-mechanism-placement.json",
+    "sha256": "c0b82e2521f1798837574ddb948f91a81c33c7edff33c72644ef46605f980093",
+    "separate_shared_mesh_instances": 808
+  },
+  "generator_service": {
+    "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\reopen-generator-service-samples.json",
+    "sha256": "e1ecaf79e32291b8355ee19adee94ad3434cc974233ef912b22e4829f0969125",
+    "bolt_offsets": 8,
+    "unit_offsets": 9,
+    "scope": "Discrete axial poses only. Thread engagement and initial washer contact are excluded from bolt withdrawal checks; no continuous sweep, containment, full tool/hand access or operating acceptance."
+  },
+  "images_visually_reviewed": [
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\engine_rear_integrated.png",
+      "sha256": "987170ffaf22d3bb1751c7e8f047b942e931a7181076b5fc5c56860d66fda9e5"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\engine_rear_joint_exploded.png",
+      "sha256": "8ca1beee4a5730821c0de014ec6e5d1a82896dbff9763caec5feeed22781b8c8"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-integration-02\\engine_rear_drive.png",
+      "sha256": "6a799763fe9017be6443ad5baf22b415c6090c1563f7a8ab4d6e557bdc36816b"
+    }
+  ],
+  "source_hashes": {
+    "rear_joint.py": "9d01e59fb2709fb93fdb447ae6e8af760b89ba1fba5ff11dbbd62df7ef16cdbe",
+    "engine_integration.py": "7cd6a67b22a4388abd12329a9efc932c1feff592897fbd16a05be64b2288f0b8",
+    "review.py": "98aabc940654257275bb62f8976011d25590d9d66faa23bf67e14d01b213f51d",
+    "author.py": "091e98102cfd1eb756d75045612167232e3b02309457317bbe951924404855e2",
+    "geometry.py": "3aa9d745b516d89f2d410b0e7a956ed668f274b4fc835842807701082975dbec",
+    "engine.json": "e8c40559b26a1aabe36e532baea7a283c1499a67d2fbe12026ed9a78cc6967b9"
+  },
+  "corrections": [
+    "Higher-resolution coupling bore preserves nominal journal clearance after 32-sided cutter caused actual native contact.",
+    "Mount plane and generator service checks now follow their assembly frame in the integrated engine.",
+    "New separate casing halves, seals, gaskets, dry bolt access towers, keyed coupling and mounting hardware join the preserved sources."
+  ],
+  "limitations": [
+    "Original estimated geometry, not a rated operating engine.",
+    "Annular induction chamber is reserved space; inlet/distribution equipment/outlet pipes remain absent.",
+    "Selected static and sampled surface tests only; no continuous sweep, containment, thread-flank or complete tool/hand clearance acceptance.",
+    "Magnetos, ignition, starter, complete oil/fuel/electrical/cooling systems and engine mounts remain unfinished.",
+    "Whole-aircraft construction, final finish, UVs, runtime LODs and Unreal integration are incomplete. No new repair gameplay."
+  ],
+  "unreal_or_package_changes": false,
+  "preserved": {
+    "workshop": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_EngineWorkshop_Prototype.umap",
+      "sha256": "5dbefe8e97e357e8ae561046beff163e375298bf3e55140df87b599baca32a9b"
+    },
+    "accessory02": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\accessory-review-02\\Warbird-accessory.blend",
+      "sha256": "56047b9d10dccb6f078b1835e2f6d70919978c8759d5501b1b546dab923e897a"
+    },
+    "generator02": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-review-02\\Warbird-generator.blend",
+      "sha256": "4ea0f5907677f0d81c982e6f2a38ad087f562716896de1c291929e8a6cfdf14d"
+    },
+    "oil-pump-review-04": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\oil-pump-review-04\\Warbird-oil-pump.blend",
+      "sha256": "b513955b113662c65481f1853f679c4ed6886790dd697966240babf04a6eddfe"
+    },
+    "oil-pump-installation-02": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\oil-pump-installation-02\\Warbird-accessory-oil-pump.blend",
+      "sha256": "606d885a84bab8e8892b9ca92f47668435c846eb80ce82e8dd94877d791ca581"
+    },
+    "engine-review-03": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\engine-review-03\\Warbird-engine.blend",
+      "sha256": "706b589af4f551eae7a38f89bb92bb61de0067d67237be981e0e43e6918c2c18"
+    },
+    "generator-installation-01": {
+      "path": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\generator-installation-01\\Warbird-accessory-generator-oil-pump.blend",
+      "sha256": "07d09686c1ab7208e1dead6a278b8d0cd76fe0d998c0390a68ecebc24c0c56de"
+    },
+    "journey_h227": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_IslandJourney_V1.umap",
+      "sha256": "c1460b3f2b81639b53740f5092cb1047b28e607fca4bbb52e92b45f28f25329d"
+    },
+    "normal_main_and_playtest": [
+      "D:\\SeaplaneVR-Builds\\home-wooded-relief-2\\archive\\Windows",
+      "D:\\SeaplaneVR-Builds\\home-wooded-relief-2\\archive\\Windows"
+    ],
+    "repair_build": "D:/SeaplaneVR-Builds/repair-prototype-2/archive/Windows"
+  }
+}

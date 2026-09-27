@@ -1,0 +1,66 @@
+{
+  "result": "HOME_BANK_OUTLINE_SOURCE_SAVED_REOPENED",
+  "source": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\home-bank-column-v001\\HomeBankColumn01.blend",
+  "sha256": "a6cf8d336de3ea5f4bf5d86c24114c95e8bb9b38ee682ea161acb2170e3fdc15",
+  "parent_sha256": "89f9d0a04a98330d7c6a644db955504bb32f460051903fffcb2a79a68b8cef3f",
+  "mesh": "HomeBankColumn01",
+  "pid": 23536,
+  "other_objects_exact": 11,
+  "proposal": {
+    "result": "BANK_OUTLINE_PROPOSAL_ONLY",
+    "source_authored": false,
+    "native_changed": false,
+    "vertices_changed": 56739,
+    "triangles_affected": 114397,
+    "max_change_m": 0.8202232359005119,
+    "changed_height_bounds_m": [
+      -6.572238922119141,
+      6.991632461547852
+    ],
+    "boundary_exact": true,
+    "heights_exact": true,
+    "deep_foot_exact": true,
+    "upper_cliff_exact": true,
+    "collapsed_faces": 0,
+    "radial_orientation_reversals": 1,
+    "reversed_normal_faces": 41,
+    "radial_reversal_normal_cosines": [
+      0.9999994143899797
+    ],
+    "minimum_area_ratio": 0.12982227471018776,
+    "note": "Read-only proposal from current source arrays. Geometry/shape and dressing must be reviewed before adoption.",
+    "parameters": {
+      "revision": "H220",
+      "proposal_stem": "proposal04",
+      "parent_source": "../home-low-shore-v001/HomeLowShore01.blend",
+      "parent_sha256": "89f9d0a04a98330d7c6a644db955504bb32f460051903fffcb2a79a68b8cef3f",
+      "parent_geometry_sha256": "bc3e2bdad5f0e6ae34cf23b716b5152425322a93dd9f0b74d68b5395df9c387b",
+      "lagoon_centre_xy_m": [
+        0,
+        52.5
+      ],
+      "angular_limits_degrees": [
+        135,
+        182
+      ],
+      "angular_fade_degrees": 5,
+      "smoothing_sigma_degrees": 2.0,
+      "retained_detail_sigma_degrees": 0.18,
+      "field_vertical_sigma_m": 0.24,
+      "full_weight_height_m": [
+        -0.6,
+        2.5
+      ],
+      "zero_weight_height_m": [
+        -7,
+        7
+      ],
+      "boundary_fade_m": 1.5,
+      "purpose": "Replace independent height-section offsets with a coherent rock-column planform edit, retaining original vertical shape and easing gradually into unchanged deep and high rock. Pending new Blender source and native comparison; previous trial rejected.",
+      "field_mode": "coherent_column",
+      "reference_height_m": 0.56
+    }
+  },
+  "dressing_transport_rows": 194,
+  "native_visual_review_pending": true
+}

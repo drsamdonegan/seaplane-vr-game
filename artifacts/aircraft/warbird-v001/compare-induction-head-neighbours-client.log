@@ -1,0 +1,259 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/26/26 02:17:35] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[09/26/26 02:17:38] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"comparison\": [\n      {\n        \"a\": \"powerplant.cylinder.01.head\",\n        \"b\": \"powerplant.cylinder.01.spark_plug.1\",\n        \"base\": 578,\n        \"candidate\": 570\n      },\n      {\n        \"a\": \"powerplant.cylinder.01.head\",\n        \"b\": \"powerplant.cylinder.01.spark_plug.2\",\n        \"base\": 576,\n        \"candidate\": 574\n      },\n      {\n        \"a\": \"powerplant.cylinder.01.head\",\n        \"b\": \"powerplant.cylinder.01.intake.valve\",\n        \"base\": 554,\n        \"candidate\": 543\n      },\n      {\n        \"a\": \"powerplant.cylinder.01.head\",\n        \"b\": \"powerplant.cylinder.01.exhaust.valve\",\n        \"base\": 516,\n        \"candidate\": 516\n      },\n      {\n        \"a\": \"powerplant.cylinder.02.head\",\n        \"b\": \"powerplant.cylinder.02.spark_plug.1\",\n        \"base\": 590,\n        \"candidate\": 582\n      },\n      {\n        \"a\": \"powerplant.cylinder.02.head\",\n        \"b\": \"powerplant.cylinder.02.spark_plug.2\",\n        \"base\": 591,\n        \"candidate\": 590\n      },\n      {\n        \"a\": \"powerplant.cylinder.02.head\",\n        \"b\": \"powerplant.cylinder.02.intake.valve\",\n        \"base\": 557,\n        \"candidate\": 546\n      },\n      {\n        \"a\": \"powerplant.cylinder.02.head\",\n        \"b\": \"powerplant.cylinder.02.exhaust.valve\",\n        \"base\": 533,\n        \"candidate\": 533\n      },\n      {\n        \"a\": \"powerplant.cylinder.03.head\",\n        \"b\": \"powerplant.cylinder.03.spark_plug.1\",\n        \"base\": 595,\n        \"candidate\": 583\n      },\n      {\n        \"a\": \"powerplant.cylinder.03.head\",\n        \"b\": \"powerplant.cylinder.03.spark_plug.2\",\n        \"base\": 588,\n        \"candidate\": 589\n      },\n      {\n        \"a\": \"powerplant.cylinder.03.head\",\n        \"b\": \"powerplant.cylinder.03.intake.valve\",\n        \"base\": 563,\n        \"candidate\": 552\n      },\n      {\n        \"a\": \"powerplant.cylinder.03.head\",\n        \"b\": \"powerplant.cylinder.03.exhaust.valve\",\n        \"base\": 527,\n        \"candidate\": 528\n      },\n      {\n        \"a\": \"powerplant.cylinder.04.head\",\n        \"b\": \"powerplant.cylinder.04.spark_plug.1\",\n        \"base\": 588,\n        \"candidate\": 578\n      },\n      {\n        \"a\": \"powerplant.cylinder.04.head\",\n        \"b\": \"powerplant.cylinder.04.spark_plug.2\",\n        \"base\": 584,\n        \"candidate\": 583\n      },\n      {\n        \"a\": \"powerplant.cylinder.04.head\",\n        \"b\": \"powerplant.cylinder.04.intake.valve\",\n        \"base\": 577,\n        \"candidate\": 566\n      },\n      {\n        \"a\": \"powerplant.cylinder.04.head\",\n        \"b\": \"powerplant.cylinder.04.exhaust.valve\",\n        \"base\": 532,\n        \"candidate\": 532\n      },\n      {\n        \"a\": \"powerplant.cylinder.05.head\",\n        \"b\": \"powerplant.cylinder.05.spark_plug.1\",\n        \"base\": 590,\n        \"candidate\": 582\n      },\n      {\n        \"a\": \"powerplant.cylinder.05.head\",\n        \"b\": \"powerplant.cylinder.05.spark_plug.2\",\n        \"base\": 583,\n        \"candidate\": 584\n      },\n      {\n        \"a\": \"powerplant.cylinder.05.head\",\n        \"b\": \"powerplant.cylinder.05.intake.valve\",\n        \"base\": 559,\n        \"candidate\": 549\n      },\n      {\n        \"a\": \"powerplant.cylinder.05.head\",\n        \"b\": \"powerplant.cylinder.05.exhaust.valve\",\n        \"base\": 534,\n        \"candidate\": 534\n      },\n      {\n        \"a\": \"powerplant.cylinder.06.head\",\n        \"b\": \"powerplant.cylinder.06.spark_plug.1\",\n        \"base\": 590,\n        \"candidate\": 581\n      },\n      {\n        \"a\": \"powerplant.cylinder.06.head\",\n        \"b\": \"powerplant.cylinder.06.spark_plug.2\",\n        \"base\": 586,\n        \"candidate\": 585\n      },\n      {\n        \"a\": \"powerplant.cylinder.06.head\",\n        \"b\": \"powerplant.cylinder.06.intake.valve\",\n        \"base\": 571,\n        \"candidate\": 560\n      },\n      {\n        \"a\": \"powerplant.cylinder.06.head\",\n        \"b\": \"powerplant.cylinder.06.exhaust.valve\",\n        \"base\": 522,\n        \"candidate\": 523\n      },\n      {\n        \"a\": \"powerplant.cylinder.07.head\",\n        \"b\": \"powerplant.cylinder.07.spark_plug.1\",\n        \"base\": 588,\n        \"candidate\": 580\n      },\n      {\n        \"a\": \"powerplant.cylinder.07.head\",\n        \"b\": \"powerplant.cylinder.07.spark_plug.2\",\n        \"base\": 582,\n        \"candidate\": 582\n      },\n      {\n        \"a\": \"powerplant.cylinder.07.head\",\n        \"b\": \"powerplant.cylinder.07.intake.valve\",\n        \"base\": 573,\n        \"candidate\": 562\n      },\n      {\n        \"a\": \"powerplant.cylinder.07.head\",\n        \"b\": \"powerplant.cylinder.07.exhaust.valve\",\n        \"base\": 540,\n        \"candidate\": 540\n      },\n      {\n        \"a\": \"powerplant.cylinder.08.head\",\n        \"b\": \"powerplant.cylinder.08.spark_plug.1\",\n        \"base\": 590,\n        \"candidate\": 583\n      },\n      {\n        \"a\": \"powerplant.cylinder.08.head\",\n        \"b\": \"powerplant.cylinder.08.spark_plug.2\",\n        \"base\": 587,\n        \"candidate\": 588\n      },\n      {\n        \"a\": \"powerplant.cylinder.08.head\",\n        \"b\": \"powerplant.cylinder.08.intake.valve\",\n        \"base\": 556,\n        \"candidate\": 544\n      },\n      {\n        \"a\": \"powerplant.cylinder.08.head\",\n        \"b\": \"powerplant.cylinder.08.exhaust.valve\",\n        \"base\": 536,\n        \"candidate\": 536\n      },\n      {\n        \"a\": \"powerplant.cylinder.09.head\",\n        \"b\": \"powerplant.cylinder.09.spark_plug.1\",\n        \"base\": 593,\n        \"candidate\": 586\n      },\n      {\n        \"a\": \"powerplant.cylinder.09.head\",\n        \"b\": \"powerplant.cylinder.09.spark_plug.2\",\n        \"base\": 586,\n        \"candidate\": 586\n      },\n      {\n        \"a\": \"powerplant.cylinder.09.head\",\n        \"b\": \"powerplant.cylinder.09.intake.valve\",\n        \"base\": 571,\n        \"candidate\": 559\n      },\n      {\n        \"a\": \"powerplant.cylinder.09.head\",\n        \"b\": \"powerplant.cylinder.09.exhaust.valve\",\n        \"base\": 521,\n        \"candidate\": 521\n      }\n    ],\n    \"state\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\induction-outlets-02\\\\Warbird-engine-intake-pipes.blend\",\n      \"dirty\": false,\n      \"parts\": 1949,\n      \"assemblies\": 32,\n      \"triangles_raw\": 1781414,\n      \"names\": [\n        \"powerplant.accessory.cover\",\n        \"powerplant.accessory.cover_bolt.01\",\n        \"powerplant.accessory.cover_bolt.02\",\n        \"powerplant.accessory.cover_bolt.03\",\n        \"powerplant.accessory.cover_bolt.04\",\n        \"powerplant.accessory.cover_bolt.05\",\n        \"powerplant.accessory.cover_bolt.06\",\n        \"powerplant.accessory.cover_bolt.07\",\n        \"powerplant.accessory.cover_bolt.08\",\n        \"powerplant.accessory.cover_bolt.09\",\n        \"powerplant.accessory.cover_bolt.10\",\n        \"powerplant.accessory.cover_bolt.11\"\n      ]\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "comparison": [
+        {
+          "a": "powerplant.cylinder.01.head",
+          "b": "powerplant.cylinder.01.spark_plug.1",
+          "base": 578,
+          "candidate": 570
+        },
+        {
+          "a": "powerplant.cylinder.01.head",
+          "b": "powerplant.cylinder.01.spark_plug.2",
+          "base": 576,
+          "candidate": 574
+        },
+        {
+          "a": "powerplant.cylinder.01.head",
+          "b": "powerplant.cylinder.01.intake.valve",
+          "base": 554,
+          "candidate": 543
+        },
+        {
+          "a": "powerplant.cylinder.01.head",
+          "b": "powerplant.cylinder.01.exhaust.valve",
+          "base": 516,
+          "candidate": 516
+        },
+        {
+          "a": "powerplant.cylinder.02.head",
+          "b": "powerplant.cylinder.02.spark_plug.1",
+          "base": 590,
+          "candidate": 582
+        },
+        {
+          "a": "powerplant.cylinder.02.head",
+          "b": "powerplant.cylinder.02.spark_plug.2",
+          "base": 591,
+          "candidate": 590
+        },
+        {
+          "a": "powerplant.cylinder.02.head",
+          "b": "powerplant.cylinder.02.intake.valve",
+          "base": 557,
+          "candidate": 546
+        },
+        {
+          "a": "powerplant.cylinder.02.head",
+          "b": "powerplant.cylinder.02.exhaust.valve",
+          "base": 533,
+          "candidate": 533
+        },
+        {
+          "a": "powerplant.cylinder.03.head",
+          "b": "powerplant.cylinder.03.spark_plug.1",
+          "base": 595,
+          "candidate": 583
+        },
+        {
+          "a": "powerplant.cylinder.03.head",
+          "b": "powerplant.cylinder.03.spark_plug.2",
+          "base": 588,
+          "candidate": 589
+        },
+        {
+          "a": "powerplant.cylinder.03.head",
+          "b": "powerplant.cylinder.03.intake.valve",
+          "base": 563,
+          "candidate": 552
+        },
+        {
+          "a": "powerplant.cylinder.03.head",
+          "b": "powerplant.cylinder.03.exhaust.valve",
+          "base": 527,
+          "candidate": 528
+        },
+        {
+          "a": "powerplant.cylinder.04.head",
+          "b": "powerplant.cylinder.04.spark_plug.1",
+          "base": 588,
+          "candidate": 578
+        },
+        {
+          "a": "powerplant.cylinder.04.head",
+          "b": "powerplant.cylinder.04.spark_plug.2",
+          "base": 584,
+          "candidate": 583
+        },
+        {
+          "a": "powerplant.cylinder.04.head",
+          "b": "powerplant.cylinder.04.intake.valve",
+          "base": 577,
+          "candidate": 566
+        },
+        {
+          "a": "powerplant.cylinder.04.head",
+          "b": "powerplant.cylinder.04.exhaust.valve",
+          "base": 532,
+          "candidate": 532
+        },
+        {
+          "a": "powerplant.cylinder.05.head",
+          "b": "powerplant.cylinder.05.spark_plug.1",
+          "base": 590,
+          "candidate": 582
+        },
+        {
+          "a": "powerplant.cylinder.05.head",
+          "b": "powerplant.cylinder.05.spark_plug.2",
+          "base": 583,
+          "candidate": 584
+        },
+        {
+          "a": "powerplant.cylinder.05.head",
+          "b": "powerplant.cylinder.05.intake.valve",
+          "base": 559,
+          "candidate": 549
+        },
+        {
+          "a": "powerplant.cylinder.05.head",
+          "b": "powerplant.cylinder.05.exhaust.valve",
+          "base": 534,
+          "candidate": 534
+        },
+        {
+          "a": "powerplant.cylinder.06.head",
+          "b": "powerplant.cylinder.06.spark_plug.1",
+          "base": 590,
+          "candidate": 581
+        },
+        {
+          "a": "powerplant.cylinder.06.head",
+          "b": "powerplant.cylinder.06.spark_plug.2",
+          "base": 586,
+          "candidate": 585
+        },
+        {
+          "a": "powerplant.cylinder.06.head",
+          "b": "powerplant.cylinder.06.intake.valve",
+          "base": 571,
+          "candidate": 560
+        },
+        {
+          "a": "powerplant.cylinder.06.head",
+          "b": "powerplant.cylinder.06.exhaust.valve",
+          "base": 522,
+          "candidate": 523
+        },
+        {
+          "a": "powerplant.cylinder.07.head",
+          "b": "powerplant.cylinder.07.spark_plug.1",
+          "base": 588,
+          "candidate": 580
+        },
+        {
+          "a": "powerplant.cylinder.07.head",
+          "b": "powerplant.cylinder.07.spark_plug.2",
+          "base": 582,
+          "candidate": 582
+        },
+        {
+          "a": "powerplant.cylinder.07.head",
+          "b": "powerplant.cylinder.07.intake.valve",
+          "base": 573,
+          "candidate": 562
+        },
+        {
+          "a": "powerplant.cylinder.07.head",
+          "b": "powerplant.cylinder.07.exhaust.valve",
+          "base": 540,
+          "candidate": 540
+        },
+        {
+          "a": "powerplant.cylinder.08.head",
+          "b": "powerplant.cylinder.08.spark_plug.1",
+          "base": 590,
+          "candidate": 583
+        },
+        {
+          "a": "powerplant.cylinder.08.head",
+          "b": "powerplant.cylinder.08.spark_plug.2",
+          "base": 587,
+          "candidate": 588
+        },
+        {
+          "a": "powerplant.cylinder.08.head",
+          "b": "powerplant.cylinder.08.intake.valve",
+          "base": 556,
+          "candidate": 544
+        },
+        {
+          "a": "powerplant.cylinder.08.head",
+          "b": "powerplant.cylinder.08.exhaust.valve",
+          "base": 536,
+          "candidate": 536
+        },
+        {
+          "a": "powerplant.cylinder.09.head",
+          "b": "powerplant.cylinder.09.spark_plug.1",
+          "base": 593,
+          "candidate": 586
+        },
+        {
+          "a": "powerplant.cylinder.09.head",
+          "b": "powerplant.cylinder.09.spark_plug.2",
+          "base": 586,
+          "candidate": 586
+        },
+        {
+          "a": "powerplant.cylinder.09.head",
+          "b": "powerplant.cylinder.09.intake.valve",
+          "base": 571,
+          "candidate": 559
+        },
+        {
+          "a": "powerplant.cylinder.09.head",
+          "b": "powerplant.cylinder.09.exhaust.valve",
+          "base": 521,
+          "candidate": 521
+        }
+      ],
+      "state": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\induction-outlets-02\\Warbird-engine-intake-pipes.blend",
+        "dirty": false,
+        "parts": 1949,
+        "assemblies": 32,
+        "triangles_raw": 1781414,
+        "names": [
+          "powerplant.accessory.cover",
+          "powerplant.accessory.cover_bolt.01",
+          "powerplant.accessory.cover_bolt.02",
+          "powerplant.accessory.cover_bolt.03",
+          "powerplant.accessory.cover_bolt.04",
+          "powerplant.accessory.cover_bolt.05",
+          "powerplant.accessory.cover_bolt.06",
+          "powerplant.accessory.cover_bolt.07",
+          "powerplant.accessory.cover_bolt.08",
+          "powerplant.accessory.cover_bolt.09",
+          "powerplant.accessory.cover_bolt.10",
+          "powerplant.accessory.cover_bolt.11"
+        ]
+      }
+    }
+  },
+  "isError": false
+}

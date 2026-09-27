@@ -1,0 +1,6 @@
+{
+  "result": "OUTLINE_RETRIANGULATION_REJECTED",
+  "production_accepted": false,
+  "reason": "R1 saved geometry reduces 258427 to236729triangles but sampled interior surface deviation reaches24.963mm and normal deviation76.524deg despite4mm outline bound. Whole-polygon retriangulation is not a valid way to preserve curved leaf surfaces.",
+  "replacement": "R2 preserves original triangles except local original-edge collapses. Saved local/NearLeafGeometry02.blend55d1795d reduces239915triangles, retainsall35885leafcomponents, bounds,wood/UV/topology. Eachcollapse samplesinterior<=4mm. Full independent surface/normal/UV measurement currentlyrunning."
+}

@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy,os,pathlib,hashlib\nassert os.getpid()==26440 and not bpy.data.is_dirty\nassert pathlib.Path(bpy.data.filepath).resolve()==pathlib.Path('C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/home-lagoon-geology-v002/HomeLagoonFourWalls.blend').resolve()\nresult={'result':'SOURCE_CLEAN_AND_READY_TO_CLOSE','pid':os.getpid(),'path':bpy.data.filepath,'sha256':hashlib.sha256(pathlib.Path(bpy.data.filepath).read_bytes()).hexdigest(),'objects':[o.name for o in bpy.data.objects]}"
+  }
+}

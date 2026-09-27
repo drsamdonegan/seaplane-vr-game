@@ -1,0 +1,121 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"build\": {\n      \"schema\": 1,\n      \"units\": \"metres\",\n      \"stage\": \"construction_review\",\n      \"part_count\": 168,\n      \"triangles\": 432372,\n      \"unresolved_service_dependencies\": [],\n      \"oil_pump\": {\n        \"assembly\": \"powerplant.lubrication.oil_pump\",\n        \"design\": \"Original two-stage dry-sump gear oil pump; estimated construction dimensions, no rated flow or pressure claim\",\n        \"known_incomplete\": [\n          \"No rated oil flow, pressure, thermal performance, wear or strength simulation.\",\n          \"Oil tank, sump pickups, filter, cooler, hoses and engine galleries still require installation.\",\n          \"Thread flanks, final wear/UVs, complete removal sweeps and dynamic gear contact remain unfinished.\"\n        ],\n        \"part_count\": 58\n      },\n      \"replaced_transit_parts\": [\n        \"powerplant.accessory.oil_pump.blank_washer.1\",\n        \"powerplant.accessory.oil_pump.blank_bolt.1\",\n        \"powerplant.accessory.oil_pump.blank_washer.2\",\n        \"powerplant.accessory.oil_pump.blank_bolt.2\",\n        \"powerplant.accessory.oil_pump.blank_washer.3\",\n        \"powerplant.accessory.oil_pump.blank_bolt.3\",\n        \"powerplant.accessory.oil_pump.blank_washer.4\",\n        \"powerplant.accessory.oil_pump.blank_bolt.4\",\n        \"powerplant.accessory.oil_pump.transit_cover\"\n      ],\n      \"mount_origin\": [\n        -0.12727922201156616,\n        0.12727922201156616,\n        0.2054000049829483\n      ],\n      \"known_incomplete\": [\n        \"Other accessory pads retain transit covers.\",\n        \"Full engine, induction, oil lines, tank/filter/cooler, service sweeps and motion acceptance remain unfinished.\"\n      ],\n      \"source\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\oil-pump-installation-01\\\\Warbird-accessory-oil-pump.blend\"\n    },\n    \"audit\": {\n      \"file\": \"D:\\\\SeaplaneVR-Assets\\\\aircraft\\\\warbird-v001\\\\oil-pump-installation-01\\\\Warbird-accessory-oil-pump.blend\",\n      \"part_count\": 168,\n      \"issues\": [],\n      \"missing_dependencies\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance\"\n    },\n    \"pump_clearance\": {\n      \"failures\": [],\n      \"status\": \"PASS\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\",\n      \"mating_contacts\": [\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.pressure.port.inlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.pressure\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.pressure.port.outlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.pressure\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.scavenge.port.inlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.scavenge\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        },\n        {\n          \"washer\": \"powerplant.lubrication.oil_pump.scavenge.port.outlet.washer\",\n          \"casting\": \"powerplant.lubrication.oil_pump.body.scavenge\",\n          \"separating_plane_gap_m\": 3.725290298461914e-9,\n          \"pass\": true\n        }\n      ]\n    },\n    \"mount_clearance\": {\n      \"failures\": [\n        {\n          \"a\": \"powerplant.lubrication.oil_pump.mount_bolt.1\",\n          \"b\": \"powerplant.lubrication.oil_pump.plate.front\",\n          \"triangle_crossings\": 121\n        },\n        {\n          \"a\": \"powerplant.lubrication.oil_pump.mount_bolt.2\",\n          \"b\": \"powerplant.lubrication.oil_pump.plate.front\",\n          \"triangle_crossings\": 127\n        },\n        {\n          \"a\": \"powerplant.lubrication.oil_pump.mount_bolt.3\",\n          \"b\": \"powerplant.lubrication.oil_pump.plate.front\",\n          \"triangle_crossings\": 121\n        },\n        {\n          \"a\": \"powerplant.lubrication.oil_pump.mount_bolt.4\",\n          \"b\": \"powerplant.lubrication.oil_pump.plate.front\",\n          \"triangle_crossings\": 125\n        }\n      ],\n      \"status\": \"REVIEW_REQUIRED\",\n      \"scope\": \"Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.\",\n      \"mount_face_gap_m\": 0.0,\n      \"shaft_end_gap_m\": 0.007400006055831909,\n      \"mount_contact_pass\": true\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "build": {
+        "schema": 1,
+        "units": "metres",
+        "stage": "construction_review",
+        "part_count": 168,
+        "triangles": 432372,
+        "unresolved_service_dependencies": [],
+        "oil_pump": {
+          "assembly": "powerplant.lubrication.oil_pump",
+          "design": "Original two-stage dry-sump gear oil pump; estimated construction dimensions, no rated flow or pressure claim",
+          "known_incomplete": [
+            "No rated oil flow, pressure, thermal performance, wear or strength simulation.",
+            "Oil tank, sump pickups, filter, cooler, hoses and engine galleries still require installation.",
+            "Thread flanks, final wear/UVs, complete removal sweeps and dynamic gear contact remain unfinished."
+          ],
+          "part_count": 58
+        },
+        "replaced_transit_parts": [
+          "powerplant.accessory.oil_pump.blank_washer.1",
+          "powerplant.accessory.oil_pump.blank_bolt.1",
+          "powerplant.accessory.oil_pump.blank_washer.2",
+          "powerplant.accessory.oil_pump.blank_bolt.2",
+          "powerplant.accessory.oil_pump.blank_washer.3",
+          "powerplant.accessory.oil_pump.blank_bolt.3",
+          "powerplant.accessory.oil_pump.blank_washer.4",
+          "powerplant.accessory.oil_pump.blank_bolt.4",
+          "powerplant.accessory.oil_pump.transit_cover"
+        ],
+        "mount_origin": [
+          -0.12727922201156616,
+          0.12727922201156616,
+          0.2054000049829483
+        ],
+        "known_incomplete": [
+          "Other accessory pads retain transit covers.",
+          "Full engine, induction, oil lines, tank/filter/cooler, service sweeps and motion acceptance remain unfinished."
+        ],
+        "source": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\oil-pump-installation-01\\Warbird-accessory-oil-pump.blend"
+      },
+      "audit": {
+        "file": "D:\\SeaplaneVR-Assets\\aircraft\\warbird-v001\\oil-pump-installation-01\\Warbird-accessory-oil-pump.blend",
+        "part_count": 168,
+        "issues": [],
+        "missing_dependencies": [],
+        "status": "PASS",
+        "scope": "Solid geometry, identifiers, removal graph and saved assembled transforms only; not appearance or assembly clearance acceptance"
+      },
+      "pump_clearance": {
+        "failures": [],
+        "status": "PASS",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.",
+        "mating_contacts": [
+          {
+            "washer": "powerplant.lubrication.oil_pump.pressure.port.inlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.pressure",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.pressure.port.outlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.pressure",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.scavenge.port.inlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.scavenge",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          },
+          {
+            "washer": "powerplant.lubrication.oil_pump.scavenge.port.outlet.washer",
+            "casting": "powerplant.lubrication.oil_pump.body.scavenge",
+            "separating_plane_gap_m": 3.725290298461914e-09,
+            "pass": true
+          }
+        ]
+      },
+      "mount_clearance": {
+        "failures": [
+          {
+            "a": "powerplant.lubrication.oil_pump.mount_bolt.1",
+            "b": "powerplant.lubrication.oil_pump.plate.front",
+            "triangle_crossings": 121
+          },
+          {
+            "a": "powerplant.lubrication.oil_pump.mount_bolt.2",
+            "b": "powerplant.lubrication.oil_pump.plate.front",
+            "triangle_crossings": 127
+          },
+          {
+            "a": "powerplant.lubrication.oil_pump.mount_bolt.3",
+            "b": "powerplant.lubrication.oil_pump.plate.front",
+            "triangle_crossings": 121
+          },
+          {
+            "a": "powerplant.lubrication.oil_pump.mount_bolt.4",
+            "b": "powerplant.lubrication.oil_pump.plate.front",
+            "triangle_crossings": 125
+          }
+        ],
+        "status": "REVIEW_REQUIRED",
+        "scope": "Selected evaluated-mesh surface pairs at the current assembled pose only; no containment, service access or full-motion acceptance.",
+        "mount_face_gap_m": 0.0,
+        "shaft_end_gap_m": 0.007400006055831909,
+        "mount_contact_pass": true
+      }
+    }
+  },
+  "isError": false
+}

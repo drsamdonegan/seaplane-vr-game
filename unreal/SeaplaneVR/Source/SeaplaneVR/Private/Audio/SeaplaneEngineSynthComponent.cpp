@@ -9,7 +9,7 @@ public:
         :Drone(Rate),Targets(MoveTemp(InTargets)){}
     virtual int32 OnGenerateAudio(float* Out,int32 Count) override
     {
-        Drone.SetTarget({Targets->Rpm.load(),Targets->Combustion.load(),Targets->Load.load(),Targets->Water.load(),Targets->Air.load()});
+        Drone.SetTarget({Targets->Rpm.load(),Targets->Combustion.load(),Targets->Load.load(),Targets->Water.load(),Targets->Air.load(),Targets->Wear.load()});
         Drone.Render(Out,Count);return Count;
     }
     virtual int32 GetNumChannels() const override {return 1;}
@@ -27,10 +27,11 @@ void USeaplaneEngineSynthComponent::SetParameters(const SeaplaneEngineAudio::FPa
 {
     Targets->Rpm.store(P.Rpm);Targets->Combustion.store(P.Combustion);Targets->Load.store(P.Load);
     Targets->Water.store(P.Water);Targets->Air.store(P.Air);
+    Targets->Wear.store(P.Wear);
 }
 SeaplaneEngineAudio::FParameters USeaplaneEngineSynthComponent::GetParameters() const
 {
-    return {Targets->Rpm.load(),Targets->Combustion.load(),Targets->Load.load(),Targets->Water.load(),Targets->Air.load()};
+    return {Targets->Rpm.load(),Targets->Combustion.load(),Targets->Load.load(),Targets->Water.load(),Targets->Air.load(),Targets->Wear.load()};
 }
 ISoundGeneratorPtr USeaplaneEngineSynthComponent::CreateSoundGenerator(const FSoundGeneratorInitParams& Params)
 {

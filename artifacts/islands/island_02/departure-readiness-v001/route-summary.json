@@ -1,0 +1,297 @@
+{
+  "result": "TURN_MEASURED_STOPPING_REJECTED_RETURN_OPEN",
+  "scope": "Current production desktop PIE ordinary-input diagnostics. No accepted berth departure, packaged route, headset or full-AAA pass.",
+  "flights": {
+    "aaa194-outbound-1": {
+      "result": "OUTBOUND_LANDING_PASS",
+      "samples": 799,
+      "airborne_seconds": 59.65755102410935
+    },
+    "aaa194-taxi-in-1": {
+      "result": "TAXI_IN_PASS",
+      "samples": 1344,
+      "airborne_seconds": null,
+      "passage": {
+        "samples": 276,
+        "max_abs_x_m": 0.34549839225295,
+        "max_abs_pitch_deg": 0.7008711099624634,
+        "max_abs_roll_deg": 0.1504211574792862
+      }
+    }
+  },
+  "turns": [
+    {
+      "result": "TURN_REVIEW_FAIL",
+      "error": "Did not complete near-full turn",
+      "samples": 662,
+      "angle_deg": 410.9810791015625,
+      "fit": {
+        "samples": 122,
+        "centre_local_m": [
+          -10.172874753896282,
+          161.20158324059426
+        ],
+        "radius_m": 7.4084658756090525,
+        "max_abs_radial_residual_m": 1.1892846501707517,
+        "speed_over_yaw_rate_radius_median_m": 5.958623618555573
+      },
+      "measured_body_local_bounds_m": {
+        "min": [
+          -17.80870770758088,
+          153.8009810333876
+        ],
+        "max": [
+          0.2737722481129623,
+          170.318345904351
+        ]
+      },
+      "clearance_samples": 138,
+      "all_part_counts": [
+        80
+      ],
+      "blocked_samples": 0,
+      "before": {
+        "position_cm": [
+          243248.65255554835,
+          324288.6332125122,
+          126.50113779358894
+        ],
+        "local_m": [
+          0.25742116931371584,
+          153.8009810333876
+        ],
+        "velocity_cm_s": [
+          4.671802766691158e-13,
+          -3.480806409165288e-13,
+          4.399842964630807e-06
+        ],
+        "yaw_rate_deg_s": -7.67348065802841e-12,
+        "telemetry": {
+          "heading_deg": 53.31684875488281,
+          "pitch_deg": 0.3951098620891571,
+          "roll_deg": 4.6038067580411735e-08,
+          "airspeed_mps": 4.3998429788416615e-08,
+          "engine_mode": 0,
+          "engine_rpm": 0.0,
+          "wet_probes": 14,
+          "controls_ready": true,
+          "completed_physics_valid": true,
+          "saw_non_finite": false,
+          "completed_simulation_time_seconds": 879.2486459724588
+        },
+        "controls": {
+          "throttle": 1.2234621863171924e-05,
+          "pitch": 0.0,
+          "roll": 0.0,
+          "yaw": 0.0
+        }
+      },
+      "after": {
+        "position_cm": [
+          243337.86229309975,
+          326286.5534512673,
+          126.5034455544859
+        ],
+        "local_m": [
+          -11.016422362805798,
+          170.31960136873695
+        ],
+        "velocity_cm_s": [
+          -1.1597099304199219,
+          4.863572597503662,
+          -2.6818010155693628e-05
+        ],
+        "yaw_rate_deg_s": 0.05999144916670218,
+        "telemetry": {
+          "heading_deg": 104.29792785644531,
+          "pitch_deg": 0.39144235849380493,
+          "roll_deg": -0.00026343174977228045,
+          "airspeed_mps": 0.04999926686286926,
+          "engine_mode": 4,
+          "engine_rpm": 0.000177686455947358,
+          "wet_probes": 14,
+          "controls_ready": true,
+          "completed_physics_valid": true,
+          "saw_non_finite": false,
+          "completed_simulation_time_seconds": 949.1959602013275
+        },
+        "controls": {
+          "throttle": 1.2234621863171924e-05,
+          "pitch": 0.0,
+          "roll": 0.0,
+          "yaw": 0.0
+        }
+      },
+      "limits": "Actual ordinary-input desktop PIE measurement only. Fitted radius is diagnostic, not full swept clearance or proof a berth turn is possible. Includes engine spin-up and coast in bounds; fit excludes them."
+    },
+    {
+      "result": "TURN_REVIEW_FAIL",
+      "error": "Deep-lagoon turn envelope",
+      "samples": 773,
+      "angle_deg": 377.67787170410156,
+      "fit": {
+        "samples": 98,
+        "centre_local_m": [
+          -22.97384566307181,
+          166.39815173841492
+        ],
+        "radius_m": 8.254556336244066,
+        "max_abs_radial_residual_m": 0.5546044260639214,
+        "speed_over_yaw_rate_radius_median_m": 6.577729891272067
+      },
+      "measured_body_local_bounds_m": {
+        "min": [
+          -42.2435236994198,
+          160.9062528234253
+        ],
+        "max": [
+          -11.530300724380638,
+          206.19126365986875
+        ]
+      },
+      "clearance_samples": 162,
+      "all_part_counts": [
+        80
+      ],
+      "blocked_samples": 3,
+      "before": {
+        "position_cm": [
+          243321.90243221956,
+          326350.92082060763,
+          126.5010366027106
+        ],
+        "local_m": [
+          -11.53030546588927,
+          170.73878115817843
+        ],
+        "velocity_cm_s": [
+          -1.1536623045760308e-10,
+          -3.055391356587833e-11,
+          -9.103554354794596e-09
+        ],
+        "yaw_rate_deg_s": 1.7640353193862761e-09,
+        "telemetry": {
+          "heading_deg": 104.83380889892578,
+          "pitch_deg": 0.3953383266925812,
+          "roll_deg": 2.1970583574670854e-08,
+          "airspeed_mps": 9.10433672896005e-11,
+          "engine_mode": 0,
+          "engine_rpm": 0.0,
+          "wet_probes": 14,
+          "controls_ready": true,
+          "completed_physics_valid": true,
+          "saw_non_finite": false,
+          "completed_simulation_time_seconds": 1089.7498838715237
+        },
+        "controls": {
+          "throttle": 1.2234621863171924e-05,
+          "pitch": 0.0,
+          "roll": 0.0,
+          "yaw": 0.0
+        }
+      },
+      "after": {
+        "position_cm": [
+          243285.15167713005,
+          330549.44950638287,
+          126.49901650352679
+        ],
+        "local_m": [
+          -37.01548362125676,
+          204.10650611384324
+        ],
+        "velocity_cm_s": [
+          2.6310808658599854,
+          -4.249576568603516,
+          -3.742508852155879e-05
+        ],
+        "yaw_rate_deg_s": 0.06692415082457615,
+        "telemetry": {
+          "heading_deg": 122.51168060302734,
+          "pitch_deg": 0.3994976878166199,
+          "roll_deg": 0.00023356951714958996,
+          "airspeed_mps": 0.049981482326984406,
+          "engine_mode": 0,
+          "engine_rpm": 0.0,
+          "wet_probes": 14,
+          "controls_ready": true,
+          "completed_physics_valid": true,
+          "saw_non_finite": false,
+          "completed_simulation_time_seconds": 1171.4884031340355
+        },
+        "controls": {
+          "throttle": 1.2234621863171924e-05,
+          "pitch": 0.0,
+          "roll": 0.0,
+          "yaw": 0.0
+        }
+      },
+      "limits": "Actual ordinary-input desktop PIE measurement only. Fitted radius is diagnostic, not full swept clearance or proof a berth turn is possible. Includes engine spin-up and coast in bounds; fit excludes them."
+    }
+  ],
+  "terrain_rays": 943,
+  "terrain_hits": 762,
+  "final_clearance": {
+    "body": {
+      "location_cm": [
+        243321.35217766976,
+        330493.35137585574,
+        126.50092641974908
+      ],
+      "quaternion_xyzw": [
+        0.0030353782432274317,
+        -0.0016442854317695683,
+        0.8792720033661601,
+        0.47630749196375044
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jetty": {
+      "location_cm": [
+        247500.0,
+        330000.0,
+        1.1543444575976216
+      ],
+      "quaternion_xyzw": [
+        0.0003107063971340605,
+        0.0009321192377888444,
+        -0.31622759921278754,
+        0.9486828448493088
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "aircraft_in_jetty_cm": [
+      -3639.1684364493117,
+      -2112.507484059356,
+      118.19555692953703
+    ],
+    "nearest_gap_lower_bound_cm": 3235.0829503477553,
+    "nearest_gap_upper_bound_cm": null,
+    "surface_ray_pairs": [],
+    "all_part_box_queries": 80,
+    "blocked_parts": [],
+    "ground_speed_mps": 0.0,
+    "engine_rpm": 3.1989298569343078e-18,
+    "wet_probes": 14,
+    "saw_non_finite": false
+  },
+  "candidate_three_metre_turn_demonstrated": false,
+  "actual_berth_departure_pass": false,
+  "return_flight_pass": false,
+  "interpretation": "Full-rudder sections fit roughly7.4/8.3m circles with nonzero residual. Startup and powered heading braking/coast add substantial travel. Fixed-radius static arcs are not adequate preflight for the complete real manoeuvre. Trial2 crosses its guarded envelope and has3 sampled propeller-box contacts while coasting; exact mesh impact is not established. Final rest has80clear component queries.",
+  "protected_files_unchanged": 26,
+  "editor_exit": {
+    "pid": 21400,
+    "closed_utc": "2026-09-24T00:08:26.1340380Z",
+    "exit_code": 0
+  },
+  "art_physics_or_package_changes": false
+}

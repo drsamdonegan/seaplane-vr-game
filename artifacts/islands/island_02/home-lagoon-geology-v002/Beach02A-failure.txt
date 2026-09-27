@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+  File "C:/Users/User/Desktop/seaplane-vr-game/artifacts/islands/island_02/home-lagoon-geology-v002/author.py", line 99, in run
+    cdt=dict(input_vertices=len(coords),output_vertices=len(vertices),merged=sum(len(p)>1 for p in orig),crossings=sum(not p for p in orig),old_rings=[len(p) for p in loops],core_rings=[len(p) for p in cloops]);(stage/'cdt.json').write_text(json.dumps(cdt,indent=2));assert len(vertices)==len(coords) and all(len(p)==1 for p in orig),cdt
+                                                                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'input_vertices': 3379, 'output_vertices': 3371, 'merged': 4, 'crossings': 0, 'old_rings': [1855, 16, 8, 8, 6], 'core_rings': [1486]}

@@ -1,0 +1,40 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"result\": \"NEAR_LEAF_SURFACE_SAMPLES_MEASURED\",\n    \"changed_polygons\": 14777,\n    \"samples\": 1615866,\n    \"metrics\": {\n      \"sampled_surface_distance_m\": {\n        \"50\": 0.00514985853806138,\n        \"90\": 0.00969017818570137,\n        \"99\": 0.01410935372114181,\n        \"100\": 0.024963458999991417\n      },\n      \"sampled_normal_angle_deg\": {\n        \"50\": 20.099379834041898,\n        \"90\": 31.64579619022468,\n        \"99\": 52.66079809885817,\n        \"100\": 76.52436081472125\n      },\n      \"sampled_uv_error\": {\n        \"50\": 0.011379554041375892,\n        \"90\": 0.018274134097896137,\n        \"99\": 0.025859235551736554,\n        \"100\": 0.042554177073895555\n      }\n    },\n    \"seconds\": 55.63141009991523,\n    \"scope\": \"Per-corresponding-leaf symmetric nearest-surface samples at vertices, edge midpoints and centroids. This is sampled deviation, not a continuous Hausdorff bound. Normals/UVs compared by barycentric interpolation at nearest points. Native visual review still required.\",\n    \"production_accepted\": false\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "result": "NEAR_LEAF_SURFACE_SAMPLES_MEASURED",
+      "changed_polygons": 14777,
+      "samples": 1615866,
+      "metrics": {
+        "sampled_surface_distance_m": {
+          "50": 0.00514985853806138,
+          "90": 0.00969017818570137,
+          "99": 0.01410935372114181,
+          "100": 0.024963458999991417
+        },
+        "sampled_normal_angle_deg": {
+          "50": 20.099379834041898,
+          "90": 31.64579619022468,
+          "99": 52.66079809885817,
+          "100": 76.52436081472125
+        },
+        "sampled_uv_error": {
+          "50": 0.011379554041375892,
+          "90": 0.018274134097896137,
+          "99": 0.025859235551736554,
+          "100": 0.042554177073895555
+        }
+      },
+      "seconds": 55.63141009991523,
+      "scope": "Per-corresponding-leaf symmetric nearest-surface samples at vertices, edge midpoints and centroids. This is sampled deviation, not a continuous Hausdorff bound. Normals/UVs compared by barycentric interpolation at nearest points. Native visual review still required.",
+      "production_accepted": false
+    }
+  },
+  "isError": false
+}

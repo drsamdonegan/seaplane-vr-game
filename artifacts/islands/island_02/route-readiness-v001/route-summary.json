@@ -1,0 +1,101 @@
+{
+  "result": "OUTBOUND_AND_ARCH_VERIFIED_CLOSE_BERTH_OPEN",
+  "scope": "Production-map mono PIE, synthetic ordinary movement/input and native collision observations. Not packaged, manual, headset or performance qualification.",
+  "flights": {
+    "aaa192-outbound-1": {
+      "result": "OUTBOUND_LANDING_PASS",
+      "samples": 805,
+      "solver_seconds": 155.50828040764281,
+      "source_sha256": "c8bcef8d3201d7a199aafd3ead41ed178b30989ecd93c0b568c7c2f99c0a2210",
+      "final_position_cm": [
+        198491.9007491592,
+        264877.86578365345,
+        126.56596018645693
+      ],
+      "final_speed_mps": 0.49978336691856384,
+      "final_rpm": 0.01790827978529221,
+      "airborne_seconds": 59.752897512167806
+    },
+    "aaa192-taxi-in-1": {
+      "result": "TAXI_IN_PASS",
+      "samples": 1348,
+      "solver_seconds": 241.71757719665845,
+      "source_sha256": "52ef9055e93dbe0d10cdafe3186040e22a570a8af0285c9dfec853f6ae98d84a",
+      "final_position_cm": [
+        242808.00781791908,
+        323697.17749851383,
+        126.56593186141474
+      ],
+      "final_speed_mps": 0.49966296553611755,
+      "final_rpm": 0.01789973172409933,
+      "passage_0_to_135_local_y": {
+        "samples": 275,
+        "max_abs_lateral_m": 0.3456232244510902,
+        "max_abs_pitch_deg": 0.7009169459342957,
+        "max_abs_roll_deg": 0.1504228562116623
+      }
+    },
+    "aaa192-arrival-1": {
+      "result": "TAXI_BERTH_STOP_PASS",
+      "samples": 202,
+      "solver_seconds": 41.45265882833223,
+      "source_sha256": "7695f43a7f87db6b7ac5d05cec8afdfb8b70ad25f4726565aea424402565474d",
+      "final_position_cm": [
+        246496.43449444196,
+        329705.6075237677,
+        126.56597084765463
+      ],
+      "final_speed_mps": 0.49999839067459106,
+      "final_rpm": 0.01791178799070032
+    }
+  },
+  "berth_reads": [
+    {
+      "name": "aaa192-berth-read-1",
+      "source_sha256": "e1b4d63cd4317442e037482d91ccf9e1e2d2517d8e1a7a6ff607e7f10e8774f7",
+      "aircraft_in_jetty_cm": [
+        -539.194385800255,
+        -130.84711811973358,
+        128.56378677263007
+      ],
+      "nearest_gap_lower_bound_cm": 219.88872790391764,
+      "nearest_gap_upper_bound_cm": 474.84992514008786,
+      "ground_speed_mps": 0.02169745254310855,
+      "engine_rpm": 3.345101294746137e-05,
+      "all_part_box_queries": 80
+    },
+    {
+      "name": "aaa192-berth-read-2",
+      "source_sha256": "3efc0cd9a9490d7a0e18dafd9f27dea51eff8cb67e0ce0f6aa803fb769d02a13",
+      "aircraft_in_jetty_cm": [
+        -536.5604366244058,
+        -111.49404261433898,
+        126.3741312684788
+      ],
+      "nearest_gap_lower_bound_cm": 217.18615181448882,
+      "nearest_gap_upper_bound_cm": 244.2424551377546,
+      "ground_speed_mps": 0.0,
+      "engine_rpm": 0.0,
+      "all_part_box_queries": 80
+    }
+  ],
+  "close_berth_50_to_200cm_pass": false,
+  "ten_second_berth_pass": false,
+  "return_route_pass": false,
+  "art_or_physics_changes": false,
+  "protected_files_unchanged": 23,
+  "production_package": "new-island-velocity-1",
+  "editor_exit": {
+    "exit_code": 0,
+    "pid": 19468,
+    "closed_utc": "2026-09-23T22:49:47.7294025Z"
+  },
+  "operational_notes": [
+    "First read-only broad hash survey cancelled by terminating owned editor 13972; its full captured world matches delivery after pointer-address normalization.",
+    "First action-only ramp injection was consumed by the release guard. Console forced-key trial did not operate it and hit its deadline.",
+    "Two ordinary Slate viewport left clicks established release then raised the ramp. Slate M released mooring. No focus/readiness guard edits.",
+    "Stage arrival copy changes only workspace/config paths, target Y208->225, and taxi phase Y guard222->240. Original dirty pilot/config preserved.",
+    "Arrival stopped clear but outside the strict 50..200cm nearest float/fender envelope. Raw trace-pair upper bounds are conservative; do not report them as exact distance.",
+    "Native dispatcher restored; stage arrival helper is not registered. Current package and launchers unchanged."
+  ]
+}

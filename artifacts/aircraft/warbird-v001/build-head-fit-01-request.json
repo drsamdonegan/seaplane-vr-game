@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "from warbird import head_fit,review,author\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/head-fit-01'\nresult={'build':head_fit.build(out),'audit':review.audit(out+'/solid-audit.json')}\npairs=[]\nfor n in range(1,10):\n    p=f'powerplant.cylinder.{n:02d}.'\n    for part in ('spark_plug.1','spark_plug.2','intake.valve','exhaust.valve','intake.seat','exhaust.seat','spark_plug_bushing.1','spark_plug_bushing.2'):\n        pairs.append((p+'head',p+part))\nresult['fit']=review.surface_pairs(pairs,out+'/head-surface-clearance.json')\nresult['state']=author.inspect()"
+  }
+}

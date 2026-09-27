@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import bpy\nfrom warbird import author\nprefs=bpy.context.preferences.addons['cycles'].preferences\nprefs.compute_device_type='OPTIX'\nprefs.get_devices()\nfor device in prefs.devices: device.use=(device.type=='OPTIX')\nbpy.context.scene.cycles.device='GPU' if any(d.use for d in prefs.devices) else 'CPU'\nresult={'devices':[(d.name,d.type,d.use) for d in prefs.devices], 'render':author.render('D:/SeaplaneVR-Assets/aircraft/warbird-v001/engine-review-02','engine_assembled')}"
+  },
+  "tool": "execute_blender_code"
+}

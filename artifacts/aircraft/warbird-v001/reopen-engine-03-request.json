@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy,importlib,json\nfrom pathlib import Path\nfrom warbird import author,review\nimportlib.reload(review)\nout='D:/SeaplaneVR-Assets/aircraft/warbird-v001/engine-review-03'\nbpy.ops.wm.open_mainfile(filepath=out+'/Warbird-engine.blend')\nresult={'inspect':author.inspect(),'audit':review.audit(out+'/reopened-solid-audit.json'),'placement':review.mechanism_placement(author.load_config(),out+'/reopened-mechanism-placement.json'),'clearance':review.mechanism_surface_clearance(author.load_config(),out+'/reopened-surface-clearance.json')}\nPath(out+'/reopened-receipt.json').write_text(json.dumps(result,indent=2),encoding='utf-8')"
+  }
+}

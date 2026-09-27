@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy\nfrom collections import Counter\nobj=bpy.data.objects['powerplant.accessory.generator.transit_cover']\ne=obj.evaluated_get(bpy.context.evaluated_depsgraph_get());m=e.to_mesh()\nmat=bpy.data.materials['WB_black_enamel']\nresult={'blender':bpy.app.version_string,'use_nodes':mat.use_nodes,'eval_materials':[x.name if x else None for x in m.materials],'eval_indices':dict(Counter(p.material_index for p in m.polygons)),'render':bpy.context.scene.render.engine,'inputs':[(s.name,str(s.default_value)) for s in mat.node_tree.nodes['Principled BSDF'].inputs if not s.is_linked],'outputs':[(n.name,n.is_active_output,n.target) for n in mat.node_tree.nodes if n.type=='OUTPUT_MATERIAL'],'slot_links':[s.link for s in obj.material_slots]}\ne.to_mesh_clear()"
+  }
+}

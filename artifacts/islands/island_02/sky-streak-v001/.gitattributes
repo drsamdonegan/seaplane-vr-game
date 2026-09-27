@@ -1,0 +1,5 @@
+native-evidence.zip filter=lfs diff=lfs merge=lfs -text
+JourneyBeforeSkySeam.umap.rollback filter=lfs diff=lfs merge=lfs -text
+sky-seam-fixed.mp4 filter=lfs diff=lfs merge=lfs -text
+# Native logs are opaque evidence; retain their exact line endings and progress bytes.
+*.log -text -diff

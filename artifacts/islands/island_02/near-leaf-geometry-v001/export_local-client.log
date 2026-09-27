@@ -1,0 +1,24 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/24/26 04:31:57] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[09/24/26 04:32:04] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"result\": \"CROWN_PROTOTYPE_EXPORTED\",\n    \"files\": 1,\n    \"blend_sha256\": \"55d1795dfe0e4bdb84c7afc86375329b3386385fa47ef42e438f272b62218a2c\"\n  },\n  \"stdout\": \"\\nFBX export starting... 'C:\\\\\\\\Users\\\\\\\\User\\\\\\\\Desktop\\\\\\\\seaplane-vr-game\\\\\\\\artifacts\\\\\\\\islands\\\\\\\\island_02\\\\\\\\near-leaf-geometry-v001\\\\\\\\local\\\\\\\\export-1\\\\\\\\LOD0\\\\\\\\SM_Island02_NearLeafGeometry02.fbx'\\nexport finished in 0.5527 sec.\\n\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "result": "CROWN_PROTOTYPE_EXPORTED",
+      "files": 1,
+      "blend_sha256": "55d1795dfe0e4bdb84c7afc86375329b3386385fa47ef42e438f272b62218a2c"
+    },
+    "stdout": "\nFBX export starting... 'C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\artifacts\\\\islands\\\\island_02\\\\near-leaf-geometry-v001\\\\local\\\\export-1\\\\LOD0\\\\SM_Island02_NearLeafGeometry02.fbx'\nexport finished in 0.5527 sec.\n"
+  },
+  "isError": false
+}

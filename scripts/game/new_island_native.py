@@ -398,6 +398,8 @@ def survey(world, out):
 
 
 def main(mode, run_id):
+    if mode.startswith('CLOUD_'):
+        return module('flythrough_clouds').main(mode[6:], run_id)
     if mode.startswith('ART_'):
         return module('new_island_art_native').main(mode[4:],run_id)
     if mode.startswith('JETTY_'):

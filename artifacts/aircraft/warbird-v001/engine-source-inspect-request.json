@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import sys,bpy\nsys.path.insert(0,'C:/Users/User/Desktop/seaplane-vr-game/scripts/aircraft')\nfrom warbird import author,review\nbpy.ops.wm.open_mainfile(filepath='D:/SeaplaneVR-Assets/aircraft/warbird-v001/cylinder-review-09/Warbird-cylinder.blend')\nresult={'source':author.inspect(),'layout':review.engine_layout(author.load_config(),'D:/SeaplaneVR-Assets/aircraft/warbird-v001/engine-layout-prebuild.json')}"
+  }
+}

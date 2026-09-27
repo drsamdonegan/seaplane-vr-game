@@ -1,4 +1,5 @@
 #include "Journey/RecoveryWorldSubsystem.h"
+#include "Combat/SeaplaneGunsComponent.h"
 #include "Journey/VRExplorerCharacter.h"
 #include "Journey/SeaplaneJourneyAircraft.h"
 #include "Journey/SeaplaneGangway.h"
@@ -212,6 +213,7 @@ bool URecoveryWorldSubsystem::Commit(AVRExplorerCharacter* E,const FTransform& C
     A->bFixtureInstalled=false;A->ControlOwner.Reset();++A->ControlEpoch;A->LastSequence=0;A->Neutralize();
     PreviousGeneration=A->FlightModel->GetCompletedPhysicsStep().BodyGeneration;
     if (!A->FlightModel->ResetRigidStateForRecovery(A->OriginalBerthWorld,Reason)) return false;
+    A->Guns->Repair();
     A->DockFixture->SetWorldTransform(A->OriginalBerthWorld);
     A->DockFixture->SetConstrainedComponents(A->PhysicsBody,NAME_None,nullptr,NAME_None);
     A->bFixtureInstalled=A->DockFixture->ConstraintInstance.IsValidConstraintInstance()&&!A->DockFixture->IsBroken();
